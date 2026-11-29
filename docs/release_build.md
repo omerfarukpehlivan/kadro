@@ -60,3 +60,19 @@ Reklam birimi ve RevenueCat anahtarı `config/release.json` içindeki
 ```bash
 flutter build ipa --release --dart-define-from-file=config/release.json
 ```
+
+## iPad ve Mac
+
+- **iPad:** Destekleniyor (`TARGETED_DEVICE_FAMILY = 1,2`, iPad'de dört yön ve
+  çoklu pencere açık). App Store Connect'e 13" iPad ekran görüntüleri yüklenir;
+  gönderimden önce iPad'de (dikey + yatay, Split View) test edilir.
+- **Mac:** Ayrı macOS uygulaması yok. App Store Connect > Fiyatlandırma ve
+  Bulunabilirlik > "iPhone ve iPad Uygulamaları Apple Silicon Mac'lerde" seçeneği
+  **açık** bırakılır; aynı uygulama ve aynı abonelik Mac App Store'da görünür.
+  Yalnızca Apple Silicon (M1+) Mac'ler; Intel Mac desteklenmez.
+  Gönderimden önce bir Apple Silicon Mac'te Xcode ile "My Mac (Designed for iPad)"
+  hedefinde çalıştırılıp test edilir: giriş (Google), satın alma ve geri yükleme,
+  ödüllü reklam, bildirim izni, pencere yeniden boyutlandırma. Reklam SDK'sı
+  başlatılamazsa uygulama çökmez, ama "+20 soru" butonu görünmeye devam eder ve
+  basıldığında ödül vermeden kapanır; Mac'te reklam çalışmıyorsa bu davranış
+  ayrıca ele alınmalıdır.

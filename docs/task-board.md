@@ -6716,7 +6716,8 @@ ADIM 3: `kadro.app` alan adında iki sayfanın 200 döndüğünü doğrula; `app
   - `ios/Runner/PrivacyInfo.xcprivacy` (takip yok; e-posta, ad, kullanıcı kimliği, satın alma geçmişi, etkileşim, çökme, reklam verisi; UserDefaults `CA92.1`) Runner hedefine kaynak olarak eklendi.
   - `Info.plist`: `GADApplicationIdentifier = $(ADMOB_IOS_APP_ID)` (Debug/Release xcconfig'te Google test kimliği, gerçek kimlik git'e girmeyen `ios/Flutter/Secrets.xcconfig`), Google'ın 50 SKAdNetwork kimliği, `com.omer.kadro` URL şeması (Supabase Google girişi dönüşü), `ITSAppUsesNonExemptEncryption = NO`.
   - ATT yerine iOS'ta yalnızca kişiselleştirilmemiş reklam (`AdService.buildAdRequest`); bu yüzden `NSUserTrackingUsageDescription` eklenmedi.
-  - Kalan: Sign in with Apple (Apple Developer hesabı + Supabase Apple sağlayıcısı gerekir), iPad kararı (`TARGETED_DEVICE_FAMILY = 1,2`), Xcode'da derleme ve cihaz testi.
+  - **Platform kararı (Ömer, 2026-11-30):** iPad desteklenir (`TARGETED_DEVICE_FAMILY = 1,2` korunur); Mac'te ayrı macOS uygulaması yok, iOS uygulaması Apple Silicon Mac'lere "Designed for iPad" olarak sunulur (`GEMINI.md`, `docs/release_build.md`).
+  - Kalan: Sign in with Apple (Apple Developer hesabı + Supabase Apple sağlayıcısı gerekir), Xcode'da derleme; iPhone, iPad ve Apple Silicon Mac'te test (Mac'te AdMob ve satın alma davranışı doğrulanmalı).
 
 #### ✅ Kabul Kriterleri
 - [ ] `https://kadro.app/gizlilik` ve `https://kadro.app/hesap-silme` 200 dönüyor
