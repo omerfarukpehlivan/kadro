@@ -28,43 +28,47 @@ class LegalDocuments {
   /// 6698 Sayılı KVKK Aydınlatma Metni & Gizlilik Politikası Tam Metni.
   static const String privacyBody =
       '''
-SON GÜNCELLEME: 9 KASIM 2026
+SON GÜNCELLEME: 29 KASIM 2026
 
 1. VERİ SORUMLUSU
-6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") ve ilgili mevzuat kapsamında, "Kadro: KPSS Genel Kültür" mobil uygulaması ("Uygulama") nezdinde kişisel verileriniz veri sorumlusu sıfatıyla Kadro Geliştirici Ekibi tarafından aşağıda açıklanan çerçevede işlenmektedir.
+6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") ve ilgili mevzuat kapsamında, Kadro mobil uygulaması (Android) ve Kadro Web çalışma stüdyosu nezdinde kişisel verileriniz veri sorumlusu sıfatıyla Kadro Geliştirici Ekibi tarafından aşağıda açıklanan çerçevede işlenmektedir.
 
 2. TOPLANAN KİŞİSEL VERİLER
-Uygulamamız asgari veri prensibi (data minimization) doğrultusunda sadece eğitiminizi kişiselleştirmek için gereken verileri işler:
-• Kimlik & İletişim Bilgileri: İsteğe bağlı olarak hesap açarken paylaştığınız e-posta adresi, kullanıcı adı ve şifrelenmiş kimlik belirteci (Auth UUID).
-• Akademik & Kullanım Verileri: Çözülen test ve deneme oturumları, doğru/yanlış/boş sayıları, konu bazlı ustalık yüzdeleri, Yanlış Defteri kayıtları, günlük soru serileri (streak), hedef KPSS puanı ve çalışma süresi tercihleri.
-• Cihaz & Performans Verileri: İşletim sistemi sürümü, uygulama versiyonu ve uygulamanın çökmesi durumunda anonim hata logları (Sentry).
+Platformumuz asgari veri prensibi doğrultusunda yalnızca eğitiminizi kişiselleştirmek ve ilerlemenizi senkronize etmek için gereken verileri işler:
+• Kimlik & İletişim Bilgileri: Hesap açarken paylaştığınız e-posta adresi veya kullanıcı adı, görünen ad ve şifrelenmiş kimlik belirteci (Auth UUID). Google ile giriş yaparsanız Google'ın paylaştığı ad ve e-posta adresi.
+• Akademik & Kullanım Verileri: Çözülen test ve deneme oturumları, doğru/yanlış/boş sayıları, konu bazlı ustalık yüzdeleri, Yanlış Defteri kayıtları, günlük seriler, hedef puan ve çalışma süresi tercihleri.
+• Satın Alma Bilgileri: Kadro PRO abonelik durumu, plan türü ve satın alma geçmişi. Kart ve ödeme bilgileriniz Google Play tarafından işlenir; bize ulaşmaz.
+• Reklam Verileri (yalnızca mobil uygulama): Ödüllü reklam gösterimi için cihazın reklam kimliği ve reklam etkileşimleri. Kişiselleştirilmiş reklam yalnızca rıza verirseniz kullanılır.
+• Cihaz & Hata Verileri (yalnızca mobil uygulama): İşletim sistemi ve uygulama sürümü ile uygulama çökerse oluşan teknik hata kayıtları.
+• Misafir Modu Yerel Verileri: Oturum açılmadan çözülen testler, günlük kota ve pratik tercihleri yalnızca cihazınızda (mobilde uygulama depolaması, web'de tarayıcının localStorage alanı) saklanır.
 
 3. KİŞİSEL VERİLERİN İŞLENME AMAÇLARI
-Kişisel verileriniz şu amaçlarla işlenmektedir:
-• Cihazlar arası veri senkronizasyonunu sağlamak (başka bir telefondan giriş yaptığınızda sınav ilerlemenizin korunması).
-• Size özel KPSS net karnesi, zayıf konu analizleri ve günlük çalışma programı oluşturmak.
-• Kadro PRO abonelik haklarının tanımlanması ve çevrimdışı indirme lisanslarının doğrulanması.
-• Uygulama güvenliğini sağlamak, hile ve kötüye kullanımı önlemek.
+Kişisel verileriniz aşağıdaki amaçlarla işlenmektedir:
+• Mobil ve Web cihazlar arasında kesintisiz veri senkronizasyonu sağlamak.
+• Hedef sınav kapsamınıza uygun net karnesi, konu ustalık analizi ve günlük çalışma programı üretmek.
+• Kadro PRO abonelik haklarının tanımlanmasını ve doğrulanmasını sağlamak.
+• Ücretsiz kullanıcılara ödüllü reklam karşılığında ek soru hakkı sunmak.
+• Uygulama hatalarını tespit edip düzeltmek, platform güvenliğini korumak, hile ve otomatik veri kazıma (scraping) girişimlerini önlemek.
 
-4. ÜÇÜNCÜ TARAF SERVİSLER VE VERİ AKTARIMI
-Kişisel verileriniz hiçbir koşulda ticari amaçla satılmaz veya kiralanmaz. Uygulamanın çalışması için aşağıdaki güvenilir teknik altyapılar kullanılmaktadır:
-• Supabase: Veri tabanı, şifrelenmiş bulut depolama ve kimlik doğrulama altyapısı (PostgreSQL RLS politikaları ile korunur).
-• Google Play Hizmetleri: Güvenli uygulama içi satın alma, abonelik yönetimi ve lisans kontrolü.
-• Google AdMob: Ücretsiz kullanıcılara yönelik ödüllü reklam gösterimi (Kişiselleştirilmemiş veya izne tabi reklam kimliği).
-• Sentry: Uygulama çökmelerini ve teknik hataları tespit edip düzeltmek amacıyla anonim hata telemetrisi.
+4. ÜÇÜNCÜ TARAF HİZMETLER
+Kişisel verileriniz hiçbir koşulda ticari amaçla satılmaz veya kiralanmaz. Platformun çalışması için aşağıdaki hizmet sağlayıcılardan yararlanılır:
+• Supabase: Veri tabanı, kimlik doğrulama ve bulut depolama altyapısı (PostgreSQL Row Level Security politikaları ile korunur).
+• Google (Google ile Giriş): İsteğe bağlı olarak Google hesabınızla oturum açmanız.
+• Google Play Faturalandırma ve RevenueCat: Mobil uygulama içi Kadro PRO satın alma, abonelik yönetimi ve abonelik doğrulaması.
+• Google AdMob: Mobil uygulamada ödüllü reklam gösterimi. Avrupa Ekonomik Alanı gibi rıza gereken bölgelerde ilk açılışta rıza formu gösterilir; tercihinizi Profil > Hukuki & Gizlilik > Reklam tercihlerini değiştir adımından değiştirebilirsiniz.
+• Sentry: Mobil uygulama çökmelerini ve teknik hataları tespit etmek için hata kayıtları.
 
-5. VERİ GÜVENLİĞİ VE SAKLAMA SÜRESİ
-Verileriniz endüstri standardı 256-bit SSL/TLS şifreleme ve veritabanı düzeyinde Row Level Security (RLS) ile korunmaktadır. Hesabınız aktif olduğu sürece verileriniz saklanır; hesap silme talebinde bulunmanız halinde tüm sınav kayıtlarınız kalıcı olarak tasfiye edilir.
+5. YURT DIŞINA VERİ AKTARIMI
+Yukarıdaki hizmet sağlayıcıların sunucuları Türkiye dışında (Avrupa Birliği ve Amerika Birleşik Devletleri) bulunabilir. Bu nedenle kişisel verileriniz, KVKK'nın 9. maddesinde öngörülen şartlar çerçevesinde ve yalnızca bu metinde sayılan amaçlarla yurt dışına aktarılabilir.
 
-6. HAKLARINIZ (KVKK MADDE 11)
-KVKK Madde 11 uyarınca herkes veri sorumlusuna başvurarak;
-a) Kişisel verilerinin işlenip işlenmediğini öğrenme,
-b) İşlenmişse buna ilişkin bilgi talep etme,
-c) Kişisel verilerin silinmesini veya yok edilmesini isteme,
-ç) Verilerin kanuna aykırı olarak işlenmesi sebebiyle zarara uğraması hâlinde zararın giderilmesini talep etme haklarına sahiptir.
+6. VERİ GÜVENLİĞİ, SAKLAMA SÜRESİ VE HESAP SİLME
+Tüm bağlantılar SSL/TLS şifreleme ve veri tabanı düzeyinde RLS politikaları ile korunur. Hesabınız aktif olduğu sürece verileriniz saklanır. Hesabınızı ve tüm sınav geçmişinizi mobil uygulamada Profil > Hukuki & Gizlilik > Hesabımı ve Verilerimi Sil adımından, web'de Profil sayfasından veya $accountDeletionUrl sayfasından kalıcı olarak silebilirsiniz.
 
-7. İLETİŞİM
-Taleplerinizi ve sorularınızı $contactEmail adresine iletebilirsiniz. Başvurularınız en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.
+7. KVKK MADDE 11 KAPSAMINDAKİ HAKLARINIZ
+KVKK Madde 11 uyarınca veri sorumlusuna başvurarak verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, işlenme amacını öğrenme, aktarıldığı üçüncü kişileri bilme, düzeltilmesini veya silinmesini isteme ve kanuna aykırı işleme nedeniyle zararın giderilmesini talep etme haklarına sahipsiniz.
+
+8. İLETİŞİM
+Her türlü talep ve sorunuz için $contactEmail adresinden bize ulaşabilirsiniz. Başvurularınız en geç 30 gün içinde ücretsiz sonuçlandırılır.
 ''';
 
   /// Kullanım Koşulları & Sözleşme Başlığı.
