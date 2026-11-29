@@ -7,6 +7,7 @@ import 'package:kadro/core/theme/app_spacing.dart';
 import 'package:kadro/core/utils/responsive_layout.dart';
 import 'package:kadro/features/auth/data/auth_notifier.dart';
 import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
+import 'package:kadro/features/profile/presentation/widgets/subscription_terms_notice.dart';
 import 'package:kadro/shared/widgets/tactile_card.dart';
 import 'package:kadro/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -268,7 +269,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 : "Kadro PRO'ya Geç (${_selectedPlan.priceText})",
           ),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 8),
+        SubscriptionTermsNotice(plan: _selectedPlan),
         TextButton(
           onPressed: _isLoading ? null : _handleRestore,
           child: const Text('Satın Almaları Geri Yükle'),
@@ -299,15 +301,6 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
             label: const Text('Kısa Reklam İzle (+20 Soru Hakkı Kazan)'),
           ),
         ],
-        const SizedBox(height: 12),
-        Text(
-          'Abonelikler Google Play / App Store üzerinden yönetilir. İstediğin zaman iptal edebilirsin.',
-          textAlign: TextAlign.center,
-          style: theme.textTheme.labelSmall?.copyWith(
-            color: colorScheme.onSurfaceVariant,
-            fontWeight: FontWeight.w400,
-          ),
-        ),
       ],
     );
 

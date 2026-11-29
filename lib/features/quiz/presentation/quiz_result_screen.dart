@@ -159,7 +159,7 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
                     await Clipboard.setData(
                       ClipboardData(
                         text:
-                            'Kadro KPSS Genel Kültür testimde ${result.net} net yaptım (%${result.successRate} başarı). https://kadro.app',
+                            'Kadro KPSS testimde ${result.net} net yaptım (%${result.successRate} başarı). https://kadro.app',
                       ),
                     );
                     if (context.mounted) {

@@ -230,8 +230,7 @@ class NotificationService {
           AndroidNotificationDetails(
             'weekly_exam_channel',
             'Haftalık Deneme Hatırlatıcı',
-            channelDescription:
-                'Pazar günü KPSS Genel Kültür deneme sınavı davetleri',
+            channelDescription: 'Pazar günü KPSS deneme sınavı hatırlatmaları',
             importance: Importance.high,
             priority: Priority.high,
           );
@@ -244,7 +243,7 @@ class NotificationService {
       await _notificationsPlugin.periodicallyShow(
         id: 1002,
         title: 'Haftalık KPSS Deneme Vakti',
-        body: 'Bugün 60 soruluk KPSS Genel Kültür denemesiyle netlerini kontrol edebilirsin.',
+        body: 'Bugün bir KPSS denemesi çözerek netlerini kontrol edebilirsin.',
         repeatInterval: RepeatInterval.weekly,
         notificationDetails: platformDetails,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,

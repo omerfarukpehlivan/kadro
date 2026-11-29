@@ -40,9 +40,9 @@ enum SubscriptionPlan {
   ),
   lifetime(
     id: 'kadro_pro_lifetime',
-    title: '2026 Sınava Kadar',
+    title: 'Sınava Kadar',
     priceText: '349 ₺',
-    subText: 'Sınav gününe kadar tek seferlik',
+    subText: 'Hedef sınav gününe kadar tek seferlik',
     badge: 'Öğrenci Dostu',
   );
 

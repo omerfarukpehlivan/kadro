@@ -166,7 +166,7 @@ class VictoryStoryCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'kadro.app · KPSS Genel Kültür',
+                  'kadro.app · KPSS Hazırlık',
                   textAlign: TextAlign.center,
                   style: textTheme.labelSmall?.copyWith(
                     color: colorScheme.outline,

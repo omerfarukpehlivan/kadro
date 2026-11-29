@@ -434,7 +434,7 @@ class ProfileScreen extends ConsumerWidget {
             onTap: () {
               showLicensePage(
                 context: context,
-                applicationName: 'Kadro: KPSS Genel Kültür',
+                applicationName: 'Kadro: KPSS Hazırlık',
                 applicationVersion: '1.0.0',
                 applicationLegalese:
                     '© 2026 Kadro Ekibi. Tüm hakları saklıdır.',

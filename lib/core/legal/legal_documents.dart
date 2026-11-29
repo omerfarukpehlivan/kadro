@@ -1,4 +1,4 @@
-/// Kadro: KPSS Genel Kültür Uygulaması Hukuki & Yasal Metinler.
+/// Kadro: KPSS Hazırlık Uygulaması Hukuki & Yasal Metinler.
 ///
 /// Google Play Store, KVKK (6698 sayılı kanun) ve GDPR uyumluluğu için
 /// gerekli olan resmi aydınlatma metinlerini, kullanım koşullarını ve telif beyanlarını içerir.
@@ -82,7 +82,7 @@ SON GÜNCELLEME: 9 KASIM 2026
 Lütfen Kadro mobil uygulamasını kullanmadan önce bu Kullanım Koşullarını dikkatlice okuyunuz. Uygulamayı indirerek veya kullanarak bu şartları kabul etmiş sayılırsınız.
 
 1. HİZMETİN KAPSAMI
-Kadro, KPSS Genel Kültür (Tarih, Coğrafya, Vatandaşlık, Güncel Bilgiler) sınavına hazırlanan adaylar için özgün soru bankası, deneme sınavları, akıllı çalışma planlayıcı ve pedagojik analiz araçları sunan bir mobil eğitim yazılımıdır.
+Kadro, KPSS B Grubu Genel Yetenek ve Genel Kültür (Türkçe, Matematik & Geometri, Tarih, Coğrafya, Vatandaşlık, Güncel Bilgiler) sınavına hazırlanan adaylar için özgün soru bankası, deneme sınavları, akıllı çalışma planlayıcı ve pedagojik analiz araçları sunan bir mobil eğitim yazılımıdır.
 
 2. RESMİ KURUM BAĞIMSIZLIĞI VE ÖSYM SORUMLULUK REDDİ
 • Kadro bağımsız bir özel eğitim girişimidir; ÖSYM (Ölçme, Seçme ve Yerleştirme Merkezi), MEB veya T.C. resmi kurumları ile hiçbir kurumsal, idari veya ticari bağlantısı yoktur.
