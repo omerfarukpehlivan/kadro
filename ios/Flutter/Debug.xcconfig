@@ -1,1 +1,4 @@
 #include "Generated.xcconfig"
+
+// Google'ın herkese açık AdMob iOS test uygulama kimliği (TASK-164).
+ADMOB_IOS_APP_ID = ca-app-pub-3940256099942544~1458002511

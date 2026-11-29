@@ -6712,6 +6712,11 @@ ADIM 3: `kadro.app` alan adında iki sayfanın 200 döndüğünü doğrula; `app
 
 #### 🍎 iOS'a çıkılırsa (şimdilik kapsam dışı)
 - Sign in with Apple (Google girişi olduğu için zorunlu, Apple 4.8), `ios/Runner/PrivacyInfo.xcprivacy`, Info.plist'e `ITSAppUsesNonExemptEncryption=false`, ATT istemi (`NSUserTrackingUsageDescription`).
+- **iOS hazırlık (Claude, 2026-11-29):** Hesap gerektirmeyen kod adımları yapıldı; denetimde CRITICAL = 0 (Xcode olmadığı için derleme yapılmadı, `plutil -lint` ve manifest doğrulayıcı temiz).
+  - `ios/Runner/PrivacyInfo.xcprivacy` (takip yok; e-posta, ad, kullanıcı kimliği, satın alma geçmişi, etkileşim, çökme, reklam verisi; UserDefaults `CA92.1`) Runner hedefine kaynak olarak eklendi.
+  - `Info.plist`: `GADApplicationIdentifier = $(ADMOB_IOS_APP_ID)` (Debug/Release xcconfig'te Google test kimliği, gerçek kimlik git'e girmeyen `ios/Flutter/Secrets.xcconfig`), Google'ın 50 SKAdNetwork kimliği, `com.omer.kadro` URL şeması (Supabase Google girişi dönüşü), `ITSAppUsesNonExemptEncryption = NO`.
+  - ATT yerine iOS'ta yalnızca kişiselleştirilmemiş reklam (`AdService.buildAdRequest`); bu yüzden `NSUserTrackingUsageDescription` eklenmedi.
+  - Kalan: Sign in with Apple (Apple Developer hesabı + Supabase Apple sağlayıcısı gerekir), iPad kararı (`TARGETED_DEVICE_FAMILY = 1,2`), Xcode'da derleme ve cihaz testi.
 
 #### ✅ Kabul Kriterleri
 - [ ] `https://kadro.app/gizlilik` ve `https://kadro.app/hesap-silme` 200 dönüyor

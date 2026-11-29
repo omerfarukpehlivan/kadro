@@ -185,6 +185,18 @@ class AdService {
     }
   }
 
+  /// Platforma göre reklam isteği.
+  ///
+  /// iOS'ta App Tracking Transparency (ATT) izni istenmediği için yalnızca
+  /// kişiselleştirilmemiş reklam istenir; `PrivacyInfo.xcprivacy` içindeki
+  /// `NSPrivacyTracking = false` beyanı bununla tutarlıdır (Apple 5.1.2).
+  @visibleForTesting
+  static AdRequest buildAdRequest({required bool isIos}) {
+    return isIos
+        ? const AdRequest(nonPersonalizedAds: true)
+        : const AdRequest();
+  }
+
   /// Bir sonraki ödüllü video reklamı önceden belleğe yükler.
   static void loadRewardedAd() {
     if (_mockMode ||
@@ -198,7 +210,7 @@ class AdService {
 
     RewardedAd.load(
       adUnitId: rewardedAdUnitId,
-      request: const AdRequest(),
+      request: buildAdRequest(isIos: Platform.isIOS),
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) {
           _rewardedAd = ad;

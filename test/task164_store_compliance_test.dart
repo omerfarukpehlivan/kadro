@@ -93,4 +93,9 @@ void main() {
       },
     );
   });
+
+  test('iOS reklam istekleri kişiselleştirilmemiştir (ATT yok)', () {
+    expect(AdService.buildAdRequest(isIos: true).nonPersonalizedAds, isTrue);
+    expect(AdService.buildAdRequest(isIos: false).nonPersonalizedAds, isNull);
+  });
 }

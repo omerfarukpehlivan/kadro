@@ -55,3 +55,4 @@ _onizleme.html
 
 # Mağaza derleme kimlikleri (gerçek değerler depoya girmez; şablon: config/release.example.json)
 config/release.json
+ios/Flutter/Secrets.xcconfig

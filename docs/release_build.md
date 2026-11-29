@@ -39,3 +39,24 @@ flutter build appbundle --release --dart-define-from-file=config/release.json
 Kimlik verilmeden `flutter run` çalıştığında Google'ın test reklam kimlikleri
 kullanılır, RevenueCat kapalı kalır (satın alma "kullanılamıyor" görünür).
 Release modda (`flutter run --release`) kimlik verilmezse reklamlar kapalıdır.
+
+# iOS (App Store) — hazırlık
+
+Xcode ve Apple Developer hesabı gerekir. Kodda hazır olanlar (TASK-164):
+
+- `ios/Runner/PrivacyInfo.xcprivacy` — uygulamanın gizlilik manifesti (takip yok;
+  e-posta, ad, kullanıcı kimliği, satın alma geçmişi, uygulama etkileşimi,
+  çökme verisi, reklam verisi). App Store Connect'teki gizlilik etiketleri bununla aynı doldurulur.
+- `Info.plist`: `GADApplicationIdentifier`, Google'ın SKAdNetwork listesi,
+  Google girişi dönüşü için `com.omer.kadro` URL şeması,
+  `ITSAppUsesNonExemptEncryption = NO`.
+- iOS'ta reklamlar kişiselleştirilmemiştir; bu yüzden ATT izin penceresi yoktur.
+
+AdMob iOS uygulama kimliği: `ios/Flutter/Secrets.xcconfig.example` dosyasını
+`ios/Flutter/Secrets.xcconfig` olarak kopyalayıp gerçek kimliği gir (git'e girmez).
+Reklam birimi ve RevenueCat anahtarı `config/release.json` içindeki
+`ADMOB_IOS_REWARDED_ID` ve `REVENUECAT_IOS_KEY` alanlarından gelir:
+
+```bash
+flutter build ipa --release --dart-define-from-file=config/release.json
+```

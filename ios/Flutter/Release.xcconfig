@@ -1,1 +1,7 @@
 #include "Generated.xcconfig"
+
+// AdMob iOS uygulama kimliği Info.plist'teki GADApplicationIdentifier'a yazılır (TASK-164).
+// Varsayılan Google test kimliğidir; mağaza derlemesinde gerçek kimlik
+// git'e girmeyen Secrets.xcconfig dosyasından gelir (şablon: Secrets.xcconfig.example).
+ADMOB_IOS_APP_ID = ca-app-pub-3940256099942544~1458002511
+#include? "Secrets.xcconfig"
