@@ -6652,6 +6652,11 @@ ADIM 4: Doğrulama & Testler
 ### 📦 TASK-164: Yayın Öncesi Mağaza Uyumluluk Kapısı (`app-store-compliance` skill denetimi)
 
 - **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Mobil ilerleme (Claude, 2026-11-29):** Kod adımları 1–5 uygulandı; `flutter analyze` 0 hata/uyarı, `flutter test` 600 + 2 yeni test yeşil, yeniden denetimde Android CRITICAL = 0 (kalan tek CRITICAL iOS `PrivacyInfo.xcprivacy`). Mobil kolonu, gerçek Android 13+ cihazda bildirim izni/hatırlatıcı, AB kullanıcısında UMP formu ve `flutter build appbundle` doğrulanınca ✅ yapılacak (geliştirme Mac'inde Android SDK/Java yok). Derleme talimatı: `docs/release_build.md`.
+  - ADIM 1: `deleteAccountAndData()` RPC hatasında oturumu/yerel veriyi korur, hata mesajı döner (`accountDeletionRemoteProvider` test seam'i + 2 test).
+  - ADIM 2: `AdService` UMP rızası toplar, `canRequestAds()` false ise SDK başlatılmaz; Profil > Hukuki & Gizlilik'e "Reklam tercihlerini değiştir" (yalnızca UMP gerekli dediğinde).
+  - ADIM 3: AdMob App ID `manifestPlaceholders` ile, reklam birimi ve RevenueCat anahtarları `--dart-define` ile (`config/release.example.json`); debug'da test kimlikleri. `bundleRelease`, `key.properties` veya kimliklerden biri eksikse Gradle hatasıyla durur (debug anahtarla AAB üretilemez).
+  - ADIM 4: `POST_NOTIFICATIONS` manifest'te; izin soğuk açılışta değil Profil > "Günlük hatırlatma" anahtarı açılınca istenir, reddedilirse anahtar kapalı kalır (iOS izni de bu ana taşındı).
 - **Amaç:** Google Play (ve ileride App Store) gönderiminde ret yememek. 2026-11-21 tarihli `/app-store-audit` denetiminde çıkan engelleyici bulguları kapatmak; bu görev bitmeden **yayına çıkılmaz**.
 - **Platform Uygulanabilirliği:** Ortak — yasal sayfalar web'de, uygulama içi düzeltmeler mobilde.
 - **Denetim aracı:** `.claude/skills/app-store-compliance/` (mjmirza/app-store-compliance v2.4.0) ve `/app-store-audit` komutu. Tarayıcı `.claude/`, `.agents/` klasörlerini de taradığı için yalnızca gönderilen dosyalar (`lib`, `android`, `ios`, `assets`, `pubspec.*`) geçici bir kopyaya alınıp taranır.

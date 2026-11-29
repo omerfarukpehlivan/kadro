@@ -106,12 +106,16 @@ class PurchaseService {
         _isConfigured = false;
         return;
       }
-      const apiKey = 'appl_mock_revenuecat_key';
-      // Mock veya başka platforma (Android üzerinde 'appl_') ait anahtarlarla
-      // native Play/StoreKit SDK'sını kilitlememek için güvenli fallback'te kal.
-      if (apiKey.isEmpty ||
-          apiKey.contains('mock') ||
-          (!kIsWeb && Platform.isAndroid && apiKey.startsWith('appl_'))) {
+      // RevenueCat herkese açık SDK anahtarları koda yazılmaz; derlemede
+      // `--dart-define=REVENUECAT_ANDROID_KEY=goog_...` /
+      // `REVENUECAT_IOS_KEY=appl_...` ile verilir (TASK-164).
+      final apiKey = Platform.isAndroid
+          ? const String.fromEnvironment('REVENUECAT_ANDROID_KEY')
+          : const String.fromEnvironment('REVENUECAT_IOS_KEY');
+      // Anahtar yoksa ya da başka platforma aitse native Play/StoreKit
+      // SDK'sını kilitlememek için güvenli fallback'te kal (satın alma kapalı).
+      final expectedPrefix = Platform.isAndroid ? 'goog_' : 'appl_';
+      if (apiKey.isEmpty || !apiKey.startsWith(expectedPrefix)) {
         _isConfigured = false;
         return;
       }

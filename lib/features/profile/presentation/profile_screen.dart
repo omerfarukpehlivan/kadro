@@ -9,6 +9,7 @@ import 'package:kadro/features/profile/presentation/paywall_screen.dart';
 import 'package:kadro/features/profile/presentation/widgets/achievement_showcase.dart';
 import 'package:kadro/features/profile/presentation/widgets/candidate_hero_card.dart';
 import 'package:kadro/features/profile/presentation/widgets/profile_metrics_card.dart';
+import 'package:kadro/features/profile/presentation/widgets/profile_privacy_tiles.dart';
 import 'package:kadro/features/quiz/data/models/quiz_mode.dart';
 import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
 import 'package:kadro/features/reports/presentation/admin_reports_screen.dart';
@@ -51,17 +52,17 @@ class ProfileScreen extends ConsumerWidget {
       final success = await ref
           .read(authProvider.notifier)
           .deleteAccountAndData();
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              success
-                  ? 'Hesabınız ve tüm verileriniz başarıyla silindi.'
-                  : 'Hesap silinirken bir sorun oluştu.',
-            ),
+      if (!context.mounted) return;
+      final errorMessage = ref.read(authProvider).errorMessage;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            success
+                ? 'Hesabınız ve tüm verileriniz başarıyla silindi.'
+                : (errorMessage ?? 'Hesap silinirken bir sorun oluştu.'),
           ),
-        );
-      }
+        ),
+      );
     }
   }
 
@@ -360,11 +361,7 @@ class ProfileScreen extends ConsumerWidget {
             onTap: () =>
                 _showQuizModeDialog(context, ref, prefs.defaultQuizMode),
           ),
-          const ListTile(
-            leading: PhosphorIcon(PhosphorIconsRegular.bell, size: 20),
-            title: Text('Günlük hatırlatma'),
-            subtitle: Text('Kapalı'),
-          ),
+          const DailyReminderTile(),
           const ListTile(
             leading: PhosphorIcon(PhosphorIconsRegular.info, size: 20),
             title: Text('Hakkında'),
@@ -423,6 +420,7 @@ class ProfileScreen extends ConsumerWidget {
             ),
             onTap: () => LegalDocumentViewerScreen.showTermsOfService(context),
           ),
+          const AdPrivacyOptionsTile(),
           ListTile(
             leading: const PhosphorIcon(
               PhosphorIconsRegular.certificate,

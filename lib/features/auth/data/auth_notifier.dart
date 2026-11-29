@@ -1,7 +1,9 @@
 import 'dart:async' show StreamSubscription, unawaited;
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kadro/core/config/supabase_config.dart';
+import 'package:kadro/core/legal/legal_documents.dart';
 import 'package:kadro/core/services/local_storage_service.dart';
 import 'package:kadro/features/flashcards/data/flashcard_review_repository.dart';
 import 'package:kadro/features/mistakes/data/mistake_repository.dart';
@@ -462,17 +464,32 @@ class AuthNotifier extends Notifier<AuthUserState> {
   }
 
   /// Google Play Data Safety & KVKK: Hesabı ve ilişkili tüm sınav verilerini kalıcı olarak siler.
+  ///
+  /// Buluttaki silme (RPC) başarısız olursa işlem "tamamlandı" sayılmaz:
+  /// oturum ve cihazdaki veriler korunur, [AuthUserState.errorMessage] dolar
+  /// ve `false` döner (TASK-164 Ortak Sözleşme).
   Future<bool> deleteAccountAndData() async {
     _activeHydration = null;
     state = state.copyWith(isLoading: true, errorMessage: null);
     try {
-      final client = SupabaseConfig.clientOrNull;
-      if (client != null && state.userId != null) {
+      final remoteDelete = ref.read(accountDeletionRemoteProvider);
+      if (remoteDelete != null) {
         try {
-          await client.rpc('delete_user_account');
-        } catch (_) {}
+          await remoteDelete();
+        } catch (e) {
+          debugPrint('delete_user_account hatası: $e');
+          if (!ref.mounted) return false;
+          state = state.copyWith(
+            isLoading: false,
+            errorMessage:
+                'Hesabınız silinemedi. İnternet bağlantınızı kontrol edip '
+                'tekrar deneyin; sorun sürerse ${LegalDocuments.contactEmail} '
+                'adresine yazın.',
+          );
+          return false;
+        }
         try {
-          await client.auth.signOut();
+          await SupabaseConfig.clientOrNull?.auth.signOut();
         } catch (_) {}
       }
       if (!ref.mounted) return true;
@@ -514,3 +531,17 @@ class AuthNotifier extends Notifier<AuthUserState> {
 final authProvider = NotifierProvider<AuthNotifier, AuthUserState>(
   AuthNotifier.new,
 );
+
+/// Buluttaki hesabı silen işlem (`delete_user_account` RPC'si).
+///
+/// Oturum açık bir Supabase kullanıcısı yoksa `null` döner; bu durumda yalnızca
+/// cihazdaki veriler silinir. Testlerde bu provider override edilerek RPC
+/// hatası taklit edilir (Angular'da bir servisi `TestBed` ile sahtesiyle
+/// değiştirmeye benzer).
+final accountDeletionRemoteProvider = Provider<Future<void> Function()?>((ref) {
+  final client = SupabaseConfig.clientOrNull;
+  if (client == null || client.auth.currentUser == null) return null;
+  return () async {
+    await client.rpc('delete_user_account');
+  };
+});

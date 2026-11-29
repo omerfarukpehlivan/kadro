@@ -114,5 +114,54 @@ void main() {
       expect(result, isTrue);
       expect(container.read(authProvider).isAuthenticated, isFalse);
     });
+
+    test(
+      'TASK-164: Bulut silme (RPC) başarılı olursa yerel veriler de silinir',
+      () async {
+        SharedPreferences.setMockInitialValues({'kalici_anahtar': 'deger'});
+        var rpcCalled = false;
+        final container = ProviderContainer(
+          overrides: [
+            accountDeletionRemoteProvider.overrideWithValue(() async {
+              rpcCalled = true;
+            }),
+          ],
+        );
+        addTearDown(container.dispose);
+
+        final result = await container
+            .read(authProvider.notifier)
+            .deleteAccountAndData();
+
+        expect(rpcCalled, isTrue);
+        expect(result, isTrue);
+        expect(container.read(authProvider).errorMessage, isNull);
+        final prefs = await SharedPreferences.getInstance();
+        expect(prefs.getString('kalici_anahtar'), isNull);
+      },
+    );
+
+    test('TASK-164: Bulut silme (RPC) hata verirse "silindi" denmez, yerel veri korunur', () async {
+      SharedPreferences.setMockInitialValues({'kalici_anahtar': 'deger'});
+      final container = ProviderContainer(
+        overrides: [
+          accountDeletionRemoteProvider.overrideWithValue(() async {
+            throw Exception('ağ hatası');
+          }),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      final result = await container
+          .read(authProvider.notifier)
+          .deleteAccountAndData();
+
+      final state = container.read(authProvider);
+      expect(result, isFalse);
+      expect(state.isLoading, isFalse);
+      expect(state.errorMessage, contains('Hesabınız silinemedi'));
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('kalici_anahtar'), 'deger');
+    });
   });
 }

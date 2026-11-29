@@ -1,0 +1,41 @@
+# Mağaza Derlemesi (Google Play AAB)
+
+Gerçek AdMob / RevenueCat kimlikleri ve yükleme anahtarı depoya girmez (TASK-164).
+`flutter build appbundle` bu değerler olmadan **bilerek hata verir**; böylece test
+reklam kimliğiyle ya da debug anahtarıyla imzalanmış bir paket Play'e yüklenemez.
+
+## 1. Yükleme anahtarı (bir kez)
+
+```bash
+keytool -genkeypair -v -keystore android/app/upload-keystore.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+```
+
+`android/key.properties.example` dosyasını `android/key.properties` olarak kopyalayıp
+şifreleri gir. İkisi de `.gitignore` kapsamındadır; `.jks` dosyasını ve şifreleri
+güvenli bir yerde yedekle (kaybolursa Play Console'dan anahtar sıfırlama gerekir).
+Play Console'da **Play App Signing** açık olmalı.
+
+## 2. Kimlikler
+
+`config/release.example.json` dosyasını `config/release.json` olarak kopyalayıp doldur:
+
+| Anahtar | Nereden |
+|---|---|
+| `ADMOB_ANDROID_APP_ID` | AdMob > Uygulamalar > Uygulama ayarları (`ca-app-pub-…~…`) |
+| `ADMOB_ANDROID_REWARDED_ID` | AdMob > Reklam birimleri > Ödüllü (`ca-app-pub-…/…`) |
+| `REVENUECAT_ANDROID_KEY` | RevenueCat > Project settings > API keys > Google Play (`goog_…`) |
+| `SENTRY_DSN` | Sentry > Project settings > Client Keys (isteğe bağlı) |
+
+## 3. Derleme
+
+```bash
+flutter build appbundle --release --dart-define-from-file=config/release.json
+```
+
+Çıktı: `build/app/outputs/bundle/release/app-release.aab`.
+
+## Debug / yerel deneme
+
+Kimlik verilmeden `flutter run` çalıştığında Google'ın test reklam kimlikleri
+kullanılır, RevenueCat kapalı kalır (satın alma "kullanılamıyor" görünür).
+Release modda (`flutter run --release`) kimlik verilmezse reklamlar kapalıdır.

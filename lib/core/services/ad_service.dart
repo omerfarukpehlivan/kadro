@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -6,11 +7,41 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 /// Google AdMob Ödüllü Video Reklam (Rewarded Ad) Servisi.
 ///
 /// Günlük 30 soru limiti bittiğinde kullanıcıya +20 soru hakkı kazandırır.
+///
+/// Reklam yüklenmeden önce Google UMP (User Messaging Platform) ile kullanıcı
+/// rızası toplanır (AB/GDPR ve KVKK). Rıza yoksa SDK başlatılmaz ve reklam
+/// istenmez (TASK-164).
+///
+/// Reklam birimi kimlikleri koda yazılmaz; derleme sırasında
+/// `--dart-define` (ya da `--dart-define-from-file`) ile verilir. Web'deki
+/// `.env` / `environment.prod.ts` dosyalarının Flutter'daki karşılığıdır.
 class AdService {
   static bool _isInitialized = false;
   static bool _mockMode = false;
   static RewardedAd? _rewardedAd;
   static bool _isLoading = false;
+  static bool _canRequestAds = false;
+
+  /// Profilde "Reklam tercihlerini değiştir" girişinin gösterilip
+  /// gösterilmeyeceği. UMP, kullanıcının bölgesine göre belirler.
+  ///
+  /// `ValueNotifier`, Angular'daki bir `signal()` gibi dinlenebilir tek değerdir.
+  static final ValueNotifier<bool> privacyOptionsRequired = ValueNotifier(
+    false,
+  );
+
+  static const String _androidRewardedId = String.fromEnvironment(
+    'ADMOB_ANDROID_REWARDED_ID',
+  );
+  static const String _iosRewardedId = String.fromEnvironment(
+    'ADMOB_IOS_REWARDED_ID',
+  );
+
+  /// Google'ın herkese açık test reklam birimleri (yalnızca debug/profile).
+  static const String _androidTestRewardedId =
+      'ca-app-pub-3940256099942544/5224354917';
+  static const String _iosTestRewardedId =
+      'ca-app-pub-3940256099942544/1712485313';
 
   static bool get _isMobilePlatform =>
       !kIsWeb && (Platform.isAndroid || Platform.isIOS);
@@ -29,44 +60,138 @@ class AdService {
     _mockMode = false;
     _rewardedAd = null;
     _isLoading = false;
+    _canRequestAds = false;
+    privacyOptionsRequired.value = false;
   }
 
   /// Ödüllü reklamların mevcut ortamda desteklenip desteklenmediğini döner.
   static bool get isRewardedAdSupported {
     if (_mockMode) return true;
-    return _isMobilePlatform || _isFlutterTest || _isInitialized;
+    if (_isFlutterTest) return true;
+    return _isMobilePlatform && rewardedAdUnitId.isNotEmpty;
   }
 
-  /// Google resmi test reklam birim kimlikleri
+  /// Platforma göre ödüllü reklam birimi kimliği.
+  ///
+  /// Release derlemede `--dart-define` ile kimlik verilmediyse boş döner ve
+  /// reklam kapalı kalır; test kimliği hiçbir zaman mağaza sürümüne girmez.
   static String get rewardedAdUnitId {
-    if (!kIsWeb && Platform.isAndroid) {
-      return 'ca-app-pub-3940256099942544/5224354917';
-    } else if (!kIsWeb && Platform.isIOS) {
-      return 'ca-app-pub-3940256099942544/1712485313';
+    if (kIsWeb) return '';
+    if (Platform.isAndroid) {
+      return _resolveUnitId(_androidRewardedId, _androidTestRewardedId);
+    }
+    if (Platform.isIOS) {
+      return _resolveUnitId(_iosRewardedId, _iosTestRewardedId);
     }
     return '';
   }
 
-  /// Mobile Ads SDK'yı zaman aşımı korumasıyla güvenli şekilde başlatır.
+  static String _resolveUnitId(String configured, String testId) {
+    if (configured.isNotEmpty) return configured;
+    return kReleaseMode ? '' : testId;
+  }
+
+  /// Rızayı toplar, izin varsa Mobile Ads SDK'yı zaman aşımı korumasıyla başlatır.
   static Future<void> initializeSafely() async {
     if (_mockMode) return;
     try {
-      if (!_isMobilePlatform) {
+      if (!_isMobilePlatform || _isFlutterTest) {
         _isInitialized = false;
         return;
       }
-      await MobileAds.instance.initialize().timeout(const Duration(seconds: 5));
-      _isInitialized = true;
-      loadRewardedAd();
+      if (rewardedAdUnitId.isEmpty) {
+        debugPrint('AdMob: reklam birimi kimliği verilmedi, reklamlar kapalı.');
+        return;
+      }
+
+      await _gatherConsent();
+      await _refreshConsentState();
+      await _initializeSdkIfAllowed();
     } catch (e) {
-      debugPrint('AdMob initialize hatası (Mock moda geçiliyor): $e');
+      debugPrint('AdMob initialize hatası (reklamlar kapalı): $e');
       _isInitialized = false;
+    }
+  }
+
+  /// UMP rıza bilgisini günceller ve gerekiyorsa rıza formunu gösterir.
+  ///
+  /// Ağ hatasında önceki oturumdan kalan rıza durumuyla devam edilir.
+  static Future<void> _gatherConsent() async {
+    final updated = Completer<void>();
+    ConsentInformation.instance.requestConsentInfoUpdate(
+      ConsentRequestParameters(),
+      () => updated.complete(),
+      (FormError error) {
+        debugPrint('UMP rıza bilgisi güncellenemedi: ${error.message}');
+        updated.complete();
+      },
+    );
+    await updated.future.timeout(const Duration(seconds: 8));
+
+    final dismissed = Completer<void>();
+    await ConsentForm.loadAndShowConsentFormIfRequired((FormError? error) {
+      if (error != null) {
+        debugPrint('UMP rıza formu hatası: ${error.message}');
+      }
+      dismissed.complete();
+    });
+    await dismissed.future;
+  }
+
+  static Future<void> _refreshConsentState() async {
+    _canRequestAds = await ConsentInformation.instance.canRequestAds();
+    final status = await ConsentInformation.instance
+        .getPrivacyOptionsRequirementStatus();
+    privacyOptionsRequired.value =
+        status == PrivacyOptionsRequirementStatus.required;
+  }
+
+  static Future<void> _initializeSdkIfAllowed() async {
+    if (!_canRequestAds) {
+      debugPrint('AdMob: kullanıcı rızası yok, reklam istenmeyecek.');
+      return;
+    }
+    if (_isInitialized) {
+      loadRewardedAd();
+      return;
+    }
+    await MobileAds.instance.initialize().timeout(const Duration(seconds: 5));
+    _isInitialized = true;
+    loadRewardedAd();
+  }
+
+  /// Profil > Hukuki & Gizlilik altındaki "Reklam tercihlerini değiştir"
+  /// girişinden çağrılır; UMP gizlilik seçenekleri formunu açar.
+  static Future<void> showPrivacyOptionsForm() async {
+    if (_mockMode || !_isMobilePlatform || _isFlutterTest) return;
+    try {
+      final dismissed = Completer<void>();
+      await ConsentForm.showPrivacyOptionsForm((FormError? error) {
+        if (error != null) {
+          debugPrint('UMP gizlilik seçenekleri hatası: ${error.message}');
+        }
+        dismissed.complete();
+      });
+      await dismissed.future;
+      await _refreshConsentState();
+      if (!_canRequestAds) {
+        _rewardedAd?.dispose();
+        _rewardedAd = null;
+        return;
+      }
+      await _initializeSdkIfAllowed();
+    } catch (e) {
+      debugPrint('Reklam tercihleri açılamadı: $e');
     }
   }
 
   /// Bir sonraki ödüllü video reklamı önceden belleğe yükler.
   static void loadRewardedAd() {
-    if (_mockMode || !_isInitialized || _isLoading || !_isMobilePlatform) {
+    if (_mockMode ||
+        !_isInitialized ||
+        !_canRequestAds ||
+        _isLoading ||
+        !_isMobilePlatform) {
       return;
     }
     _isLoading = true;

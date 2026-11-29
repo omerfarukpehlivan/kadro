@@ -13,6 +13,47 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
+// `flutter build ... --dart-define=K=V` (veya `--dart-define-from-file`) değerleri
+// Gradle'a base64 kodlu `dart-defines` özelliği olarak gelir. AdMob uygulama
+// kimliği manifest'e buradan yazılır; böylece gerçek kimlik depoya girmez.
+val dartDefines: Map<String, String> =
+    (project.findProperty("dart-defines") as String?)
+        ?.split(",")
+        ?.filter { it.isNotBlank() }
+        ?.mapNotNull {
+            val decoded = String(java.util.Base64.getDecoder().decode(it))
+            val eq = decoded.indexOf('=')
+            if (eq > 0) decoded.substring(0, eq) to decoded.substring(eq + 1) else null
+        }
+        ?.toMap()
+        ?: emptyMap()
+
+// Google'ın herkese açık AdMob test uygulama kimliği (yalnızca debug / yerel APK).
+val admobTestAppId = "ca-app-pub-3940256099942544~3347511713"
+
+// Play Store'a yüklenen paket (AAB) derleniyor mu? `flutter build appbundle`
+// Gradle'da `bundleRelease` görevini çalıştırır.
+val isStoreBundleBuild = gradle.startParameter.taskNames.any {
+    it.contains("bundleRelease", ignoreCase = true)
+}
+
+if (isStoreBundleBuild) {
+    val missing = mutableListOf<String>()
+    if (!keystorePropertiesFile.exists()) missing += "android/key.properties (yükleme anahtarı)"
+    listOf(
+        "ADMOB_ANDROID_APP_ID",
+        "ADMOB_ANDROID_REWARDED_ID",
+        "REVENUECAT_ANDROID_KEY",
+    ).forEach { key -> if (dartDefines[key].isNullOrBlank()) missing += "--dart-define $key" }
+    if (missing.isNotEmpty()) {
+        throw GradleException(
+            "Mağaza paketi (AAB) eksik yapılandırmayla derlenemez:\n  - " +
+                missing.joinToString("\n  - ") +
+                "\nAyrıntı: docs/release_build.md",
+        )
+    }
+}
+
 android {
     namespace = "com.omer.kadro"
     compileSdk = flutter.compileSdkVersion
@@ -30,6 +71,8 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["admobAppId"] =
+            dartDefines["ADMOB_ANDROID_APP_ID"]?.takeIf { it.isNotBlank() } ?: admobTestAppId
     }
 
     signingConfigs {
@@ -46,6 +89,8 @@ android {
                 storeFile = storeF
                 storePassword = storePasswordProp
             } else {
+                // Yalnızca yerel release APK denemeleri için (ör. `flutter run --release`).
+                // Mağaza paketi (AAB) bu yola düşmez; yukarıdaki kontrol derlemeyi durdurur.
                 val debugConfig = signingConfigs.getByName("debug")
                 keyAlias = debugConfig.keyAlias
                 keyPassword = debugConfig.keyPassword
