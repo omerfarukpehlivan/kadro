@@ -1,5 +1,5 @@
 {
-  "$comment": "Mobil (gunisigi) ve Web (kadro-web) için ExamSelection -> scopeKey ve acceptedQuestionScopes ortak beklenen çıktıları (TASK-166).",
+  "$comment": "Mobil (kadro) ve Web (kadro-web) için ExamSelection -> scopeKey ve acceptedQuestionScopes ortak beklenen çıktıları (TASK-166).",
   "cases": [
     {
       "description": "KPSS Lisans B Grubu varsayılan seçim",

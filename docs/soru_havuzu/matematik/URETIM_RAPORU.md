@@ -36,6 +36,6 @@
 ## Son Doğrulama Sonuçları
 
 - `node tools/math/compile_questions.mjs --preview`: **14 dosya · 590 soru · 572 sayısal doğrulandı · 168 şekilli · 0 hata · 0 uyarı** (KaTeX render denetimi açık).
-- `node tools/math/bundle_sql.mjs`: [00_tum_matematik_sorulari_tek_dosya.sql](file:///c:/Users/omere/projelerim/gunisigi/docs/soru_havuzu/matematik/00_tum_matematik_sorulari_tek_dosya.sql) (**14 dosya · 590 soru · 937.2 KB**) üretildi.
+- `node tools/math/bundle_sql.mjs`: [00_tum_matematik_sorulari_tek_dosya.sql](00_tum_matematik_sorulari_tek_dosya.sql) (**14 dosya · 590 soru · 937.2 KB**) üretildi.
 - `node --test tools/math/`: **19/19** birim testi geçti.
 - Parti 10'da eklenen tüm 29 yeni SVG şekli çakışma/taşma denetiminden (`overlaps=[]`, `clipped=[]`) ve tarayıcı görsel kontrolünden temiz geçti.

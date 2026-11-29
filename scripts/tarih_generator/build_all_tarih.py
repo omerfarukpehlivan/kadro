@@ -16,7 +16,7 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
-BASE_DIR = Path(r"C:\projelerim\gunisigi")
+BASE_DIR = Path(__file__).resolve().parents[2]  # depo kökü (kadro/)
 DOCS_TARIH_DIR = BASE_DIR / "docs" / "soru_havuzu" / "tarih"
 SAMPLE_QUESTIONS_PATH = BASE_DIR / "assets" / "data" / "questions" / "sample_questions.json"
 

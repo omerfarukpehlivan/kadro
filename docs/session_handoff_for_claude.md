@@ -1,6 +1,6 @@
 # ⚡ Kadro: Son 1 Saatlik Çalışma Özeti (Claude Handoff)
 > **Tarih & Saat:** 20 Kasım 2026, ~19:50 – 20:50  
-> **Proje:** `Kadro` (`gunisigi`) — Flutter & Supabase Tabanlı Çoklu KPSS Hazırlık Uygulaması  
+> **Proje:** `Kadro` (`kadro`) — Flutter & Supabase Tabanlı Çoklu KPSS Hazırlık Uygulaması  
 > **Kullanım Amacı:** Claude'a aktarılmak üzere yalnızca son 1 saatte incelenen başlıklar, tespit edilen eksikler ve oluşturulan araçlar.
 
 ---

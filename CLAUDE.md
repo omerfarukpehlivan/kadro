@@ -19,8 +19,10 @@ Tüm mimari, UI, paket ve **Mobil ↔ Web eşleniklik** kuralları `GEMINI.md` i
 - **Eşleniklik:** Ortak iş kuralı (puan, net, kota, Leitner) değişirse `docs/parity_fixtures/*.json` güncellenir; `test/parity_fixtures_test.dart` ve web'de `npm run test:parity` yeşil olmalı.
 
 ## ⚙️ Ortam Notları
-- Yardımcı betikler Node ile yazılır (`node` v26). Python yalnızca graphify için var: python.org Python 3.12 + `uv` (`uv tool install graphifyy`); `graphify` komutu `~/.local/bin` altında.
-- **Claude masaüstü uygulaması içinden `%APPDATA%`'ya kurulum yapma:** Paketli uygulama olduğu için bu yazımlar `AppData\Local\Packages\Claude_*\LocalCache` sanal klasörüne gider ve dışarıda çalışmaz. Ayrıca Akıllı Uygulama Denetimi açık: imzasız Python/DLL'ler engellenir. Yeni araç kurulumlarını kullanıcıya kendi terminalinde (cmd sözdizimi) çalıştıracağı komutlar olarak ver.
+- **Geliştirme ortamı macOS (Apple Silicon, zsh).** Komutları POSIX/zsh sözdizimiyle yaz; Windows yolları (`C:\...`), `cmd`/PowerShell sözdizimi ve `%APPDATA%` kullanma. Betiklerde mutlak yol yerine depo köküne göreli yol kullan (Node: `import.meta.dirname`, Python: `Path(__file__).resolve().parents[N]`).
+- Araçlar Homebrew ile kurulur (`/opt/homebrew/bin`): `flutter`, `uv`. Node `nvm` ile yönetilir (`node` v26). Yardımcı betikler Node ile yazılır; Python yalnızca graphify ve `scripts/*_generator` için kullanılır.
+- graphify: `brew install uv` → `uv tool install graphifyy`; `graphify` komutu `~/.local/bin` altındadır (PATH'te değilse `uv tool update-shell`).
+- Depolar yan yana klonlanır: `kadro/` (bu depo) ve `../kadro-web/`. Web'deki `npm run test:parity` fixture'ları `../kadro/docs/parity_fixtures` yolundan okur (farklı konum için `KADRO_PARITY_FIXTURES`).
 - Supabase MCP salt okuma (`read_only=true`) ve yalnızca `kadroDB` projesine bağlı; şema değişikliği `docs/supabase_migrations/` altında migration olarak yazılır.
 
 ## graphify

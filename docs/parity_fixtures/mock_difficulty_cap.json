@@ -1,5 +1,5 @@
 {
-  "$comment": "Mobil (gunisigi) ve Web (kadro-web) için B Grubu deneme bölümü zor soru tavanı (maxHardQuestionsForSection) ortak beklenen çıktıları (TASK-167).",
+  "$comment": "Mobil (kadro) ve Web (kadro-web) için B Grubu deneme bölümü zor soru tavanı (maxHardQuestionsForSection) ortak beklenen çıktıları (TASK-167).",
   "cases": [
     {
       "description": "Lisans Türkçe (30 soru) -> tavan yok (null)",

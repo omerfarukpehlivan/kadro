@@ -3,7 +3,7 @@
 ## 📌 1. Kesinleşen Mimari ve Ürün Kararları (Anayasamız)
 
 > [!IMPORTANT]
-> **Tek Kaynak (Single Source of Truth):** Bu dosya hem Mobil (`gunisigi`, Flutter) hem Web (`kadro-web`, Next.js) projesinin **tek görev panosudur**. Web deposundaki `docs/MOBILE_WEB_PARITY.md` ve `docs/ROADMAP.md` yalnızca arşiv/analiz notudur; görev durumu orada değil **burada** güncellenir. Web'den erişim yolu: `../gunisigi/docs/task-board.md`.
+> **Tek Kaynak (Single Source of Truth):** Bu dosya hem Mobil (`kadro`, Flutter) hem Web (`kadro-web`, Next.js) projesinin **tek görev panosudur**. Web deposundaki `docs/MOBILE_WEB_PARITY.md` ve `docs/ROADMAP.md` yalnızca arşiv/analiz notudur; görev durumu orada değil **burada** güncellenir. Web'den erişim yolu: `../kadro/docs/task-board.md`.
 
 Projemizin temel direkleri ([GEMINI.md](../GEMINI.md) içinde de kayıtlıdır):
 
@@ -25,7 +25,7 @@ Projemizin temel direkleri ([GEMINI.md](../GEMINI.md) içinde de kayıtlıdır):
 
 ### 🔀 Mobil ↔ Web Eşleniklik Kuralları (Çift Proje Takibi)
 
-Mobil (`gunisigi` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ayrı depoda **ayrı ayrı kodlanır**, ancak **aynı Supabase projesini, aynı tabloları ve aynı iş kurallarını** paylaşır. Kullanıcı bir hesapla iki platformda da aynı ilerlemeyi, aynı kotayı ve aynı puanı görmelidir.
+Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ayrı depoda **ayrı ayrı kodlanır**, ancak **aynı Supabase projesini, aynı tabloları ve aynı iş kurallarını** paylaşır. Kullanıcı bir hesapla iki platformda da aynı ilerlemeyi, aynı kotayı ve aynı puanı görmelidir.
 
 1. **Platform Kolonu İşaretleri** (`Web de Yapıldı` / `Mobil de Yapıldı`):
 
@@ -43,7 +43,7 @@ Mobil (`gunisigi` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki
    - Her iki platform `➖` → ⏭️ **Değiştirildi** / 🚫 **İptal Edildi**
 3. **Her Yeni Görev 3 Bölümle Yazılır** (şablon: [Bölüm 3 başındaki Eşlenik Görev Şablonu](#-eşlenik-görev-şablonu-her-yeni-task-için)):
    - 🔗 **Ortak Sözleşme:** Supabase tablo/kolon/RPC değişikliği, JSON veri formatı ve iş kuralı (kota, XP, net/puan formülü, müfredat sayıları). İki platform bu bölüme **birebir** uyar.
-   - 📱 **Mobil Kapsamı** (`gunisigi`) ve 🌐 **Web Kapsamı** (`kadro-web`): Her platformun kendi dosya yolları, ekranları ve UI farkları. Platforma özgü görevlerde diğer kapsam tek satırla `🚫 Gerekmez — <neden>` olarak yazılır.
+   - 📱 **Mobil Kapsamı** (`kadro`) ve 🌐 **Web Kapsamı** (`kadro-web`): Her platformun kendi dosya yolları, ekranları ve UI farkları. Platforma özgü görevlerde diğer kapsam tek satırla `🚫 Gerekmez — <neden>` olarak yazılır.
 4. **Ortak Sözleşmeye Dokunan Değişiklik = Diğer Platform İçin Kayıt:** Bir platformda Supabase şemasını, veri formatını ([web_sync_prompt.md](web_sync_prompt.md)) veya ortak iş kuralını değiştiren her iş, diğer platformun kolonunu `❌` yapar (ya da yeni bir `TASK` açar). Ortak hesap kuralları değişirse [parity_fixtures/](parity_fixtures/) altındaki örnekler de güncellenir; iki depodaki eşleniklik testleri bu dosyaları okur.
 5. **Görevi Bitiren Agent Yalnızca Kendi Platform Kolonunu `✅` Yapar** ve `Durum` kolonunu 2. maddeye göre yeniden hesaplar. Diğer platformun kolonunu doğrulamadan değiştirmez.
 
@@ -264,7 +264,7 @@ Alt ajanın **hiçbir mimari karar almadan** doğrudan uygulayabilmesi için her
 - **İş kuralları:** <kota, XP, net/puan, sıralama, sayı limitleri — kesin değerlerle>
 - **Eşleniklik örnekleri:** <`docs/parity_fixtures/*.json` içine eklenecek girdi → beklenen çıktı vakaları> (yoksa "Gerekmez")
 
-#### 📱 Mobil Kapsamı (`gunisigi` — Flutter)
+#### 📱 Mobil Kapsamı (`kadro` — Flutter)
 ```text
 GÖREV: TASK-XXX — <Ad> (Mobil / Flutter)
 ÖNEMLİ: GEMINI.md kurallarına birebir uy. Ortak Sözleşme bölümünün dışına çıkma. Bitince flutter-verify adımlarını çalıştır ve task-board'da yalnızca "Mobil de Yapıldı" kolonunu güncelle.
@@ -274,7 +274,7 @@ ADIM 1: ...
 #### 🌐 Web Kapsamı (`kadro-web` — Next.js)
 ```text
 GÖREV: TASK-XXX — <Ad> (Web / Next.js)
-ÖNEMLİ: kadro-web/AGENTS.md kurallarına birebir uy. Ortak Sözleşme bölümünün dışına çıkma. Bitince lint/test adımlarını çalıştır ve ../gunisigi/docs/task-board.md içinde yalnızca "Web de Yapıldı" kolonunu güncelle.
+ÖNEMLİ: kadro-web/AGENTS.md kurallarına birebir uy. Ortak Sözleşme bölümünün dışına çıkma. Bitince lint/test adımlarını çalıştır ve ../kadro/docs/task-board.md içinde yalnızca "Web de Yapıldı" kolonunu güncelle.
 ADIM 1: ...
 ```
 
@@ -596,7 +596,7 @@ ADIM 4: Test ve Doğrulama
 
 ## 🎨 4. Dalga 4: Marka Kimliği & UI/UX Pro Max Dönüşümü (`TASK-11`, `TASK-12`, `TASK-13`)
 
-Uygulamayı "basit bir AI/başlangıç projesi" görünümünden çıkarıp kurumsal **Kadro** EdTech markasına dönüştürmek için [design-system/kadro/MASTER.md](file:///d:/projelerim/gunisigi/design-system/kadro/MASTER.md) ve `.agents/skills/ui-ux-pro-max/SKILL.md` rehberliğinde hazırlanan 3 sıralı görev paketi:
+Uygulamayı "basit bir AI/başlangıç projesi" görünümünden çıkarıp kurumsal **Kadro** EdTech markasına dönüştürmek için [design-system/kadro/MASTER.md](../design-system/kadro/MASTER.md) ve `.agents/skills/ui-ux-pro-max/SKILL.md` rehberliğinde hazırlanan 3 sıralı görev paketi:
 
 ---
 
@@ -1336,7 +1336,7 @@ ADIM 4: Widget Testi ve Doğrulama
 
 ## ⚡ 8. Dalga 8: Etkileşimli Soru/Oyun Modları (`60 Saniyede Pençe` & `Kavram Eşleştir`), Çözülen Testler Arşivi, Ustalık Isı Haritası & XP/Lig Sistemi (`TASK-22`, `TASK-23`, `TASK-24`)
 
-[docs/supabase_schema.sql](file:///d:/projelerim/gunisigi/docs/supabase_schema.sql) içindeki Supabase PostgreSQL şemasıyla (`questions`, `quiz_sessions`, `question_attempt_logs`, `user_topic_mastery`, `profiles`) birebir uyumlu olarak hazırlanan 3 görev:
+[docs/supabase_schema.sql](supabase_schema.sql) içindeki Supabase PostgreSQL şemasıyla (`questions`, `quiz_sessions`, `question_attempt_logs`, `user_topic_mastery`, `profiles`) birebir uyumlu olarak hazırlanan 3 görev:
 
 ---
 
@@ -1545,7 +1545,7 @@ ADIM 4: Test ve Doğrulama
 
 ## ☁️ 9. Dalga 9: Doğrudan Supabase (`supabase_flutter`) Auth, Bulut Soru Havuzu & Analitik Raporlama Entegrasyonu (`TASK-25`, `TASK-26`, `TASK-27`)
 
-[docs/supabase_schema.sql](file:///d:/projelerim/gunisigi/docs/supabase_schema.sql) ile oluşturduğumuz Supabase PostgreSQL tablolarını (`profiles`, `questions`, `quiz_sessions`, `question_attempt_logs`, `user_topic_mastery`, `study_tasks`) doğrudan Flutter uygulamasına bağlayan 3 görev:
+[docs/supabase_schema.sql](supabase_schema.sql) ile oluşturduğumuz Supabase PostgreSQL tablolarını (`profiles`, `questions`, `quiz_sessions`, `question_attempt_logs`, `user_topic_mastery`, `study_tasks`) doğrudan Flutter uygulamasına bağlayan 3 görev:
 
 ---
 
@@ -6569,7 +6569,7 @@ ADIM 3: Testler (Faz 4C)
 
 ### 📦 TASK-162: Çalışma Planlayıcı Ekranı & Manuel Görev Düzenlemenin Kaldırılması, Ana Sayfada Tüm Günlük Görevlerin Eksiksiz Gösterimi (`HomeDailyPlanCard`, `StudyPlanner`)
 
-- **Durum:** 🟢 **Tamamlandı (Web `kadro-web` ✅ · Mobil `gunisigi` ✅)**
+- **Durum:** 🟢 **Tamamlandı (Web `kadro-web` ✅ · Mobil `kadro` ✅)**
 - **Amaç:** Adayların çalışma planı yönetimini basitleştirmek, harici görev ekleme/çıkarma karmaşasını tamamen kaldırarak ilk kurulumdaki tempo/odak ders rotasyonuna sadık kalmak; planlayıcı deneyimini doğrudan Ana Sayfa (`HomeScreen`) üzerindeki `HomeDailyPlanCard` kartında toplamak ve o günün tüm görevlerinin (örn. 5/5) eksiksiz görüntülenmesini sağlamak.
 
 ```text
@@ -6608,7 +6608,7 @@ ADIM 4: Doğrulama & Testler
 
 ### 📦 TASK-163: Test Sonu Karnesinde Günlük Görev Akışı & Sıradaki Göreve Kesintisiz Geçiş (`QuizResultScreen` / Flow State)
 
-- **Durum:** 🟢 **Tamamlandı (Web `kadro-web` ✅ · Mobil `gunisigi` ✅)**
+- **Durum:** 🟢 **Tamamlandı (Web `kadro-web` ✅ · Mobil `kadro` ✅)**
 - **Amaç:** Günlük plandaki bir görevden teste başlayan adayın test bittiğinde akıştan kopmasını önlemek; karne ekranında görevin tamamlandığını yeşil rozet ve akış bandıyla teyit etmek, adayı doğrudan sıradaki göreve geçiren **"Sıradaki Göreve Geç: [Görev Adı] →"** birincil butonu ile Duolingo/Brilliant akıcılığı sağlamak.
 
 ```text
@@ -6662,7 +6662,7 @@ ADIM 4: Doğrulama & Testler
 - **Hesap silme kuralı:** Silme yalnızca RPC başarılı olursa "tamamlandı" sayılır; başarısızsa kullanıcı oturumda kalır ve hata mesajı görür. Web'deki silme akışı da aynı kurala uyar.
 - **Eşleniklik örnekleri:** Gerekmez.
 
-#### 📱 Mobil Kapsamı (`gunisigi` — Flutter)
+#### 📱 Mobil Kapsamı (`kadro` — Flutter)
 ```text
 GÖREV: TASK-164 — Yayın Öncesi Mağaza Uyumluluk Kapısı (Mobil / Flutter)
 ÖNEMLİ: GEMINI.md kurallarına birebir uy. Ortak Sözleşme bölümünün dışına çıkma. Bitince flutter-verify adımlarını çalıştır ve task-board'da yalnızca "Mobil de Yapıldı" kolonunu güncelle.
@@ -6686,7 +6686,7 @@ ADIM 5: Yeniden denetim
 #### 🌐 Web Kapsamı (`kadro-web` — Next.js)
 ```text
 GÖREV: TASK-164 — Yayın Öncesi Mağaza Uyumluluk Kapısı (Web / Next.js)
-ÖNEMLİ: kadro-web/AGENTS.md kurallarına birebir uy. Ortak Sözleşme bölümünün dışına çıkma. Bitince lint/test adımlarını çalıştır ve ../gunisigi/docs/task-board.md içinde yalnızca "Web de Yapıldı" kolonunu güncelle.
+ÖNEMLİ: kadro-web/AGENTS.md kurallarına birebir uy. Ortak Sözleşme bölümünün dışına çıkma. Bitince lint/test adımlarını çalıştır ve ../kadro/docs/task-board.md içinde yalnızca "Web de Yapıldı" kolonunu güncelle.
 
 ADIM 1: `/gizlilik` sayfası — mobildeki legal_documents.dart gizlilik metniyle aynı içerik (AdMob, Sentry, Supabase, RevenueCat açıkça adlandırılır), oturumsuz erişilebilir, SEO indexlenebilir.
 ADIM 2: `/hesap-silme` sayfası — uygulama adı + geliştirici adı, silme adımları (uygulama içi yol: Profil > Hukuki & Gizlilik > Hesabımı ve Verilerimi Sil), silinen/saklanan veri türleri ve saklama süresi; oturum açıksa doğrudan silme butonu (`delete_user_account` RPC, hata durumunda başarı gösterilmez).
@@ -6754,7 +6754,7 @@ ADIM 3: `kadro.app` alan adında iki sayfanın 200 döndüğünü doğrula; `app
 - **Sınav ağırlığı:** Türkçe 30 soru (GY-GK 120 soruluk dağılım değişmez). Tam GY-GK denemesi Matematik gelene kadar açılmaz; Türkçe **branş denemesi** (30 soru) açılır.
 - **Eşleniklik örnekleri:** Gerekmez (puan/net kuralı değişmiyor).
 
-#### 📱 Mobil Kapsamı (`gunisigi` — Flutter)
+#### 📱 Mobil Kapsamı (`kadro` — Flutter)
 ```text
 GÖREV: TASK-165 — GY Türkçe Dersinin Aktifleştirilmesi & GY-GK Kapsam Sorgusu Düzeltmesi (Mobil / Flutter)
 ÖNEMLİ: GEMINI.md kurallarına birebir uy. Ortak Sözleşme bölümünün dışına çıkma. Yeni paket ekleme, şema/migration yazma, soru SQL'lerine dokunma. Bitince flutter-verify adımlarını çalıştır; task-board'da Mobil kolonunu Claude incelemesi onaylanana kadar ❌ bırak.
@@ -6801,7 +6801,7 @@ ADIM 5: Testler
 #### 🌐 Web Kapsamı (`kadro-web` — Next.js)
 ```text
 GÖREV: TASK-165 — GY Türkçe Dersinin Aktifleştirilmesi & GY-GK Kapsam Sorgusu Düzeltmesi (Web / Next.js)
-ÖNEMLİ: kadro-web/AGENTS.md kurallarına birebir uy. Ortak Sözleşme bölümünün dışına çıkma. Bitince lint/test adımlarını çalıştır ve ../gunisigi/docs/task-board.md içinde yalnızca "Web de Yapıldı" kolonunu güncelle.
+ÖNEMLİ: kadro-web/AGENTS.md kurallarına birebir uy. Ortak Sözleşme bölümünün dışına çıkma. Bitince lint/test adımlarını çalıştır ve ../kadro/docs/task-board.md içinde yalnızca "Web de Yapıldı" kolonunu güncelle.
 
 ADIM 1: Müfredat kaydında Türkçe'yi yalnız Lisans GY-GK için hazır yap (11 konu, varsayılan test sayıları Ortak Sözleşme tablosundaki gibi); diğer düzeyler ve E-KPSS "Yakında" kalsın; Matematik "Yakında".
 ADIM 2: Supabase soru sorgusunda `exam_scopes` filtresini kabul kümesiyle `.overlaps(...)` yap (GY-GK modunda GK soruları buluttan gelsin).
@@ -6845,7 +6845,7 @@ ADIM 3: Ders, konu, branş denemesi ve planlayıcı ekranlarında Türkçe'nin a
 - **Kurallar dosyası:** `GEMINI.md` B Grubu satırındaki "Tam 120 soru / 130 dk veya Sadece GK 60 soru / 65 dk" ifadesi "Tek oturum GY-GK 120 soru / 130 dk (GK oturum denemesi 60 soru alıştırma olarak)" diye güncellenir.
 - **Eşleniklik örnekleri:** `docs/parity_fixtures/exam_scopes.json` eklenir: seçim → beklenen `scopeKey` ve kabul kümesi (en az: Lisans/Ön Lisans/Ortaöğretim B Grubu, eski `only_gk` girdisinin normalize sonucu, E-KPSS Lisans, DHBT Lisans, MEB-AGS ÖABT tarih, MEB-AGS YDS). Mobil `test/parity_fixtures_test.dart` ve web `tests/parity/parity.test.ts` bu dosyayı okur.
 
-#### 📱 Mobil Kapsamı (`gunisigi` — Flutter)
+#### 📱 Mobil Kapsamı (`kadro` — Flutter)
 ```text
 GÖREV: TASK-166 — B Grubunda Tek Profil: Tüm Dersler Her Zaman Görünür (Mobil / Flutter)
 ÖNEMLİ: GEMINI.md kurallarına birebir uy. Ortak Sözleşme bölümünün dışına çıkma. Soru verisine, puan formüllerine dokunma; yeni paket ekleme. Bitince flutter-verify adımlarını çalıştır; Mobil kolonunu Claude incelemesi onaylanana kadar ❌ bırak.
@@ -6869,12 +6869,12 @@ ADIM 5: Eşleniklik dosyası ve testler
 #### 🌐 Web Kapsamı (`kadro-web` — Next.js)
 ```text
 GÖREV: TASK-166 — B Grubunda Tek Profil: Tüm Dersler Her Zaman Görünür (Web / Next.js)
-ÖNEMLİ: kadro-web/AGENTS.md kurallarına birebir uy. Ortak Sözleşme bölümünün dışına çıkma. Bitince lint/test adımlarını çalıştır ve ../gunisigi/docs/task-board.md içinde yalnızca "Web de Yapıldı" kolonunu güncelle.
+ÖNEMLİ: kadro-web/AGENTS.md kurallarına birebir uy. Ortak Sözleşme bölümünün dışına çıkma. Bitince lint/test adımlarını çalıştır ve ../kadro/docs/task-board.md içinde yalnızca "Web de Yapıldı" kolonunu güncelle.
 
 ADIM 1: src/domain/exam-selection.ts: B Grubu varsayılan ve tek profil full_gygk; okunan only_gk → full_gygk normalize.
 ADIM 2: Sınav seçici, onboarding sihirbazı ve profil sayfasından 60/120 seçimini kaldır.
 ADIM 3: src/domain/curriculum.ts ve exam-blueprints.ts: only_gk dallarını kaldır; Tam GY-GK denemesi Matematik gelene kadar "Yakında"; GK oturum denemesi kalır.
-ADIM 4: tests/parity/parity.test.ts ../gunisigi/docs/parity_fixtures/exam_scopes.json'ı okusun (getExamScopeKey + getAcceptedQuestionScopes); npm run lint, npm run test:parity yeşil.
+ADIM 4: tests/parity/parity.test.ts ../kadro/docs/parity_fixtures/exam_scopes.json'ı okusun (getExamScopeKey + getAcceptedQuestionScopes); npm run lint, npm run test:parity yeşil.
 ```
 
 #### ✅ Kabul Kriterleri
@@ -6905,7 +6905,7 @@ ADIM 4: tests/parity/parity.test.ts ../gunisigi/docs/parity_fixtures/exam_scopes
   - Örnek tavanlar: Türkçe 30 → 4 · Tarih 27 → 4 · Coğrafya 18 → 2 · Vatandaşlık 9 → 1 · Güncel 6 → 0.
 - **Eşleniklik örnekleri:** `docs/parity_fixtures/mock_difficulty_cap.json` eklenir: `{ level, sectionQuestionCount } → expectedMaxHard` (Lisans için `null`). En az: üç düzey × (30, 27, 18, 9, 6) ve 15 soruluk hızlı mola. Mobil `test/parity_fixtures_test.dart` ve web `tests/parity/parity.test.ts` bu dosyayı okur; tavanı hesaplayan saf fonksiyon iki platformda da test edilir.
 
-#### 📱 Mobil Kapsamı (`gunisigi` — Flutter)
+#### 📱 Mobil Kapsamı (`kadro` — Flutter)
 ```text
 GÖREV: TASK-167 — B Grubu Ortak Soru Havuzu & Alt Düzey Deneme Zor Soru Tavanı (Mobil / Flutter)
 ÖNEMLİ: GEMINI.md kurallarına birebir uy. Ortak Sözleşme bölümünün dışına çıkma. Soru verisine/migration'a dokunma (09 SQL hazır), yeni paket ekleme. Bitince flutter-verify adımlarını çalıştır; Mobil kolonunu Claude incelemesi onaylanana kadar ❌ bırak. Commit etme.
@@ -6925,11 +6925,11 @@ ADIM 3: Eşleniklik dosyası & testler
 #### 🌐 Web Kapsamı (`kadro-web` — Next.js)
 ```text
 GÖREV: TASK-167 — B Grubu Ortak Soru Havuzu & Alt Düzey Deneme Zor Soru Tavanı (Web / Next.js)
-ÖNEMLİ: kadro-web/AGENTS.md kurallarına birebir uy. Ortak Sözleşme bölümünün dışına çıkma. Bitince lint/test adımlarını çalıştır ve ../gunisigi/docs/task-board.md içinde yalnızca "Web de Yapıldı" kolonunu güncelle. Commit etme.
+ÖNEMLİ: kadro-web/AGENTS.md kurallarına birebir uy. Ortak Sözleşme bölümünün dışına çıkma. Bitince lint/test adımlarını çalıştır ve ../kadro/docs/task-board.md içinde yalnızca "Web de Yapıldı" kolonunu güncelle. Commit etme.
 
 ADIM 1: src/domain/curriculum.ts — Türkçe B Grubu'nun üç düzeyinde hazır (isLisans koşulunu kaldır); E-KPSS değişmez.
 ADIM 2: src/domain/ altında saf `maxHardQuestionsForSection(level, count)`; src/lib/supabase/studio-queries.ts `fetchBlueprintExamQuestions` içinde Ön Lisans/Ortaöğretim için bölüm başına zor soru tavanı (kolay+orta öncelikli, yetmezse zorla tamamla). Lisans aynen kalsın.
-ADIM 3: tests/parity/parity.test.ts ../gunisigi/docs/parity_fixtures/mock_difficulty_cap.json'ı okusun. npm run lint, npx tsc --noEmit, npm run test:parity, npm run build yeşil.
+ADIM 3: tests/parity/parity.test.ts ../kadro/docs/parity_fixtures/mock_difficulty_cap.json'ı okusun. npm run lint, npx tsc --noEmit, npm run test:parity, npm run build yeşil.
 ```
 
 #### ✅ Kabul Kriterleri
@@ -6984,7 +6984,7 @@ ADIM 3: tests/parity/parity.test.ts ../gunisigi/docs/parity_fixtures/mock_diffic
 - **Kapsam eşlemesi:** İçerik B Grubu'nun üç düzeyinde ortaktır (`b_grubu_gk` / Türkçe `b_grubu_gygk`); kabul kümesi `exam_scopes.json` ile aynıdır.
 - **Eşleniklik örnekleri:** `docs/parity_fixtures/topic_lesson_units.json`: (1) her blok türünden birer örnek içeren bir bölüm → beklenen render özeti (`blockTypes`, `checkQuestionCount`), bilinmeyen tür atlanır; (2) otomatik kontrol sorusu seçimi: sahte soru listesi + `unit_order` → beklenen 2 soru kimliği; (3) konu ilerleme yüzdesi örnekleri.
 
-#### 📱 Mobil Kapsamı (`gunisigi` — Flutter)
+#### 📱 Mobil Kapsamı (`kadro` — Flutter)
 ```text
 GÖREV: TASK-168 — Konu Anlatımı Altyapısı (Mobil / Flutter)
 ÖNEMLİ: GEMINI.md kurallarına birebir uy. Ortak Sözleşme bölümünün dışına çıkma. Yeni paket ekleme (markdown paketi YOK; satır içi kalın/italik için küçük bir ayrıştırıcı yaz). Bitince flutter-verify adımlarını çalıştır; Mobil kolonunu Claude incelemesi onaylanana kadar ❌ bırak. Commit etme.
@@ -7019,16 +7019,16 @@ ADIM 4: tests/parity/parity.test.ts topic_lesson_units.json'ı okusun. npm run l
 
 ### 📦 TASK-169: Konu Anlatımı Üretim Hattı — Dönüştürücü, Doğrulayıcı & Pilot Konu
 
-- **Durum:** 🟢 Tamamlandı · 🌐 Web ➖ · 📱 Mobil ✅ (betik + 11 test; pilot Claude incelemesinden sonra 8 bilgi düzeltmesiyle onaylandı 2026-11-22) (araç ve içerik `gunisigi` deposunda tutulur)
+- **Durum:** 🟢 Tamamlandı · 🌐 Web ➖ · 📱 Mobil ✅ (betik + 11 test; pilot Claude incelemesinden sonra 8 bilgi düzeltmesiyle onaylandı 2026-11-22) (araç ve içerik `kadro` deposunda tutulur)
 - **Amaç:** İçeriği Markdown olarak yazıp tek komutla doğrulamak ve SQL'e çevirmek; tüm kalite kurallarını makineye denetletmek; bir pilot konuyla formatı kanıtlamak.
 
 #### 🔗 Ortak Sözleşme
 - Format ve kurallar: `docs/konu_anlatimi/FORMAT.md` (blok türleri, zorunlu bloklar, uzunluk, özgünlük).
 - Çıktı: `topic_lesson_units` satırları (`TASK-168` şeması); `is_published` varsayılan `true`, `content_version` dosyadaki ön bilgiden (yoksa 1).
 
-#### 📱 Kapsam (`gunisigi`)
+#### 📱 Kapsam (`kadro`)
 ```text
-GÖREV: TASK-169 — Konu Anlatımı Üretim Hattı & Pilot (gunisigi)
+GÖREV: TASK-169 — Konu Anlatımı Üretim Hattı & Pilot (kadro)
 ÖNEMLİ: GEMINI.md kurallarına uy. Python değil Node yaz (tools/ altındaki diğer betikler gibi, bağımlılık yok). Commit etme.
 
 ADIM 1: tools/konu_anlatimi_to_sql.mjs — docs/konu_anlatimi/<ders>/*.md dosyalarını okur, FORMAT.md'deki yazımı blok JSON'una çevirir ve docs/supabase_migrations/konu_anlatimi/<ders>_<NN>.sql üretir (insert ... on conflict (id) do update; idempotent).
@@ -7084,7 +7084,7 @@ ADIM 4: test/ altında betik için Node test (node --test): örnek .md → bekle
 #### 🌐 Web Kapsamı (`kadro-web` — Next.js)
 ```text
 GÖREV: TASK-171 — Konu Anlatımı Panel İçinde Açılsın (Web / Next.js)
-ÖNEMLİ: kadro-web/AGENTS.md kurallarına birebir uy. Veriye, şemaya, blok/ilerleme kurallarına dokunma. Bitince lint/test/build çalıştır ve ../gunisigi/docs/task-board.md içinde yalnızca TASK-171'in "Web de Yapıldı" kolonunu güncelle. Commit etme.
+ÖNEMLİ: kadro-web/AGENTS.md kurallarına birebir uy. Veriye, şemaya, blok/ilerleme kurallarına dokunma. Bitince lint/test/build çalıştır ve ../kadro/docs/task-board.md içinde yalnızca TASK-171'in "Web de Yapıldı" kolonunu güncelle. Commit etme.
 
 ADIM 1: Ortak içerik bileşeni
 - src/app/(public)/konu-anlatimi/[ders]/[konu]/page.tsx ve .../[bolum]/page.tsx içindeki sayfa gövdesini (konu özeti + bölüm listesi; bölüm içeriği + TopicLessonUnitInteractive) src/features/topic-lessons/ altında iki ortak sunucu bileşenine taşı (ör. TopicLessonOverview, TopicLessonUnitView). Bu bileşenler bağlantıları kendileri üretmesin; "bölüm adresi", "konu adresi" ve "geri" bağlantısı için href üreten bir fonksiyon (veya basePath) prop olarak alsın.
@@ -7155,7 +7155,7 @@ ADIM 4: Doğrulama
 
 ### 📦 TASK-173: Matematik & Geometri Soru Üretim Partileri
 
-- **Durum:** 🟢 Tamamlandı · 14 konunun tamamı 10'un katı (**590 soru / 59 test**, **168 SVG şekilli**, zorluk `177/295/118`) olarak [00_tum_matematik_sorulari_tek_dosya.sql](file:///c:/Users/omere/projelerim/gunisigi/docs/soru_havuzu/matematik/00_tum_matematik_sorulari_tek_dosya.sql) ile derlendi (📱/🌐 `➖`; iki platform da canlı veriyi okur).
+- **Durum:** 🟢 Tamamlandı · 14 konunun tamamı 10'un katı (**590 soru / 59 test**, **168 SVG şekilli**, zorluk `177/295/118`) olarak [00_tum_matematik_sorulari_tek_dosya.sql](soru_havuzu/matematik/00_tum_matematik_sorulari_tek_dosya.sql) ile derlendi (📱/🌐 `➖`; iki platform da canlı veriyi okur).
 - **Akış:** Gemini `docs/soru_havuzu/matematik/GEMINI_PROMPT.md` ile `NN_konu.md` dosyalarını yazar → `node tools/math/compile_questions.mjs --check` 0 hata → Claude incelemesi (cevaplar, şekiller, tuzaklar, özgünlük) → `node tools/math/compile_questions.mjs` ile SQL → kullanıcı Supabase'de çalıştırır.
 - **Pilot:** 01 (12), 08 (12), 12 (10, şekilli), 11 (8, grafik/tablo/şema) = 42 soru. Pilot onaylanmadan sonraki partiye geçilmez.
 - **Hedef (ilk tur):** 01:40 · 02:35 · 03:30 · 04:30 · 05:35 · 06:35 · 07:50 · 08:70 · 09:35 · 10:35 · 11:60 · 12:40 · 13:35 · 14:30 ≈ 560 soru; zorluk ≈ %30/%50/%20.
@@ -7181,7 +7181,7 @@ ADIM 4: Doğrulama
 - **Tam GY-GK Denemeleri (`b_gygk_tam_1`, `b_gygk_tam_2`):** `isComingSoon` kaldırılır (`false`). `120` soru / `130` dk (`Türkçe 30`, `Matematik & Geometri 30`, `Tarih 27`, `Coğrafya 18`, `Vatandaşlık 9`, `Güncel Bilgiler 6`). `Ön Lisans` ve `Ortaöğretim` düzeylerinde `TASK-167` zor soru tavanı (`floor(30 * 15 / 100) = 4` maks. zor soru) Matematik bölümüne de uygulanır.
 - **Branş Denemesi & Çeldirici Avı:** `Matematik & Geometri` için `30` soruluk Branş Denemesi ve `Çeldirici Avı` (`distractor_trap`) aktif çalışır.
 
-#### 📱 Mobil Kapsamı (`gunisigi` — Flutter)
+#### 📱 Mobil Kapsamı (`kadro` — Flutter)
 ```text
 GÖREV: TASK-174 — Matematik & Geometri Aktivasyonu ve Tam GY-GK Denemeleri (Mobil / Flutter)
 ÖNEMLİ: GEMINI.md ve Ortak Sözleşme kurallarına birebir uy. Yeni paket ekleme. Bitince flutter-verify çalıştır.
@@ -7245,7 +7245,7 @@ ADIM 3: Testler & Önbellek
   - **Matematik & Geometri (`59` test / `590` soru):** `4, 4, 3, 3, 4, 4, 5, 7, 4, 4, 6, 4, 4, 3`.
 - **Bilgilendirme & Vitrin Metinleri:** Web landing/müfredat/planlayıcı ve mobil bilgi kartlarında kalan eski `"Matematik yakında"` veya eski soru toplamı ifadeleri güncel `3.480+ soru · 6 ders` yapısına göre güncellenir.
 
-#### 📱 Mobil Kapsamı (`gunisigi` — Flutter)
+#### 📱 Mobil Kapsamı (`kadro` — Flutter)
 ```text
 GÖREV: TASK-175 — Güncel Test Sayısı & Müfredat Hizalaması (Mobil / Flutter)
 ADIM 1: lib/features/lessons/data/curriculum_registry.dart içinde _tarihTopicTestCounts (71 test), _vatandaslikTopicTestCounts (63 test) ve _gkFallbackCountsByLessonId (guncel: 8, cografya: 6, tarih: 9) sabitlerini Ortak Sözleşme ile eşitle; CurriculumRegistry içindeki tüm aktif derslere defaultTestCountsByTopic bağla.
@@ -7285,7 +7285,7 @@ ADIM 3: Planlayıcıdaki "Matematik" vs "Matematik & Geometri" ders etiketi tuta
   - **Ön Lisans / Ortaöğretim (`hardCap = floor(n * 0.15)`):** `TASK-167` zor soru tavanı **aynen korunur**; kalan sorular yalnızca kolay (`1`) yığını yerine `[Orta(2), Kolay(1)]` karışımından gelir.
 - **Türkçe (`30` soru) Branş & Tam Deneme:** Aynı taraklı zorluk düzeni tüm bölümlerde geçerlidir.
 
-#### 📱 Mobil Kapsamı (`gunisigi` — Flutter)
+#### 📱 Mobil Kapsamı (`kadro` — Flutter)
 - `lib/features/quiz/data/question_repository.dart`: `_balancedGkTopicQuotas` içine `'Matematik & Geometri'` (14 konu = 30 soru) eklenir; `_pickSectionQuestions` ve `_pickSectionQuestionsWithHardCap` içinde aday dilimler `[2, 1, 2, 3]` zorluk döngüsüyle dengelenir (konu testi sıralaması `sortTopicQuestions` değişmez).
 - `test/mock_exam_blueprint_test.dart`: Matematik `30` soruluk Lisans denemesinde `d1/d2/d3` karma dağılımını ve 14 konu dağılımını doğrulayan test eklenir; Ön Lisans tavan (`<= 4` zor) korunur.
 
@@ -7362,7 +7362,7 @@ ADIM 3: Planlayıcıdaki "Matematik" vs "Matematik & Geometri" ders etiketi tuta
   - *Puan Hesaplama Robotu (`KpssScoreCalculatorScreen` / `/puan-hesapla`):* Saf hesaplama aracı olarak kalabilir veya diğer sınavlara bilgi notu eklenebilir; kilit sadece **çalışma hedefi seçicisi** içindir.
 - **Eşleniklik örnekleri:** Gerekmez (sabit Allowlist: `{'b_grubu'}`).
 
-#### 📱 Mobil Kapsamı (`gunisigi` — Flutter)
+#### 📱 Mobil Kapsamı (`kadro` — Flutter)
 ```text
 GÖREV: TASK-179 — Sınav Ailesi Kilidi: Yalnızca KPSS B Grubu Aktif (Mobil / Flutter)
 ÖNEMLİ: GEMINI.md kurallarına birebir uy. Ortak Sözleşme bölümünün dışına çıkma. Bitince flutter-verify adımlarını çalıştır ve task-board'da yalnızca "Mobil de Yapıldı" kolonunu güncelle.
@@ -7412,7 +7412,7 @@ ADIM 3: Public `/mufredat` ve ana sayfa `#sinavlar` vitrinindeki diğer 4 sınav
 - **İş kuralları:** Her aktif dersin tüm konuları `10`'un tam katı soru sayısına ve eksiksiz `distractor_trap` analizine sahip olmalıdır.
 - **Eşleniklik örnekleri:** Gerekmez.
 
-#### 📱 Mobil Kapsamı (`gunisigi` — Flutter)
+#### 📱 Mobil Kapsamı (`kadro` — Flutter)
 ```text
 GÖREV: TASK-180 — B Grubu Havuz & Bülten Kalite Rötuşu (Mobil + Supabase Veri)
 ADIM 1: Supabase'de `questions` ve `topic_lesson_units` üzerinde denetim sorgularını çalıştır: yetim Güncel Bilgiler soruları, konu başına 10'un katı olmayan soru dağılımları ve boş `distractor_trap` satırlarını raporla.
@@ -7450,7 +7450,7 @@ ADIM 2: Konu anlatımı okuyucusundaki `check_questions` bloklarının bağlı `
   - Açık ve Koyu temada WCAG en az `4.5:1` metin kontrastı sağlanır.
 - **Eşleniklik örnekleri:** Gerekmez.
 
-#### 📱 Mobil Kapsamı (`gunisigi` — Flutter)
+#### 📱 Mobil Kapsamı (`kadro` — Flutter)
 ```text
 GÖREV: TASK-181 — Mobil UI/UX Cila Paketi (Flutter)
 ÖNEMLİ: GEMINI.md tasarım kurallarına (Theme.of(context), phosphor_flutter, TactileCard, TugrulAvatar, const) birebir uy.
@@ -7488,7 +7488,7 @@ ADIM 2: Yükleme `loading.tsx` iskeletlerini, hata sınırlarını (`error.tsx`)
   - Büyük listelerde (`TopicTestsScreen`, `QuizHistoryScreen`, `LessonsScreen`) lazy rendering (`ListView.builder` / sanallaştırma) dışına çıkılmaz.
 - **Eşleniklik örnekleri:** Gerekmez.
 
-#### 📱 Mobil Kapsamı (`gunisigi` — Flutter)
+#### 📱 Mobil Kapsamı (`kadro` — Flutter)
 ```text
 GÖREV: TASK-182 — Mobil Performans, Bellek & APK/AAB Boyut Optimizasyonu (Flutter)
 ADIM 1: Açılış (`main.dart` / `AppShell` / bulut hidrasyon) yolunu profille; bloklayan senkron I/O veya gereksiz paralel istekleri ertele/tekilleştir.

@@ -2,7 +2,7 @@
 
 Bu rehber, **Kadro: KPSS Lisans Genel Kültür** uygulaması için geliştirilen tüm soru havuzunun, interaktif oyunların ve hafıza kartlarının **Supabase PostgreSQL** veritabanına tek tıkla yüklenmesi için hazırlanmıştır.
 
-Tüm dosyalar hem repo içinde `docs/supabase_migrations/` klasöründe hem de kolay erişim için masaüstünüzde `C:\Users\omere\Desktop\kpss-supabase-sql\` klasöründe hazır bulunmaktadır.
+Tüm dosyalar repo içinde `docs/supabase_migrations/` klasöründe hazır bulunmaktadır.
 
 ---
 

@@ -3,7 +3,7 @@
 This project (**Kadro**) is a commercial KPSS preparation app built with **Flutter + Supabase (PostgreSQL + Auth + RLS)**, evolving from the **KPSS Lisans Genel Kültür** core into a modular multi-exam architecture supporting all KPSS & MEB-AGS exam families.
 - **Paket adı:** `kadro` (`com.omer.kadro`)
 - **Ürün Kapsamı & Çoklu KPSS Mimarisi:**
-  - **Aktif Çekirdek Veri Havuzu:** KPSS Lisans Genel Kültür (Tarih: 27, Coğrafya: 18, Vatandaşlık: 9, Güncel Bilgiler: 6 — Toplam 60 soru, 65 dakika).
+  - **Aktif Çekirdek Veri Havuzu (`TASK-174`, `TASK-179`):** KPSS B Grubu GY-GK — Lisans (`P1/P2/P3`), Ön Lisans (`P93`), Ortaöğretim (`P94`); 6 ders (`Türkçe 30, Matematik & Geometri 30, Tarih 27, Coğrafya 18, Vatandaşlık 9, Güncel 6` — 120 soru / 130 dk). Kullanıcı yalnızca B Grubu'nu seçebilir; diğer sınav aileleri "Çok yakında" kilidindedir.
   - **Desteklenen Hedef Sınav Ekosistemi (Aşamalı Altyapı + Son Faz İçerik Üretimi):**
     - **KPSS B Grubu (Lisans P1/P2/P3, Ön Lisans P93, Ortaöğretim P94):** Ortak GY-GK (`Türkçe 30, Matematik & Geometri 30, Tarih 27, Coğrafya 18, Vatandaşlık 9, Güncel 6` — Tek oturum GY-GK 120 soru / 130 dk (GK oturum denemesi 60 soru alıştırma olarak)).
     - **E-KPSS (`EKPSSP1 / P2 / P3`):** 30 GY + 30 GK, 4 engel grubu kitapçığı (`Genel`, `Görme`, `İşitme-1`, `Zihinsel`) ve erişilebilirlik/ek süre uyarlamaları.
@@ -29,7 +29,7 @@ This project (**Kadro**) is a commercial KPSS preparation app built with **Flutt
 ---
 
 ## 🔀 Mobil ↔ Web Eşleniklik Kuralları (Zorunlu)
-Bu depo (`gunisigi`) Kadro'nun **Mobil & Tablet** istemcisidir. **Web** istemcisi ayrı depodadır: `../kadro-web` (Next.js — SEO nedeniyle Flutter Web yerine seçildi). Bu depoda web'e özel kod (`kIsWeb` dalları, URL strategy, masaüstü sidebar) yazılmaz. İki istemci **aynı Supabase projesini, aynı tabloları ve aynı iş kurallarını** paylaşır; ayrı ayrı kodlanır ama aynı davranmalıdır.
+Bu depo (`kadro`) Kadro'nun **Mobil & Tablet** istemcisidir. **Web** istemcisi ayrı depodadır: `../kadro-web` (Next.js — SEO nedeniyle Flutter Web yerine seçildi). Bu depoda web'e özel kod (`kIsWeb` dalları, URL strategy, masaüstü sidebar) yazılmaz. İki istemci **aynı Supabase projesini, aynı tabloları ve aynı iş kurallarını** paylaşır; ayrı ayrı kodlanır ama aynı davranmalıdır.
 1. **Tek görev panosu:** `docs/task-board.md` iki projenin de tek kaynağıdır. Kurallar ve şablon: panodaki *"Mobil ↔ Web Eşleniklik Kuralları"* ve *"Eşlenik Görev Şablonu"* bölümleri.
 2. **Görev yapısı:** Her görevin `🔗 Ortak Sözleşme`, `📱 Mobil Kapsamı` ve `🌐 Web Kapsamı` bölümleri vardır. Mobilde yalnızca `📱 Mobil Kapsamı`nı uygula; `🔗 Ortak Sözleşme`ye **birebir** uy.
 3. **Ortak sözleşmeye dokunma = diğer platform için kayıt:** Supabase şeması, `docs/web_sync_prompt.md` veri formatı veya ortak iş kuralı (kota, XP, net/puan, Leitner, müfredat sayıları) değişirse görevde Web kolonunu `❌` bırak; ortak hesap kuralları değiştiyse `docs/parity_fixtures/*.json` örneklerini güncelle (`test/parity_fixtures_test.dart` ve web'deki `npm run test:parity` bu dosyaları okur).

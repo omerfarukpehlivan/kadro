@@ -1,5 +1,5 @@
 {
-  "$comment": "Mobil (gunisigi) ve Web (kadro-web) için Konu Anlatımı blok ayrıştırma, otomatik kontrol sorusu seçimi ve ilerleme yüzdesi ortak beklenen çıktıları (TASK-168). TASK-172: 'figure' bloğu ({type, svg, caption?}) — svg, math_text.json figureSvg güvenlik kuralına uymazsa blok atlanır.",
+  "$comment": "Mobil (kadro) ve Web (kadro-web) için Konu Anlatımı blok ayrıştırma, otomatik kontrol sorusu seçimi ve ilerleme yüzdesi ortak beklenen çıktıları (TASK-168). TASK-172: 'figure' bloğu ({type, svg, caption?}) — svg, math_text.json figureSvg güvenlik kuralına uymazsa blok atlanır.",
   "blockParsingCases": [
     {
       "description": "Her blok türünden birer örnek içeren bölüm ayrıştırılır ve bilinmeyen blok türü sessizce atlanır",

@@ -4,10 +4,10 @@
 
 ---
 
-## 📱 İstem 1 — Mobil (`gunisigi`, Flutter)
+## 📱 İstem 1 — Mobil (`kadro`, Flutter)
 
 ````text
-Sen Kadro (KPSS hazırlık uygulaması) projesinin mobil istemcisinde (`gunisigi`, Flutter) çalışan bir UI/UX geliştiricisisin. Görev: TASK-181 Mobil UI/UX Cila Paketi. Türkçe yaz ve Türkçe konuş.
+Sen Kadro (KPSS hazırlık uygulaması) projesinin mobil istemcisinde (`kadro`, Flutter) çalışan bir UI/UX geliştiricisisin. Görev: TASK-181 Mobil UI/UX Cila Paketi. Türkçe yaz ve Türkçe konuş.
 
 ## 0. Önce oku
 1. `GEMINI.md` (mimari ve UI kuralları — tek kaynak).
@@ -67,8 +67,8 @@ Sen Kadro (KPSS hazırlık uygulaması) projesinin web istemcisinde (`../kadro-w
 
 ## 0. Önce oku
 1. `kadro-web/AGENTS.md` (web kuralları; Next.js sürümüne özgü notlar dahil).
-2. `../gunisigi/design-system/kadro/MASTER.md` ve `aiSlopless.md`.
-3. `../gunisigi/docs/task-board.md` içinde yalnızca "TASK-181" bölümü.
+2. `../kadro/design-system/kadro/MASTER.md` ve `aiSlopless.md`.
+3. `../kadro/docs/task-board.md` içinde yalnızca "TASK-181" bölümü.
 4. Mevcut yapı: `src/app/(app)/loading.tsx`, `src/app/(app)/coz/loading.tsx`, `src/app/(public)/loading.tsx`, `src/components/ui/*`, `src/components/math-text.tsx`, `src/components/question-figure.tsx`, `src/app/globals.css` (açık/koyu tema değişkenleri).
 
 ## 1. Değişmez kurallar
@@ -104,7 +104,7 @@ Mevcut sayfalardaki el yazımı boş/hata blokları (ör. "Henüz veri yok" kutu
 - Mümkünse Lighthouse (mobil) ile `/panel` ve bir konu anlatımı sayfasında Erişilebilirlik puanını raporla (hedef ≥ 95).
 
 ## 3. Bitirince
-- `../gunisigi/docs/task-board.md` içinde yalnızca TASK-181 satırındaki **Web de Yapıldı** kolonunu `✅` yap ve Durum'u yeniden hesapla (Mobil de `✅` ise `🟢 Tamamlandı`).
+- `../kadro/docs/task-board.md` içinde yalnızca TASK-181 satırındaki **Web de Yapıldı** kolonunu `✅` yap ve Durum'u yeniden hesapla (Mobil de `✅` ise `🟢 Tamamlandı`).
 - Kısa rapor: eklenen/değiştirilen dosyalar, her genişlikte bulunan sorun ve düzeltmesi, kontrast düzeltmeleri, komut sonuçları.
 - DUR: "TASK-181 web tamamlandı, Claude incelemesi bekleniyor."
 ````

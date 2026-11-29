@@ -1,5 +1,5 @@
 {
-  "$comment": "Mobil (gunisigi) ve Web (kadro-web) KPSS B Grubu puan motorunun ORTAK beklenen çıktıları. Kural değişirse önce bu dosyayı güncelle; iki depodaki eşleniklik testleri bu dosyayı okur. Tolerans: 0.001.",
+  "$comment": "Mobil (kadro) ve Web (kadro-web) KPSS B Grubu puan motorunun ORTAK beklenen çıktıları. Kural değişirse önce bu dosyayı güncelle; iki depodaki eşleniklik testleri bu dosyayı okur. Tolerans: 0.001.",
   "levels": {
     "lisans": {
       "mobileScoreType": "p3Lisans",

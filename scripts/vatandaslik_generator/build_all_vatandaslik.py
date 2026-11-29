@@ -66,13 +66,14 @@ TOPICS = [
     }
 ]
 
+REPO_ROOT = Path(__file__).resolve().parents[2]  # depo kökü (kadro/)
+
 DEST_DIRS = [
-    Path(r"C:\Users\omere\Desktop\kpss-vatandaslik-sql"),
-    Path(r"C:\projelerim\gunisigi\docs\soru_havuzu\vatandaslik"),
+    REPO_ROOT / "docs" / "soru_havuzu" / "vatandaslik",
 ]
 
 SAMPLE_QUESTIONS_PATHS = [
-    Path(r"C:\projelerim\gunisigi\assets\data\questions\sample_questions.json"),
+    REPO_ROOT / "assets" / "data" / "questions" / "sample_questions.json",
 ]
 
 def map_difficulty_to_str(diff_int: int) -> str:

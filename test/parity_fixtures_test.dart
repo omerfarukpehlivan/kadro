@@ -11,9 +11,9 @@ import 'package:kadro/features/topic_lessons/data/models/topic_lesson_models.dar
 
 /// Mobil ↔ Web eşleniklik testleri.
 ///
-/// `docs/parity_fixtures/*.json` dosyaları mobil (`gunisigi`) ve web
+/// `docs/parity_fixtures/*.json` dosyaları mobil (`kadro`) ve web
 /// (`kadro-web`) için ORTAK beklenen çıktılardır. Web deposu aynı dosyaları
-/// `../gunisigi/docs/parity_fixtures` yolundan okuyup kendi motorunu test eder.
+/// `../kadro/docs/parity_fixtures` yolundan okuyup kendi motorunu test eder.
 /// Böylece iki platformdan biri kuralı değiştirip diğeri unutursa testler
 /// kırmızıya döner.
 ///

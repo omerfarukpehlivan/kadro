@@ -293,14 +293,5 @@ create index if not exists idx_questions_order_index on public.questions (order_
     expect(targetFile.existsSync(), isTrue);
     expect(outputSql.contains('insert into public.flashcards'), isTrue);
     expect(outputSql.contains('insert into public.map_challenges'), isTrue);
-
-    // Desktop export for convenience
-    final desktopDir = Directory(r'C:\Users\omere\Desktop\kpss-supabase-sql');
-    if (!desktopDir.existsSync()) {
-      desktopDir.createSync(recursive: true);
-    }
-    await File(
-      r'C:\Users\omere\Desktop\kpss-supabase-sql\01_interactive_learning_seed.sql',
-    ).writeAsString(outputSql);
   });
 }
