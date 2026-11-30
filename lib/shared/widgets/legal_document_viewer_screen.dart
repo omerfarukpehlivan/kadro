@@ -16,7 +16,7 @@ class LegalDocumentViewerScreen extends StatelessWidget {
     super.key,
     required this.title,
     required this.content,
-    this.lastUpdated = '9 Kasım 2026',
+    this.lastUpdated = LegalDocuments.lastUpdated,
   });
 
   /// Gizlilik Politikası ve KVKK metnini açan yardımcı metot.

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:kadro/core/services/ad_service.dart';
 import 'package:kadro/core/services/notification_service.dart';
 import 'package:kadro/core/services/purchase_service.dart';
@@ -94,8 +95,34 @@ void main() {
     );
   });
 
-  test('iOS reklam istekleri kişiselleştirilmemiştir (ATT yok)', () {
-    expect(AdService.buildAdRequest(isIos: true).nonPersonalizedAds, isTrue);
-    expect(AdService.buildAdRequest(isIos: false).nonPersonalizedAds, isNull);
+  group('Reklam kişiselleştirme yalnızca açık rızayla (KVKK m.5/1)', () {
+    bool npa(bool isIos, ConsentStatus status) =>
+        AdService.buildAdRequest(
+          isIos: isIos,
+          consentStatus: status,
+        ).nonPersonalizedAds ==
+        true;
+
+    test(
+      'Android: rıza formu çıkmayan bölgede (Türkiye) kişiselleştirilmemiş',
+      () {
+        expect(npa(false, ConsentStatus.notRequired), isTrue);
+        expect(npa(false, ConsentStatus.unknown), isTrue);
+        expect(npa(false, ConsentStatus.required), isTrue);
+      },
+    );
+
+    test(
+      'Android: UMP rızası alındıysa normal istek (tercihleri SDK uygular)',
+      () {
+        expect(npa(false, ConsentStatus.obtained), isFalse);
+      },
+    );
+
+    test('iOS: ATT olmadığı için her durumda kişiselleştirilmemiş', () {
+      for (final status in ConsentStatus.values) {
+        expect(npa(true, status), isTrue);
+      }
+    });
   });
 }

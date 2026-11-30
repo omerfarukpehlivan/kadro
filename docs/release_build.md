@@ -51,6 +51,9 @@ Xcode ve Apple Developer hesabı gerekir. Kodda hazır olanlar (TASK-164):
   Google girişi dönüşü için `com.omer.kadro` URL şeması,
   `ITSAppUsesNonExemptEncryption = NO`.
 - iOS'ta reklamlar kişiselleştirilmemiştir; bu yüzden ATT izin penceresi yoktur.
+- Android'de kişiselleştirilmiş reklam yalnızca UMP rıza formunda rıza verilirse
+  istenir; rıza formu çıkmayan bölgelerde (ör. Türkiye) kişiselleştirilmemiş reklam
+  gösterilir (`AdService.buildAdRequest`, KVKK m.5/1 — gizlilik metniyle tutarlı).
 
 AdMob iOS uygulama kimliği: `ios/Flutter/Secrets.xcconfig.example` dosyasını
 `ios/Flutter/Secrets.xcconfig` olarak kopyalayıp gerçek kimliği gir (git'e girmez).

@@ -398,8 +398,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               ),
             ),
           ),
+          // KVKK: Aydınlatma Metni "kabul edilen" bir metin değildir; yalnızca
+          // Kullanım Koşulları kabul edilir, aydınlatma ayrıca bilgi olarak sunulur.
           Text(
-            ' ve ',
+            '\'nı kabul etmiş olursunuz. Kişisel verilerinizin nasıl işlendiği ',
             style: textTheme.labelSmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
@@ -410,7 +412,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
               child: Text(
-                'Gizlilik Politikası',
+                'Aydınlatma Metni',
                 style: textTheme.labelSmall?.copyWith(
                   color: colorScheme.primary,
                   fontWeight: FontWeight.w600,
@@ -420,7 +422,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
             ),
           ),
           Text(
-            '\'nı kabul etmiş sayılırsınız.',
+            '\'nde açıklanmıştır.',
             style: textTheme.labelSmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),

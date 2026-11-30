@@ -1,0 +1,129 @@
+// ÜRETİLMİŞ DOSYA — elle düzenlemeyin. Kaynak: kadro/docs/legal/*.md, üretici: node tools/legal/build_legal_texts.mjs
+// ignore_for_file: lines_longer_than_80_chars
+
+/// Hukuki metinlerin mobil karşılığı (Gizlilik/KVKK, Kullanım Koşulları).
+class LegalTexts {
+  LegalTexts._();
+
+  static const String lastUpdated = '30 Kasım 2026';
+
+  static const String privacyTitle =
+      'Gizlilik Politikası ve KVKK Aydınlatma Metni';
+  static const String privacyBody = r'''
+Bu metin, Kadro mobil uygulamasını (Android ve iOS) ve kadro.app web sitesini kullanırken kişisel verilerinizin nasıl işlendiğini 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. maddesi kapsamında açıklar.
+
+1. VERİ SORUMLUSU
+Kişisel verileriniz veri sorumlusu sıfatıyla [DOLDURULACAK: veri sorumlusunun adı soyadı veya unvanı] tarafından işlenir.
+• Adres: [DOLDURULACAK: veri sorumlusunun açık adresi]
+• E-posta: destek@kadro.app
+
+2. İŞLEDİĞİMİZ KİŞİSEL VERİLER
+• Hesap bilgileri: e-posta adresi, kullanıcı adı, görünen ad ve şifreniz (şifre şifrelenmiş olarak saklanır, biz göremeyiz). Google ile giriş yaparsanız Google'ın bizimle paylaştığı ad ve e-posta adresi.
+• Çalışma verileri: hedef sınavınız, çözdüğünüz testler ve verdiğiniz cevaplar, doğru/yanlış/boş sayıları, çözüm süreleri, yanlış defteriniz, ilerlemeniz, seriniz ve puanlarınız.
+• Satın alma bilgileri: Kadro PRO paket türü, başlangıç ve bitiş tarihi, işlem numarası. Kart ve ödeme bilgileriniz bize ulaşmaz; Google Play veya App Store tarafından işlenir.
+• Cihaz ve kullanım bilgileri: cihaz modeli, işletim sistemi ve uygulama sürümü, IP adresi, uygulama hata kayıtları.
+• Reklam bilgileri (yalnızca mobil uygulamada, ücretsiz kullanımda): cihazınızın reklam kimliği ve reklam etkileşimleri.
+• Bize gönderdikleriniz: hatalı soru bildirimleri ve destek talepleriniz.
+Sağlık verisi gibi özel nitelikli kişisel veri işlemiyoruz.
+
+3. İŞLEME AMAÇLARI VE HUKUKİ SEBEPLER
+• Hesabınızı açmak, çalışmalarınızı kaydetmek ve cihazlarınız arasında eşitlemek: sözleşmenin kurulması ve ifası (KVKK m.5/2-c).
+• Kadro PRO satın alımınızı tanımlamak ve doğrulamak: sözleşmenin ifası (m.5/2-c). Satın alma kayıtlarını mevzuatın gerektirdiği süre saklamak: hukuki yükümlülük (m.5/2-ç).
+• Hataları tespit etmek, hizmetin güvenliğini sağlamak ve kötüye kullanımı önlemek: meşru menfaat (m.5/2-f).
+• Ücretsiz kullanımda kişiselleştirilmemiş reklam göstermek: meşru menfaat (m.5/2-f). Kişiselleştirilmiş reklam yalnızca açık rızanızla gösterilir (m.5/1); rızanızı dilediğiniz an uygulamadaki Profil > Hukuki & Gizlilik > Reklam tercihlerini değiştir adımından geri alabilirsiniz.
+• Destek taleplerinizi ve başvurularınızı yanıtlamak: meşru menfaat (m.5/2-f) ve hukuki yükümlülük (m.5/2-ç).
+• Çalışma hatırlatmaları göndermek: yalnızca cihazınızda bildirim izni verirseniz.
+
+4. VERİLERİ NASIL TOPLUYORUZ
+Verilerinizi; hesap açarken ve uygulamayı kullanırken girdiğiniz bilgilerden, kullanım sırasında otomatik olarak oluşan kayıtlardan ve aşağıda sayılan hizmet sağlayıcılardan, elektronik ortamda topluyoruz.
+
+5. VERİLERİ KİMLERE AKTARIYORUZ
+Kişisel verilerinizi satmayız ve kiralamayız. Verileriniz yalnızca hizmetin sunulması için gerekli olduğu ölçüde şu hizmet sağlayıcılarına aktarılır:
+• Supabase: veri tabanı, oturum açma ve depolama.
+• Google: Google ile giriş, Google Play ödemeleri ve Google AdMob reklam hizmeti.
+• Apple: App Store ödemeleri.
+• RevenueCat: abonelik doğrulama.
+• Sentry: uygulama hata kayıtları.
+• Vercel: web sitesinin barındırılması.
+Ayrıca kanunen zorunlu olduğunda yetkili kamu kurum ve kuruluşlarına aktarım yapılabilir.
+
+6. YURT DIŞINA AKTARIM
+Yukarıdaki hizmet sağlayıcıların sunucuları Türkiye dışında (Avrupa Birliği ve Amerika Birleşik Devletleri) bulunmaktadır. Bu aktarımlar KVKK'nın 9. maddesinde öngörülen uygun güvenceler, özellikle Kişisel Verileri Koruma Kurulu'nun ilan ettiği standart sözleşmeler çerçevesinde yapılır.
+
+7. SAKLAMA SÜRELERİ
+• Hesap ve çalışma verileri: hesabınız açık olduğu sürece saklanır. Hesabınızı sildiğinizde derhal silinir.
+• Satın alma kayıtları: ilgili vergi ve ticaret mevzuatının öngördüğü süre boyunca saklanır.
+• Hata kayıtları: en fazla 90 gün saklanır.
+• Misafir olarak kullanımda verileriniz yalnızca kendi cihazınızda veya tarayıcınızda tutulur; bize gönderilmez.
+
+8. HAKLARINIZ
+KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini isteme, silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz.
+Hesabınızı ve verilerinizi dilediğiniz an uygulamadaki Profil > Hukuki & Gizlilik > Hesabımı ve Verilerimi Sil adımından veya kadro.app/hesap-silme sayfasından kendiniz silebilirsiniz.
+
+9. BAŞVURU
+Haklarınızla ilgili taleplerinizi, hesabınıza kayıtlı e-posta adresinizden destek@kadro.app adresine veya yukarıdaki posta adresine yazılı olarak iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır. Başvurunuz reddedilir veya yanıtı yetersiz bulursanız Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.
+
+10. ÇEREZLER
+Web sitemizde yalnızca sitenin çalışması için gerekli çerezler kullanılır; ayrıntılar kadro.app/cerez-politikasi sayfasındadır. Mobil uygulama çerez kullanmaz; tercihlerinizi yalnızca cihazınızda saklar.
+
+11. YAŞ SINIRI
+Kadro, KPSS'ye hazırlanan yetişkin adaylar için tasarlanmıştır. 18 yaşından küçükseniz Kadro'yu veli veya vasinizin onayıyla kullanmalısınız.
+
+12. DEĞİŞİKLİKLER
+Bu metni güncellediğimizde yeni sürümü uygulamada ve web sitesinde yayınlarız. Önemli değişiklikleri ayrıca bildiririz.
+''';
+
+  static const String termsTitle = 'Kullanım Koşulları';
+  static const String termsBody = r'''
+Bu koşullar, Kadro mobil uygulamasının (Android ve iOS) ve kadro.app web sitesinin ("Kadro") kullanımını düzenler. Kadro'yu kullanarak bu koşulları kabul etmiş olursunuz. Kişisel verilerinizin nasıl işlendiği ayrı olarak Gizlilik Politikası ve KVKK Aydınlatma Metni'nde açıklanmıştır.
+
+1. HİZMET SAĞLAYICI
+Kadro, [DOLDURULACAK: veri sorumlusunun adı soyadı veya unvanı] ([DOLDURULACAK: veri sorumlusunun açık adresi]) tarafından sunulur. İletişim: destek@kadro.app.
+
+2. HİZMETİN KAPSAMI
+Kadro, KPSS'ye hazırlanan adaylar için konu anlatımı, soru bankası, deneme sınavları ve çalışma araçları sunan bir eğitim hizmetidir.
+
+3. RESMÎ KURUMLARDAN BAĞIMSIZLIK
+• Kadro bağımsız bir hazırlık hizmetidir; ÖSYM, MEB veya başka bir resmî kurumla bağlantısı yoktur.
+• Sorular ÖSYM'nin çıkmış soruları değildir; sınav formatına uygun olarak hazırlanmış özgün sorulardır.
+• Puan hesaplama araçları tahmine dayanır ve resmî sonuç yerine geçmez.
+• Kadro belirli bir puan, başarı veya atama garantisi vermez.
+
+4. HESAP
+• Hesap açarken doğru bilgi vermeli ve şifrenizi kimseyle paylaşmamalısınız.
+• Hesabınız kişiseldir; başkalarına devredilemez veya birlikte kullanılamaz.
+• Hesabınızla yapılan işlemlerden siz sorumlusunuz. Yetkisiz kullanım fark ederseniz bize hemen bildirin.
+
+5. ÜCRETSİZ KULLANIM VE KADRO PRO
+• Ücretsiz kullanımda günde 30 soru çözebilirsiniz. Mobil uygulamada kısa bir reklam izleyerek ek soru hakkı kazanabilirsiniz.
+• Kadro PRO; sınırsız soru, tüm deneme setleri ve çevrimdışı çalışma gibi ek özellikler sunar. Güncel fiyatlar ve paket içerikleri satın alma ekranında gösterilir.
+• Mobil uygulamadaki satın almalar Google Play veya App Store üzerinden yapılır ve ilgili mağazanın koşullarına tabidir.
+• Aylık ve yıllık abonelikler, dönem bitiminden en az 24 saat önce iptal edilmezse aynı süre için otomatik olarak yenilenir. Aboneliğinizi mağaza hesabınızın abonelik ayarlarından dilediğiniz an iptal edebilirsiniz; iptal, içinde bulunulan dönemin sonunda geçerli olur.
+• "Sınava Kadar" paketi tek seferlik ödemedir ve otomatik yenilenmez.
+• İade talepleri ilgili mağazanın iade politikasına göre değerlendirilir. Tüketici mevzuatından doğan haklarınız saklıdır.
+• Hesabınızı silmek aboneliğinizi otomatik olarak iptal etmez; aboneliği ayrıca mağazadan iptal etmelisiniz.
+
+6. YASAK KULLANIMLAR
+Kadro'yu kullanırken şunları yapamazsınız:
+• İçerikleri kopyalamak, çoğaltmak, satmak veya başka bir yerde yayınlamak.
+• Bot, kazıyıcı (scraper) veya benzeri otomatik araçlarla veri çekmek.
+• Uygulamayı tersine mühendislikle çözmek, güvenlik önlemlerini aşmaya çalışmak veya hizmetin çalışmasını bozmak.
+• Kadro'yu hukuka aykırı amaçlarla kullanmak.
+Bu kurallara aykırılık hâlinde hesabınızı askıya alabilir veya kapatabiliriz.
+
+7. FİKRİ MÜLKİYET
+Kadro'daki sorular, konu anlatımları, açıklamalar, tasarımlar, Tuğrul maskotu ve yazılım Kadro'ya aittir ve yasalarla korunur. Size yalnızca kişisel ve ticari olmayan çalışma amacıyla, devredilemez bir kullanım hakkı tanınır. App Store'dan indirilen uygulama için Apple'ın Standart Lisans Sözleşmesi (EULA) de geçerlidir.
+
+8. İÇERİK HATALARI VE SORUMLULUK
+İçeriklerin doğru olması için özen gösteririz; ancak hata bulunabilir. Gördüğünüz hataları uygulamadaki "Hata Bildir" seçeneğiyle iletebilirsiniz. Kanunun izin verdiği ölçüde, içerik hatalarından veya hizmetin geçici olarak kesintiye uğramasından doğan dolaylı zararlardan sorumlu değiliz. Tüketici olarak kanundan doğan haklarınız saklıdır.
+
+9. HİZMETTE DEĞİŞİKLİK VE HESABIN KAPATILMASI
+Kadro'nun özelliklerini geliştirebilir, değiştirebilir veya bazı özellikleri sonlandırabiliriz. Hesabınızı dilediğiniz an uygulamadaki Profil > Hukuki & Gizlilik > Hesabımı ve Verilerimi Sil adımından veya kadro.app/hesap-silme sayfasından silebilirsiniz.
+
+10. KOŞULLARDAKİ DEĞİŞİKLİKLER
+Bu koşulları güncelleyebiliriz. Yeni sürüm uygulamada ve web sitesinde yayınlandığı tarihte yürürlüğe girer; önemli değişiklikleri ayrıca bildiririz.
+
+11. UYGULANACAK HUKUK
+Bu koşullar Türkiye Cumhuriyeti hukukuna tabidir. Tüketici uyuşmazlıklarında Tüketici Hakem Heyetleri ve Tüketici Mahkemeleri yetkilidir.
+''';
+}

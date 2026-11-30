@@ -1,0 +1,82 @@
+# Gizlilik Politikası ve KVKK Aydınlatma Metni
+
+Bu metin, Kadro mobil uygulamasını (Android ve iOS) ve {{website}} web sitesini kullanırken kişisel verilerinizin nasıl işlendiğini 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. maddesi kapsamında açıklar.
+
+## 1. Veri sorumlusu
+
+Kişisel verileriniz veri sorumlusu sıfatıyla {{controllerName}} tarafından işlenir.
+
+- Adres: {{controllerAddress}}
+- E-posta: {{contactEmail}}
+
+## 2. İşlediğimiz kişisel veriler
+
+- Hesap bilgileri: e-posta adresi, kullanıcı adı, görünen ad ve şifreniz (şifre şifrelenmiş olarak saklanır, biz göremeyiz). Google ile giriş yaparsanız Google'ın bizimle paylaştığı ad ve e-posta adresi.
+- Çalışma verileri: hedef sınavınız, çözdüğünüz testler ve verdiğiniz cevaplar, doğru/yanlış/boş sayıları, çözüm süreleri, yanlış defteriniz, ilerlemeniz, seriniz ve puanlarınız.
+- Satın alma bilgileri: Kadro PRO paket türü, başlangıç ve bitiş tarihi, işlem numarası. Kart ve ödeme bilgileriniz bize ulaşmaz; Google Play veya App Store tarafından işlenir.
+- Cihaz ve kullanım bilgileri: cihaz modeli, işletim sistemi ve uygulama sürümü, IP adresi, uygulama hata kayıtları.
+- Reklam bilgileri (yalnızca mobil uygulamada, ücretsiz kullanımda): cihazınızın reklam kimliği ve reklam etkileşimleri.
+- Bize gönderdikleriniz: hatalı soru bildirimleri ve destek talepleriniz.
+
+Sağlık verisi gibi özel nitelikli kişisel veri işlemiyoruz.
+
+## 3. İşleme amaçları ve hukuki sebepler
+
+- Hesabınızı açmak, çalışmalarınızı kaydetmek ve cihazlarınız arasında eşitlemek: sözleşmenin kurulması ve ifası (KVKK m.5/2-c).
+- Kadro PRO satın alımınızı tanımlamak ve doğrulamak: sözleşmenin ifası (m.5/2-c). Satın alma kayıtlarını mevzuatın gerektirdiği süre saklamak: hukuki yükümlülük (m.5/2-ç).
+- Hataları tespit etmek, hizmetin güvenliğini sağlamak ve kötüye kullanımı önlemek: meşru menfaat (m.5/2-f).
+- Ücretsiz kullanımda kişiselleştirilmemiş reklam göstermek: meşru menfaat (m.5/2-f). Kişiselleştirilmiş reklam yalnızca açık rızanızla gösterilir (m.5/1); rızanızı dilediğiniz an uygulamadaki Profil > Hukuki & Gizlilik > Reklam tercihlerini değiştir adımından geri alabilirsiniz.
+- Destek taleplerinizi ve başvurularınızı yanıtlamak: meşru menfaat (m.5/2-f) ve hukuki yükümlülük (m.5/2-ç).
+- Çalışma hatırlatmaları göndermek: yalnızca cihazınızda bildirim izni verirseniz.
+
+## 4. Verileri nasıl topluyoruz
+
+Verilerinizi; hesap açarken ve uygulamayı kullanırken girdiğiniz bilgilerden, kullanım sırasında otomatik olarak oluşan kayıtlardan ve aşağıda sayılan hizmet sağlayıcılardan, elektronik ortamda topluyoruz.
+
+## 5. Verileri kimlere aktarıyoruz
+
+Kişisel verilerinizi satmayız ve kiralamayız. Verileriniz yalnızca hizmetin sunulması için gerekli olduğu ölçüde şu hizmet sağlayıcılarına aktarılır:
+
+- Supabase: veri tabanı, oturum açma ve depolama.
+- Google: Google ile giriş, Google Play ödemeleri ve Google AdMob reklam hizmeti.
+- Apple: App Store ödemeleri.
+- RevenueCat: abonelik doğrulama.
+- Sentry: uygulama hata kayıtları.
+- Vercel: web sitesinin barındırılması.
+
+Ayrıca kanunen zorunlu olduğunda yetkili kamu kurum ve kuruluşlarına aktarım yapılabilir.
+
+## 6. Yurt dışına aktarım
+
+Yukarıdaki hizmet sağlayıcıların sunucuları Türkiye dışında (Avrupa Birliği ve Amerika Birleşik Devletleri) bulunmaktadır. Bu aktarımlar KVKK'nın 9. maddesinde öngörülen uygun güvenceler, özellikle Kişisel Verileri Koruma Kurulu'nun ilan ettiği standart sözleşmeler çerçevesinde yapılır.
+
+## 7. Saklama süreleri
+
+- Hesap ve çalışma verileri: hesabınız açık olduğu sürece saklanır. Hesabınızı sildiğinizde derhal silinir.
+- Satın alma kayıtları: ilgili vergi ve ticaret mevzuatının öngördüğü süre boyunca saklanır.
+- Hata kayıtları: en fazla 90 gün saklanır.
+- Misafir olarak kullanımda verileriniz yalnızca kendi cihazınızda veya tarayıcınızda tutulur; bize gönderilmez.
+
+## 8. Haklarınız
+
+KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini isteme, silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz.
+
+Hesabınızı ve verilerinizi dilediğiniz an uygulamadaki Profil > Hukuki & Gizlilik > Hesabımı ve Verilerimi Sil adımından veya {{website}}/hesap-silme sayfasından kendiniz silebilirsiniz.
+
+## 9. Başvuru
+
+Haklarınızla ilgili taleplerinizi, hesabınıza kayıtlı e-posta adresinizden {{contactEmail}} adresine veya yukarıdaki posta adresine yazılı olarak iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır. Başvurunuz reddedilir veya yanıtı yetersiz bulursanız Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.
+
+## 10. Çerezler
+
+Web sitemizde yalnızca sitenin çalışması için gerekli çerezler kullanılır; ayrıntılar {{website}}/cerez-politikasi sayfasındadır. Mobil uygulama çerez kullanmaz; tercihlerinizi yalnızca cihazınızda saklar.
+
+## 11. Yaş sınırı
+
+Kadro, KPSS'ye hazırlanan yetişkin adaylar için tasarlanmıştır. 18 yaşından küçükseniz Kadro'yu veli veya vasinizin onayıyla kullanmalısınız.
+
+## 12. Değişiklikler
+
+Bu metni güncellediğimizde yeni sürümü uygulamada ve web sitesinde yayınlarız. Önemli değişiklikleri ayrıca bildiririz.
+
+Son güncelleme: {{lastUpdated}}

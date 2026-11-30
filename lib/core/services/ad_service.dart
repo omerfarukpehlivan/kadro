@@ -21,6 +21,7 @@ class AdService {
   static RewardedAd? _rewardedAd;
   static bool _isLoading = false;
   static bool _canRequestAds = false;
+  static ConsentStatus _consentStatus = ConsentStatus.unknown;
 
   /// Profilde "Reklam tercihlerini değiştir" girişinin gösterilip
   /// gösterilmeyeceği. UMP, kullanıcının bölgesine göre belirler.
@@ -61,6 +62,7 @@ class AdService {
     _rewardedAd = null;
     _isLoading = false;
     _canRequestAds = false;
+    _consentStatus = ConsentStatus.unknown;
     privacyOptionsRequired.value = false;
   }
 
@@ -140,6 +142,7 @@ class AdService {
 
   static Future<void> _refreshConsentState() async {
     _canRequestAds = await ConsentInformation.instance.canRequestAds();
+    _consentStatus = await ConsentInformation.instance.getConsentStatus();
     final status = await ConsentInformation.instance
         .getPrivacyOptionsRequirementStatus();
     privacyOptionsRequired.value =
@@ -185,16 +188,27 @@ class AdService {
     }
   }
 
-  /// Platforma göre reklam isteği.
+  /// Reklam isteği: kişiselleştirme yalnızca açık rızayla.
   ///
-  /// iOS'ta App Tracking Transparency (ATT) izni istenmediği için yalnızca
-  /// kişiselleştirilmemiş reklam istenir; `PrivacyInfo.xcprivacy` içindeki
-  /// `NSPrivacyTracking = false` beyanı bununla tutarlıdır (Apple 5.1.2).
+  /// - iOS: App Tracking Transparency (ATT) izni istenmediği için her zaman
+  ///   kişiselleştirilmemiş reklam (`PrivacyInfo.xcprivacy` içindeki
+  ///   `NSPrivacyTracking = false` ile tutarlı, Apple 5.1.2).
+  /// - Android: Yalnızca kullanıcı UMP rıza formunda rıza verdiyse
+  ///   ([ConsentStatus.obtained]) normal istek gönderilir; SDK verilen
+  ///   tercihleri (TCF) kendisi uygular. Rıza formu gösterilmeyen bölgelerde
+  ///   (ör. Türkiye, `notRequired`) kişiselleştirilmemiş reklam istenir.
+  ///   Gizlilik metnindeki "kişiselleştirilmiş reklam yalnızca açık
+  ///   rızanızla" taahhüdü (KVKK m.5/1) bununla karşılanır.
   @visibleForTesting
-  static AdRequest buildAdRequest({required bool isIos}) {
-    return isIos
-        ? const AdRequest(nonPersonalizedAds: true)
-        : const AdRequest();
+  static AdRequest buildAdRequest({
+    required bool isIos,
+    required ConsentStatus consentStatus,
+  }) {
+    final personalizedAllowed =
+        !isIos && consentStatus == ConsentStatus.obtained;
+    return personalizedAllowed
+        ? const AdRequest()
+        : const AdRequest(nonPersonalizedAds: true);
   }
 
   /// Bir sonraki ödüllü video reklamı önceden belleğe yükler.
@@ -210,7 +224,10 @@ class AdService {
 
     RewardedAd.load(
       adUnitId: rewardedAdUnitId,
-      request: buildAdRequest(isIos: Platform.isIOS),
+      request: buildAdRequest(
+        isIos: Platform.isIOS,
+        consentStatus: _consentStatus,
+      ),
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) {
           _rewardedAd = ad;
