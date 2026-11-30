@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 import java.io.FileInputStream
 
@@ -21,7 +22,9 @@ val dartDefines: Map<String, String> =
         ?.split(",")
         ?.filter { it.isNotBlank() }
         ?.mapNotNull {
-            val decoded = String(java.util.Base64.getDecoder().decode(it))
+            // `java` adı Gradle Kotlin DSL'de Java eklenti ayarlarını gösterdiği için
+            // Base64 dosya başında içe aktarılır (tam nitelikli ad çözülmez).
+            val decoded = String(Base64.getDecoder().decode(it))
             val eq = decoded.indexOf('=')
             if (eq > 0) decoded.substring(0, eq) to decoded.substring(eq + 1) else null
         }

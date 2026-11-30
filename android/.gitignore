@@ -12,3 +12,6 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# Gradle derleme çıktısı (AGP 9 kök projede de üretir)
+/build/
