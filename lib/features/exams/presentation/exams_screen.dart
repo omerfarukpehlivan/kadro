@@ -498,6 +498,31 @@ class _ExamPackCard extends ConsumerWidget {
                 ),
               ),
               const SizedBox(width: 8),
+              if (!blueprint.isComingSoon) ...[
+                Tooltip(
+                  message: 'A4 Kitapçık & Optik PDF',
+                  child: InkWell(
+                    key: ValueKey('exam_pdf_${blueprint.id}'),
+                    borderRadius: BorderRadius.circular(8),
+                    onTap: () => exportBlueprintPdfWithGuard(
+                      context: context,
+                      ref: ref,
+                      blueprint: blueprint,
+                      selection: selection,
+                      customTitle: title,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(6),
+                      child: PhosphorIcon(
+                        PhosphorIconsRegular.filePdf,
+                        size: 18,
+                        color: accentColor,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 2),
+              ],
               if (blueprint.isComingSoon)
                 const KadroBadge(
                   label: 'Yakında',
@@ -851,6 +876,28 @@ class _BranchExamCard extends ConsumerWidget {
                       ),
                     ),
                   ],
+                ),
+              ),
+              const SizedBox(width: 6),
+              Tooltip(
+                message: 'A4 Kitapçık & Optik PDF',
+                child: InkWell(
+                  key: ValueKey('branch_exam_pdf_${blueprint.id}'),
+                  borderRadius: BorderRadius.circular(8),
+                  onTap: () => exportBlueprintPdfWithGuard(
+                    context: context,
+                    ref: ref,
+                    blueprint: blueprint,
+                    selection: selection,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(6),
+                    child: PhosphorIcon(
+                      PhosphorIconsRegular.filePdf,
+                      size: 18,
+                      color: accent,
+                    ),
+                  ),
                 ),
               ),
             ],

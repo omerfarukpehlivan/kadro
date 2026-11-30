@@ -801,6 +801,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       MaterialPageRoute(
         builder: (context) => QuizResultScreen(
           result: result,
+          questions: _questions,
           examSelection: activeSelection,
           testTitle:
               widget.customTitle ??

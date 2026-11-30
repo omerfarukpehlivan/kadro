@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kadro/core/services/offline_download_service.dart';
+import 'package:kadro/core/widgets/test_pdf_export_sheet.dart';
 import 'package:kadro/features/exams/data/models/exam_selection.dart';
 import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
 import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
@@ -213,5 +214,82 @@ Future<void> launchBlueprintExamWithGuard({
         taskId: taskId,
       ),
     ),
+  );
+}
+
+/// Seçili deneme veya branş denemesi şablonunu A4 Kitapçık & Optik PDF olarak
+/// dışa aktarmak için PRO/havuz kontrolü yapar ve [TestPdfExportSheet] açar (`TASK-161`).
+Future<void> exportBlueprintPdfWithGuard({
+  required BuildContext context,
+  required WidgetRef ref,
+  required MockExamBlueprint blueprint,
+  required ExamSelection selection,
+  String? customTitle,
+}) async {
+  if (blueprint.isComingSoon) {
+    await KadroConfirmDialog.alert(
+      context,
+      icon: PhosphorIconsRegular.hourglassMedium,
+      title: 'Çok Yakında',
+      message: '${blueprint.title} kapsamındaki soru havuzu hazırlanıyor.',
+      buttonLabel: 'Tamam',
+    );
+    return;
+  }
+
+  final effectiveTitle = customTitle ?? blueprint.title;
+  final isUserPro = ref.read(userPreferencesProvider).isPro;
+  if (!isUserPro) {
+    await TestPdfExportSheet.openOrShowPaywall(
+      context: context,
+      isPro: false,
+      questions: const [],
+      title: effectiveTitle,
+      examScopeLabel: selection.displayTitle,
+      paywallReasonMessage:
+          '$effectiveTitle denemesini yazdırılabilir A4 kitapçık ve optik formla PDF olarak indirmek Kadro PRO üyelerine özeldir.',
+    );
+    return;
+  }
+
+  final packageId = blueprintPackageIdFor(blueprint);
+  final isOnline = ref.read(isOnlineProvider);
+  final isDownloaded = ref.read(downloadedPackagesProvider).contains(packageId);
+
+  if (!isOnline && isDownloaded) {
+    final questions = await ref
+        .read(offlineDownloadServiceProvider)
+        .getDownloadedQuestions(packageId);
+    if (!context.mounted) return;
+    await TestPdfExportSheet.show(
+      context: context,
+      questions: questions ?? const [],
+      title: effectiveTitle,
+      examScopeLabel: selection.displayTitle,
+    );
+    return;
+  }
+
+  final generated = await ref
+      .read(questionRepositoryProvider)
+      .generateMockExamFromBlueprint(blueprint, selection: selection);
+  if (!context.mounted) return;
+
+  if (generated.questions.isEmpty) {
+    await KadroConfirmDialog.alert(
+      context,
+      icon: PhosphorIconsRegular.hourglassMedium,
+      title: 'Soru Havuzu Hazırlanıyor',
+      message: '$effectiveTitle için henüz dışa aktarılacak soru bulunamadı.',
+      buttonLabel: 'Tamam',
+    );
+    return;
+  }
+
+  await TestPdfExportSheet.show(
+    context: context,
+    questions: generated.questions,
+    title: effectiveTitle,
+    examScopeLabel: selection.displayTitle,
   );
 }

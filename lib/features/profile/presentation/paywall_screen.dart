@@ -249,6 +249,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 title: 'Akıllı Yanlış Defteri Test Üretici',
                 description: 'Yaptığın yanlışlardan tek tıkla 10 veya 20 soruluk tekrar testleri üret.',
               ),
+              const _ProFeatureRow(
+                title: 'Yazdırılabilir A4 Test, Optik Form & Yanlış Defteri PDF Çıktısı',
+                description: 'Testleri, denemeleri ve yanlışlarını A4 kitapçık + optik formla yazdır veya paylaş.',
+              ),
             ],
           ),
         ),

@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kadro/shared/widgets/kadro_badge.dart';
 import 'package:kadro/core/services/offline_download_service.dart';
+import 'package:kadro/core/widgets/test_pdf_export_sheet.dart';
 import 'package:kadro/core/theme/app_spacing.dart';
 import 'package:kadro/core/utils/responsive_layout.dart';
 import 'package:kadro/features/exams/data/models/exam_selection.dart';
 import 'package:kadro/features/lessons/data/curriculum_registry.dart';
+import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
 import 'package:kadro/features/quiz/data/models/question.dart';
 import 'package:kadro/features/quiz/data/models/test_difficulty_tier.dart';
 import 'package:kadro/features/quiz/data/question_repository.dart';
@@ -322,6 +324,32 @@ class _TopicTestsScreenState extends ConsumerState<TopicTestsScreen> {
               ),
             ),
             const SizedBox(width: 8),
+            IconButton(
+              key: ValueKey('topic_test_pdf_${index + 1}'),
+              tooltip: 'PDF İndir',
+              onPressed: () {
+                bool isPro = false;
+                try {
+                  isPro = ref.read(userPreferencesProvider).isPro;
+                } catch (_) {}
+                TestPdfExportSheet.openOrShowPaywall(
+                  context: context,
+                  isPro: isPro,
+                  questions: chunk,
+                  title: '${widget.topic} — Test ${index + 1}',
+                  examScopeLabel: _effectiveSelection.displayTitle,
+                  paywallReasonMessage: 'Konu testlerini yazdırılabilir A4 PDF ve optik formla indirmek Kadro PRO üyelerine özeldir.',
+                );
+              },
+              visualDensity: VisualDensity.compact,
+              constraints: const BoxConstraints(minWidth: 38, minHeight: 38),
+              icon: PhosphorIcon(
+                PhosphorIconsRegular.filePdf,
+                size: 20,
+                color: colorScheme.primary,
+              ),
+            ),
+            const SizedBox(width: 4),
             FilledButton.tonal(
               onPressed: () => _startTest(index, chunk, tier),
               style: FilledButton.styleFrom(

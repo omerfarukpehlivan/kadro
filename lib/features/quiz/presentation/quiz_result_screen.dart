@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:kadro/app/router.dart';
 import 'package:kadro/core/theme/app_spacing.dart';
 import 'package:kadro/core/utils/responsive_layout.dart';
+import 'package:kadro/core/widgets/test_pdf_export_sheet.dart';
 import 'package:kadro/features/auth/data/auth_notifier.dart';
 import 'package:kadro/features/auth/presentation/auth_screen.dart';
 import 'package:kadro/features/exams/data/models/exam_selection.dart';
@@ -15,6 +16,7 @@ import 'package:kadro/features/planner/data/models/study_task.dart';
 import 'package:kadro/features/planner/data/study_planner_notifier.dart';
 import 'package:kadro/features/planner/presentation/study_task_launcher.dart';
 import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
+import 'package:kadro/features/quiz/data/models/question.dart';
 import 'package:kadro/features/quiz/data/models/quiz_result.dart';
 import 'package:kadro/features/quiz/presentation/widgets/victory_story_card.dart';
 import 'package:kadro/features/topic_lessons/presentation/topic_lesson_screen.dart';
@@ -27,6 +29,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 /// Test tamamlandığında Tuğrul kutlama sahnesi ve net karnesini gösteren ekran.
 class QuizResultScreen extends StatefulWidget {
   final QuizResult result;
+  final List<Question>? questions;
   final String? testTitle;
   final ExamSelection? examSelection;
   final String? taskId;
@@ -34,6 +37,7 @@ class QuizResultScreen extends StatefulWidget {
   const QuizResultScreen({
     super.key,
     required this.result,
+    this.questions,
     this.testTitle,
     this.examSelection,
     this.taskId,
@@ -122,6 +126,29 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
         },
         onContinuePressed: () => Navigator.of(dialogContext).pop(),
       ),
+    );
+  }
+
+  Future<void> _exportSessionPdf(BuildContext context) async {
+    final questions = widget.questions;
+    if (questions == null || questions.isEmpty) return;
+
+    bool isPro = false;
+    try {
+      final container = ProviderScope.containerOf(context, listen: false);
+      isPro = container.read(userPreferencesProvider).isPro;
+    } catch (_) {}
+
+    final scopeLabel =
+        widget.examSelection?.displayTitle ??
+        ExamSelection.initial.displayTitle;
+    await TestPdfExportSheet.openOrShowPaywall(
+      context: context,
+      isPro: isPro,
+      questions: questions,
+      title: widget.testTitle ?? 'Çözülen Test',
+      examScopeLabel: scopeLabel,
+      paywallReasonMessage: 'Çözülen oturumu yazdırılabilir A4 kitapçık ve optik formla PDF olarak kaydetmek Kadro PRO üyelerine özeldir.',
     );
   }
 
@@ -369,6 +396,9 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
           )
         : null;
 
+    final hasExportableQuestions =
+        widget.questions != null && widget.questions!.isNotEmpty;
+
     final List<Widget> actionButtons;
     if (isDailyFlow) {
       if (nextTask != null) {
@@ -426,6 +456,15 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
             ),
             label: const Text('Sonucu Paylaş'),
           ),
+          if (hasExportableQuestions) ...[
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              key: const ValueKey('quiz_result_export_pdf_button'),
+              onPressed: () => _exportSessionPdf(context),
+              icon: const PhosphorIcon(PhosphorIconsRegular.filePdf, size: 18),
+              label: const Text('A4 Kitapçık & Optik PDF'),
+            ),
+          ],
         ];
       } else {
         actionButtons = <Widget>[
@@ -463,6 +502,15 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
             ),
             label: const Text('Sonucu Paylaş'),
           ),
+          if (hasExportableQuestions) ...[
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              key: const ValueKey('quiz_result_export_pdf_button'),
+              onPressed: () => _exportSessionPdf(context),
+              icon: const PhosphorIcon(PhosphorIconsRegular.filePdf, size: 18),
+              label: const Text('A4 Kitapçık & Optik PDF'),
+            ),
+          ],
         ];
       }
     } else {
@@ -472,6 +520,15 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
           icon: const PhosphorIcon(PhosphorIconsRegular.shareNetwork, size: 18),
           label: const Text('Sonucu Paylaş'),
         ),
+        if (hasExportableQuestions) ...[
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            key: const ValueKey('quiz_result_export_pdf_button'),
+            onPressed: () => _exportSessionPdf(context),
+            icon: const PhosphorIcon(PhosphorIconsRegular.filePdf, size: 18),
+            label: const Text('A4 Kitapçık & Optik PDF'),
+          ),
+        ],
         const SizedBox(height: 8),
         if (result.wrongCount > 0) ...[
           FilledButton.icon(

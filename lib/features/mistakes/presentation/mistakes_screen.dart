@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kadro/shared/widgets/kadro_badge.dart';
 import 'package:kadro/app/router.dart';
+import 'package:kadro/core/widgets/test_pdf_export_sheet.dart';
 import 'package:kadro/core/theme/app_spacing.dart';
 import 'package:kadro/core/utils/leitner_scheduler.dart';
 import 'package:kadro/core/utils/responsive_layout.dart';
@@ -113,6 +114,25 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
     if (mounted) {
       setState(() {});
     }
+  }
+
+  Future<void> _exportMistakesPdf(
+    List<Question> mistakes,
+    String lessonName,
+    String examScopeLabel,
+    bool isPro,
+  ) async {
+    final title = lessonName == 'Tümü'
+        ? 'Yanlış Defteri Tekrar Testi'
+        : '$lessonName Yanlış Defteri';
+    await TestPdfExportSheet.openOrShowPaywall(
+      context: context,
+      isPro: isPro,
+      questions: mistakes,
+      title: title,
+      examScopeLabel: examScopeLabel,
+      paywallReasonMessage: 'Yanlışlarından yazdırılabilir A4 kitapçık ve optik form PDF üretmek Kadro PRO üyelerine özeldir.',
+    );
   }
 
   Future<void> _startDueReview(List<Question> dueQuestions) async {
@@ -290,6 +310,12 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
                               totalMistakes: entries.length,
                               onSolveAll: () =>
                                   _solveMistakes(filteredQuestions),
+                              onExportPdf: () => _exportMistakesPdf(
+                                filteredQuestions,
+                                effectiveSelected,
+                                curriculum.title,
+                                isPro,
+                              ),
                               isPro: isPro,
                             ),
                             AppSpacing.gapMd,
@@ -584,11 +610,13 @@ class _MistakeHeaderCard extends StatelessWidget {
   final String lessonName;
   final int totalMistakes;
   final VoidCallback onSolveAll;
+  final VoidCallback? onExportPdf;
   final bool isPro;
 
   const _MistakeHeaderCard({
     required this.mistakeCount,
     required this.onSolveAll,
+    this.onExportPdf,
     this.lessonName = 'Tümü',
     this.totalMistakes = 0,
     this.isPro = false,
@@ -669,6 +697,23 @@ class _MistakeHeaderCard extends StatelessWidget {
               label: Text(buttonText),
             ),
           ),
+          if (onExportPdf != null) ...[
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                key: const ValueKey('mistakes_export_pdf_button'),
+                onPressed: mistakeCount > 0 ? onExportPdf : null,
+                icon: PhosphorIcon(
+                  isPro
+                      ? PhosphorIconsRegular.filePdf
+                      : PhosphorIconsFill.crown,
+                  size: 16,
+                ),
+                label: const Text('Yanlışlarımdan A4 PDF Üret'),
+              ),
+            ),
+          ],
         ],
       ),
     );
