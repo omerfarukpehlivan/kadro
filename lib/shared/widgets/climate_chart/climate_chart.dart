@@ -58,15 +58,17 @@ class ClimateChart extends StatelessWidget {
         // Grafik Tuvali (CustomPaint)
         SizedBox(
           height: height,
-          child: CustomPaint(
-            painter: ClimateChartPainter(
-              config: config,
-              isDark: isDark,
-              primaryTextColor: primaryTextColor,
-              secondaryTextColor: secondaryTextColor,
-              gridLineColor: gridLineColor,
+          child: RepaintBoundary(
+            child: CustomPaint(
+              painter: ClimateChartPainter(
+                config: config,
+                isDark: isDark,
+                primaryTextColor: primaryTextColor,
+                secondaryTextColor: secondaryTextColor,
+                gridLineColor: gridLineColor,
+              ),
+              size: Size.infinite,
             ),
-            size: Size.infinite,
           ),
         ),
       ],

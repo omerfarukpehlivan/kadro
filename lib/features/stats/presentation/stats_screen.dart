@@ -1143,115 +1143,120 @@ class _LessonAccuracyChartCard extends StatelessWidget {
                   final chart = SizedBox(
                     width: minWidth,
                     height: 200,
-                    child: BarChart(
-                      BarChartData(
-                        maxY: 100,
-                        barTouchData: BarTouchData(
-                          enabled: true,
-                          handleBuiltInTouches: true,
-                          touchTooltipData: BarTouchTooltipData(
-                            getTooltipColor: (_) => colorScheme.onSurface,
-                            tooltipBorderRadius: BorderRadius.circular(10),
-                            fitInsideHorizontally: true,
-                            fitInsideVertically: true,
-                            getTooltipItem: (group, groupIndex, rod, rodIndex) {
-                              if (groupIndex < 0 ||
-                                  groupIndex >= lessonNames.length) {
-                                return null;
-                              }
-                              final lessonName = lessonNames[groupIndex];
-                              final pct = summary.lessonAccuracyPercent(
-                                lessonName,
-                              );
-                              final solved =
-                                  summary.solvedByLesson[lessonName] ?? 0;
-                              return BarTooltipItem(
-                                '$lessonName\n%$pct · $solved soru',
-                                (textTheme.labelSmall ?? const TextStyle())
-                                    .copyWith(
-                                      color: colorScheme.surface,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                              );
-                            },
+                    child: RepaintBoundary(
+                      child: BarChart(
+                        BarChartData(
+                          maxY: 100,
+                          barTouchData: BarTouchData(
+                            enabled: true,
+                            handleBuiltInTouches: true,
+                            touchTooltipData: BarTouchTooltipData(
+                              getTooltipColor: (_) => colorScheme.onSurface,
+                              tooltipBorderRadius: BorderRadius.circular(10),
+                              fitInsideHorizontally: true,
+                              fitInsideVertically: true,
+                              getTooltipItem:
+                                  (group, groupIndex, rod, rodIndex) {
+                                    if (groupIndex < 0 ||
+                                        groupIndex >= lessonNames.length) {
+                                      return null;
+                                    }
+                                    final lessonName = lessonNames[groupIndex];
+                                    final pct = summary.lessonAccuracyPercent(
+                                      lessonName,
+                                    );
+                                    final solved =
+                                        summary.solvedByLesson[lessonName] ?? 0;
+                                    return BarTooltipItem(
+                                      '$lessonName\n%$pct · $solved soru',
+                                      (textTheme.labelSmall ??
+                                              const TextStyle())
+                                          .copyWith(
+                                            color: colorScheme.surface,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                    );
+                                  },
+                            ),
                           ),
-                        ),
-                        borderData: FlBorderData(show: false),
-                        gridData: FlGridData(
-                          show: true,
-                          drawVerticalLine: false,
-                          horizontalInterval: 25,
-                          getDrawingHorizontalLine: (value) => FlLine(
-                            color: colorScheme.outlineVariant,
-                            strokeWidth: 0.8,
+                          borderData: FlBorderData(show: false),
+                          gridData: FlGridData(
+                            show: true,
+                            drawVerticalLine: false,
+                            horizontalInterval: 25,
+                            getDrawingHorizontalLine: (value) => FlLine(
+                              color: colorScheme.outlineVariant,
+                              strokeWidth: 0.8,
+                            ),
                           ),
-                        ),
-                        titlesData: FlTitlesData(
-                          leftTitles: AxisTitles(
-                            sideTitles: SideTitles(
-                              showTitles: true,
-                              reservedSize: 32,
-                              interval: 50,
-                              getTitlesWidget: (value, meta) => Text(
-                                '${value.toInt()}',
-                                style: textTheme.labelSmall?.copyWith(
-                                  color: colorScheme.onSurfaceVariant,
-                                  fontFeatures: const [
-                                    FontFeature.tabularFigures(),
-                                  ],
+                          titlesData: FlTitlesData(
+                            leftTitles: AxisTitles(
+                              sideTitles: SideTitles(
+                                showTitles: true,
+                                reservedSize: 32,
+                                interval: 50,
+                                getTitlesWidget: (value, meta) => Text(
+                                  '${value.toInt()}',
+                                  style: textTheme.labelSmall?.copyWith(
+                                    color: colorScheme.onSurfaceVariant,
+                                    fontFeatures: const [
+                                      FontFeature.tabularFigures(),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
+                            topTitles: const AxisTitles(
+                              sideTitles: SideTitles(showTitles: false),
+                            ),
+                            rightTitles: const AxisTitles(
+                              sideTitles: SideTitles(showTitles: false),
+                            ),
+                            bottomTitles: AxisTitles(
+                              sideTitles: SideTitles(
+                                showTitles: true,
+                                getTitlesWidget: (value, meta) {
+                                  final idx = value.toInt();
+                                  final label =
+                                      (idx >= 0 && idx < lessonNames.length)
+                                      ? _abbreviateLesson(lessonNames[idx])
+                                      : '';
+                                  return SideTitleWidget(
+                                    meta: meta,
+                                    child: Text(
+                                      label,
+                                      style: textTheme.labelMedium?.copyWith(
+                                        color: colorScheme.onSurfaceVariant,
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
                           ),
-                          topTitles: const AxisTitles(
-                            sideTitles: SideTitles(showTitles: false),
-                          ),
-                          rightTitles: const AxisTitles(
-                            sideTitles: SideTitles(showTitles: false),
-                          ),
-                          bottomTitles: AxisTitles(
-                            sideTitles: SideTitles(
-                              showTitles: true,
-                              getTitlesWidget: (value, meta) {
-                                final idx = value.toInt();
-                                final label =
-                                    (idx >= 0 && idx < lessonNames.length)
-                                    ? _abbreviateLesson(lessonNames[idx])
-                                    : '';
-                                return SideTitleWidget(
-                                  meta: meta,
-                                  child: Text(
-                                    label,
-                                    style: textTheme.labelMedium?.copyWith(
-                                      color: colorScheme.onSurfaceVariant,
+                          barGroups: [
+                            for (var i = 0; i < lessonNames.length; i++)
+                              BarChartGroupData(
+                                x: i,
+                                barRods: [
+                                  BarChartRodData(
+                                    toY: summary
+                                        .lessonAccuracyPercent(lessonNames[i])
+                                        .toDouble(),
+                                    color: barColors[i % barColors.length],
+                                    width: 22,
+                                    borderRadius: BorderRadius.circular(6),
+                                    backDrawRodData: BackgroundBarChartRodData(
+                                      show: true,
+                                      toY: 100,
+                                      color:
+                                          colorScheme.surfaceContainerHighest,
                                     ),
                                   ),
-                                );
-                              },
-                            ),
-                          ),
+                                ],
+                              ),
+                          ],
                         ),
-                        barGroups: [
-                          for (var i = 0; i < lessonNames.length; i++)
-                            BarChartGroupData(
-                              x: i,
-                              barRods: [
-                                BarChartRodData(
-                                  toY: summary
-                                      .lessonAccuracyPercent(lessonNames[i])
-                                      .toDouble(),
-                                  color: barColors[i % barColors.length],
-                                  width: 22,
-                                  borderRadius: BorderRadius.circular(6),
-                                  backDrawRodData: BackgroundBarChartRodData(
-                                    show: true,
-                                    toY: 100,
-                                    color: colorScheme.surfaceContainerHighest,
-                                  ),
-                                ),
-                              ],
-                            ),
-                        ],
                       ),
                     ),
                   );

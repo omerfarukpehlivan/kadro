@@ -27,7 +27,12 @@ class TopicLessonRepository {
 
   LocalStorageService get _storage => _storageOverride ?? LocalStorageService();
 
+  static const String _selectColumns =
+      'id, lesson, topic, unit_order, title, summary, estimated_minutes, '
+      'blocks, exam_scopes, content_version, is_published, updated_at';
+
   static final Map<String, (DateTime, List<TopicLessonUnit>)> _memoryCache = {};
+  static final Map<String, Future<List<TopicLessonUnit>>> _inFlightFetches = {};
   static const Duration _cacheTtl = Duration(minutes: 15);
 
   const TopicLessonRepository({
@@ -39,6 +44,7 @@ class TopicLessonRepository {
   @visibleForTesting
   static void clearMemoryCache() {
     _memoryCache.clear();
+    _inFlightFetches.clear();
   }
 
   static String _cacheKey(String lesson, String topic) =>
@@ -49,8 +55,9 @@ class TopicLessonRepository {
   ///
   /// Öncelik sırası:
   /// 1. Bellek içi TTL önbelleği (`!forceRefresh` ise)
-  /// 2. Supabase `public.topic_lesson_units` (veya [remoteFetcherOverride])
-  /// 3. Yerel `SharedPreferences` önbelleği
+  /// 2. Eşzamanlı aynı anahtar isteği (in-flight dedupe)
+  /// 3. Supabase `public.topic_lesson_units` (veya [remoteFetcherOverride])
+  /// 4. Yerel `SharedPreferences` önbelleği
   Future<List<TopicLessonUnit>> fetchUnits({
     required String lesson,
     required String topic,
@@ -67,6 +74,29 @@ class TopicLessonRepository {
       }
     }
 
+    if (!forceRefresh && _inFlightFetches.containsKey(key)) {
+      final sharedUnits = await _inFlightFetches[key]!;
+      return _filterBySelection(sharedUnits, selection);
+    }
+
+    final future = _loadUnitsInternal(lesson: lesson, topic: topic, key: key);
+    _inFlightFetches[key] = future;
+    try {
+      final resolved = await future;
+      return _filterBySelection(resolved, selection);
+    } finally {
+      if (identical(_inFlightFetches[key], future)) {
+        _inFlightFetches.remove(key);
+      }
+    }
+  }
+
+  Future<List<TopicLessonUnit>> _loadUnitsInternal({
+    required String lesson,
+    required String topic,
+    required String key,
+  }) async {
+    final now = DateTime.now();
     List<TopicLessonUnit>? units;
 
     try {
@@ -102,7 +132,7 @@ class TopicLessonRepository {
     units ??= const [];
 
     _memoryCache[key] = (now, units);
-    return _filterBySelection(units, selection);
+    return units;
   }
 
   List<TopicLessonUnit> _filterBySelection(
@@ -131,7 +161,7 @@ class TopicLessonRepository {
     try {
       final response = await client
           .from('topic_lesson_units')
-          .select()
+          .select(_selectColumns)
           .eq('lesson', lesson)
           .eq('topic', topic)
           .eq('is_published', true)

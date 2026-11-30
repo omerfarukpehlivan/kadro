@@ -110,11 +110,23 @@ class QuestionRepository {
     'Güncel Bilgiler',
   };
 
+  static const String _questionColumns =
+      'id, lesson, topic, prompt_text, explanation, distractor_trap, '
+      'difficulty, image_url, figure_svg, interaction_data, order_index, '
+      'exam_scopes, sub_branch, education_level, disability_variant, '
+      'source_variant';
+  static const String _trueFalseColumns =
+      'id, lesson, topic, prompt_text, interaction_data, explanation';
+  static const String _matchingColumns =
+      'id, lesson, topic, prompt_text, interaction_data';
+
   static final _LruTtlCache<String, List<Question>> _cachedQuestions =
       _LruTtlCache<String, List<Question>>(
         maxEntries: maxQuestionCacheEntries,
         ttl: cacheTtl,
       );
+  static final Map<String, Future<List<Question>>> _inFlightQuestionFetches =
+      {};
   static final _LruTtlCache<String, List<Question>> _cachedAssetPools =
       _LruTtlCache<String, List<Question>>(maxEntries: 6, ttl: cacheTtl);
   static final Map<String, (DateTime, List<TrueFalseItem>)> _cachedTrueFalse =
@@ -1011,20 +1023,61 @@ class QuestionRepository {
       preferredSourceVariant: preferredSourceVariant,
       limit: limit,
     );
+    final client = assetLoader == null ? SupabaseConfig.clientOrNull : null;
     if (useCache && !forceRefresh) {
       final cached = _cachedQuestions.get(cacheKey);
       if (cached != null) {
         return cached;
       }
+      if (client != null) {
+        final inFlight = _inFlightQuestionFetches[cacheKey];
+        if (inFlight != null) {
+          return inFlight;
+        }
+      }
     }
 
+    final future = _fetchQuestionsInternal(
+      lesson: lesson,
+      topic: topic,
+      selection: selection,
+      difficulty: difficulty,
+      preferredSourceVariant: preferredSourceVariant,
+      strictTopicFilter: strictTopicFilter,
+      limit: limit,
+      useCache: useCache,
+      cacheKey: cacheKey,
+    );
+    if (useCache && !forceRefresh && client != null) {
+      _inFlightQuestionFetches[cacheKey] = future;
+    }
+    try {
+      return await future;
+    } finally {
+      if (identical(_inFlightQuestionFetches[cacheKey], future)) {
+        _inFlightQuestionFetches.remove(cacheKey);
+      }
+    }
+  }
+
+  Future<List<Question>> _fetchQuestionsInternal({
+    required String? lesson,
+    required String? topic,
+    required ExamSelection? selection,
+    required String? difficulty,
+    required String? preferredSourceVariant,
+    required bool strictTopicFilter,
+    required int limit,
+    required bool useCache,
+    required String cacheKey,
+  }) async {
     List<Question>? resolved;
     final client = assetLoader == null ? SupabaseConfig.clientOrNull : null;
     if (client != null) {
       try {
         var filterQuery = client
             .from('questions')
-            .select()
+            .select(_questionColumns)
             .eq('question_type', 'multiple_choice');
 
         if (lesson != null && lesson.isNotEmpty) {
@@ -1187,7 +1240,7 @@ class QuestionRepository {
       try {
         var query = client
             .from('questions')
-            .select()
+            .select(_trueFalseColumns)
             .eq('question_type', 'true_false');
 
         if (lesson != null && lesson.isNotEmpty) {
@@ -1265,7 +1318,7 @@ class QuestionRepository {
       try {
         final List<dynamic> response = await client
             .from('questions')
-            .select()
+            .select(_matchingColumns)
             .eq('question_type', 'matching');
 
         if (response.isNotEmpty) {
@@ -1323,6 +1376,7 @@ class QuestionRepository {
   /// Testler için bellek içi tüm önbellek havuzlarını sıfırlar.
   static void clearCacheForTest() {
     _cachedQuestions.clear();
+    _inFlightQuestionFetches.clear();
     _cachedAssetPools.clear();
     _cachedTrueFalse.clear();
     _cachedConceptMatchSets = null;
@@ -1344,7 +1398,7 @@ class QuestionRepository {
     if (client == null || batchIds.isEmpty) return const <Question>[];
     final List<dynamic> response = await client
         .from('questions')
-        .select()
+        .select(_questionColumns)
         .inFilter('id', batchIds);
     return response
         .map((row) => Question.fromSupabase(row as Map<String, dynamic>))

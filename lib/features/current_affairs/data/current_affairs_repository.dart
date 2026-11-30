@@ -20,9 +20,15 @@ class CurrentAffairsRepository {
   LocalStorageService get storageService =>
       _storageServiceOverride ?? LocalStorageService();
 
+  static const String _selectColumns =
+      'id, year_month, month_title, title, summary, category, osym_tip, '
+      'published_label, linked_tags, exam_scopes, is_verified_official, '
+      'order_index';
+
   /// Bellek içi (RAM) TTL önbelleği.
   static List<CurrentAffairsBulletin>? _cachedBulletins;
   static DateTime? _cacheTimestamp;
+  static Future<List<CurrentAffairsBulletin>>? _inFlightFetch;
   static const Duration _cacheTtl = Duration(minutes: 15);
 
   const CurrentAffairsRepository({
@@ -35,23 +41,35 @@ class CurrentAffairsRepository {
   static void clearMemoryCache() {
     _cachedBulletins = null;
     _cacheTimestamp = null;
+    _inFlightFetch = null;
   }
 
   /// Aylık bülten listesini döndürür.
   ///
   /// Uzak Supabase tablosu (`current_affairs_bulletins`) aktif satırlar döndürürse
   /// bunları yerel çekirdek arşivle birleştirir; çevrimdışı durumda yerel veriye düşer.
+  /// Eşzamanlı çağrılarda tek isteği paylaşır (in-flight dedupe).
   Future<List<CurrentAffairsBulletin>> fetchBulletins({
     bool forceRefresh = false,
-  }) async {
+  }) {
     final now = DateTime.now();
     if (!forceRefresh &&
         _cachedBulletins != null &&
         _cacheTimestamp != null &&
         now.difference(_cacheTimestamp!) < _cacheTtl) {
-      return _cachedBulletins!;
+      return Future.value(_cachedBulletins!);
     }
 
+    if (!forceRefresh && _inFlightFetch != null) {
+      return _inFlightFetch!;
+    }
+
+    final future = _performFetch(now);
+    _inFlightFetch = future;
+    return future;
+  }
+
+  Future<List<CurrentAffairsBulletin>> _performFetch(DateTime now) async {
     var bulletins = List<CurrentAffairsBulletin>.from(
       sampleCurrentAffairsBulletins,
     );
@@ -74,6 +92,8 @@ class CurrentAffairsRepository {
       debugPrint(
         '[CurrentAffairsRepository] Uzak bülten okunamadı, yerel arşiv kullanılıyor: $e',
       );
+    } finally {
+      _inFlightFetch = null;
     }
 
     bulletins.sort((a, b) => a.yearMonth.compareTo(b.yearMonth));
@@ -93,7 +113,7 @@ class CurrentAffairsRepository {
     try {
       final response = await client
           .from('current_affairs_bulletins')
-          .select()
+          .select(_selectColumns)
           .eq('is_active', true)
           .order('year_month', ascending: true)
           .order('order_index', ascending: true);

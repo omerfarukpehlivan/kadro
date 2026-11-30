@@ -219,6 +219,22 @@ class CloudSyncRepository {
     _attemptQueue.clear();
   }
 
+  static const String _profileColumns =
+      'total_xp, current_streak_days, daily_goal_questions, last_study_date, '
+      'daily_solved_count, planner_state, target_exam, exam_selection, '
+      'study_pace, target_kpss_score, focus_lesson, has_active_study_program, '
+      'is_pro, daily_free_limit';
+  static const String _sessionColumns =
+      'id, session_title, lesson, exam_scope, total_questions, correct_count, '
+      'wrong_count, empty_count, net_score, earned_xp, duration_seconds, '
+      'completed_at';
+  static const String _studyTaskColumns =
+      'id, title, lesson_tag, estimated_minutes, action_type, is_completed, '
+      'target_topic, target_test_number, target_count, start_index, '
+      'target_exam_number, exam_scope';
+  static const String _topicMasteryColumns =
+      'lesson, total_solved, total_correct';
+
   /// Giriş yapmış kullanıcının profil, XP, seri ve PRO durumunu çeker.
   Future<Map<String, dynamic>?> fetchUserProfile() async {
     final client = SupabaseConfig.clientOrNull;
@@ -228,7 +244,7 @@ class CloudSyncRepository {
     try {
       final response = await client
           .from('profiles')
-          .select()
+          .select(_profileColumns)
           .eq('id', userId)
           .maybeSingle();
       return response;
@@ -247,7 +263,7 @@ class CloudSyncRepository {
     try {
       final List<dynamic> response = await client
           .from('quiz_sessions')
-          .select()
+          .select(_sessionColumns)
           .eq('user_id', userId)
           .order('completed_at', ascending: false)
           .limit(50);
@@ -270,7 +286,7 @@ class CloudSyncRepository {
     try {
       final List<dynamic> response = await client
           .from('study_tasks')
-          .select()
+          .select(_studyTaskColumns)
           .eq('user_id', userId)
           .order('created_at', ascending: true);
 
@@ -498,7 +514,7 @@ class CloudSyncRepository {
     try {
       final List<dynamic> response = await client
           .from('user_topic_mastery')
-          .select()
+          .select(_topicMasteryColumns)
           .eq('user_id', userId);
       return response.cast<Map<String, dynamic>>();
     } catch (e) {
