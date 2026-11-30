@@ -219,20 +219,32 @@ class CloudSyncRepository {
     _attemptQueue.clear();
   }
 
-  static const String _profileColumns =
+  @visibleForTesting
+  static const String profileColumns =
       'total_xp, current_streak_days, daily_goal_questions, last_study_date, '
       'daily_solved_count, planner_state, target_exam, exam_selection, '
       'study_pace, target_kpss_score, focus_lesson, has_active_study_program, '
       'is_pro, daily_free_limit';
-  static const String _sessionColumns =
+  @visibleForTesting
+  static const String sessionColumns =
       'id, session_title, lesson, exam_scope, total_questions, correct_count, '
       'wrong_count, empty_count, net_score, earned_xp, duration_seconds, '
       'completed_at';
-  static const String _studyTaskColumns =
+
+  /// `study_tasks` tablosunda gerçekten bulunan kolonlar.
+  ///
+  /// Dikkat: [StudyTask.fromMap] yerel JSON için `target_topic`,
+  /// `target_test_number` gibi alanları da okur, ama bunlar Supabase tablosunda
+  /// **yoktur**. Var olmayan bir kolonu `.select()` içine yazmak PostgREST'te
+  /// `42703` hatası verir ve tüm sorgu boş döner (sessiz veri kaybı).
+  /// Web/Angular karşılığı: SQL'de `SELECT olmayan_kolon` yazınca tüm sorgunun
+  /// patlaması.
+  @visibleForTesting
+  static const String studyTaskColumns =
       'id, title, lesson_tag, estimated_minutes, action_type, is_completed, '
-      'target_topic, target_test_number, target_count, start_index, '
-      'target_exam_number, exam_scope';
-  static const String _topicMasteryColumns =
+      'exam_scope';
+  @visibleForTesting
+  static const String topicMasteryColumns =
       'lesson, total_solved, total_correct';
 
   /// Giriş yapmış kullanıcının profil, XP, seri ve PRO durumunu çeker.
@@ -244,7 +256,7 @@ class CloudSyncRepository {
     try {
       final response = await client
           .from('profiles')
-          .select(_profileColumns)
+          .select(profileColumns)
           .eq('id', userId)
           .maybeSingle();
       return response;
@@ -263,7 +275,7 @@ class CloudSyncRepository {
     try {
       final List<dynamic> response = await client
           .from('quiz_sessions')
-          .select(_sessionColumns)
+          .select(sessionColumns)
           .eq('user_id', userId)
           .order('completed_at', ascending: false)
           .limit(50);
@@ -286,7 +298,7 @@ class CloudSyncRepository {
     try {
       final List<dynamic> response = await client
           .from('study_tasks')
-          .select(_studyTaskColumns)
+          .select(studyTaskColumns)
           .eq('user_id', userId)
           .order('created_at', ascending: true);
 
@@ -514,7 +526,7 @@ class CloudSyncRepository {
     try {
       final List<dynamic> response = await client
           .from('user_topic_mastery')
-          .select(_topicMasteryColumns)
+          .select(topicMasteryColumns)
           .eq('user_id', userId);
       return response.cast<Map<String, dynamic>>();
     } catch (e) {

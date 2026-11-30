@@ -20,7 +20,8 @@ class CurrentAffairsRepository {
   LocalStorageService get storageService =>
       _storageServiceOverride ?? LocalStorageService();
 
-  static const String _selectColumns =
+  @visibleForTesting
+  static const String selectColumns =
       'id, year_month, month_title, title, summary, category, osym_tip, '
       'published_label, linked_tags, exam_scopes, is_verified_official, '
       'order_index';
@@ -113,7 +114,7 @@ class CurrentAffairsRepository {
     try {
       final response = await client
           .from('current_affairs_bulletins')
-          .select(_selectColumns)
+          .select(selectColumns)
           .eq('is_active', true)
           .order('year_month', ascending: true)
           .order('order_index', ascending: true);

@@ -110,14 +110,17 @@ class QuestionRepository {
     'Güncel Bilgiler',
   };
 
-  static const String _questionColumns =
+  @visibleForTesting
+  static const String questionColumns =
       'id, lesson, topic, prompt_text, explanation, distractor_trap, '
       'difficulty, image_url, figure_svg, interaction_data, order_index, '
       'exam_scopes, sub_branch, education_level, disability_variant, '
       'source_variant';
-  static const String _trueFalseColumns =
+  @visibleForTesting
+  static const String trueFalseColumns =
       'id, lesson, topic, prompt_text, interaction_data, explanation';
-  static const String _matchingColumns =
+  @visibleForTesting
+  static const String matchingColumns =
       'id, lesson, topic, prompt_text, interaction_data';
 
   static final _LruTtlCache<String, List<Question>> _cachedQuestions =
@@ -1077,7 +1080,7 @@ class QuestionRepository {
       try {
         var filterQuery = client
             .from('questions')
-            .select(_questionColumns)
+            .select(questionColumns)
             .eq('question_type', 'multiple_choice');
 
         if (lesson != null && lesson.isNotEmpty) {
@@ -1240,7 +1243,7 @@ class QuestionRepository {
       try {
         var query = client
             .from('questions')
-            .select(_trueFalseColumns)
+            .select(trueFalseColumns)
             .eq('question_type', 'true_false');
 
         if (lesson != null && lesson.isNotEmpty) {
@@ -1318,7 +1321,7 @@ class QuestionRepository {
       try {
         final List<dynamic> response = await client
             .from('questions')
-            .select(_matchingColumns)
+            .select(matchingColumns)
             .eq('question_type', 'matching');
 
         if (response.isNotEmpty) {
@@ -1398,7 +1401,7 @@ class QuestionRepository {
     if (client == null || batchIds.isEmpty) return const <Question>[];
     final List<dynamic> response = await client
         .from('questions')
-        .select(_questionColumns)
+        .select(questionColumns)
         .inFilter('id', batchIds);
     return response
         .map((row) => Question.fromSupabase(row as Map<String, dynamic>))

@@ -3,10 +3,18 @@ import path from "node:path";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const sharp = require(path.resolve("../kadro-web/node_modules/sharp"));
+// sharp bu depoda bağımlılık değil; yan klasördeki kadro-web kurulumundan
+// ödünç alınır. Yol, çalışma dizininden bağımsız olsun diye betiğin
+// konumuna göre çözülür (CLAUDE.md: göreli yol için import.meta.dirname).
+const repoRoot = path.resolve(import.meta.dirname, "..");
+const sharp = require(
+  path.resolve(
+    process.env.KADRO_SHARP_PATH ?? path.join(repoRoot, "../kadro-web/node_modules/sharp"),
+  ),
+);
 
 const args = process.argv.slice(2);
-const inputDir = path.resolve(args[0] ?? "assets/images/mascot");
+const inputDir = path.resolve(args[0] ?? path.join(repoRoot, "assets/images/mascot"));
 const outputDir = path.resolve(args[1] ?? inputDir);
 
 if (!fs.existsSync(inputDir)) {

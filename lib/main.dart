@@ -9,9 +9,9 @@ import 'package:kadro/core/services/notification_service.dart';
 import 'package:kadro/core/services/purchase_service.dart';
 import 'package:kadro/features/flashcards/data/flashcard_review_repository.dart';
 import 'package:kadro/features/mistakes/data/mistake_repository.dart';
+import 'package:kadro/features/planner/data/models/planner_sync_snapshot.dart';
 import 'package:kadro/features/planner/data/models/study_task.dart';
 import 'package:kadro/features/planner/data/study_planner_notifier.dart';
-import 'package:kadro/features/planner/data/models/planner_sync_snapshot.dart';
 import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -57,8 +57,8 @@ Future<void> main() async {
   PlannerSyncSnapshot? savedSnapshot;
 
   if (hasSupabaseSession) {
-    /// Bağımsız yerel tercih ve planlayıcı okumalarını paralel başlatır.
-    /// Web/Angular karşılığı: `Promise.all([...])` ile açılış hidrasyonu.
+    // Bağımsız yerel tercih ve planlayıcı okumalarını paralel başlatır.
+    // Web/Angular karşılığı: `Promise.all([...])` ile açılış hidrasyonu.
     final prefsFuture = storage.loadUserPreferences();
     final cycleDayFuture = storage.loadPlannerCycleDay();
     final maxDayFuture = storage.loadPlannerMaxUnlockedDay();

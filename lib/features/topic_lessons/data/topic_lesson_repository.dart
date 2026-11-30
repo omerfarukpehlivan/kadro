@@ -27,7 +27,8 @@ class TopicLessonRepository {
 
   LocalStorageService get _storage => _storageOverride ?? LocalStorageService();
 
-  static const String _selectColumns =
+  @visibleForTesting
+  static const String selectColumns =
       'id, lesson, topic, unit_order, title, summary, estimated_minutes, '
       'blocks, exam_scopes, content_version, is_published, updated_at';
 
@@ -161,7 +162,7 @@ class TopicLessonRepository {
     try {
       final response = await client
           .from('topic_lesson_units')
-          .select(_selectColumns)
+          .select(selectColumns)
           .eq('lesson', lesson)
           .eq('topic', topic)
           .eq('is_published', true)

@@ -9,7 +9,8 @@ import 'package:kadro/core/config/supabase_config.dart';
 /// Ağ kesintisinde veya çevrimdışıyken [AppRemoteConfig.fallback] dönerek uygulamanın
 /// kesintisiz açılmasını garanti eder.
 class AppConfigService {
-  static const String _selectColumns =
+  @visibleForTesting
+  static const String selectColumns =
       'min_supported_version, latest_version, is_maintenance_mode, '
       'maintenance_message, store_url, exam_date_overrides';
 
@@ -50,7 +51,7 @@ class AppConfigService {
     try {
       final List<dynamic> response = await client
           .from('app_config')
-          .select(_selectColumns)
+          .select(selectColumns)
           .eq('id', 'global_config')
           .limit(1);
 
