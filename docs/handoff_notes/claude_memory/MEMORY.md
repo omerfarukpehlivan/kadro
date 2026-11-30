@@ -1,0 +1,5 @@
+- [Web ayrı Next.js projesinde](web-split-nextjs.md) — bu repo yalnızca mobil; web kodu kasıtlı silindi (SEO için Next.js)
+- [Windows'ta Claude içinden kurulum tuzakları](windows-claude-app-install-quirks.md) — sanal AppData + Smart App Control; kurulumları kullanıcı cmd'de yapsın
+- [Türkçe konuş](respond-in-turkish.md) — tüm yanıtlar ve wrap_up metinleri Türkçe
+- [Soru üretimi: onay sormadan devam](soru-uretimi-onay-sormadan-devam.md) — GY Türkçe partilerini sırayla üret, her seferinde onay sorma
+- [Yayın kapısı en sona](release-gate-last.md) — TASK-164 en son; önce içerik ve platform kalitesi
