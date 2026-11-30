@@ -12,12 +12,13 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 /// [SvgTheme] ile temanın `onSurface` rengine bağlanır. Böylece aynı şekil açık
 /// ve koyu temada kendiliğinden doğru görünür.
 ///
+/// Performans (`TASK-182`): [SvgStringLoader] örneği `svg` veya tema rengi
+/// değişmedikçe widget ömrü boyunca korunur ve çizim [RepaintBoundary] ile
+/// izole edilir.
+///
 /// Web/Angular Karşılığı: `color: var(--fg)` verilmiş bir kapsayıcı içine
 /// sanitize edilerek basılan satır içi `<svg>`.
-///
-/// Yeni paket notu: `flutter_svg` SVG'yi vektör olarak çizer
-/// (web'deki `<img src="x.svg">`), `SvgPicture.string` metinden okur.
-class QuestionFigure extends StatelessWidget {
+class QuestionFigure extends StatefulWidget {
   /// SVG metni (`questions.figure_svg`).
   final String svg;
 
@@ -27,27 +28,58 @@ class QuestionFigure extends StatelessWidget {
   const QuestionFigure({super.key, required this.svg, this.maxScale = 1.35});
 
   @override
+  State<QuestionFigure> createState() => _QuestionFigureState();
+}
+
+class _QuestionFigureState extends State<QuestionFigure> {
+  SvgStringLoader? _loader;
+  String? _cachedSvg;
+  Color? _cachedColor;
+  double? _cachedAspect;
+  double? _cachedIntrinsic;
+
+  void _syncLoader(Color onSurface) {
+    if (_loader != null &&
+        _cachedSvg == widget.svg &&
+        _cachedColor == onSurface) {
+      return;
+    }
+    _cachedSvg = widget.svg;
+    _cachedColor = onSurface;
+    _cachedAspect = figureSvgAspectRatio(widget.svg) ?? 4 / 3;
+    _cachedIntrinsic = figureSvgIntrinsicWidth(widget.svg) ?? 320;
+    _loader = SvgStringLoader(
+      widget.svg,
+      theme: SvgTheme(currentColor: onSurface),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
-    if (!isSafeFigureSvg(svg)) return const SizedBox.shrink();
-    final colorScheme = Theme.of(context).colorScheme;
-    final aspect = figureSvgAspectRatio(svg) ?? 4 / 3;
-    final intrinsic = figureSvgIntrinsicWidth(svg) ?? 320;
+    if (!isSafeFigureSvg(widget.svg)) return const SizedBox.shrink();
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+    _syncLoader(onSurface);
+
+    final aspect = _cachedAspect!;
+    final intrinsic = _cachedIntrinsic!;
+    final loader = _loader!;
 
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.hasBoundedWidth
-            ? math.min(constraints.maxWidth, intrinsic * maxScale)
+            ? math.min(constraints.maxWidth, intrinsic * widget.maxScale)
             : intrinsic;
         return Center(
           child: SizedBox(
             width: width,
             child: AspectRatio(
               aspectRatio: aspect,
-              child: SvgPicture.string(
-                svg,
-                fit: BoxFit.contain,
-                theme: SvgTheme(currentColor: colorScheme.onSurface),
-                semanticsLabel: 'Soru şekli',
+              child: RepaintBoundary(
+                child: SvgPicture(
+                  loader,
+                  fit: BoxFit.contain,
+                  semanticsLabel: 'Soru şekli',
+                ),
               ),
             ),
           ),

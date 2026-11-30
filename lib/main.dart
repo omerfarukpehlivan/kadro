@@ -9,6 +9,8 @@ import 'package:kadro/core/services/notification_service.dart';
 import 'package:kadro/core/services/purchase_service.dart';
 import 'package:kadro/features/flashcards/data/flashcard_review_repository.dart';
 import 'package:kadro/features/mistakes/data/mistake_repository.dart';
+import 'package:kadro/features/planner/data/models/planner_sync_snapshot.dart';
+import 'package:kadro/features/planner/data/models/study_task.dart';
 import 'package:kadro/features/planner/data/study_planner_notifier.dart';
 import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -48,25 +50,35 @@ Future<void> main() async {
       SupabaseConfig.clientOrNull?.auth.currentUser != null;
 
   final storage = LocalStorageService();
-  final savedPrefs = hasSupabaseSession
-      ? await storage.loadUserPreferences()
-      : null;
-  final savedCycleDay = hasSupabaseSession
-      ? await storage.loadPlannerCycleDay()
-      : null;
-  final savedMaxDay = hasSupabaseSession
-      ? await storage.loadPlannerMaxUnlockedDay()
-      : null;
-  final savedDayTasks = !hasSupabaseSession
-      ? null
-      : (savedCycleDay != null
-            ? await storage.loadPlannerDayTasks(savedCycleDay)
-            : await storage.loadStudyTasks());
-  final savedSnapshot = hasSupabaseSession
-      ? await storage.loadPlannerSnapshot()
-      : null;
+  UserPreferencesState? savedPrefs;
+  int? savedCycleDay;
+  int? savedMaxDay;
+  List<StudyTask>? savedDayTasks;
+  PlannerSyncSnapshot? savedSnapshot;
 
   if (hasSupabaseSession) {
+    // Bağımsız yerel tercih ve planlayıcı okumalarını paralel başlatır.
+    // Web/Angular karşılığı: `Promise.all([...])` ile açılış hidrasyonu.
+    final prefsFuture = storage.loadUserPreferences();
+    final cycleDayFuture = storage.loadPlannerCycleDay();
+    final maxDayFuture = storage.loadPlannerMaxUnlockedDay();
+    final snapshotFuture = storage.loadPlannerSnapshot();
+
+    await Future.wait([
+      prefsFuture,
+      cycleDayFuture,
+      maxDayFuture,
+      snapshotFuture,
+    ]);
+
+    savedPrefs = await prefsFuture;
+    savedCycleDay = await cycleDayFuture;
+    savedMaxDay = await maxDayFuture;
+    savedSnapshot = await snapshotFuture;
+
+    final dayTasksFuture = savedCycleDay != null
+        ? storage.loadPlannerDayTasks(savedCycleDay)
+        : storage.loadStudyTasks();
     final activeScope = savedPrefs?.examSelection.scopeKey ?? 'lisans_gk';
     try {
       await Future.wait([
@@ -76,6 +88,7 @@ Future<void> main() async {
     } catch (e) {
       debugPrint('Başlangıç önbellek yükleme fallback: $e');
     }
+    savedDayTasks = await dayTasksFuture;
   }
 
   StudyPlannerState? initialPlannerState;

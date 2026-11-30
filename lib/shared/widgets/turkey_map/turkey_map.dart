@@ -125,13 +125,15 @@ class _TurkeyMapState extends State<TurkeyMap> {
               behavior: HitTestBehavior.opaque,
               onTapUp: (details) =>
                   _handleTap(details.localPosition, canvasWidth, canvasHeight),
-              child: CustomPaint(
-                size: Size(canvasWidth, canvasHeight),
-                painter: _TurkeyMapPainter(
-                  config: widget.config,
-                  baseFillColor: defaultBaseFill,
-                  strokeColor: defaultStrokeColor,
-                  isDark: isDark,
+              child: RepaintBoundary(
+                child: CustomPaint(
+                  size: Size(canvasWidth, canvasHeight),
+                  painter: _TurkeyMapPainter(
+                    config: widget.config,
+                    baseFillColor: defaultBaseFill,
+                    strokeColor: defaultStrokeColor,
+                    isDark: isDark,
+                  ),
                 ),
               ),
             );

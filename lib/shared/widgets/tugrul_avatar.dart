@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:kadro/core/constants/kpss_study_tips.dart';
 import 'package:kadro/shared/widgets/adaptive_overlay.dart';
@@ -151,6 +153,8 @@ class TugrulAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final effectiveRing = ringColor ?? mood.accentColor(colorScheme);
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    final cachePx = math.max(1, (size * 1.09 * dpr).round());
 
     final image = ClipOval(
       child: Transform.scale(
@@ -158,6 +162,8 @@ class TugrulAvatar extends StatelessWidget {
         child: Image.asset(
           mood.assetPath,
           fit: BoxFit.cover,
+          cacheWidth: cachePx,
+          cacheHeight: cachePx,
           errorBuilder: (context, error, stackTrace) => Center(
             child: PhosphorIcon(
               PhosphorIconsFill.bird,

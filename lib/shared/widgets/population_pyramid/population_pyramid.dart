@@ -25,9 +25,11 @@ class PopulationPyramid extends StatelessWidget {
 
     return SizedBox(
       height: height,
-      child: CustomPaint(
-        painter: PopulationPyramidPainter(config: config, isDark: isDark),
-        size: Size.infinite,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          painter: PopulationPyramidPainter(config: config, isDark: isDark),
+          size: Size.infinite,
+        ),
       ),
     );
   }

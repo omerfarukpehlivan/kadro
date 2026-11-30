@@ -270,29 +270,35 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
 
               Expanded(
                 child: Scrollbar(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (dueQuestions.isNotEmpty) ...[
-                          _LeitnerDueReviewBanner(
-                            dueCount: dueQuestions.length,
-                            onStartReview: () => _startDueReview(dueQuestions),
-                          ),
-                          AppSpacing.gapSm,
-                        ],
-
-                        _MistakeHeaderCard(
-                          mistakeCount: filteredQuestions.length,
-                          lessonName: effectiveSelected,
-                          totalMistakes: entries.length,
-                          onSolveAll: () => _solveMistakes(filteredQuestions),
-                          isPro: isPro,
+                  child: CustomScrollView(
+                    slivers: [
+                      SliverToBoxAdapter(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (dueQuestions.isNotEmpty) ...[
+                              _LeitnerDueReviewBanner(
+                                dueCount: dueQuestions.length,
+                                onStartReview: () =>
+                                    _startDueReview(dueQuestions),
+                              ),
+                              AppSpacing.gapSm,
+                            ],
+                            _MistakeHeaderCard(
+                              mistakeCount: filteredQuestions.length,
+                              lessonName: effectiveSelected,
+                              totalMistakes: entries.length,
+                              onSolveAll: () =>
+                                  _solveMistakes(filteredQuestions),
+                              isPro: isPro,
+                            ),
+                            AppSpacing.gapMd,
+                          ],
                         ),
-                        AppSpacing.gapMd,
-
-                        if (filteredEntries.isEmpty)
-                          Padding(
+                      ),
+                      if (filteredEntries.isEmpty)
+                        SliverToBoxAdapter(
+                          child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 32),
                             child: Center(
                               child: Text(
@@ -305,30 +311,99 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
                                     ),
                               ),
                             ),
-                          )
-                        else if (isSplitPane)
-                          ResponsiveGrid(
-                            columns: 2,
-                            spacing: 12,
-                            runSpacing: 12,
-                            children: [
-                              for (final entry in filteredEntries)
-                                _MistakeQuestionCard(
-                                  entry: entry,
-                                  margin: EdgeInsets.zero,
-                                  onDelete: () =>
-                                      _removeMistake(entry.question.id),
+                          ),
+                        )
+                      else if (filteredEntries.length <= 20)
+                        SliverToBoxAdapter(
+                          child: isSplitPane
+                              ? ResponsiveGrid(
+                                  columns: 2,
+                                  spacing: 12,
+                                  runSpacing: 12,
+                                  children: [
+                                    for (final entry in filteredEntries)
+                                      _MistakeQuestionCard(
+                                        entry: entry,
+                                        margin: EdgeInsets.zero,
+                                        onDelete: () =>
+                                            _removeMistake(entry.question.id),
+                                      ),
+                                  ],
+                                )
+                              : Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    for (final entry in filteredEntries)
+                                      _MistakeQuestionCard(
+                                        entry: entry,
+                                        onDelete: () =>
+                                            _removeMistake(entry.question.id),
+                                      ),
+                                  ],
                                 ),
-                            ],
-                          )
-                        else
-                          for (final entry in filteredEntries)
-                            _MistakeQuestionCard(
+                        )
+                      else if (isSplitPane)
+                        SliverList.builder(
+                          itemCount: (filteredEntries.length + 1) ~/ 2,
+                          itemBuilder: (context, rowIndex) {
+                            final leftIdx = rowIndex * 2;
+                            final rightIdx = leftIdx + 1;
+                            final left = filteredEntries[leftIdx];
+                            final right = rightIdx < filteredEntries.length
+                                ? filteredEntries[rightIdx]
+                                : null;
+                            return Padding(
+                              padding: EdgeInsets.only(
+                                bottom:
+                                    rowIndex + 1 <
+                                        (filteredEntries.length + 1) ~/ 2
+                                    ? 12
+                                    : 0,
+                              ),
+                              child: IntrinsicHeight(
+                                child: Row(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    Expanded(
+                                      child: _MistakeQuestionCard(
+                                        entry: left,
+                                        margin: EdgeInsets.zero,
+                                        onDelete: () =>
+                                            _removeMistake(left.question.id),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: right != null
+                                          ? _MistakeQuestionCard(
+                                              entry: right,
+                                              margin: EdgeInsets.zero,
+                                              onDelete: () => _removeMistake(
+                                                right.question.id,
+                                              ),
+                                            )
+                                          : const SizedBox.shrink(),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        )
+                      else
+                        SliverList.builder(
+                          itemCount: filteredEntries.length,
+                          itemBuilder: (context, index) {
+                            final entry = filteredEntries[index];
+                            return _MistakeQuestionCard(
                               entry: entry,
                               onDelete: () => _removeMistake(entry.question.id),
-                            ),
-                      ],
-                    ),
+                            );
+                          },
+                        ),
+                    ],
                   ),
                 ),
               ),
