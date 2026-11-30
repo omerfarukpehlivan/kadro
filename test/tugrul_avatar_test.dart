@@ -128,5 +128,30 @@ void main() {
         );
       },
     );
+
+    testWidgets(
+      'Küçük TugrulAvatar boyutlarında bulanıklığı önlemek için FilterQuality.medium ve yeterli decode çözünürlüğü kullanılır',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light,
+            home: const Scaffold(
+              body: Center(
+                child: TugrulAvatar(mood: TugrulMood.coach, size: 36),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final imageWidget = tester.widget<Image>(find.byType(Image));
+        expect(imageWidget.filterQuality, FilterQuality.medium);
+        final provider = imageWidget.image;
+        expect(provider, isA<ResizeImage>());
+        final resized = provider as ResizeImage;
+        expect(resized.width, greaterThanOrEqualTo(192));
+        expect(resized.width, lessThanOrEqualTo(512));
+      },
+    );
   });
 }

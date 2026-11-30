@@ -154,7 +154,12 @@ class TugrulAvatar extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final effectiveRing = ringColor ?? mood.accentColor(colorScheme);
     final dpr = MediaQuery.devicePixelRatioOf(context);
-    final cachePx = math.max(1, (size * 1.09 * dpr).round());
+    final innerSize = math.max(1.0, size - (ringWidth + 2) * 2);
+    // Küçük boyutlarda decode aşamasındaki sert küçültme bulanıklığını önlemek
+    // ve FilterQuality.medium mipmap'lerinin çalışmasını sağlamak için en az
+    // 192px (2x hedef piksel, 512px tavan) decode çözünürlüğü korunur.
+    final targetPx = (innerSize * 1.09 * dpr).round();
+    final cachePx = math.min(512, math.max(192, targetPx * 2));
 
     final image = ClipOval(
       child: Transform.scale(
@@ -162,6 +167,7 @@ class TugrulAvatar extends StatelessWidget {
         child: Image.asset(
           mood.assetPath,
           fit: BoxFit.cover,
+          filterQuality: FilterQuality.medium,
           cacheWidth: cachePx,
           cacheHeight: cachePx,
           errorBuilder: (context, error, stackTrace) => Center(
