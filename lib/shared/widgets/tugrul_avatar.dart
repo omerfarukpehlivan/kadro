@@ -121,11 +121,11 @@ extension TugrulMoodExtension on TugrulMood {
   }
 }
 
-/// Tuğrul görsellerini kare dış arka planını temizleyip dairesel madalyon olarak
-/// sahneye yerleştiren karakter avatar bileşeni.
+/// 1024×1024 saf beyaz (`#FFFFFF`) arka planlı editoryal Tuğrul illüstrasyonlarını
+/// dairesel madalyon çerçevesinde sahneye yerleştiren karakter avatar bileşeni.
 ///
-/// Görsel çevresindeki açık mavi/gri dış kenarlık [ClipOval] + hafif [Transform.scale]
-/// ile kesilir ve marka çerçevesiyle kart/sahne yüzeyine organik biçimde kaynaşır.
+/// Görsel kırpılmadan [ClipOval] + [BoxFit.cover] ile çemberi tam doldurur;
+/// açık ve koyu temada marka çerçevesi ([effectiveRing]) ile temiz biçimde ayrışır.
 ///
 /// Web/Angular karşılığı: Dekoratif modda `aria-hidden="true"`, tıklanabilir modda
 /// odak halkalı `<button aria-label="...">MascotBadgeComponent</button>`.
@@ -154,28 +154,25 @@ class TugrulAvatar extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final effectiveRing = ringColor ?? mood.accentColor(colorScheme);
     final dpr = MediaQuery.devicePixelRatioOf(context);
-    final innerSize = math.max(1.0, size - (ringWidth + 2) * 2);
+    final innerSize = math.max(1.0, size - ringWidth * 2);
     // Küçük boyutlarda decode aşamasındaki sert küçültme bulanıklığını önlemek
     // ve FilterQuality.medium mipmap'lerinin çalışmasını sağlamak için en az
     // 192px (2x hedef piksel, 512px tavan) decode çözünürlüğü korunur.
-    final targetPx = (innerSize * 1.09 * dpr).round();
+    final targetPx = (innerSize * dpr).round();
     final cachePx = math.min(512, math.max(192, targetPx * 2));
 
     final image = ClipOval(
-      child: Transform.scale(
-        scale: 1.09,
-        child: Image.asset(
-          mood.assetPath,
-          fit: BoxFit.cover,
-          filterQuality: FilterQuality.medium,
-          cacheWidth: cachePx,
-          cacheHeight: cachePx,
-          errorBuilder: (context, error, stackTrace) => Center(
-            child: PhosphorIcon(
-              PhosphorIconsFill.bird,
-              size: size * 0.45,
-              color: effectiveRing,
-            ),
+      child: Image.asset(
+        mood.assetPath,
+        fit: BoxFit.cover,
+        filterQuality: FilterQuality.medium,
+        cacheWidth: cachePx,
+        cacheHeight: cachePx,
+        errorBuilder: (context, error, stackTrace) => Center(
+          child: PhosphorIcon(
+            PhosphorIconsFill.bird,
+            size: size * 0.45,
+            color: effectiveRing,
           ),
         ),
       ),
@@ -188,7 +185,7 @@ class TugrulAvatar extends StatelessWidget {
           height: size,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: colorScheme.primaryContainer,
+            color: colorScheme.surface,
             border: Border.all(color: effectiveRing, width: ringWidth),
             boxShadow: hasShadow
                 ? [
@@ -200,7 +197,6 @@ class TugrulAvatar extends StatelessWidget {
                   ]
                 : null,
           ),
-          padding: const EdgeInsets.all(2),
           child: image,
         ),
       );
@@ -253,7 +249,7 @@ class _InteractiveTugrulAvatarState extends State<_InteractiveTugrulAvatar> {
       height: widget.size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: colorScheme.primaryContainer,
+        color: colorScheme.surface,
         border: Border.all(
           color: widget.effectiveRing,
           width: widget.ringWidth,
@@ -268,7 +264,6 @@ class _InteractiveTugrulAvatarState extends State<_InteractiveTugrulAvatar> {
               ]
             : null,
       ),
-      padding: const EdgeInsets.all(2),
       child: widget.child,
     );
 
