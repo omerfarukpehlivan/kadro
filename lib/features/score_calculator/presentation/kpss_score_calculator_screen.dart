@@ -12,6 +12,7 @@ import 'package:kadro/features/score_calculator/data/kpss_score_calculator.dart'
 import 'package:kadro/shared/widgets/kadro_dropdown.dart';
 import 'package:kadro/shared/widgets/section_title.dart';
 import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:kadro/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// KPSS Puan Hesaplama Robotu (P3 / P93 / P94) & Son 3 Sınav Karşılaştırma ekranı.
@@ -488,6 +489,13 @@ class _PrimaryScoreHeroCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              TugrulAvatar(
+                mood: TugrulMood.calculator,
+                size: 48,
+                onTap: () =>
+                    TugrulTipsSheet.show(context, mood: TugrulMood.calculator),
+              ),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

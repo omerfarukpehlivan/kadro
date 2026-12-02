@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kadro/app/app_shell.dart';
 import 'package:kadro/shared/widgets/empty_state_view.dart';
+import 'package:kadro/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:kadro/features/auth/presentation/auth_screen.dart';
 import 'package:kadro/features/current_affairs/presentation/current_affairs_screen.dart';
@@ -230,6 +231,7 @@ GoRouter createAppRouter({String initialLocation = '/'}) {
       appBar: AppBar(title: const Text('Sayfa bulunamadı')),
       body: EmptyStateView(
         icon: PhosphorIconsRegular.compass,
+        mascotMood: TugrulMood.notFound,
         title: 'Aradığın sayfa burada değil',
         description: 'Bağlantı değişmiş veya kaldırılmış olabilir. Ana sayfaya dönerek çalışmana devam edebilirsin.',
         actionLabel: 'Ana sayfaya dön',

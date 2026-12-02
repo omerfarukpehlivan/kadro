@@ -18,8 +18,8 @@ void main() {
       }
     });
 
-    test('12 TugrulMood öğesinin tamamı benzersiz asset ve kategori taşır', () {
-      expect(TugrulMood.values.length, 12);
+    test('17 TugrulMood öğesinin tamamı benzersiz asset ve kategori taşır', () {
+      expect(TugrulMood.values.length, 17);
       final paths = <String>{};
       for (final mood in TugrulMood.values) {
         expect(mood.assetPath, startsWith('assets/images/mascot/tugrul_'));
@@ -28,7 +28,7 @@ void main() {
         expect(mood.studyCategory.sheetTitle.isNotEmpty, isTrue);
         expect(mood.accentColor(AppTheme.light.colorScheme), isA<Color>());
       }
-      expect(paths.length, 12);
+      expect(paths.length, 17);
     });
 
     test('fromLesson ders isimlerini doğru StudyTipCategory ve TugrulMood değerine eşler', () {
@@ -63,6 +63,11 @@ void main() {
       expect(
         TugrulMoodExtension.fromLesson('Güncel Bilgiler'),
         TugrulMood.current,
+      );
+      expect(TugrulMoodExtension.fromLesson('Türkçe'), TugrulMood.turkish);
+      expect(
+        TugrulMoodExtension.fromLesson('Matematik & Geometri'),
+        TugrulMood.math,
       );
       expect(TugrulMoodExtension.fromLesson('Diğer'), TugrulMood.coach);
       expect(TugrulMoodExtension.fromLesson(null), TugrulMood.coach);

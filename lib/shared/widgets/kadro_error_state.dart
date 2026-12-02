@@ -43,7 +43,7 @@ class KadroErrorState extends StatelessWidget {
   /// Genel veya beklenmeyen sunucu/veri hataları için hazır hata durumu.
   const KadroErrorState.generic({
     super.key,
-    this.mascotMood = TugrulMood.detective,
+    this.mascotMood = TugrulMood.notFound,
     this.title = 'Bir Sorun Oluştu',
     this.description = 'İçerik yüklenirken beklenmeyen bir hata meydana geldi. Lütfen tekrar dene.',
     this.retryLabel = 'Tekrar Dene',

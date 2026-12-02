@@ -5,7 +5,7 @@ import 'package:kadro/core/constants/kpss_study_tips.dart';
 import 'package:kadro/shared/widgets/adaptive_overlay.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-/// Tuğrul (Anadolu Kartalı) maskotunun 12 bağlamsal karakter sahnesi.
+/// Tuğrul (Anadolu Kartalı) maskotunun 17 bağlamsal karakter sahnesi.
 ///
 /// Web/Angular karşılığı: Her çalışma moduna göre değişen `MascotCharacterMood` enum'u.
 enum TugrulMood {
@@ -21,6 +21,11 @@ enum TugrulMood {
   exam,
   analyst,
   streak,
+  turkish,
+  math,
+  planner,
+  calculator,
+  notFound,
 }
 
 extension TugrulMoodExtension on TugrulMood {
@@ -50,12 +55,23 @@ extension TugrulMoodExtension on TugrulMood {
         return 'assets/images/mascot/tugrul_analyst.png';
       case TugrulMood.streak:
         return 'assets/images/mascot/tugrul_streak.png';
+      case TugrulMood.turkish:
+        return 'assets/images/mascot/tugrul_turkish.png';
+      case TugrulMood.math:
+        return 'assets/images/mascot/tugrul_math.png';
+      case TugrulMood.planner:
+        return 'assets/images/mascot/tugrul_planner.png';
+      case TugrulMood.calculator:
+        return 'assets/images/mascot/tugrul_calculator.png';
+      case TugrulMood.notFound:
+        return 'assets/images/mascot/tugrul_not_found.png';
     }
   }
 
   StudyTipCategory get studyCategory {
     switch (this) {
       case TugrulMood.coach:
+      case TugrulMood.notFound:
         return StudyTipCategory.home;
       case TugrulMood.victory:
         return StudyTipCategory.victory;
@@ -72,12 +88,16 @@ extension TugrulMoodExtension on TugrulMood {
       case TugrulMood.current:
         return StudyTipCategory.current;
       case TugrulMood.practice:
+      case TugrulMood.turkish:
+      case TugrulMood.math:
         return StudyTipCategory.practice;
       case TugrulMood.exam:
         return StudyTipCategory.exams;
       case TugrulMood.analyst:
+      case TugrulMood.calculator:
         return StudyTipCategory.stats;
       case TugrulMood.streak:
+      case TugrulMood.planner:
         return StudyTipCategory.streak;
     }
   }
@@ -87,18 +107,23 @@ extension TugrulMoodExtension on TugrulMood {
       case TugrulMood.coach:
       case TugrulMood.citizenship:
       case TugrulMood.exam:
+      case TugrulMood.notFound:
         return scheme.primary;
       case TugrulMood.geography:
       case TugrulMood.analyst:
+      case TugrulMood.calculator:
         return scheme.secondary;
       case TugrulMood.victory:
       case TugrulMood.pro:
       case TugrulMood.history:
       case TugrulMood.streak:
+      case TugrulMood.planner:
         return scheme.tertiary;
       case TugrulMood.detective:
       case TugrulMood.current:
       case TugrulMood.practice:
+      case TugrulMood.turkish:
+      case TugrulMood.math:
         return scheme.primary;
     }
   }
@@ -116,6 +141,12 @@ extension TugrulMoodExtension on TugrulMood {
     }
     if (normalized.contains('güncel') || normalized.contains('guncel')) {
       return TugrulMood.current;
+    }
+    if (normalized.contains('türkçe') || normalized.contains('turkce')) {
+      return TugrulMood.turkish;
+    }
+    if (normalized.contains('matematik') || normalized.contains('geometri')) {
+      return TugrulMood.math;
     }
     return TugrulMood.coach;
   }

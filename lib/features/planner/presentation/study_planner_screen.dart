@@ -63,9 +63,9 @@ class StudyPlannerScreen extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         TugrulAvatar(
-          mood: TugrulMood.streak,
+          mood: TugrulMood.planner,
           size: isSplitPane ? 62 : 56,
-          onTap: () => TugrulTipsSheet.show(context, mood: TugrulMood.streak),
+          onTap: () => TugrulTipsSheet.show(context, mood: TugrulMood.planner),
         ),
         const SizedBox(width: 14),
         Expanded(
