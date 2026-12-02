@@ -157,6 +157,64 @@ void main() {
     );
 
     testWidgets(
+      'OptionTileGroup kitapçık & kurşun kalem stili: normal A), seçili B, uzun basma eleme ve Light/Dark LaTeX hizalaması',
+      (WidgetTester tester) async {
+        var longPressed = false;
+        for (final theme in [AppTheme.light, AppTheme.dark]) {
+          longPressed = false;
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: theme,
+              home: Scaffold(
+                body: OptionTileGroup(
+                  children: [
+                    OptionTile(
+                      label: 'A',
+                      text: r'Normal şık $\frac{1}{2}$',
+                      status: OptionStatus.normal,
+                      onTap: () {},
+                      onToggleEliminate: () => longPressed = true,
+                    ),
+                    OptionTile(
+                      label: 'B',
+                      text: 'Seçili şık',
+                      status: OptionStatus.selected,
+                      onTap: () {},
+                      onToggleEliminate: () {},
+                    ),
+                    const OptionTile(
+                      label: 'C',
+                      text: 'Doğru şık',
+                      status: OptionStatus.correct,
+                    ),
+                    const OptionTile(
+                      label: 'D',
+                      text: 'Geri plandaki şık',
+                      status: OptionStatus.normal,
+                      isDimmed: true,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          expect(find.text('A)'), findsOneWidget);
+          expect(find.text('B'), findsOneWidget);
+          expect(find.text('B)'), findsNothing);
+          expect(find.text('C'), findsOneWidget);
+          expect(find.text('D)'), findsOneWidget);
+
+          await tester.longPress(find.text('A)'));
+          await tester.pumpAndSettle();
+          expect(longPressed, isTrue);
+          expect(tester.takeException(), isNull);
+        }
+      },
+    );
+
+    testWidgets(
       'ProfileScreen seçili çoklu sınav başlığını dinamik gösterir ve masaüstü 1280x800 iki sütunda taşmasız açılır',
       (WidgetTester tester) async {
         tester.view.physicalSize = const Size(1280, 800);
