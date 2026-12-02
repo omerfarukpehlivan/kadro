@@ -106,9 +106,17 @@ class _KadroDropdownState<T> extends State<KadroDropdown<T>>
   void didUpdateWidget(covariant KadroDropdown<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!widget.enabled && _isOpen) {
-      _removeOverlay();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || widget.enabled || !_isOpen) return;
+        setState(() {
+          _removeOverlay();
+        });
+      });
     } else if (_isOpen) {
-      _overlayEntry?.markNeedsBuild();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !_isOpen) return;
+        _overlayEntry?.markNeedsBuild();
+      });
     }
   }
 
@@ -154,6 +162,9 @@ class _KadroDropdownState<T> extends State<KadroDropdown<T>>
   }
 
   void _openMenu() {
+    _overlayEntry?.remove();
+    _overlayEntry = null;
+
     final renderObject = _triggerKey.currentContext?.findRenderObject();
     if (renderObject is! RenderBox) return;
 

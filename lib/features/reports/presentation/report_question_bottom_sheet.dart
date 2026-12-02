@@ -53,6 +53,9 @@ class _ReportQuestionBottomSheetState extends State<ReportQuestionBottomSheet> {
   }
 
   Future<void> _submitReport() async {
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+
     setState(() {
       _isSubmitting = true;
     });
@@ -75,9 +78,9 @@ class _ReportQuestionBottomSheetState extends State<ReportQuestionBottomSheet> {
 
     if (!mounted) return;
 
-    Navigator.of(context).pop();
+    navigator.pop();
 
-    ScaffoldMessenger.of(context).showSnackBar(
+    messenger?.showSnackBar(
       SnackBar(
         content: Text(
           success

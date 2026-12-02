@@ -130,14 +130,17 @@ class _AutoStudyProgramModalState extends ConsumerState<AutoStudyProgramModal> {
           );
     }
 
-    Navigator.of(context).pop();
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+
+    navigator.pop();
 
     final isPaceChanged = hasActive && oldPace != _selectedPace;
     final snackText = isPaceChanged
         ? '${_selectedPace.label} temposuna uyarlandı. İlerlemen korundu!'
         : '${_selectedSelection.shortTitle} için ${_selectedPace.label} programın kuruldu.';
 
-    ScaffoldMessenger.of(context).showSnackBar(
+    messenger?.showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
         content: Row(
