@@ -923,34 +923,20 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             isCompactDesktop: isWideViewport,
           ),
           if (isWideViewport) const SizedBox(height: 10) else AppSpacing.gapMd,
-          OptionTileGroup(
-            highContrast: highReadabilityMode,
-            children: [
-              for (var i = 0; i < question.options.length; i++)
-                Builder(
-                  builder: (_) {
-                    final status = _getOptionStatus(i);
-                    return OptionTile(
-                      label: labels[i],
-                      text: question.options[i],
-                      status: status,
-                      highContrast: highReadabilityMode,
-                      isEliminated: eliminatedSet.contains(i),
-                      isDimmed:
-                          !_isExamMode &&
-                          _isAnswered &&
-                          status == OptionStatus.normal,
-                      onToggleEliminate: (_isExamMode || !_isAnswered)
-                          ? () => _toggleEliminateOption(i)
-                          : null,
-                      onTap: (_isExamMode || !_isAnswered)
-                          ? () => _onOptionTap(i)
-                          : null,
-                    );
-                  },
-                ),
-            ],
-          ),
+          for (var i = 0; i < question.options.length; i++)
+            OptionTile(
+              label: labels[i],
+              text: question.options[i],
+              status: _getOptionStatus(i),
+              highContrast: highReadabilityMode,
+              isEliminated: eliminatedSet.contains(i),
+              onToggleEliminate: (_isExamMode || !_isAnswered)
+                  ? () => _toggleEliminateOption(i)
+                  : null,
+              onTap: (_isExamMode || !_isAnswered)
+                  ? () => _onOptionTap(i)
+                  : null,
+            ),
         ],
       ),
     );

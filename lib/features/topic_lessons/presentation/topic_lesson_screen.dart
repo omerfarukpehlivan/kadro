@@ -183,7 +183,7 @@ class TopicLessonScreen extends ConsumerWidget {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  'Önce bölümleri sırayla oku ve bölüm sonundaki mini sorularla kendini yokla; ardından konu testlerine geç.',
+                                  'Önce bölümleri sırayla oku; ardından konu testlerine geç.',
                                   style: theme.textTheme.bodySmall?.copyWith(
                                     color: colorScheme.onSurfaceVariant,
                                     height: 1.45,

@@ -157,7 +157,7 @@ void main() {
     );
 
     testWidgets(
-      'OptionTileGroup kitapçık & kurşun kalem stili: normal A), seçili B, uzun basma eleme ve Light/Dark LaTeX hizalaması',
+      'OptionTile seçili durumda siyah/koyu vurgu, uzun basma eleme ve Light/Dark LaTeX ile hatasız render edilir',
       (WidgetTester tester) async {
         var longPressed = false;
         for (final theme in [AppTheme.light, AppTheme.dark]) {
@@ -166,7 +166,7 @@ void main() {
             MaterialApp(
               theme: theme,
               home: Scaffold(
-                body: OptionTileGroup(
+                body: Column(
                   children: [
                     OptionTile(
                       label: 'A',
@@ -187,12 +187,6 @@ void main() {
                       text: 'Doğru şık',
                       status: OptionStatus.correct,
                     ),
-                    const OptionTile(
-                      label: 'D',
-                      text: 'Geri plandaki şık',
-                      status: OptionStatus.normal,
-                      isDimmed: true,
-                    ),
                   ],
                 ),
               ),
@@ -200,13 +194,11 @@ void main() {
           );
           await tester.pumpAndSettle();
 
-          expect(find.text('A)'), findsOneWidget);
+          expect(find.text('A'), findsOneWidget);
           expect(find.text('B'), findsOneWidget);
-          expect(find.text('B)'), findsNothing);
           expect(find.text('C'), findsOneWidget);
-          expect(find.text('D)'), findsOneWidget);
 
-          await tester.longPress(find.text('A)'));
+          await tester.longPress(find.text('A'));
           await tester.pumpAndSettle();
           expect(longPressed, isTrue);
           expect(tester.takeException(), isNull);

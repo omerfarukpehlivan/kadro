@@ -345,36 +345,10 @@ class _KpssScoreCalculatorScreenState
                 children: [
                   selectorSection,
                   AppSpacing.gapMd,
-                  _PrimaryScoreHeroCard(
-                    result: result,
-                    subtitle: primarySubtitle,
-                    fields: fields,
-                  ),
-                  if (result.scoreOutputs.length > 1 ||
-                      result.historicalResults.isEmpty) ...[
-                    AppSpacing.gapMd,
-                    _CalculatedScoreOutputsCard(outputs: result.scoreOutputs),
-                  ],
-                  AppSpacing.gapMd,
                   const SectionTitle('Test Netlerini Gir'),
                   ...inputCards,
-                  if (result.historicalResults.isNotEmpty) ...[
-                    AppSpacing.gapMd,
-                    _HistoricalComparisonSection(
-                      historicalResults: result.historicalResults,
-                    ),
-                  ],
-                  AppSpacing.gapSm,
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: Text(
-                      '4 yanlış 1 doğruyu götürür · ${result.disclaimer}',
-                      textAlign: TextAlign.center,
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ),
+                  AppSpacing.gapMd,
+                  ...resultSummaryWidgets,
                 ],
               ),
             ),

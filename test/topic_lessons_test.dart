@@ -262,24 +262,19 @@ void main() {
         );
         expect(tester.takeException(), isNull);
 
-        // Kontrol sorusuna kadar kaydır ve yanlış şıkkı ('Karasuk') işaretle
-        final optionFinder = find.text('Karasuk');
+        // Konu anlatımında artık kontrol soruları (Kendini Yokla) gösterilmemeli
+        expect(find.textContaining('Kendini Yokla'), findsNothing);
+        expect(find.text('Karasuk'), findsNothing);
+
+        // En alttaki Bölümü Bitir butonuna kaydırıp bas -> tamamlanır ve son bölüm olduğu için 'Konu Testine Geç →' görünür
+        final completeBtn = find.byKey(const ValueKey('complete_unit_button'));
         await tester.scrollUntilVisible(
-          optionFinder,
+          completeBtn,
           250,
           scrollable: find.byType(Scrollable).first,
         );
         await tester.pumpAndSettle();
-        await tester.tap(optionFinder);
-        await tester.pumpAndSettle();
-
-        expect(
-          const MistakeRepository().getMistakes().any((q) => q.id == 'chk_1'),
-          isTrue,
-        );
-
-        // Bölümü Bitir butonuna bas -> tamamlanır ve son bölüm olduğu için 'Konu Testine Geç →' görünür
-        await tester.tap(find.byKey(const ValueKey('complete_unit_button')));
+        await tester.tap(completeBtn);
         await tester.pumpAndSettle();
 
         expect(

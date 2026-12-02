@@ -669,7 +669,7 @@ class _MapChallengeScreenState extends ConsumerState<MapChallengeScreen> {
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: btnBorder ?? colorScheme.outlineVariant,
-                        width: isSelected || isCorrectOption ? 1.5 : 1.0,
+                        width: 1.5,
                       ),
                     ),
                     child: Row(
@@ -696,18 +696,24 @@ class _MapChallengeScreenState extends ConsumerState<MapChallengeScreen> {
                             ),
                           ),
                         ),
-                        if (_hasAnswered && isCorrectOption)
-                          PhosphorIcon(
-                            PhosphorIconsFill.checkCircle,
-                            size: 18,
-                            color: colorScheme.secondary,
-                          ),
-                        if (_hasAnswered && isSelected && !isCorrectOption)
-                          PhosphorIcon(
-                            PhosphorIconsFill.xCircle,
-                            size: 18,
-                            color: colorScheme.error,
-                          ),
+                        const SizedBox(width: 8),
+                        SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: _hasAnswered && isCorrectOption
+                              ? PhosphorIcon(
+                                  PhosphorIconsFill.checkCircle,
+                                  size: 18,
+                                  color: colorScheme.secondary,
+                                )
+                              : (_hasAnswered && isSelected && !isCorrectOption
+                                    ? PhosphorIcon(
+                                        PhosphorIconsFill.xCircle,
+                                        size: 18,
+                                        color: colorScheme.error,
+                                      )
+                                    : const SizedBox.shrink()),
+                        ),
                       ],
                     ),
                   ),

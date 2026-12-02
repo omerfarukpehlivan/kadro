@@ -719,31 +719,19 @@ class _InlineCheckQuestionCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          OptionTileGroup(
-            children: [
-              for (var i = 0; i < question.options.length; i++)
-                Builder(
-                  builder: (_) {
-                    final status = !isAnswered
-                        ? OptionStatus.normal
-                        : (i == question.correctIndex
-                              ? OptionStatus.correct
-                              : (i == selectedIndex
-                                    ? OptionStatus.wrong
-                                    : OptionStatus.normal));
-                    return OptionTile(
-                      label: i < optionLabels.length
-                          ? optionLabels[i]
-                          : '${i + 1}',
-                      text: question.options[i],
-                      status: status,
-                      isDimmed: isAnswered && status == OptionStatus.normal,
-                      onTap: isAnswered ? null : () => onSelectOption(i),
-                    );
-                  },
-                ),
-            ],
-          ),
+          for (var i = 0; i < question.options.length; i++)
+            OptionTile(
+              label: i < optionLabels.length ? optionLabels[i] : '${i + 1}',
+              text: question.options[i],
+              status: !isAnswered
+                  ? OptionStatus.normal
+                  : (i == question.correctIndex
+                        ? OptionStatus.correct
+                        : (i == selectedIndex
+                              ? OptionStatus.wrong
+                              : OptionStatus.normal)),
+              onTap: isAnswered ? null : () => onSelectOption(i),
+            ),
           if (isAnswered && question.explanation.trim().isNotEmpty) ...[
             const SizedBox(height: 4),
             Container(
