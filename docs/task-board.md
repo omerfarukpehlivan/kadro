@@ -225,6 +225,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-181** | **[Aktif Evre · Faz 3] Mobil & Web UI/UX Cila Paketi (Görsel Hiyerarşi, Çoklu Ekran Taşma Denetimi, Yükleme İskeletleri & Erişilebilirlik)** | `360×640`, standart telefon, tablet ve web kırılımlarında uçtan uca UI/UX taraması: koyu/açık tema kontrast doğrulaması, boş/hata/offline durum ekranlarının tekilleştirilmesi, yükleme iskeletleri (`shimmer`/skeleton), alt çekmece/diyalog ergonomisi ve Matematik LaTeX/SVG mobil küçük ekran sığdırma cilası | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-182** | **[Aktif Evre · Faz 4] Performans, Bellek, Ağ & Paket Boyutu Optimizasyonu (Startup, Isolate/Cache, SVG/Asset, Web Vitals & APK/AAB Profiling)** | Soğuk açılış süresi, gereksiz Riverpod/widget rebuild'leri, büyük SVG/HTML/JSON önbellek maliyeti, Supabase sorgu/egress sayıları, 60/120 fps liste/quiz kaydırma akıcılığı, Android Release APK/AAB (`--split-per-abi` / tree-shake-icons / asset temizliği) ve Web Core Web Vitals (`LCP/CLS/RSC`) optimizasyonu | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-183** | **Marka Adı Değişikliği: Kadro → Sınavist (Mobil, Web, Yasal Metinler & Mağaza Girişi)** | Kullanıcıya görünen ad `Sınavist`, abonelik `Sınavist PRO`, alan adı `sinavist.app`, destek `destek@sinavist.app`; yasal metinler `docs/legal/` kaynağından iki platform için yeniden üretildi; mağaza adı kalıbı `Sınavist: <sınav> Hazırlık`. İç tanımlayıcılar (`kadro` paket/depo adları, `com.omer.kadro`, kayıt anahtarları, Supabase şeması) ve KPSS anlamındaki lig adları (`Bronz/Gümüş/Altın Kadro`) değişmez | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
+| **TASK-184** | **Haftalık Lig Kademesi (`league_tier`) Eşleniklik Hizalaması** | Mobil (`200/500/1000`, TASK-24) ve web (`1000/2500/5000`, `Elmas Kadro`) farklı XP eşikleri kullanıyordu. Kanonik kural TASK-24: `Bronz Kadro 0 · Gümüş Kadro 200 · Altın Kadro 500 · Müsteşar Ligi 1000`; `docs/parity_fixtures/league_tier.json` ile iki depoda test edilir. Mobil `LeagueTiers`, web `src/domain/league.ts`; "Gümüş Kadro" rozeti, profil/istatistik ilerleme çubukları ve web'in kendi profil kademesi aynı kuraldan beslenir; saklı değerler `14_task184_league_tier_backfill.sql` ile yeniden hesaplanır | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
 ### 📊 Aktif Mobil & Web Eşleniklik Özeti
@@ -7553,3 +7554,38 @@ ADIM 2: `public-cache.ts` (`unstable_cache` / revalidate) isabet oranını, TTFB
 - `sinavist.app`, `sinavist.com.tr`, `sinavist.net` ve `sınavist.com` alan adlarını almak; `destek@sinavist.app` posta kutusunu açmak.
 - Vercel alan adı, Supabase Auth Site URL ve yönlendirme listesi, Google OAuth onay ekranı adı/alan adları, AdMob `app-ads.txt` alan adını `sinavist.app` olarak güncellemek.
 - TÜRKPATENT başvurusu (en az 9 ve 41. sınıflar); sosyal medya `@sinavist` kullanıcı adları.
+
+---
+
+### 📦 TASK-184: Haftalık Lig Kademesi (`league_tier`) Eşleniklik Hizalaması
+
+- **Durum:** 🟢 Tamamlandı (Eşlenik) · 🌐 Web ✅ · 📱 Mobil ✅
+- **Amaç:** Aynı XP'ye sahip aday mobilde ve web'de aynı lig kademesini görür; haftalık sıralamadaki kademe adı platforma göre değişmez.
+- **Platform Uygulanabilirliği:** Ortak (iki platform)
+- **Tespit (2026-12-03):** Mobil TASK-24 eşiklerini (`200/500/1000`, en üst `Müsteşar Ligi`) uyguluyordu; web görev kaydı olmadan `1000/2500/5000` eşiklerini ve `Elmas Kadro` / `Zirve Elmas Kadro` adlarını kullanıyordu. Mobil istatistik ekranındaki "Gümüş Kadro" rozeti ayrıca `250 XP` ile açılıyordu.
+
+#### 🔗 Ortak Sözleşme (İki platform birebir uyar)
+- **Supabase:** Şema değişikliği yok. Saklı `profiles.league_tier` değerleri `docs/supabase_migrations/14_task184_league_tier_backfill.sql` ile `total_xp`'den yeniden hesaplanır (idempotent).
+- **Veri formatı:** Değişiklik yok; `profiles.league_tier` metin olarak kademe adını taşır.
+- **İş kuralları (TASK-24 kanonik eşikleri):**
+  - `total_xp >= 1000` → `Müsteşar Ligi`; `>= 500` → `Altın Kadro`; `>= 200` → `Gümüş Kadro`; aksi hâlde `Bronz Kadro` (varsayılan). Negatif XP `0` sayılır. `Elmas Kadro` kademesi yoktur.
+  - İlerleme yüzdesi: mevcut kademenin alt eşiğinden sonraki kademenin eşiğine kadar olan aralıkta aşağı yuvarlanır (`floor`); son kademede sonraki kademe yok, kalan XP `0`, yüzde `100`.
+  - "Gümüş Kadro" başarım rozeti kademe `Gümüş Kadro` veya üstü olduğunda açılır (`200+ XP`).
+  - Adayın kendi kademesi her zaman `total_xp`'den türetilir; saklı `league_tier` yalnızca başkalarının görüldüğü haftalık sıralamada kullanılır.
+- **Eşleniklik örnekleri:** `docs/parity_fixtures/league_tier.json` (kademe listesi + 12 vaka: `-15, 0, 150, 199, 200, 250, 499, 500, 999, 1000, 2500, 5000` XP → kademe, sonraki kademe, kalan XP, ilerleme %, rozet).
+
+#### 📱 Mobil Kapsamı (`kadro` — Flutter)
+- `lib/features/stats/data/league_tiers.dart`: `LeagueTier`, `LeagueProgress`, `LeagueTiers.resolve/progressFor/hasReached` (tek kaynak).
+- `StudyStatsState.leagueTier` ve yeni `leagueProgress` bu kurala bağlandı; `stats_screen.dart` "Gümüş Kadro" rozeti (`200+ XP topla`) ve `profile_metrics_card.dart` lig ilerleme çubuğu aynı kuraldan beslenir.
+- `test/parity_fixtures_test.dart` → "Eşleniklik: Haftalık lig kademesi (TASK-184)" grubu.
+
+#### 🌐 Web Kapsamı (`kadro-web` — Next.js)
+- `src/domain/league.ts`: `LEAGUE_TIERS`, `DEFAULT_LEAGUE_TIER`, `resolveLeagueTier`, `resolveLeagueProgress`, `hasReachedLeagueTier`; eski `resolveLeagueTier` `src/domain/question.ts` içinden kaldırıldı, çağıranlar (`coz/actions.ts`, `practice/actions.ts`, `guest-panel-cockpit.tsx`, `stats-analytics-workspace.tsx`) yeni modüle geçti.
+- `stats-analytics-workspace.tsx` lig ilerleme çubuğu `resolveLeagueProgress` kullanır (son kademede "Zirvedesin: Müsteşar Ligi").
+- `/istatistik`, `/panel`, `/profil` adayın kendi kademesini `resolveLeagueTier(total_xp)` ile gösterir (`/profil`'deki `Bronz I` yedeği kaldırıldı).
+- `tests/parity/parity.test.ts` → "Eşleniklik · Lig" testleri.
+
+#### ✅ Kabul Kriterleri
+- [x] Aynı XP için iki platform aynı kademe adını ve ilerleme yüzdesini veriyor
+- [x] `docs/parity_fixtures/league_tier.json` vakaları `flutter test` ve `npm run test:parity` içinde yeşil
+- [ ] `14_task184_league_tier_backfill.sql` Supabase SQL Editor'de çalıştırıldı (kullanıcı; MCP salt okuma)

@@ -11,19 +11,13 @@ class ProfileMetricsCard extends StatelessWidget {
 
   const ProfileMetricsCard({super.key, required this.stats});
 
-  double _calculateLeagueProgress(int xp) {
-    if (xp >= 1000) return 1.0;
-    if (xp >= 500) return ((xp - 500) / 500).clamp(0.0, 1.0);
-    if (xp >= 200) return ((xp - 200) / 300).clamp(0.0, 1.0);
-    return (xp / 200).clamp(0.0, 1.0);
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
-    final progress = _calculateLeagueProgress(stats.totalXp);
+    // Ortak lig kuralı (`LeagueTiers`); web'deki ilerleme çubuğuyla aynı yüzde.
+    final leagueProgress = stats.leagueProgress;
 
     return TactileCard(
       child: Column(
@@ -98,7 +92,7 @@ class ProfileMetricsCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          '${(progress * 100).toInt()}%',
+                          '${leagueProgress.progressPercent}%',
                           style: textTheme.labelSmall?.copyWith(
                             color: colorScheme.onSecondaryContainer,
                             fontFeatures: const [FontFeature.tabularFigures()],
@@ -110,7 +104,7 @@ class ProfileMetricsCard extends StatelessWidget {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(999),
                       child: LinearProgressIndicator(
-                        value: progress,
+                        value: leagueProgress.fraction,
                         minHeight: 8,
                         backgroundColor: colorScheme.surfaceContainerHighest,
                         valueColor: AlwaysStoppedAnimation<Color>(

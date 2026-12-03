@@ -7,6 +7,8 @@ import 'package:kadro/features/exams/data/mock_difficulty_cap.dart';
 import 'package:kadro/features/exams/data/models/exam_selection.dart';
 import 'package:kadro/features/quiz/data/models/question.dart';
 import 'package:kadro/features/score_calculator/data/kpss_score_calculator.dart';
+import 'package:kadro/features/stats/data/league_tiers.dart';
+import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:kadro/features/topic_lessons/data/models/topic_lesson_models.dart';
 
 /// Mobil ↔ Web eşleniklik testleri.
@@ -236,6 +238,42 @@ void main() {
             totalPublishedCount: totalPublishedCount,
           ),
           equals(expectedPercent),
+        );
+      });
+    }
+  });
+
+  group('Eşleniklik: Haftalık lig kademesi (TASK-184)', () {
+    final fixture = _loadFixture('league_tier.json');
+    final tiers = (fixture['tiers'] as List).cast<Map<String, dynamic>>();
+    final cases = (fixture['cases'] as List).cast<Map<String, dynamic>>();
+
+    test('Kademe adları ve eşikleri fixture ile birebir aynı', () {
+      expect(
+        LeagueTiers.all.map((t) => {'name': t.name, 'minXp': t.minXp}),
+        equals(tiers),
+      );
+      expect(LeagueTiers.defaultTier.name, fixture['defaultTier']);
+    });
+
+    for (final c in cases) {
+      final totalXp = c['totalXp'] as int;
+      final expected = c['expected'] as Map<String, dynamic>;
+      test('$totalXp XP → ${expected['tier']}', () {
+        final progress = LeagueTiers.progressFor(totalXp);
+        expect(LeagueTiers.resolve(totalXp).name, expected['tier']);
+        expect(progress.current.name, expected['tier']);
+        expect(progress.next?.name, expected['nextTier']);
+        expect(progress.xpToNext, expected['xpToNextTier']);
+        expect(progress.progressPercent, expected['progressPercent']);
+        expect(
+          LeagueTiers.hasReached(totalXp, LeagueTiers.silver),
+          expected['silverBadgeUnlocked'],
+        );
+        expect(
+          StudyStatsState(totalXp: totalXp).leagueTier,
+          expected['tier'],
+          reason: 'StudyStatsState.leagueTier ortak kurala bağlı olmalı',
         );
       });
     }

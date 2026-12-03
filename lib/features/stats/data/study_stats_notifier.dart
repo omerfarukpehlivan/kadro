@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:kadro/core/services/local_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
+import 'package:kadro/features/stats/data/league_tiers.dart';
 import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
 
 /// Belirli bir sınav kapsamı (`examScope`) veya tüm çalışmalar için filtrelenmiş
@@ -156,13 +157,12 @@ class StudyStatsState {
     return ((correct / solved) * 100).round();
   }
 
-  /// Toplam XP puanına göre hesaplanan Lig kademesi.
-  String get leagueTier {
-    if (totalXp >= 1000) return 'Müsteşar Ligi';
-    if (totalXp >= 500) return 'Altın Kadro';
-    if (totalXp >= 200) return 'Gümüş Kadro';
-    return 'Bronz Kadro';
-  }
+  /// Toplam XP puanına göre hesaplanan Lig kademesi (ortak kural:
+  /// [LeagueTiers], `docs/parity_fixtures/league_tier.json`).
+  String get leagueTier => LeagueTiers.resolve(totalXp).name;
+
+  /// Sonraki lig kademesine ilerleme (profil ve istatistik çubukları için).
+  LeagueProgress get leagueProgress => LeagueTiers.progressFor(totalXp);
 
   /// Soru başına harcanan ortalama süre (saniye).
   int get averageSecondsPerQuestion =>

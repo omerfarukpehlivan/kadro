@@ -12,6 +12,7 @@ import 'package:kadro/features/lessons/data/curriculum_registry.dart';
 import 'package:kadro/features/lessons/data/models/exam_curriculum.dart';
 import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
 import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
+import 'package:kadro/features/stats/data/league_tiers.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:kadro/features/stats/presentation/quiz_history_screen.dart';
 import 'package:kadro/features/stats/presentation/quiz_session_detail_screen.dart';
@@ -411,10 +412,10 @@ class _AchievementsCard extends StatelessWidget {
         isUnlocked: stats.sessionHistory.isNotEmpty,
       ),
       _AchievementData(
-        title: 'Gümüş Kadro',
-        description: '250+ XP topla',
+        title: LeagueTiers.silver.name,
+        description: '${LeagueTiers.silver.minXp}+ XP topla',
         icon: PhosphorIconsRegular.shieldCheck,
-        isUnlocked: stats.totalXp >= 250 || stats.leagueTier != 'Bronz Kadro',
+        isUnlocked: LeagueTiers.hasReached(stats.totalXp, LeagueTiers.silver),
       ),
     ];
 
