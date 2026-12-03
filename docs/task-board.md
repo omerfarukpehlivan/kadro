@@ -7549,8 +7549,16 @@ ADIM 2: `public-cache.ts` (`unstable_cache` / revalidate) isabet oranını, TTFB
 
 #### 🌐 Web Kapsamı
 - Metadata (title, siteName, applicationName), OG görseli, marka logosu/yazısı, alt bilgi, kabuk ve komut paleti, landing, PRO sayfaları, PDF dışa aktarma, paylaşım metinleri, `site-url` varsayılanı, `AGENTS.md`/README kimlik satırları.
+- Sekme ikonları: Next.js varsayılan `favicon.ico` yerine Tuğrul (`src/app/favicon.ico`, `icon.png`, `apple-icon.png`; kaynak: mobil `AppIcon` 1024 px).
+
+#### 🗄️ Veritabanı Metinleri (`docs/supabase_migrations/15_task183_brand_rename.sql`)
+- `app_config.maintenance_message` varsayılanı ve satırları: "Kadro bakımda!" → "Sınavist bakımda!".
+- 20 kavram eşleştirme sorusunun çözüm metni: "Kadro Kavram Eşleştirme Çözümü:" → "Kavram Eşleştirme Çözümü:" (seed üreticisi `test/export_interactive_seed_test.dart` ve `01` seed dosyası da güncellendi).
+- Hız limiti / XP koruma tetikleyicilerinin hata mesajı: "Kadro Güvenlik Kalkanı:" → "Güvenlik Kalkanı:". Fonksiyonlar canlı tanımlarından (`pg_get_functiondef`) yeniden üretilir; `02`/`05` kaynak betikleri de güncellendi.
+- Betik idempotenttir; bellekte çalışan PostgreSQL (PGlite) üzerinde iki tur denendi, tarih içeriğindeki "Kadro dergisi" gibi metinlere dokunmaz.
 
 #### Yayın öncesi dış adımlar (kullanıcı)
+- Supabase SQL Editor'de `15_task183_brand_rename.sql` betiğini çalıştırmak (sondaki doğrulama sorgusu üç satırda da 0 vermeli).
 - `sinavist.app`, `sinavist.com.tr`, `sinavist.net` ve `sınavist.com` alan adlarını almak; `destek@sinavist.app` posta kutusunu açmak.
 - Vercel alan adı, Supabase Auth Site URL ve yönlendirme listesi, Google OAuth onay ekranı adı/alan adları, AdMob `app-ads.txt` alan adını `sinavist.app` olarak güncellemek.
 - TÜRKPATENT başvurusu (en az 9 ve 41. sınıflar); sosyal medya `@sinavist` kullanıcı adları.

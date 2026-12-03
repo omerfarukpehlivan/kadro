@@ -12,7 +12,7 @@ create table if not exists public.app_config (
   min_supported_version text not null default '1.0.0',
   latest_version text not null default '1.0.0',
   is_maintenance_mode boolean not null default false,
-  maintenance_message text default 'Kadro bakımda! KPSS soru havuzumuzu güncelliyoruz. Çok yakında tekrar yayındayız.',
+  maintenance_message text default 'Sınavist bakımda! KPSS soru havuzumuzu güncelliyoruz. Çok yakında tekrar yayındayız.',
   store_url text default 'https://play.google.com/store/apps/details?id=com.omer.kadro',
   updated_at timestamptz default now()
 );
@@ -43,7 +43,7 @@ values (
   '1.0.0',
   '1.0.0',
   false,
-  'Kadro bakımda! KPSS soru havuzumuzu ve deneme motorumuzu güncelliyoruz. Lütfen kısa bir süre sonra tekrar deneyin.',
+  'Sınavist bakımda! KPSS soru havuzumuzu ve deneme motorumuzu güncelliyoruz. Lütfen kısa bir süre sonra tekrar deneyin.',
   'https://play.google.com/store/apps/details?id=com.omer.kadro'
 )
 on conflict (id) do nothing;

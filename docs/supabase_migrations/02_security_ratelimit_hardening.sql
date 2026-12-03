@@ -109,7 +109,7 @@ begin
   v_allowed := public.check_rate_limit(v_key, 'submit_report', 3, 60);
 
   if not v_allowed then
-    raise exception 'Kadro Güvenlik Kalkanı: Çok hızlı soru bildirimi gönderiyorsunuz. Lütfen 1 dakika bekleyip tekrar deneyin.'
+    raise exception 'Güvenlik Kalkanı: Çok hızlı soru bildirimi gönderiyorsunuz. Lütfen 1 dakika bekleyip tekrar deneyin.'
       using errcode = 'P0001';
   end if;
 
@@ -145,7 +145,7 @@ begin
     v_allowed := public.check_rate_limit(v_key, 'save_quiz_session', 2, 60);
 
     if not v_allowed then
-      raise exception 'Kadro Güvenlik Kalkanı: Sınav oturumu kaydetme hız limiti aşıldı. Lütfen bekleyin.'
+      raise exception 'Güvenlik Kalkanı: Sınav oturumu kaydetme hız limiti aşıldı. Lütfen bekleyin.'
         using errcode = 'P0001';
     end if;
   end if;
@@ -176,7 +176,7 @@ begin
   if (current_user not in ('service_role', 'postgres')) then
     -- Tek bir istekte 250'den fazla XP sıçraması engellenir (Deneme sınavı dahi max 60-100 XP verir)
     if (new.total_xp - old.total_xp) > 250 then
-      raise exception 'Kadro Güvenlik Kalkanı: Geçersiz XP artışı tespit edildi. İşlem durduruldu.';
+      raise exception 'Güvenlik Kalkanı: Geçersiz XP artışı tespit edildi. İşlem durduruldu.';
     end if;
 
     -- XP'nin sıfırlanması veya eksiye düşürülmesi engellenir

@@ -246,7 +246,7 @@ as $$
 begin
   if (current_user not in ('service_role', 'postgres')) then
     if (coalesce(new.total_xp, 0) - coalesce(old.total_xp, 0)) > 250 then
-      raise exception 'Kadro Güvenlik Kalkanı: Geçersiz XP artışı tespit edildi. İşlem durduruldu.';
+      raise exception 'Güvenlik Kalkanı: Geçersiz XP artışı tespit edildi. İşlem durduruldu.';
     end if;
 
     if coalesce(new.total_xp, 0) < coalesce(old.total_xp, 0) then

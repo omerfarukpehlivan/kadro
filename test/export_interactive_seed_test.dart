@@ -20,7 +20,7 @@ void main() {
       '-- =============================================================================',
     );
     buffer.writeln(
-      '-- KADRO KPSS LİSANS GENEL KÜLTÜR — İNTERAKTİF ÖĞRENME & OYUNLAR SUPABASE MİGRASYONU',
+      '-- SINAVİST KPSS LİSANS GENEL KÜLTÜR — İNTERAKTİF ÖĞRENME & OYUNLAR SUPABASE MİGRASYONU',
     );
     buffer.writeln('-- Oluşturulma: ${DateTime.now().toIso8601String()}');
     buffer.writeln('-- İçerik:');
@@ -199,7 +199,7 @@ create index if not exists idx_questions_order_index on public.questions (order_
           .map((p) => '${p.leftTerm} ➔ ${p.rightMatch}')
           .join('; ');
       final explanation = escapeSql(
-        'Kadro Kavram Eşleştirme Çözümü: $pairsExplanation',
+        'Kavram Eşleştirme Çözümü: $pairsExplanation',
       );
       final order = i + 1;
 
