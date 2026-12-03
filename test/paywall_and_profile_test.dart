@@ -83,14 +83,14 @@ void main() {
         );
 
         // Başlangıçta PRO değil, tanıtım kartı görünmeli
-        expect(find.text('Kadro PRO\'ya Yükselt'), findsOneWidget);
-        expect(find.text('Kadro PRO Üyesi'), findsNothing);
+        expect(find.text('Sınavist PRO\'ya Yükselt'), findsOneWidget);
+        expect(find.text('Sınavist PRO Üyesi'), findsNothing);
 
         // Tanıtım kartına tıkla -> PaywallScreen açılmalı
-        await tester.tap(find.text('Kadro PRO\'ya Yükselt'));
+        await tester.tap(find.text('Sınavist PRO\'ya Yükselt'));
         await tester.pumpAndSettle();
 
-        expect(find.text('Kadro PRO'), findsOneWidget);
+        expect(find.text('Sınavist PRO'), findsOneWidget);
         expect(find.text('Sınırsız KPSS Hazırlığı'), findsOneWidget);
 
         // 3 Paket seçeneğinin render edildiğini doğrula
@@ -104,7 +104,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // CTA butonu seçilen pakete göre güncellenmeli
-        expect(find.text('Kadro PRO\'ya Geç (89 ₺ / Ay)'), findsOneWidget);
+        expect(find.text('Sınavist PRO\'ya Geç (89 ₺ / Ay)'), findsOneWidget);
 
         // PRO Satın Alma butonuna tıkla
         final proButtonFinder = find.byKey(
@@ -115,7 +115,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Ekran kapandıktan sonra PRO rozeti görünmeli
-        expect(find.text('Kadro PRO Üyesi'), findsOneWidget);
+        expect(find.text('Sınavist PRO Üyesi'), findsOneWidget);
         expect(container.read(userPreferencesProvider).isPro, isTrue);
       },
     );
@@ -328,7 +328,7 @@ void main() {
         );
 
         // Tanıtım kartına tıkla -> PaywallScreen açılmalı
-        await tester.tap(find.text('Kadro PRO\'ya Yükselt'));
+        await tester.tap(find.text('Sınavist PRO\'ya Yükselt'));
         await tester.pumpAndSettle();
 
         // Ödüllü reklam butonuna tıkla

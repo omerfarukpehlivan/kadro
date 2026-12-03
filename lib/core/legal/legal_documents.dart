@@ -10,23 +10,23 @@ class LegalDocuments {
   LegalDocuments._();
 
   /// Destek ve KVKK başvuru e-postası.
-  static const String contactEmail = 'destek@kadro.app';
+  static const String contactEmail = 'destek@sinavist.app';
 
   /// Mağazalara girilen gizlilik politikası adresi.
-  static const String privacyPolicyUrl = 'https://kadro.app/gizlilik';
+  static const String privacyPolicyUrl = 'https://sinavist.app/gizlilik';
 
   /// Kullanım koşulları adresi.
-  static const String termsUrl = 'https://kadro.app/kullanim-kosullari';
+  static const String termsUrl = 'https://sinavist.app/kullanim-kosullari';
 
   /// Google Play "hesap silme" kuralı için uygulama dışı silme adresi.
-  static const String accountDeletionUrl = 'https://kadro.app/hesap-silme';
+  static const String accountDeletionUrl = 'https://sinavist.app/hesap-silme';
 
   /// Metinlerin son güncellenme tarihi.
   static const String lastUpdated = LegalTexts.lastUpdated;
 
   /// ÖSYM ve resmî kurumlardan bağımsızlık kısa bildirimi.
   static const String shortOsymDisclaimer =
-      'Kadro bağımsız bir KPSS hazırlık hizmetidir; ÖSYM, MEB veya başka bir '
+      'Sınavist bağımsız bir KPSS hazırlık hizmetidir; ÖSYM, MEB veya başka bir '
       'resmî kurumla bağlantısı yoktur. Sorular ÖSYM\'nin çıkmış soruları '
       'değil, sınav formatına uygun hazırlanmış özgün sorulardır.';
 

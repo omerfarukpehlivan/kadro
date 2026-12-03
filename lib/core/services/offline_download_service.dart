@@ -4,14 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kadro/core/services/local_storage_service.dart';
 import 'package:kadro/features/quiz/data/models/question.dart';
 
-/// Kadro PRO üyeliği gerektiren bir eylem ücretsiz kullanıcı tarafından çağrıldığında fırlatılan özel istisna.
+/// Sınavist PRO üyeliği gerektiren bir eylem ücretsiz kullanıcı tarafından çağrıldığında fırlatılan özel istisna.
 ///
 /// Angular/Web Karşılığı: `HttpInterceptor` veya `RouteGuard` tarafındaki `403 Forbidden` / `PaymentRequiredException`.
 class ProRequiredException implements Exception {
   final String message;
 
   const ProRequiredException([
-    this.message = 'Çevrimdışı soru ve deneme indirme özelliği Kadro PRO üyelerine özeldir.',
+    this.message = 'Çevrimdışı soru ve deneme indirme özelliği Sınavist PRO üyelerine özeldir.',
   ]);
 
   @override
@@ -116,7 +116,7 @@ class DownloadedPackagesNotifier extends Notifier<Set<String>> {
     state = ids.toSet();
   }
 
-  /// Bir paketi Kadro PRO kontrolü ile indirir veya günceller.
+  /// Bir paketi Sınavist PRO kontrolü ile indirir veya günceller.
   Future<void> downloadPackage({
     required String packageId,
     required List<Question> questions,

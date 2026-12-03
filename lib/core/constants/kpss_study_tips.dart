@@ -27,7 +27,7 @@ extension StudyTipCategoryExtension on StudyTipCategory {
       case StudyTipCategory.mistakes:
         return 'Yanlış Defteri Çalışma Düzeni';
       case StudyTipCategory.pro:
-        return 'Kadro PRO Kapsamı';
+        return 'Sınavist PRO Kapsamı';
       case StudyTipCategory.history:
         return 'Tarih Ders Dağılımı';
       case StudyTipCategory.geography:
@@ -72,7 +72,7 @@ extension StudyTipCategoryExtension on StudyTipCategory {
         ];
       case StudyTipCategory.pro:
         return const [
-          'Kadro PRO günlük 30 soru sınırını kaldırarak tüm ders ve denemelerde sınırsız çözüm imkânı sunar.',
+          'Sınavist PRO günlük 30 soru sınırını kaldırarak tüm ders ve denemelerde sınırsız çözüm imkânı sunar.',
           'Çevrimdışı indirme ile konu testlerini ve denemeleri internetsiz ortamlarda çözebilirsin.',
           'Reklamsız akışta kesintisiz odaklanma ve detaylı çeldirici analizleri açılır.',
           'Bulut eşitleme ile tüm test geçmişin ve yanlış defterin hesabınla güvende kalır.',

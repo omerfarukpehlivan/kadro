@@ -24,7 +24,7 @@ import 'package:kadro/shared/widgets/tactile_card.dart';
 import 'package:kadro/shared/widgets/target_exam_selector_bottom_sheet.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-/// Profil sekmesi: Kadro PRO durumu, hedef sınav ve uygulama tercihleri.
+/// Profil sekmesi: Sınavist PRO durumu, hedef sınav ve uygulama tercihleri.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
@@ -365,7 +365,7 @@ class ProfileScreen extends ConsumerWidget {
           const ListTile(
             leading: PhosphorIcon(PhosphorIconsRegular.info, size: 20),
             title: Text('Hakkında'),
-            subtitle: Text('Kadro 1.0.0'),
+            subtitle: Text('Sınavist 1.0.0'),
           ),
         ],
       ),
@@ -434,10 +434,10 @@ class ProfileScreen extends ConsumerWidget {
             onTap: () {
               showLicensePage(
                 context: context,
-                applicationName: 'Kadro: KPSS Hazırlık',
+                applicationName: 'Sınavist: KPSS Hazırlık',
                 applicationVersion: '1.0.0',
                 applicationLegalese:
-                    '© 2026 Kadro Ekibi. Tüm hakları saklıdır.',
+                    '© 2026 Sınavist Ekibi. Tüm hakları saklıdır.',
               );
             },
           ),
@@ -668,7 +668,7 @@ class _ProBannerCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Kadro PRO\'ya Yükselt',
+                  'Sınavist PRO\'ya Yükselt',
                   style: theme.textTheme.titleMedium?.copyWith(
                     color: colorScheme.onSurface,
                     fontWeight: FontWeight.w700,
@@ -730,7 +730,7 @@ class _ProBadgeCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Kadro PRO Üyesi',
+                  'Sınavist PRO Üyesi',
                   style: theme.textTheme.titleMedium?.copyWith(
                     color: colorScheme.onSecondaryContainer,
                     fontWeight: FontWeight.w700,

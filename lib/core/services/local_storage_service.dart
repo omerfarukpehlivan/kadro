@@ -488,7 +488,7 @@ class LocalStorageService {
 
   // --- 5. Çevrimdışı İndirilen Soru Paketleri (Offline Packages) ---
 
-  /// Kadro PRO çevrimdışı paketini cihaz hafızasına kaydeder.
+  /// Sınavist PRO çevrimdışı paketini cihaz hafızasına kaydeder.
   Future<void> saveDownloadedPackage(
     String packageId,
     List<Question> questions,

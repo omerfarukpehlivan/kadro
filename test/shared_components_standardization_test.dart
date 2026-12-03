@@ -33,7 +33,10 @@ void main() {
                   tone: KadroBadgeTone.secondary,
                   icon: PhosphorIconsFill.checkCircle,
                 ),
-                KadroBadge(label: 'Kadro PRO', tone: KadroBadgeTone.tertiary),
+                KadroBadge(
+                  label: 'Sınavist PRO',
+                  tone: KadroBadgeTone.tertiary,
+                ),
                 KadroBadge(label: 'Kritik', tone: KadroBadgeTone.error),
                 KadroBadge(label: 'Nötr', tone: KadroBadgeTone.neutral),
                 KadroBadge(label: 'Seçili', tone: KadroBadgeTone.solidPrimary),

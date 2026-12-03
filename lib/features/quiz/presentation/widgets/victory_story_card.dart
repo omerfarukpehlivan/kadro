@@ -55,7 +55,7 @@ class VictoryStoryCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'KADRO · KPSS GENEL KÜLTÜR',
+                  'SINAVİST · KPSS GENEL KÜLTÜR',
                   textAlign: TextAlign.center,
                   style: textTheme.labelSmall?.copyWith(
                     color: colorScheme.tertiary,
@@ -156,7 +156,9 @@ class VictoryStoryCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
-                    result.net >= 45 ? 'KADRO DERECE ADAYI' : 'HEDEF 60\'TA 60',
+                    result.net >= 45
+                        ? 'SINAVİST DERECE ADAYI'
+                        : 'HEDEF 60\'TA 60',
                     style: textTheme.labelSmall?.copyWith(
                       color: colorScheme.onTertiaryContainer,
                       letterSpacing: 0.7,
@@ -166,7 +168,7 @@ class VictoryStoryCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'kadro.app · KPSS Hazırlık',
+                  'sinavist.app · KPSS Hazırlık',
                   textAlign: TextAlign.center,
                   style: textTheme.labelSmall?.copyWith(
                     color: colorScheme.outline,

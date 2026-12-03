@@ -18,7 +18,7 @@ class AppRemoteConfig {
     this.minSupportedVersion = '1.0.0',
     this.latestVersion = '1.0.0',
     this.isMaintenanceMode = false,
-    this.maintenanceMessage = 'Kadro bakımda! KPSS soru havuzumuzu güncelliyoruz. Çok yakında tekrar yayındayız.',
+    this.maintenanceMessage = 'Sınavist bakımda! KPSS soru havuzumuzu güncelliyoruz. Çok yakında tekrar yayındayız.',
     this.storeUrl =
         'https://play.google.com/store/apps/details?id=com.omer.kadro',
     this.examDateOverrides = const {},
@@ -34,7 +34,7 @@ class AppRemoteConfig {
       isMaintenanceMode: (map['is_maintenance_mode'] as bool?) ?? false,
       maintenanceMessage:
           (map['maintenance_message'] ??
-                  'Kadro bakımda! KPSS soru havuzumuzu güncelliyoruz. Çok yakında tekrar yayındayız.')
+                  'Sınavist bakımda! KPSS soru havuzumuzu güncelliyoruz. Çok yakında tekrar yayındayız.')
               .toString(),
       storeUrl:
           (map['store_url'] ??

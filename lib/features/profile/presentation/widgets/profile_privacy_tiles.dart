@@ -52,7 +52,7 @@ class _DailyReminderTileState extends State<DailyReminderTile> {
         const SnackBar(
           content: Text(
             'Bildirim izni verilmedi. Hatırlatmaları açmak için cihaz '
-            'ayarlarından Kadro bildirimlerine izin verin.',
+            'ayarlarından Sınavist bildirimlerine izin verin.',
           ),
         ),
       );

@@ -1,6 +1,7 @@
-# 🎯 Kadro: KPSS Ekosistemi Hazırlık Uygulaması — Antigravity & Gemini Agent Kuralları
+# 🎯 Sınavist: KPSS Ekosistemi Hazırlık Uygulaması — Antigravity & Gemini Agent Kuralları
 
-This project (**Kadro**) is a commercial KPSS preparation app built with **Flutter + Supabase (PostgreSQL + Auth + RLS)**, evolving from the **KPSS Lisans Genel Kültür** core into a modular multi-exam architecture supporting all KPSS & MEB-AGS exam families.
+This project (**Sınavist**, working name *Kadro*) is a commercial KPSS preparation app built with **Flutter + Supabase (PostgreSQL + Auth + RLS)**, evolving from the **KPSS Lisans Genel Kültür** core into a modular multi-exam architecture supporting all KPSS & MEB-AGS exam families.
+- **Marka (2026-12-03 kararı):** Kullanıcıya görünen ad **Sınavist** (büyük harf: `SINAVİST`), alan adı `sinavist.app`, iletişim `destek@sinavist.app`, abonelik **Sınavist PRO**. Mağaza adı kalıbı `Sınavist: <sınav> Hazırlık` (30 karakter sınırı; kilitli sınav ailesi başlığa yazılmaz). Eski çalışma adı "Kadro" yalnızca iç tanımlayıcılarda kalır: depo/paket adları (`kadro`, `kadro-web`, `com.omer.kadro`), kayıt anahtarları, Supabase tabloları, `Kadro*` widget sınıfları. "Bronz/Gümüş/Altın Kadro" lig adları ve "kadro" kelimesinin KPSS anlamı marka değildir, aynen kalır.
 - **Paket adı:** `kadro` (`com.omer.kadro`)
 - **Ürün Kapsamı & Çoklu KPSS Mimarisi:**
   - **Aktif Çekirdek Veri Havuzu (`TASK-174`, `TASK-179`):** KPSS B Grubu GY-GK — Lisans (`P1/P2/P3`), Ön Lisans (`P93`), Ortaöğretim (`P94`); 6 ders (`Türkçe 30, Matematik & Geometri 30, Tarih 27, Coğrafya 18, Vatandaşlık 9, Güncel 6` — 120 soru / 130 dk). Kullanıcı yalnızca B Grubu'nu seçebilir; diğer sınav aileleri "Çok yakında" kilidindedir.
@@ -11,7 +12,7 @@ This project (**Kadro**) is a commercial KPSS preparation app built with **Flutt
     - **MEB-AGS + ÖABT (`AGS-P1 / P2 / P3`):** 1. Oturum (80 soru / 110 dk; Eğitim Bilimleri & TYMM + Mevzuat dahil) + 17 resmî ÖABT branşı (50 soru; 70/90 dk) ve Yabancı Dil (`YDS -> AGS-P3`).
     - **KPSS A Grubu (`P4–P48`):** 9 Alan Bilgisi testi (Hukuk, İktisat, Maliye, Muhasebe, İşletme, Kamu Yönetimi, Uluslararası İlişkiler, ÇEKO, İstatistik; 40'ar soru).
   - **Kapsam & Ad Uzayı Kuralı:** Çoklu sınav içerikleri `exam_scopes`, `sub_branch`, `education_level`, `disability_variant` ve `source_variant` alanlarıyla ayrıştırılır; aynı veya ortak dersler ad uzayı çakışması oluşturmadan kanonik isimlerle yönetilir.
-- **Gelir Modeli:** Hibrit Freemium (**Kadro PRO** abonelik + günlük 30 soru limiti sonrası **Ödüllü Reklam** ile +20 soru).
+- **Gelir Modeli:** Hibrit Freemium (**Sınavist PRO** abonelik + günlük 30 soru limiti sonrası **Ödüllü Reklam** ile +20 soru).
 - **Özgün İçerik Kuralı:** Sorular özgün olmalı; ÖSYM'nin telifli çıkmış sorularını birebir içerik olarak ekleme.
 - **"ÖSYM Çeldirici Tuzağı" (UWorld Modeli) Kuralı:** Hazırlanan tüm sınav türlerindeki soruların açıklamasında adayın en çok düşebileceği yanıltıcı şıkkı deşifre eden ve neden doğru sanıldığını açıklayan `distractorTrap` ("⚠️ ÖSYM Çeldirici Tuzağı") analizi yer almalıdır. Soru çözüm ekranında bu bölüm özel altın/kehribar uyarı rozetiyle öne çıkarılır.
 

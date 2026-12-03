@@ -1,8 +1,8 @@
 {
   "$comment": "Hukuki metinlerdeki {{...}} alanları buradan doldurulur. Boş bırakılan alan metinde [DOLDURULACAK: ...] olarak görünür; yayından önce doldurulmalıdır. Değişiklikten sonra: node tools/legal/build_legal_texts.mjs",
-  "lastUpdated": "30 Kasım 2026",
+  "lastUpdated": "3 Aralık 2026",
   "controllerName": "",
   "controllerAddress": "",
-  "contactEmail": "destek@kadro.app",
-  "website": "kadro.app"
+  "contactEmail": "destek@sinavist.app",
+  "website": "sinavist.app"
 }

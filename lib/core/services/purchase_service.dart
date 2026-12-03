@@ -22,7 +22,7 @@ class PurchaseAttemptResult {
   });
 }
 
-/// Kadro PRO abonelik planları.
+/// Sınavist PRO abonelik planları.
 enum SubscriptionPlan {
   monthly(
     id: 'kadro_pro_monthly',

@@ -83,8 +83,8 @@ class ForceUpdateDialog extends StatelessWidget {
           // Açıklama
           Text(
             isForced
-                ? 'Kadro\'nun en güncel KPSS soru havuzunu ve deneme motorunu kullanabilmek için lütfen uygulamanı güncelle.'
-                : 'Kadro için yeni bir sürüm (${config.latestVersion}) yayınlandı. En iyi deneyim için güncellemeni öneririz.',
+                ? 'Sınavist\'in en güncel KPSS soru havuzunu ve deneme motorunu kullanabilmek için lütfen uygulamanı güncelle.'
+                : 'Sınavist için yeni bir sürüm (${config.latestVersion}) yayınlandı. En iyi deneyim için güncellemeni öneririz.',
             style: textTheme.bodyMedium?.copyWith(
               color: colorScheme.onSurfaceVariant,
               height: 1.48,

@@ -338,7 +338,7 @@ class _TopicTestsScreenState extends ConsumerState<TopicTestsScreen> {
                   questions: chunk,
                   title: '${widget.topic} — Test ${index + 1}',
                   examScopeLabel: _effectiveSelection.displayTitle,
-                  paywallReasonMessage: 'Konu testlerini yazdırılabilir A4 PDF ve optik formla indirmek Kadro PRO üyelerine özeldir.',
+                  paywallReasonMessage: 'Konu testlerini yazdırılabilir A4 PDF ve optik formla indirmek Sınavist PRO üyelerine özeldir.',
                 );
               },
               visualDensity: VisualDensity.compact,

@@ -518,10 +518,10 @@ class TestPdfExportService {
 
     final doc = pw.Document(
       theme: pdfTheme,
-      title: '${formatMathTextForPdf(options.title)} — Kadro',
-      author: 'Kadro',
+      title: '${formatMathTextForPdf(options.title)} — Sınavist',
+      author: 'Sınavist',
       subject: formatMathTextForPdf(options.examScopeLabel),
-      creator: 'Kadro A4 Test PDF Oluşturucu',
+      creator: 'Sınavist A4 Test PDF Oluşturucu',
     );
 
     final contentWidth = PdfPageFormat.a4.width - _marginX * 2;
@@ -640,7 +640,7 @@ class TestPdfExportService {
             mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
             children: [
               pw.Text(
-                'kadro.app  ·  $clippedFooterTitle',
+                'sinavist.app  ·  $clippedFooterTitle',
                 style: const pw.TextStyle(fontSize: 7.5, color: _colorMuted),
               ),
               pw.Text(
@@ -880,7 +880,7 @@ class TestPdfExportService {
                 mainAxisSize: pw.MainAxisSize.min,
                 children: [
                   pw.Text(
-                    'KADRO',
+                    'SINAVİST',
                     style: const pw.TextStyle(
                       fontSize: 13,
                       fontWeight: pw.FontWeight.bold,
@@ -959,7 +959,7 @@ class TestPdfExportService {
             mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
             children: [
               pw.Text(
-                'KADRO  ·  $clipped',
+                'SINAVİST  ·  $clipped',
                 style: const pw.TextStyle(
                   fontSize: 8,
                   fontWeight: pw.FontWeight.bold,

@@ -256,7 +256,7 @@ void main() {
 
         expect(find.byType(PaywallScreen), findsOneWidget);
         expect(
-          find.textContaining('Kadro PRO üyelerine özeldir'),
+          find.textContaining('Sınavist PRO üyelerine özeldir'),
           findsOneWidget,
         );
       },

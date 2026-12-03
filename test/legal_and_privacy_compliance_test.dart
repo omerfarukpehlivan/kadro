@@ -14,9 +14,9 @@ void main() {
 
   group('TASK-113: LegalDocuments Hukuki Metin ve İletişim Sabitleri', () {
     test('Tüm hukuki başlıklar, e-posta ve sorumluluk reddi metinleri tanımlı olmalı', () {
-      expect(LegalDocuments.contactEmail, 'destek@kadro.app');
-      expect(LegalDocuments.privacyPolicyUrl, contains('kadro.app'));
-      expect(LegalDocuments.accountDeletionUrl, contains('kadro.app'));
+      expect(LegalDocuments.contactEmail, 'destek@sinavist.app');
+      expect(LegalDocuments.privacyPolicyUrl, contains('sinavist.app'));
+      expect(LegalDocuments.accountDeletionUrl, contains('sinavist.app'));
       expect(LegalDocuments.shortOsymDisclaimer, contains('bağımsız bir KPSS'));
       expect(LegalDocuments.privacyBody, contains('6698'));
       expect(LegalDocuments.termsBody, contains('ÖSYM'));
@@ -42,7 +42,7 @@ void main() {
 
           expect(find.text(LegalDocuments.privacyTitle), findsWidgets);
           expect(find.text('Örnek KVKK Metni İçeriği'), findsOneWidget);
-          expect(find.textContaining('destek@kadro.app'), findsOneWidget);
+          expect(find.textContaining('destek@sinavist.app'), findsOneWidget);
         },
       );
     },

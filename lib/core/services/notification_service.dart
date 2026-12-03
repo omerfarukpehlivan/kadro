@@ -173,7 +173,7 @@ class NotificationService {
       // Her gün tekrarlanan bildirim
       await _notificationsPlugin.periodicallyShow(
         id: 1001,
-        title: 'Kadro',
+        title: 'Sınavist',
         body: 'Bugünkü serini korumak ve günlük hedefini tamamlamak için birkaç soru çözebilirsin.',
         repeatInterval: RepeatInterval.daily,
         notificationDetails: platformDetails,

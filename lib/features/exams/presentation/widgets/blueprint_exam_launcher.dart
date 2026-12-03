@@ -66,7 +66,7 @@ Future<void> launchBlueprintExamWithGuard({
       MaterialPageRoute(
         builder: (_) => PaywallScreen(
           reasonMessage:
-              '${blueprint.title} ve tüm Türkiye Geneli KPSS Deneme Sınavları Kadro PRO üyelerine özeldir.',
+              '${blueprint.title} ve tüm Türkiye Geneli KPSS Deneme Sınavları Sınavist PRO üyelerine özeldir.',
         ),
       ),
     );
@@ -106,15 +106,15 @@ Future<void> launchBlueprintExamWithGuard({
       context,
       icon: PhosphorIconsRegular.wifiSlash,
       title: 'İnternet Bağlantısı Yok',
-      message: 'Bu denemeyi internetsiz çözebilmek için internet varken Kadro PRO ile indirmiş olmanız gerekir.',
+      message: 'Bu denemeyi internetsiz çözebilmek için internet varken Sınavist PRO ile indirmiş olmanız gerekir.',
       buttonLabel: 'Tamam',
-      secondaryButtonLabel: "Kadro PRO'ya Geç",
+      secondaryButtonLabel: "Sınavist PRO'ya Geç",
       onSecondaryPressed: () {
         if (!context.mounted) return;
         Navigator.of(context, rootNavigator: true).push(
           MaterialPageRoute(
             builder: (_) => const PaywallScreen(
-              reasonMessage: 'Çevrimdışı soru ve deneme indirme özelliği Kadro PRO üyelerine özeldir.',
+              reasonMessage: 'Çevrimdışı soru ve deneme indirme özelliği Sınavist PRO üyelerine özeldir.',
             ),
           ),
         );
@@ -247,7 +247,7 @@ Future<void> exportBlueprintPdfWithGuard({
       title: effectiveTitle,
       examScopeLabel: selection.displayTitle,
       paywallReasonMessage:
-          '$effectiveTitle denemesini yazdırılabilir A4 kitapçık ve optik formla PDF olarak indirmek Kadro PRO üyelerine özeldir.',
+          '$effectiveTitle denemesini yazdırılabilir A4 kitapçık ve optik formla PDF olarak indirmek Sınavist PRO üyelerine özeldir.',
     );
     return;
   }

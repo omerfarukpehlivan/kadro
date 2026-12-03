@@ -319,7 +319,7 @@ class _ComingSoonLessonCard extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              '$examContextLabel kapsamındaki ${lesson.name} dersi için ÖSYM formatında özgün soru havuzu, yeni nesil soru açıklamaları ve interaktif çalışma modülleri titizlikle hazırlanmaktadır. Çok yakında Kadro\'da aktif olacaktır.',
+              '$examContextLabel kapsamındaki ${lesson.name} dersi için ÖSYM formatında özgün soru havuzu, yeni nesil soru açıklamaları ve interaktif çalışma modülleri titizlikle hazırlanmaktadır. Çok yakında Sınavist\'te aktif olacaktır.',
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: colorScheme.onSurface,
                 height: 1.4,

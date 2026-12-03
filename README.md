@@ -1,4 +1,4 @@
-# 🎯 Kadro
+# 🎯 Sınavist
 
 **KPSS hazırlık uygulaması (mobil & tablet).** Konu anlatımı oku, konu testi çöz, bilgi kartlarıyla tekrar et, yanlışlarını yeniden çöz, süreli denemelerle netini ve puanını takip et.
 
@@ -12,7 +12,7 @@
 
 ## 📖 Proje hakkında
 
-Kadro, Flutter + Supabase (Auth, PostgreSQL, RLS) ile geliştirilen ticari bir KPSS / MEB-AGS hazırlık uygulamasının **mobil ve tablet** istemcisidir (`com.omer.kadro`). Angular deneyimli bir geliştiricinin Flutter'ı öğrenirken büyüttüğü bir proje olarak başladı; öğrenme notları [`docs/flutter-ogrenme-rehberi.md`](docs/flutter-ogrenme-rehberi.md) içinde.
+Sınavist (eski çalışma adı Kadro), Flutter + Supabase (Auth, PostgreSQL, RLS) ile geliştirilen ticari bir KPSS / MEB-AGS hazırlık uygulamasının **mobil ve tablet** istemcisidir (`com.omer.kadro`). Angular deneyimli bir geliştiricinin Flutter'ı öğrenirken büyüttüğü bir proje olarak başladı; öğrenme notları [`docs/flutter-ogrenme-rehberi.md`](docs/flutter-ogrenme-rehberi.md) içinde.
 
 Web istemcisi ayrı depodadır: [`kadro-web`](https://github.com/omerfarukpehlivan/kadro-web) (Next.js). İki istemci aynı Supabase projesini ve aynı iş kurallarını paylaşır.
 
@@ -40,7 +40,7 @@ Web istemcisi ayrı depodadır: [`kadro-web`](https://github.com/omerfarukpehliv
 - 🗺️ **Harita atölyesi & mini oyunlar** — 81 il dilsiz harita, kavram eşleştirme, doğru/yanlış düellosu
 - 📊 **İstatistik** — ders ustalığı, net trendi, haftalık lig
 - 🗓️ **Çalışma planlayıcı** ve günlük hedef / seri
-- 💎 **Kadro PRO** — RevenueCat abonelik; ücretsiz planda günlük 30 soru + ödüllü reklamla +20
+- 💎 **Sınavist PRO** — RevenueCat abonelik; ücretsiz planda günlük 30 soru + ödüllü reklamla +20
 
 ## 🗂️ Proje yapısı
 

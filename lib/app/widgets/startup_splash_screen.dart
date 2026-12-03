@@ -51,7 +51,7 @@ class KadroAppBootstrap extends StatefulWidget {
 
 class _KadroAppBootstrapState extends State<KadroAppBootstrap> {
   double _progress = 0.12;
-  String _statusText = 'Kadro hazırlanıyor...';
+  String _statusText = 'Sınavist hazırlanıyor...';
   bool _isReady = false;
   List<dynamic> _overrides = const [];
 
@@ -187,7 +187,7 @@ class _KadroAppBootstrapState extends State<KadroAppBootstrap> {
     }
 
     return MaterialApp(
-      title: 'Kadro',
+      title: 'Sınavist',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
@@ -304,7 +304,7 @@ class _StartupSplashScreenState extends State<StartupSplashScreen> {
                   ),
                   const SizedBox(height: 24),
                   Text(
-                    'Kadro',
+                    'Sınavist',
                     style: theme.textTheme.headlineMedium?.copyWith(
                       color: colorScheme.onSurface,
                       fontWeight: FontWeight.w700,

@@ -73,7 +73,7 @@ void main() {
             );
             await tester.pump(const Duration(milliseconds: 100));
 
-            expect(find.text('Kadro'), findsOneWidget);
+            expect(find.text('Sınavist'), findsOneWidget);
             expect(tester.takeException(), isNull);
           }
         }

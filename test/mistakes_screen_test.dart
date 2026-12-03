@@ -213,7 +213,7 @@ void main() {
     );
 
     testWidgets(
-      'Kadro PRO Kapısı: Ücretsiz kullanıcı yanlışlardan test üretmek isteyince Paywall açılmalı',
+      'Sınavist PRO Kapısı: Ücretsiz kullanıcı yanlışlardan test üretmek isteyince Paywall açılmalı',
       (WidgetTester tester) async {
         repository.addMistake(sampleQuestion);
 
@@ -233,7 +233,7 @@ void main() {
         expect(find.byType(PaywallScreen), findsOneWidget);
         expect(
           find.text(
-            'Akıllı Yanlış Defteri Test Üretici: Yanlış yaptığın sorulardan özel testler üretip çözmek Kadro PRO üyelerine özeldir.',
+            'Akıllı Yanlış Defteri Test Üretici: Yanlış yaptığın sorulardan özel testler üretip çözmek Sınavist PRO üyelerine özeldir.',
           ),
           findsOneWidget,
         );
@@ -241,7 +241,7 @@ void main() {
     );
 
     testWidgets(
-      'Kadro PRO Kapısı: PRO kullanıcı yanlışlardan test üretebilmeli ve QuizScreen başlamalı',
+      'Sınavist PRO Kapısı: PRO kullanıcı yanlışlardan test üretebilmeli ve QuizScreen başlamalı',
       (WidgetTester tester) async {
         repository.addMistake(sampleQuestion);
 

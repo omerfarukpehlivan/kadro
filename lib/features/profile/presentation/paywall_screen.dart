@@ -12,7 +12,7 @@ import 'package:kadro/shared/widgets/tactile_card.dart';
 import 'package:kadro/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-/// Kadro PRO abonelik seçenekleri ve ödüllü soru hakkı ekranı (Paywall).
+/// Sınavist PRO abonelik seçenekleri ve ödüllü soru hakkı ekranı (Paywall).
 ///
 /// Telefon ve tablet için uygulama içi satın alma ve abonelik geri yükleme sunar.
 class PaywallScreen extends ConsumerStatefulWidget {
@@ -75,7 +75,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       ref.read(userPreferencesProvider.notifier).upgradeToPro();
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Kadro PRO aboneliğin başarıyla doğrulandı.'),
+          content: Text('Sınavist PRO aboneliğin başarıyla doğrulandı.'),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -231,7 +231,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Kadro PRO Avantajları', style: theme.textTheme.titleSmall),
+              Text(
+                'Sınavist PRO Avantajları',
+                style: theme.textTheme.titleSmall,
+              ),
               const SizedBox(height: 10),
               const _ProFeatureRow(
                 title: 'Sınırsız Soru Çözümü & Sıfır Reklam',
@@ -270,7 +273,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           label: Text(
             _isLoading
                 ? 'İşlem yapılıyor...'
-                : "Kadro PRO'ya Geç (${_selectedPlan.priceText})",
+                : "Sınavist PRO'ya Geç (${_selectedPlan.priceText})",
           ),
         ),
         const SizedBox(height: 8),
@@ -309,7 +312,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Kadro PRO')),
+      appBar: AppBar(title: const Text('Sınavist PRO')),
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {

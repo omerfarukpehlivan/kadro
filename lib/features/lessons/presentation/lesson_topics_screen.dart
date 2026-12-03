@@ -53,7 +53,7 @@ class _LessonTopicsScreenState extends ConsumerState<LessonTopicsScreen> {
       Navigator.of(context, rootNavigator: true).push(
         MaterialPageRoute(
           builder: (_) => const PaywallScreen(
-            reasonMessage: 'Çevrimdışı soru ve deneme indirme özelliği Kadro PRO üyelerine özeldir.',
+            reasonMessage: 'Çevrimdışı soru ve deneme indirme özelliği Sınavist PRO üyelerine özeldir.',
           ),
         ),
       );
@@ -392,9 +392,9 @@ class _TopicPathNode extends ConsumerWidget {
           context,
           icon: PhosphorIconsBold.wifiSlash,
           title: 'İnternet Bağlantısı Yok',
-          message: 'Bu denemeyi internetsiz çözebilmek için internet varken Kadro PRO ile indirmiş olmanız gerekir.',
+          message: 'Bu denemeyi internetsiz çözebilmek için internet varken Sınavist PRO ile indirmiş olmanız gerekir.',
           buttonLabel: 'Tamam',
-          secondaryButtonLabel: "Kadro PRO'ya Geç",
+          secondaryButtonLabel: "Sınavist PRO'ya Geç",
           onSecondaryPressed: () {
             if (!context.mounted) return;
             Navigator.of(

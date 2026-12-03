@@ -148,7 +148,7 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
       questions: questions,
       title: widget.testTitle ?? 'Çözülen Test',
       examScopeLabel: scopeLabel,
-      paywallReasonMessage: 'Çözülen oturumu yazdırılabilir A4 kitapçık ve optik formla PDF olarak kaydetmek Kadro PRO üyelerine özeldir.',
+      paywallReasonMessage: 'Çözülen oturumu yazdırılabilir A4 kitapçık ve optik formla PDF olarak kaydetmek Sınavist PRO üyelerine özeldir.',
     );
   }
 
@@ -186,7 +186,7 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
                     await Clipboard.setData(
                       ClipboardData(
                         text:
-                            'Kadro KPSS testimde ${result.net} net yaptım (%${result.successRate} başarı). https://kadro.app',
+                            'Sınavist\'te KPSS testinde ${result.net} net yaptım (%${result.successRate} başarı). https://sinavist.app',
                       ),
                     );
                     if (context.mounted) {

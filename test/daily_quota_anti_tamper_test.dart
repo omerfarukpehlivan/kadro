@@ -68,7 +68,7 @@ void main() {
       await containerProfile
           .read(studyStatsProvider.notifier)
           .loadFromCloud(
-            accountKey: 'memur1@kadro.app',
+            accountKey: 'memur1@sinavist.app',
             cloudProfileOverride: {
               'total_xp': 450,
               'current_streak_days': 4,
@@ -93,7 +93,7 @@ void main() {
       await containerSessions
           .read(studyStatsProvider.notifier)
           .loadFromCloud(
-            accountKey: 'memur2@kadro.app',
+            accountKey: 'memur2@sinavist.app',
             cloudProfileOverride: {
               'total_xp': 900,
               'daily_solved_count': 10,
@@ -205,7 +205,7 @@ void main() {
       await containerDeviceB
           .read(userPreferencesProvider.notifier)
           .loadFromCloud(
-            accountKey: 'memur3@kadro.app',
+            accountKey: 'memur3@sinavist.app',
             cloudPrefsOverride: {
               'dailyFreeQuestionLimit': 50,
               'dailyQuotaDate': todayKey,
@@ -225,7 +225,7 @@ void main() {
       await containerStaleDay
           .read(userPreferencesProvider.notifier)
           .loadFromCloud(
-            accountKey: 'memur4@kadro.app',
+            accountKey: 'memur4@sinavist.app',
             cloudPrefsOverride: {
               'dailyFreeQuestionLimit': 50,
               'dailyQuotaDate': yesterdayKey,

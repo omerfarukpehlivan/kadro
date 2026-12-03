@@ -1,4 +1,4 @@
-# 🎯 Kadro: KPSS Ekosistemi — Claude Code Talimatları
+# 🎯 Sınavist (Kadro): KPSS Ekosistemi — Claude Code Talimatları
 
 Bu proje, Flutter + Supabase (PostgreSQL + Auth + RLS) mimarisiyle geliştirilen ticari KPSS/MEB-AGS hazırlık uygulamasının **Mobil & Tablet** istemcisidir (`com.omer.kadro`). Web istemcisi ayrı depodadır: `../kadro-web` (Next.js).
 

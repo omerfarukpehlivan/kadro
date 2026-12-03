@@ -224,6 +224,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-180** | **[Aktif Evre · Faz 2] KPSS B Grubu Havuz & Bülten Kalite Rötuşu (`07` SQL Canlıya Alma, Güncel Bilgiler Yetim Sorular, Eksik `distractor_trap` & Mini Kontrol)** | Canlı `public.questions` içindeki `3` yetim/mükerrer Güncel Bilgiler çoktan seçmeli kaydının pasifleştirilmesi (`483` → `480`), kanonik havuzda eksik kalan `10` MC sorunun `distractor_trap` analizlerinin tamamlanması (`3.480 / 3.480`), `current_affairs_bulletins` tablosunun `15` bülten maddesiyle (`2026-05..07`) tohumlanıp web/mobil bülten + Leitner senkronunun doğrulanması ve `189` `topic_lesson_units` `:::kontrol` bloğuna ikişer kanonik `difficulty <= 2` soru UUID'sinin bağlanması | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-181** | **[Aktif Evre · Faz 3] Mobil & Web UI/UX Cila Paketi (Görsel Hiyerarşi, Çoklu Ekran Taşma Denetimi, Yükleme İskeletleri & Erişilebilirlik)** | `360×640`, standart telefon, tablet ve web kırılımlarında uçtan uca UI/UX taraması: koyu/açık tema kontrast doğrulaması, boş/hata/offline durum ekranlarının tekilleştirilmesi, yükleme iskeletleri (`shimmer`/skeleton), alt çekmece/diyalog ergonomisi ve Matematik LaTeX/SVG mobil küçük ekran sığdırma cilası | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-182** | **[Aktif Evre · Faz 4] Performans, Bellek, Ağ & Paket Boyutu Optimizasyonu (Startup, Isolate/Cache, SVG/Asset, Web Vitals & APK/AAB Profiling)** | Soğuk açılış süresi, gereksiz Riverpod/widget rebuild'leri, büyük SVG/HTML/JSON önbellek maliyeti, Supabase sorgu/egress sayıları, 60/120 fps liste/quiz kaydırma akıcılığı, Android Release APK/AAB (`--split-per-abi` / tree-shake-icons / asset temizliği) ve Web Core Web Vitals (`LCP/CLS/RSC`) optimizasyonu | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
+| **TASK-183** | **Marka Adı Değişikliği: Kadro → Sınavist (Mobil, Web, Yasal Metinler & Mağaza Girişi)** | Kullanıcıya görünen ad `Sınavist`, abonelik `Sınavist PRO`, alan adı `sinavist.app`, destek `destek@sinavist.app`; yasal metinler `docs/legal/` kaynağından iki platform için yeniden üretildi; mağaza adı kalıbı `Sınavist: <sınav> Hazırlık`. İç tanımlayıcılar (`kadro` paket/depo adları, `com.omer.kadro`, kayıt anahtarları, Supabase şeması) ve KPSS anlamındaki lig adları (`Bronz/Gümüş/Altın Kadro`) değişmez | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
 ### 📊 Aktif Mobil & Web Eşleniklik Özeti
@@ -7524,3 +7525,31 @@ ADIM 2: `public-cache.ts` (`unstable_cache` / revalidate) isabet oranını, TTFB
 - [ ] Mobil soğuk başlangıç, kaydırma FPS ve AAB/APK boyutu ölçüldü ve optimize edildi
 - [ ] Web `npm run build` bundle analizi ve Core Web Vitals / cache isabet iyileştirmeleri doğrulandı
 - [ ] Her iki platformda gereksiz Supabase sorgu tekrarı kaldırıldı
+
+---
+
+### 📦 TASK-183: Marka Adı Değişikliği — Kadro → Sınavist
+
+- **Durum:** 🟢 Tamamlandı (Eşlenik) · 📱 Mobil ✅ · 🌐 Web ✅ (`kadro-web` `59c0eae`)
+- **Karar (2026-12-03):** "Kadro" adı TÜRKPATENT'te 111 kayıtla (41. sınıfta `kadrokurs`, 9 ve 41. sınıfta `kadroda` vb.) ve mağazalarda aynı adlı en az 6 KPSS uygulamasıyla çakıştığı için marka **Sınavist** olarak değiştirildi. Taramada mağazalarda ve TÜRKPATENT'te "sınavist" için kayıt çıkmadı; `sinavist.app`, `sinavist.com.tr`, `sinavist.net` boş; `sinavist.com` 2013'ten beri başkasında (kullanılmıyor).
+
+#### 🔗 Ortak Sözleşme (İki platform birebir uyar)
+- Kullanıcıya görünen ad `Sınavist`; büyük harf `SINAVİST` (noktalı İ). Abonelik adı `Sınavist PRO`.
+- Alan adı `sinavist.app`; gizlilik `/gizlilik`, koşullar `/kullanim-kosullari`, hesap silme `/hesap-silme`; iletişim `destek@sinavist.app`.
+- Türkçe ek uyumu: Sınavist'i, Sınavist'in, Sınavist'e, Sınavist'te, Sınavist'ten, Sınavist'teki.
+- Yasal metinler yalnızca `docs/legal/*.md` + `legal-config.json` kaynağından `node tools/legal/build_legal_texts.mjs` ile üretilir (elle düzenlenmez).
+- **Değişmeyenler:** depo/paket adları (`kadro`, `kadro-web`), uygulama kimliği `com.omer.kadro`, kayıt/çerez anahtarları, Supabase tablo ve kolonları, RevenueCat kimlikleri, `Kadro*` bileşen sınıfları, kod yorumları; "Bronz/Gümüş/Altın Kadro" lig adları, "Kadro Ligi", "Merkez Kadro", "Kadro Adayı" gibi KPSS terimleri (ortak veri).
+
+#### 📱 Mobil Kapsamı
+- `AndroidManifest.xml` `android:label` ve `Info.plist` `CFBundleDisplayName` → `Sınavist`.
+- `lib/` altındaki kullanıcıya görünen metinler (uygulama başlığı, açılış ekranı, üst çubuk, bildirim başlığı, PRO duvarları ve rozetleri, PDF yazar/alt bilgi, zafer kartı, paylaşım metni, bakım/güncelleme diyalogları, lisans ekranı) ve `LegalDocuments` adresleri.
+- `docs/store_listing.md`: başlık `Sınavist: KPSS GY-GK Hazırlık` (29), App Store alt başlığı `Lisans, Ön Lisans, Ortaöğretim` (30), adresler.
+- Etkilenen testler (`legal_and_privacy_compliance_test`, `mistakes_screen_test`).
+
+#### 🌐 Web Kapsamı
+- Metadata (title, siteName, applicationName), OG görseli, marka logosu/yazısı, alt bilgi, kabuk ve komut paleti, landing, PRO sayfaları, PDF dışa aktarma, paylaşım metinleri, `site-url` varsayılanı, `AGENTS.md`/README kimlik satırları.
+
+#### Yayın öncesi dış adımlar (kullanıcı)
+- `sinavist.app`, `sinavist.com.tr`, `sinavist.net` ve `sınavist.com` alan adlarını almak; `destek@sinavist.app` posta kutusunu açmak.
+- Vercel alan adı, Supabase Auth Site URL ve yönlendirme listesi, Google OAuth onay ekranı adı/alan adları, AdMob `app-ads.txt` alan adını `sinavist.app` olarak güncellemek.
+- TÜRKPATENT başvurusu (en az 9 ve 41. sınıflar); sosyal medya `@sinavist` kullanıcı adları.

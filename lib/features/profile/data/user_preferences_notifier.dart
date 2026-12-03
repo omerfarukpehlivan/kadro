@@ -272,7 +272,7 @@ class UserPreferencesNotifier extends Notifier<UserPreferencesState> {
     }
   }
 
-  /// Kadro PRO aboneliğini aktifleştirir (sınırsız soru).
+  /// Sınavist PRO aboneliğini aktifleştirir (sınırsız soru).
   void upgradeToPro() {
     state = state.copyWith(isPro: true);
     unawaited(_storage.saveUserPreferences(state));

@@ -41,7 +41,7 @@ void main() {
   });
 
   group(
-    'Kadro PRO: Cömert Temel Deneyim + Güçlü 4 PRO Ayrıcalığı Testleri',
+    'Sınavist PRO: Cömert Temel Deneyim + Güçlü 4 PRO Ayrıcalığı Testleri',
     () {
       testWidgets(
         'KAPI 1: Günlük limit (30 soru) dolduğunda PaywallScreen açılmalı ve ödüllü reklamla +20 soru hakkı kazanılabilmeli',
@@ -77,7 +77,7 @@ void main() {
             ),
           );
 
-          expect(find.text('Kadro PRO'), findsOneWidget);
+          expect(find.text('Sınavist PRO'), findsOneWidget);
           expect(
             find.text('Kısa Reklam İzle (+20 Soru Hakkı Kazan)'),
             findsOneWidget,
@@ -140,7 +140,7 @@ void main() {
           expect(find.byType(PaywallScreen), findsOneWidget);
           expect(
             find.text(
-              'Genel Kültür Bölümü Denemesi #2 ve tüm Türkiye Geneli KPSS Deneme Sınavları Kadro PRO üyelerine özeldir.',
+              'Genel Kültür Bölümü Denemesi #2 ve tüm Türkiye Geneli KPSS Deneme Sınavları Sınavist PRO üyelerine özeldir.',
             ),
             findsOneWidget,
           );
@@ -176,7 +176,7 @@ void main() {
             ),
           );
 
-          expect(find.text('Kadro PRO Açık'), findsWidgets);
+          expect(find.text('Sınavist PRO Açık'), findsWidgets);
 
           // Deneme #2'ye dokun
           await tester.tap(find.text('Genel Kültür Bölümü Denemesi #2'));
@@ -232,7 +232,7 @@ void main() {
           expect(find.byType(PaywallScreen), findsOneWidget);
           expect(
             find.text(
-              'Çevrimdışı soru ve deneme indirme özelliği Kadro PRO üyelerine özeldir.',
+              'Çevrimdışı soru ve deneme indirme özelliği Sınavist PRO üyelerine özeldir.',
             ),
             findsOneWidget,
           );
@@ -298,7 +298,7 @@ void main() {
           expect(find.byType(PaywallScreen), findsOneWidget);
           expect(
             find.text(
-              'Akıllı Yanlış Defteri Test Üretici: Yanlış yaptığın sorulardan özel testler üretip çözmek Kadro PRO üyelerine özeldir.',
+              'Akıllı Yanlış Defteri Test Üretici: Yanlış yaptığın sorulardan özel testler üretip çözmek Sınavist PRO üyelerine özeldir.',
             ),
             findsOneWidget,
           );

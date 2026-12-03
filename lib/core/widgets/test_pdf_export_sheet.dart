@@ -65,7 +65,7 @@ class TestPdfExportSheet extends StatefulWidget {
       await Navigator.of(context, rootNavigator: true).push(
         MaterialPageRoute(
           builder: (_) => PaywallScreen(
-            reasonMessage: paywallReasonMessage ?? 'Yazdırılabilir A4 Test Kitapçığı, Kodlamalı Optik Form ve Cevap Anahtarı PDF çıktısı Kadro PRO üyelerine özeldir.',
+            reasonMessage: paywallReasonMessage ?? 'Yazdırılabilir A4 Test Kitapçığı, Kodlamalı Optik Form ve Cevap Anahtarı PDF çıktısı Sınavist PRO üyelerine özeldir.',
           ),
         ),
       );

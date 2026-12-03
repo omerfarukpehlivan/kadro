@@ -392,7 +392,7 @@ class _ExamPackCard extends ConsumerWidget {
       Navigator.of(context, rootNavigator: true).push(
         MaterialPageRoute(
           builder: (_) => const PaywallScreen(
-            reasonMessage: 'Çevrimdışı soru ve deneme indirme özelliği Kadro PRO üyelerine özeldir.',
+            reasonMessage: 'Çevrimdışı soru ve deneme indirme özelliği Sınavist PRO üyelerine özeldir.',
           ),
         ),
       );
@@ -567,7 +567,7 @@ class _ExamPackCard extends ConsumerWidget {
               ),
               if (isProOnly)
                 KadroBadge(
-                  label: isUserPro ? 'Kadro PRO Açık' : 'Kadro PRO',
+                  label: isUserPro ? 'Sınavist PRO Açık' : 'Sınavist PRO',
                   icon: isUserPro
                       ? PhosphorIconsFill.checkCircle
                       : PhosphorIconsFill.crown,
@@ -600,7 +600,7 @@ class _ExamPackCard extends ConsumerWidget {
                 child: Text(
                   isDownloaded
                       ? 'Çevrimdışı Kullanıma Hazır'
-                      : 'Kadro PRO Çevrimdışı Desteği',
+                      : 'Sınavist PRO Çevrimdışı Desteği',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.labelSmall?.copyWith(

@@ -1,6 +1,6 @@
 # Gizlilik Politikası ve KVKK Aydınlatma Metni
 
-Bu metin, Kadro mobil uygulamasını (Android ve iOS) ve {{website}} web sitesini kullanırken kişisel verilerinizin nasıl işlendiğini 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. maddesi kapsamında açıklar.
+Bu metin, Sınavist mobil uygulamasını (Android ve iOS) ve {{website}} web sitesini kullanırken kişisel verilerinizin nasıl işlendiğini 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. maddesi kapsamında açıklar.
 
 ## 1. Veri sorumlusu
 
@@ -13,7 +13,7 @@ Kişisel verileriniz veri sorumlusu sıfatıyla {{controllerName}} tarafından i
 
 - Hesap bilgileri: e-posta adresi, kullanıcı adı, görünen ad ve şifreniz (şifre şifrelenmiş olarak saklanır, biz göremeyiz). Google ile giriş yaparsanız Google'ın bizimle paylaştığı ad ve e-posta adresi.
 - Çalışma verileri: hedef sınavınız, çözdüğünüz testler ve verdiğiniz cevaplar, doğru/yanlış/boş sayıları, çözüm süreleri, yanlış defteriniz, ilerlemeniz, seriniz ve puanlarınız.
-- Satın alma bilgileri: Kadro PRO paket türü, başlangıç ve bitiş tarihi, işlem numarası. Kart ve ödeme bilgileriniz bize ulaşmaz; Google Play veya App Store tarafından işlenir.
+- Satın alma bilgileri: Sınavist PRO paket türü, başlangıç ve bitiş tarihi, işlem numarası. Kart ve ödeme bilgileriniz bize ulaşmaz; Google Play veya App Store tarafından işlenir.
 - Cihaz ve kullanım bilgileri: cihaz modeli, işletim sistemi ve uygulama sürümü, IP adresi, uygulama hata kayıtları.
 - Reklam bilgileri (yalnızca mobil uygulamada, ücretsiz kullanımda): cihazınızın reklam kimliği ve reklam etkileşimleri.
 - Bize gönderdikleriniz: hatalı soru bildirimleri ve destek talepleriniz.
@@ -23,7 +23,7 @@ Sağlık verisi gibi özel nitelikli kişisel veri işlemiyoruz.
 ## 3. İşleme amaçları ve hukuki sebepler
 
 - Hesabınızı açmak, çalışmalarınızı kaydetmek ve cihazlarınız arasında eşitlemek: sözleşmenin kurulması ve ifası (KVKK m.5/2-c).
-- Kadro PRO satın alımınızı tanımlamak ve doğrulamak: sözleşmenin ifası (m.5/2-c). Satın alma kayıtlarını mevzuatın gerektirdiği süre saklamak: hukuki yükümlülük (m.5/2-ç).
+- Sınavist PRO satın alımınızı tanımlamak ve doğrulamak: sözleşmenin ifası (m.5/2-c). Satın alma kayıtlarını mevzuatın gerektirdiği süre saklamak: hukuki yükümlülük (m.5/2-ç).
 - Hataları tespit etmek, hizmetin güvenliğini sağlamak ve kötüye kullanımı önlemek: meşru menfaat (m.5/2-f).
 - Ücretsiz kullanımda kişiselleştirilmemiş reklam göstermek: meşru menfaat (m.5/2-f). Kişiselleştirilmiş reklam yalnızca açık rızanızla gösterilir (m.5/1); rızanızı dilediğiniz an uygulamadaki Profil > Hukuki & Gizlilik > Reklam tercihlerini değiştir adımından geri alabilirsiniz.
 - Destek taleplerinizi ve başvurularınızı yanıtlamak: meşru menfaat (m.5/2-f) ve hukuki yükümlülük (m.5/2-ç).
@@ -73,7 +73,7 @@ Web sitemizde yalnızca sitenin çalışması için gerekli çerezler kullanıl�
 
 ## 11. Yaş sınırı
 
-Kadro, KPSS'ye hazırlanan yetişkin adaylar için tasarlanmıştır. 18 yaşından küçükseniz Kadro'yu veli veya vasinizin onayıyla kullanmalısınız.
+Sınavist, KPSS'ye hazırlanan yetişkin adaylar için tasarlanmıştır. 18 yaşından küçükseniz Sınavist'i veli veya vasinizin onayıyla kullanmalısınız.
 
 ## 12. Değişiklikler
 

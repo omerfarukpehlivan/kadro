@@ -68,7 +68,7 @@ class _MyAppContent extends ConsumerWidget {
     final themeMode = ref.watch(userPreferencesProvider).themeMode;
 
     return MaterialApp.router(
-      title: 'Kadro',
+      title: 'Sınavist',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme:

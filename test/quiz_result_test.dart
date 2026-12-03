@@ -158,7 +158,7 @@ void main() {
 
         // 3. VictoryStoryCard modal içeriğini doğrula
         expect(find.byType(VictoryStoryCard), findsOneWidget);
-        expect(find.text('KADRO · KPSS GENEL KÜLTÜR'), findsOneWidget);
+        expect(find.text('SINAVİST · KPSS GENEL KÜLTÜR'), findsOneWidget);
         expect(find.textContaining('NET'), findsWidgets);
         expect(find.text('Tarih Deneme Testi'), findsOneWidget);
         expect(find.text('Skorumu & Metni Kopyala'), findsOneWidget);
@@ -440,5 +440,5 @@ class _TestStudyPlannerNotifier extends StudyPlannerNotifier {
 class _AuthenticatedTestAuthNotifier extends AuthNotifier {
   @override
   AuthUserState build() =>
-      const AuthUserState(isAuthenticated: true, email: 'aday@kadro.app');
+      const AuthUserState(isAuthenticated: true, email: 'aday@sinavist.app');
 }

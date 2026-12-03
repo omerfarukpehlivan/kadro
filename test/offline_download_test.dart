@@ -232,7 +232,7 @@ void main() {
         expect(find.byType(PaywallScreen), findsOneWidget);
         expect(
           find.text(
-            'Çevrimdışı soru ve deneme indirme özelliği Kadro PRO üyelerine özeldir.',
+            'Çevrimdışı soru ve deneme indirme özelliği Sınavist PRO üyelerine özeldir.',
           ),
           findsOneWidget,
         );
@@ -240,7 +240,7 @@ void main() {
     );
 
     testWidgets(
-      'Kadro PRO kullanıcısı İndir butonuna bastığında paket indirilmeli ve Cihazda Hazır rozetine geçmeli',
+      'Sınavist PRO kullanıcısı İndir butonuna bastığında paket indirilmeli ve Cihazda Hazır rozetine geçmeli',
       (tester) async {
         tester.view.physicalSize = const Size(800, 1600);
         tester.view.devicePixelRatio = 1.0;
@@ -299,11 +299,11 @@ void main() {
         expect(find.text('İnternet Bağlantısı Yok'), findsOneWidget);
         expect(
           find.text(
-            'Bu denemeyi internetsiz çözebilmek için internet varken Kadro PRO ile indirmiş olmanız gerekir.',
+            'Bu denemeyi internetsiz çözebilmek için internet varken Sınavist PRO ile indirmiş olmanız gerekir.',
           ),
           findsOneWidget,
         );
-        expect(find.text("Kadro PRO'ya Geç"), findsOneWidget);
+        expect(find.text("Sınavist PRO'ya Geç"), findsOneWidget);
       },
     );
 
@@ -386,7 +386,7 @@ void main() {
         expect(find.text('İnternet Bağlantısı Yok'), findsOneWidget);
         expect(
           find.text(
-            'Bu denemeyi internetsiz çözebilmek için internet varken Kadro PRO ile indirmiş olmanız gerekir.',
+            'Bu denemeyi internetsiz çözebilmek için internet varken Sınavist PRO ile indirmiş olmanız gerekir.',
           ),
           findsOneWidget,
         );
@@ -423,7 +423,7 @@ void main() {
         expect(find.byType(PaywallScreen), findsOneWidget);
         expect(
           find.text(
-            'Çevrimdışı soru ve deneme indirme özelliği Kadro PRO üyelerine özeldir.',
+            'Çevrimdışı soru ve deneme indirme özelliği Sınavist PRO üyelerine özeldir.',
           ),
           findsOneWidget,
         );

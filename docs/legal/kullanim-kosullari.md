@@ -1,21 +1,21 @@
 # Kullanım Koşulları
 
-Bu koşullar, Kadro mobil uygulamasının (Android ve iOS) ve {{website}} web sitesinin ("Kadro") kullanımını düzenler. Kadro'yu kullanarak bu koşulları kabul etmiş olursunuz. Kişisel verilerinizin nasıl işlendiği ayrı olarak Gizlilik Politikası ve KVKK Aydınlatma Metni'nde açıklanmıştır.
+Bu koşullar, Sınavist mobil uygulamasının (Android ve iOS) ve {{website}} web sitesinin ("Sınavist") kullanımını düzenler. Sınavist'i kullanarak bu koşulları kabul etmiş olursunuz. Kişisel verilerinizin nasıl işlendiği ayrı olarak Gizlilik Politikası ve KVKK Aydınlatma Metni'nde açıklanmıştır.
 
 ## 1. Hizmet sağlayıcı
 
-Kadro, {{controllerName}} ({{controllerAddress}}) tarafından sunulur. İletişim: {{contactEmail}}.
+Sınavist, {{controllerName}} ({{controllerAddress}}) tarafından sunulur. İletişim: {{contactEmail}}.
 
 ## 2. Hizmetin kapsamı
 
-Kadro, KPSS'ye hazırlanan adaylar için konu anlatımı, soru bankası, deneme sınavları ve çalışma araçları sunan bir eğitim hizmetidir.
+Sınavist, KPSS'ye hazırlanan adaylar için konu anlatımı, soru bankası, deneme sınavları ve çalışma araçları sunan bir eğitim hizmetidir.
 
 ## 3. Resmî kurumlardan bağımsızlık
 
-- Kadro bağımsız bir hazırlık hizmetidir; ÖSYM, MEB veya başka bir resmî kurumla bağlantısı yoktur.
+- Sınavist bağımsız bir hazırlık hizmetidir; ÖSYM, MEB veya başka bir resmî kurumla bağlantısı yoktur.
 - Sorular ÖSYM'nin çıkmış soruları değildir; sınav formatına uygun olarak hazırlanmış özgün sorulardır.
 - Puan hesaplama araçları tahmine dayanır ve resmî sonuç yerine geçmez.
-- Kadro belirli bir puan, başarı veya atama garantisi vermez.
+- Sınavist belirli bir puan, başarı veya atama garantisi vermez.
 
 ## 4. Hesap
 
@@ -23,10 +23,10 @@ Kadro, KPSS'ye hazırlanan adaylar için konu anlatımı, soru bankası, deneme 
 - Hesabınız kişiseldir; başkalarına devredilemez veya birlikte kullanılamaz.
 - Hesabınızla yapılan işlemlerden siz sorumlusunuz. Yetkisiz kullanım fark ederseniz bize hemen bildirin.
 
-## 5. Ücretsiz kullanım ve Kadro PRO
+## 5. Ücretsiz kullanım ve Sınavist PRO
 
 - Ücretsiz kullanımda günde 30 soru çözebilirsiniz. Mobil uygulamada kısa bir reklam izleyerek ek soru hakkı kazanabilirsiniz.
-- Kadro PRO; sınırsız soru, tüm deneme setleri ve çevrimdışı çalışma gibi ek özellikler sunar. Güncel fiyatlar ve paket içerikleri satın alma ekranında gösterilir.
+- Sınavist PRO; sınırsız soru, tüm deneme setleri ve çevrimdışı çalışma gibi ek özellikler sunar. Güncel fiyatlar ve paket içerikleri satın alma ekranında gösterilir.
 - Mobil uygulamadaki satın almalar Google Play veya App Store üzerinden yapılır ve ilgili mağazanın koşullarına tabidir.
 - Aylık ve yıllık abonelikler, dönem bitiminden en az 24 saat önce iptal edilmezse aynı süre için otomatik olarak yenilenir. Aboneliğinizi mağaza hesabınızın abonelik ayarlarından dilediğiniz an iptal edebilirsiniz; iptal, içinde bulunulan dönemin sonunda geçerli olur.
 - "Sınava Kadar" paketi tek seferlik ödemedir ve otomatik yenilenmez.
@@ -35,18 +35,18 @@ Kadro, KPSS'ye hazırlanan adaylar için konu anlatımı, soru bankası, deneme 
 
 ## 6. Yasak kullanımlar
 
-Kadro'yu kullanırken şunları yapamazsınız:
+Sınavist'i kullanırken şunları yapamazsınız:
 
 - İçerikleri kopyalamak, çoğaltmak, satmak veya başka bir yerde yayınlamak.
 - Bot, kazıyıcı (scraper) veya benzeri otomatik araçlarla veri çekmek.
 - Uygulamayı tersine mühendislikle çözmek, güvenlik önlemlerini aşmaya çalışmak veya hizmetin çalışmasını bozmak.
-- Kadro'yu hukuka aykırı amaçlarla kullanmak.
+- Sınavist'i hukuka aykırı amaçlarla kullanmak.
 
 Bu kurallara aykırılık hâlinde hesabınızı askıya alabilir veya kapatabiliriz.
 
 ## 7. Fikri mülkiyet
 
-Kadro'daki sorular, konu anlatımları, açıklamalar, tasarımlar, Tuğrul maskotu ve yazılım Kadro'ya aittir ve yasalarla korunur. Size yalnızca kişisel ve ticari olmayan çalışma amacıyla, devredilemez bir kullanım hakkı tanınır. App Store'dan indirilen uygulama için Apple'ın Standart Lisans Sözleşmesi (EULA) de geçerlidir.
+Sınavist'teki sorular, konu anlatımları, açıklamalar, tasarımlar, Tuğrul maskotu ve yazılım Sınavist'e aittir ve yasalarla korunur. Size yalnızca kişisel ve ticari olmayan çalışma amacıyla, devredilemez bir kullanım hakkı tanınır. App Store'dan indirilen uygulama için Apple'ın Standart Lisans Sözleşmesi (EULA) de geçerlidir.
 
 ## 8. İçerik hataları ve sorumluluk
 
@@ -54,7 +54,7 @@ Kadro'daki sorular, konu anlatımları, açıklamalar, tasarımlar, Tuğrul mask
 
 ## 9. Hizmette değişiklik ve hesabın kapatılması
 
-Kadro'nun özelliklerini geliştirebilir, değiştirebilir veya bazı özellikleri sonlandırabiliriz. Hesabınızı dilediğiniz an uygulamadaki Profil > Hukuki & Gizlilik > Hesabımı ve Verilerimi Sil adımından veya {{website}}/hesap-silme sayfasından silebilirsiniz.
+Sınavist'in özelliklerini geliştirebilir, değiştirebilir veya bazı özellikleri sonlandırabiliriz. Hesabınızı dilediğiniz an uygulamadaki Profil > Hukuki & Gizlilik > Hesabımı ve Verilerimi Sil adımından veya {{website}}/hesap-silme sayfasından silebilirsiniz.
 
 ## 10. Koşullardaki değişiklikler
 

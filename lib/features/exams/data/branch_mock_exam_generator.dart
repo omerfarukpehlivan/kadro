@@ -24,7 +24,7 @@ class BranchMockExamGenerator {
   /// Seçili ders ve sınav profili için [MockExamBlueprint] branş denemesi şablonu kurar.
   ///
   /// `branchMockNumber` (`1, 2, 3...`) her setin farklı soru diliminden çekilmesini
-  /// sağlar. Varsayılan kuralda `#1` ücretsiz, `#2` ve sonrası Kadro PRO olarak işaretlenebilir.
+  /// sağlar. Varsayılan kuralda `#1` ücretsiz, `#2` ve sonrası Sınavist PRO olarak işaretlenebilir.
   static MockExamBlueprint buildBlueprint({
     required LessonSpec lesson,
     required ExamSelection selection,

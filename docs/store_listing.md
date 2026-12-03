@@ -1,4 +1,4 @@
-# 📱 Kadro: Google Play Console Mağaza Girişi & ASO Paketi
+# 📱 Sınavist: Mağaza Girişi & ASO Paketi (Google Play + App Store)
 
 > Son güncelleme: 29 Kasım 2026 (TASK-164). Aktif kapsam: **KPSS B Grubu GY-GK** (Lisans, Ön Lisans, Ortaöğretim).
 > Kural: Metin yalnızca uygulamanın **bugün** yaptığını anlatır. Kilitli sınav aileleri ("Çok yakında"), puan/atama garantisi, "en iyi / 1 numara" gibi iddialar ve başka platform adları yazılmaz. Uygulama içinde olmayan bir özellik eklenmeden önce kodda var olduğu doğrulanır.
@@ -8,22 +8,24 @@
 ## 📌 1. Temel Bilgiler (Listing Metadata)
 
 - **Uygulama Adı (Title - Max 30 Karakter):**
-  `Kadro: KPSS Lisans & Ön Lisans` (30 karakter)
-- **Cihazdaki Ad (launcher):** `Kadro` (`AndroidManifest.xml` / `Info.plist`)
+  `Sınavist: KPSS GY-GK Hazırlık` (29 karakter)
+  Kalıp: `Sınavist: <sınav> Hazırlık`. AGS içeriği açıldığında `Sınavist: KPSS & AGS Hazırlık` (29) yapılır; kilitli bir sınav ailesinin adı başlıkta yer almaz.
+- **App Store Alt Başlık (Subtitle - Max 30 Karakter):** `Lisans, Ön Lisans, Ortaöğretim` (30 karakter)
+- **Cihazdaki Ad (launcher):** `Sınavist` (`AndroidManifest.xml` / `Info.plist`)
 - **Kısa Açıklama (Short Description - Max 80 Karakter):**
   `KPSS GY-GK için özgün sorular, çeldirici analizi ve 120 soruluk denemeler.` (74 karakter)
 - **Varsayılan Dil:** Türkçe (`tr-TR`)
 - **Kategori:** Eğitim (`Education`)
 - **Hedef Kitle (Play Console):** 18 yaş ve üzeri (uygulama reklam içerir; çocuklara yönelik değildir)
 - **İçerik Derecelendirmesi:** IARC anketi doldurulur (şiddet/kumar/kullanıcı içeriği yok; reklam var)
-- **İçerik Türü:** Ücretsiz, reklam içerir, uygulama içi satın alma (Kadro PRO)
+- **İçerik Türü:** Ücretsiz, reklam içerir, uygulama içi satın alma (Sınavist PRO)
 
 ---
 
 ## 📝 2. Tam Mağaza Açıklaması (Full Description - Max 4000 Karakter)
 
 ```text
-Kadro, KPSS Lisans, Ön Lisans ve Ortaöğretim adayları için Genel Yetenek ve Genel Kültür'ü tek uygulamada toplayan bir çalışma platformudur. Konu anlatımını oku, konu testlerini çöz, yanlışlarını tekrar et ve gerçek sınav düzenindeki denemelerle netini takip et.
+Sınavist, KPSS Lisans, Ön Lisans ve Ortaöğretim adayları için Genel Yetenek ve Genel Kültür'ü tek uygulamada toplayan bir çalışma platformudur. Konu anlatımını oku, konu testlerini çöz, yanlışlarını tekrar et ve gerçek sınav düzenindeki denemelerle netini takip et.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 📚 6 DERS, TEK UYGULAMA
@@ -54,20 +56,20 @@ Yanlış yaptığın ve boş bıraktığın sorular otomatik olarak Yanlış Def
 Sınav hedefine ve seçtiğin tempoya göre günlük çalışma programı ve isteğe bağlı günlük hatırlatma.
 
 📊 İSTATİSTİK
-Ders ve konu bazlı başarı oranı, en zayıf konular, günlük hedef ve seri takibi. Hesabınla giriş yaparsan ilerlemen web sürümüyle (kadro.app) eşitlenir.
+Ders ve konu bazlı başarı oranı, en zayıf konular, günlük hedef ve seri takibi. Hesabınla giriş yaparsan ilerlemen web sürümüyle (sinavist.app) eşitlenir.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 💎 ÜCRETSİZ VE KADRO PRO
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
-Günde 30 soru ücretsizdir; kısa bir reklam izleyerek +20 soru hakkı kazanabilirsin. Kadro PRO ile sınırsız soru, tüm deneme setleri ve çevrimdışı çalışma açılır. PRO aylık ve yıllık abonelik (otomatik yenilenir, Google Play'den istediğin zaman iptal edilebilir) veya sınava kadar tek seferlik ödeme olarak sunulur.
+Günde 30 soru ücretsizdir; kısa bir reklam izleyerek +20 soru hakkı kazanabilirsin. Sınavist PRO ile sınırsız soru, tüm deneme setleri ve çevrimdışı çalışma açılır. PRO aylık ve yıllık abonelik (otomatik yenilenir, Google Play'den istediğin zaman iptal edilebilir) veya sınava kadar tek seferlik ödeme olarak sunulur.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 ℹ️ ÖNEMLİ BİLGİ
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
-Kadro bağımsız bir KPSS hazırlık uygulamasıdır. ÖSYM, MEB veya herhangi bir resmî kurum ile bağlantısı yoktur. Sorular ÖSYM'nin çıkmış soruları değil, sınav formatına uygun hazırlanmış özgün sorulardır. Uygulama belirli bir puan veya atama garantisi vermez.
+Sınavist bağımsız bir KPSS hazırlık uygulamasıdır. ÖSYM, MEB veya herhangi bir resmî kurum ile bağlantısı yoktur. Sorular ÖSYM'nin çıkmış soruları değil, sınav formatına uygun hazırlanmış özgün sorulardır. Uygulama belirli bir puan veya atama garantisi vermez.
 
-Gizlilik Politikası: https://kadro.app/gizlilik
-Hesap silme: https://kadro.app/hesap-silme
+Gizlilik Politikası: https://sinavist.app/gizlilik
+Hesap silme: https://sinavist.app/hesap-silme
 ```
 
 ---
@@ -96,8 +98,8 @@ Hesap silme: https://kadro.app/hesap-silme
 
 ## 🔒 4. Gizlilik ve İletişim Bilgileri
 
-- **Gizlilik Politikası URL'si:** `https://kadro.app/gizlilik`
-- **Hesap Silme URL'si (Veri güvenliği > Veri silme):** `https://kadro.app/hesap-silme`
-- **Geliştirici İletişim E-Postası:** `destek@kadro.app`
-- **Web sitesi:** `https://kadro.app` (`/app-ads.txt` AdMob yayıncı kimliğiyle yayında olmalı)
-- **Telif Hakları:** © 2026 Kadro. Tüm hakları saklıdır.
+- **Gizlilik Politikası URL'si:** `https://sinavist.app/gizlilik`
+- **Hesap Silme URL'si (Veri güvenliği > Veri silme):** `https://sinavist.app/hesap-silme`
+- **Geliştirici İletişim E-Postası:** `destek@sinavist.app`
+- **Web sitesi:** `https://sinavist.app` (`/app-ads.txt` AdMob yayıncı kimliğiyle yayında olmalı)
+- **Telif Hakları:** © 2026 Sınavist. Tüm hakları saklıdır.

@@ -81,7 +81,7 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'Kadro PRO ile yanlış yaptığın sorulardan dilediğin an özel testler üretebilirsin.',
+            'Sınavist PRO ile yanlış yaptığın sorulardan dilediğin an özel testler üretebilirsin.',
           ),
           behavior: SnackBarBehavior.floating,
         ),
@@ -89,7 +89,7 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
       await Navigator.of(context, rootNavigator: true).push(
         MaterialPageRoute(
           builder: (_) => const PaywallScreen(
-            reasonMessage: 'Akıllı Yanlış Defteri Test Üretici: Yanlış yaptığın sorulardan özel testler üretip çözmek Kadro PRO üyelerine özeldir.',
+            reasonMessage: 'Akıllı Yanlış Defteri Test Üretici: Yanlış yaptığın sorulardan özel testler üretip çözmek Sınavist PRO üyelerine özeldir.',
           ),
         ),
       );
@@ -131,7 +131,7 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
       questions: mistakes,
       title: title,
       examScopeLabel: examScopeLabel,
-      paywallReasonMessage: 'Yanlışlarından yazdırılabilir A4 kitapçık ve optik form PDF üretmek Kadro PRO üyelerine özeldir.',
+      paywallReasonMessage: 'Yanlışlarından yazdırılabilir A4 kitapçık ve optik form PDF üretmek Sınavist PRO üyelerine özeldir.',
     );
   }
 
@@ -641,7 +641,7 @@ class _MistakeHeaderCard extends StatelessWidget {
 
     final subtitleText = isPro
         ? 'Tekrar çözerek doğrula, defterden otomatik çıksın.'
-        : 'Kadro PRO: Yanlışlarından tek tıkla özel tekrar testleri üret.';
+        : 'Sınavist PRO: Yanlışlarından tek tıkla özel tekrar testleri üret.';
 
     return TactileCard(
       backgroundColor: Color.alphaBlend(

@@ -14,7 +14,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 class AppTopBar extends ConsumerWidget implements PreferredSizeWidget {
   final String title;
 
-  const AppTopBar({super.key, this.title = 'Kadro'});
+  const AppTopBar({super.key, this.title = 'Sınavist'});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -116,9 +116,13 @@ class AppTopBar extends ConsumerWidget implements PreferredSizeWidget {
           padding: EdgeInsets.only(right: hPadding),
           child: Semantics(
             button: true,
-            label: prefs.isPro ? 'Kadro PRO Üyeliği Aktif' : "Kadro PRO'ya Geç",
+            label: prefs.isPro
+                ? 'Sınavist PRO Üyeliği Aktif'
+                : "Sınavist PRO'ya Geç",
             child: Tooltip(
-              message: prefs.isPro ? 'Kadro PRO Aktif' : "Kadro PRO'ya Geç",
+              message: prefs.isPro
+                  ? 'Sınavist PRO Aktif'
+                  : "Sınavist PRO'ya Geç",
               child: InkWell(
                 onTap: () {
                   Navigator.of(context, rootNavigator: true).push(

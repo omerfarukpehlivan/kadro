@@ -18,7 +18,7 @@ import 'package:kadro/main.dart';
 class _TestAuthNotifier extends AuthNotifier {
   @override
   AuthUserState build() =>
-      const AuthUserState(isAuthenticated: true, email: 'test@kadro.app');
+      const AuthUserState(isAuthenticated: true, email: 'test@sinavist.app');
 }
 
 class _TestPlannerNotifier extends StudyPlannerNotifier {
@@ -44,13 +44,13 @@ Widget _onboardedApp() => ProviderScope(
 
 void main() {
   group('GoRouter Navigasyon Testleri', () {
-    testWidgets('Uygulama açılışında rota "/" ve başlık "Kadro" olmalı', (
+    testWidgets('Uygulama açılışında rota "/" ve başlık "Sınavist" olmalı', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(_onboardedApp());
       await tester.pumpAndSettle();
 
-      expect(find.text('Kadro'), findsOneWidget);
+      expect(find.text('Sınavist'), findsOneWidget);
       expect(find.text('Hoş geldin'), findsOneWidget);
     });
 
@@ -119,7 +119,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text('Kadro'), findsOneWidget);
+        expect(find.text('Sınavist'), findsOneWidget);
         expect(find.text('Hoş geldin'), findsOneWidget);
       },
     );
