@@ -1,0 +1,15 @@
+{
+  "$comment": "XP ödülü ve profil güncelleme tavanı için mobil ve web ortak beklenen çıktıları (TASK-186). Bir cevabın XP'si yalnızca bir kez verilir: doğru 15, yanlış 5, boş 0. Test/oturum sonunda ek XP eklenmez; tek profil güncellemesinde izin verilen XP artışı en fazla 1800'dür.",
+  "award": [
+    { "description": "0 doğru, 0 yanlış", "correct": 0, "wrong": 0, "xp": 0 },
+    { "description": "1 doğru, 0 yanlış", "correct": 1, "wrong": 0, "xp": 15 },
+    { "description": "0 doğru, 1 yanlış", "correct": 0, "wrong": 1, "xp": 5 },
+    { "description": "17 doğru, 3 yanlış", "correct": 17, "wrong": 3, "xp": 270 },
+    { "description": "100 doğru, 20 yanlış", "correct": 100, "wrong": 20, "xp": 1600 },
+    { "description": "120 doğru, 0 yanlış (tam deneme tavanı)", "correct": 120, "wrong": 0, "xp": 1800 }
+  ],
+  "profile_update_cap": [
+    { "description": "Tavanı aşan ham XP (2000 -> 1800)", "rawXp": 2000, "capped": 1800 },
+    { "description": "Tavan altındaki ham XP (270 -> 270)", "rawXp": 270, "capped": 270 }
+  ]
+}

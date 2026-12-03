@@ -23,6 +23,7 @@ import 'package:kadro/features/quiz/presentation/quiz_result_screen.dart';
 import 'package:kadro/features/quiz/presentation/widgets/option_tile.dart';
 import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
+import 'package:kadro/features/stats/data/xp_calculator.dart';
 import 'package:kadro/shared/widgets/adaptive_overlay.dart';
 import 'package:kadro/shared/widgets/kadro_skeleton.dart';
 import 'package:kadro/shared/widgets/climate_chart/climate_chart_card.dart';
@@ -769,7 +770,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
         wrongCount: _wrongCount,
         emptyCount: emptyCount,
         netScore: result.net,
-        earnedXp: _correctCount * 15 + _wrongCount * 5,
+        earnedXp: xpForResult(correct: _correctCount, wrong: _wrongCount),
         durationSeconds: effectiveDuration != null
             ? (effectiveDuration.inSeconds - _remainingSeconds).clamp(
                 0,

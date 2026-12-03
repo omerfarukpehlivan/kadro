@@ -9,6 +9,7 @@ import 'package:kadro/features/quiz/data/models/question.dart';
 import 'package:kadro/features/score_calculator/data/kpss_score_calculator.dart';
 import 'package:kadro/features/stats/data/league_tiers.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
+import 'package:kadro/features/stats/data/xp_calculator.dart';
 import 'package:kadro/features/topic_lessons/data/models/topic_lesson_models.dart';
 
 /// Mobil ↔ Web eşleniklik testleri.
@@ -275,6 +276,37 @@ void main() {
           expected['tier'],
           reason: 'StudyStatsState.leagueTier ortak kurala bağlı olmalı',
         );
+      });
+    }
+  });
+
+  group('Eşleniklik: XP ödülü ve profil güncelleme tavanı (TASK-186)', () {
+    final fixture = _loadFixture('xp_award.json');
+    final awardCases = (fixture['award'] as List).cast<Map<String, dynamic>>();
+    final capCases = (fixture['profile_update_cap'] as List)
+        .cast<Map<String, dynamic>>();
+
+    test('Sabit eşikler ortak sözleşme ile aynı', () {
+      expect(maxXpPerProfileUpdate, equals(1800));
+      expect(xpForAnswer(isCorrect: true), equals(15));
+      expect(xpForAnswer(isCorrect: false), equals(5));
+      expect(xpForAnswer(isCorrect: false, isEmpty: true), equals(0));
+    });
+
+    for (final c in awardCases) {
+      final correct = c['correct'] as int;
+      final wrong = c['wrong'] as int;
+      final expectedXp = c['xp'] as int;
+      test(c['description'] as String, () {
+        expect(xpForResult(correct: correct, wrong: wrong), equals(expectedXp));
+      });
+    }
+
+    for (final c in capCases) {
+      final rawXp = c['rawXp'] as int;
+      final expectedCapped = c['capped'] as int;
+      test(c['description'] as String, () {
+        expect(capXpForProfileUpdate(rawXp), equals(expectedCapped));
       });
     }
   });

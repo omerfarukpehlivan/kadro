@@ -51,6 +51,12 @@ Supabase projenizde (`https://supabase.com/dashboard/project/<project-id>/sql`):
 - **Not:** Mevcut `03_remote_config_and_maintenance.sql` (`app_config`) ve `04_data_retention_and_auto_purge.sql` sonrasında çalıştırılmalıdır; tamamen idempotenttir ve canlı veriyi korur.
 - **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın.
 
+### 6. Adım: Senkron Faz 0 — Güvenlik, XP Kilidi & Plan Taşıma (`TASK-186`)
+- **Dosya:** `docs/supabase_migrations/16_task186_sync_hardening.sql`
+- **İçerik:** `purge_expired_attempt_logs(int)` ve `check_rate_limit(text, text, int, int)` için `PUBLIC`/`anon`/`authenticated` yetkilerini kapatır; anlık `trg_cleanup_attempts` tetikleyicisini kaldırıp her gece 03:30 UTC `pg_cron` temizliği (`purge-attempt-logs`) ve kısmi indeks (`idx_attempt_logs_purge`) ekler; `prevent_xp_and_league_tampering()` XP artış sınırını `250 → 1800` yapar; `auth.users.raw_user_meta_data.planner_state` verisini boş profillere kopyalayıp metadata'dan temizler.
+- **Not:** `02`, `04` ve `05` sonrasında **postgres** rolüyle çalıştırılmalıdır; idempotenttir.
+- **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın.
+
 ---
 
 ## 🛡️ Çevrimdışı ve Offline-First Güvencesi

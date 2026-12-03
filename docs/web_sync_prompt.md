@@ -39,7 +39,7 @@ Kullanılan kolonlar:
 2. `profiles` tablosunda `update(...)`.eq('id', userId). Bu payload'tan `has_completed_onboarding` ve `daily_quota_date` çıkarılır. `daily_quota_date` varsa `last_study_date` olarak yazılır. Hata mesajı `exam_selection` içeriyorsa o alanı çıkarıp tekrar dene.
 
 **Tercihleri okuma** (`fetchUserPreferences`):
-- Önce `user.user_metadata` değerlerini al, sonra `profiles` satırındakilerle üzerine yaz (`target_exam`, `exam_selection` (boş değilse), `study_pace`, `target_kpss_score`, `focus_lesson`, `has_active_study_program`, `is_pro`, `daily_goal_questions`, `daily_free_limit`, `planner_state` (boş değilse)).
+- Önce `user.user_metadata` değerlerini al (`planner_state` hariç — kalıntı varsa sil), sonra `profiles` satırındakilerle üzerine yaz (`target_exam`, `exam_selection` (boş değilse), `study_pace`, `target_kpss_score`, `focus_lesson`, `has_active_study_program`, `is_pro`, `daily_goal_questions`, `daily_free_limit`, `planner_state` (boş değilse)).
 - Günlük kota tarihi: `user_metadata.daily_quota_date` veya `profiles.last_study_date` (ilk 10 karakter, `YYYY-MM-DD`).
 - `has_completed_onboarding = true` sayılır: metadata'da `true` ise VEYA `has_active_study_program == true` ise VEYA `planner_state` boş olmayan bir obje ise. Aksi halde `false`. DB varsayılan `target_exam='lisans'` veya boş `{}` planner_state onboarding sayılmaz.
 
@@ -47,7 +47,7 @@ Kullanılan kolonlar:
 
 ### 2.2 Çalışma planı (`planner_state` JSON, `PlannerSyncSnapshot`)
 
-Aynı JSON, hem `auth.user_metadata.planner_state` hem `profiles.planner_state` içine yazılır (iki katman).
+Aynı JSON yalnızca `profiles.planner_state` içine yazılır (`auth.user_metadata` içine artık yazılmaz, TASK-186).
 
 ```json
 {
@@ -68,7 +68,7 @@ Aynı JSON, hem `auth.user_metadata.planner_state` hem `profiles.planner_state` 
 
 Okurken hem snake_case hem camelCase anahtarları kabul et (`cycle_day`/`cycleDay`, `max_unlocked_day`/`maxUnlockedDay`, `completed_task_ids`/`completedTaskIds`, `tasks_by_day`/`tasksByDay`, `exam_scope`/`examScope`, vb.). `cycle_day` en az 1. `max_unlocked_day = max(cycle_day, max_unlocked_day)`. `tasks_by_day` içinde `isCompleted` olan görev id'lerini `completed_task_ids`'e ekle.
 
-**`fetchPlannerSnapshot`:** `user_metadata.planner_state` ve `profiles.planner_state` ikisini de oku. Profilde en az bir `cycle_day`/`max_unlocked_day`/`completed_task_ids` anahtarı olmalı, yoksa yok say. İkisi de varsa `mergeWith` ile birleştir.
+**`fetchPlannerSnapshot`:** Yalnızca `profiles.planner_state` kolonunu oku. Profilde en az bir `cycle_day`/`max_unlocked_day`/`completed_task_ids` anahtarı olmalı, yoksa yok say.
 
 **`mergeWith` (High-Water Mark), birebir uygula:**
 1. `completed_task_ids` = iki tarafın birleşimi (union).
@@ -85,7 +85,7 @@ Okurken hem snake_case hem camelCase anahtarları kabul et (`cycle_day`/`cycleDa
 
 **`loadTasksFromCloud` birleştirme sırası:** bulut snapshot (boş değilse) → hesaba bağlı yerel snapshot ile `mergeWith` → anlık yerel durum (boş değilse) ile `mergeWith`. Sonuç boş değilse uygula. Bulut boşsa veya yerelde ilerleme varsa sonucu buluta geri yaz. Hiç snapshot yoksa `study_tasks` tablosundan görevleri çek.
 
-**Her değişiklikten sonra:** yerel kaydet, ardından buluta yaz (`syncPlannerSnapshot`: önce `auth.updateUser({ data: { planner_state } })`, sonra `profiles.update({ planner_state, updated_at })`). Hiç dokunulmamış varsayılan görevler (`task_1..3`) için boş snapshot yaz.
+**Her değişiklikten sonra:** yerel kaydet, ardından buluta yaz (`syncPlannerSnapshot`: yalnızca `profiles.update({ planner_state, updated_at })`). Hiç dokunulmamış varsayılan görevler (`task_1..3`) için boş snapshot yaz.
 
 `study_tasks` tablosu: `insert({ user_id, title, lesson_tag, estimated_minutes, action_type, is_completed })` (özel görev ekleyince). Tamamlama değişince `title` ve `user_id` ile `is_completed` güncelle.
 

@@ -104,7 +104,8 @@ void main() {
       final state = container.read(studyStatsProvider);
       expect(state.sessionHistory.length, equals(1));
       expect(state.sessionHistory.first.title, equals('Tarih Deneme Testi'));
-      expect(state.totalXp, equals(130));
+      // TASK-186: recordQuizSession çift XP sayımını önlemek için totalXp'yi artırmaz
+      expect(state.totalXp, equals(0));
     });
 
     testWidgets(

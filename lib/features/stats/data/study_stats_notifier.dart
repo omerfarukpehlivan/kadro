@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
 import 'package:kadro/features/stats/data/league_tiers.dart';
 import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
+import 'package:kadro/features/stats/data/xp_calculator.dart';
 
 /// Belirli bir sınav kapsamı (`examScope`) veya tüm çalışmalar için filtrelenmiş
 /// istatistik özeti görünümü.
@@ -616,7 +617,7 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
       scopeWrong[lesson] = (scopeWrong[lesson] ?? 0) + 1;
     }
 
-    final earnedXp = isCorrect ? 15 : 5;
+    final earnedXp = xpForAnswer(isCorrect: isCorrect);
 
     // Gün dönümü & seri (streak) hesaplaması
     final now = DateTime.now();
@@ -711,12 +712,14 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
     );
   }
 
-  /// Tamamlanan bir test oturumunu arşive kaydeder ve XP kazancını ekler.
+  /// Tamamlanan bir test oturumunu arşive kaydeder ve buluta gönderir.
+  ///
+  /// Not (`TASK-186` Ortak Sözleşme): Bir cevabın XP'si yalnızca bir kez
+  /// `recordAnswer` içinde verilir. `recordQuizSession` artık `totalXp`'ye
+  /// `session.earnedXp` eklemez; `session.earnedXp` yalnızca oturum kaydında
+  /// bilgi amaçlı saklanır (Web/Angular karşılığı: `quiz_sessions.earned_xp`).
   void recordQuizSession(QuizSessionRecord session) {
-    state = state.copyWith(
-      totalXp: state.totalXp + session.earnedXp,
-      sessionHistory: [session, ...state.sessionHistory],
-    );
+    state = state.copyWith(sessionHistory: [session, ...state.sessionHistory]);
 
     final now = DateTime.now();
     final todaySolved = state.effectiveDailySolvedCount(now);

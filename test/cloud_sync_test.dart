@@ -94,7 +94,8 @@ void main() {
       );
 
       statsNotifier.recordQuizSession(session);
-      expect(container.read(studyStatsProvider).totalXp, 15 + 65);
+      // TASK-186: XP yalnızca recordAnswer ile verilir; recordQuizSession totalXp artırmaz
+      expect(container.read(studyStatsProvider).totalXp, 15);
       expect(container.read(studyStatsProvider).sessionHistory.length, 1);
 
       // loadFromCloud çağrısı offline modda yerel durumu bozmamalı
@@ -234,11 +235,43 @@ void main() {
         expect(leaderboard.first.leagueTier, 'Altın Kadro');
       },
     );
-    test('TASK-95: purgeExpiredAttemptLogs offline modda 0 dönmeli ve hata fırlatmamalı', () async {
-      final purged = await repository.purgeExpiredAttemptLogs(
-        retentionDays: 30,
+
+    test('TASK-186: XP yalnızca recordAnswer ile bir kez verilir, recordQuizSession totalXp artırmaz', () async {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      final notifier = container.read(studyStatsProvider.notifier);
+      final initialXp = container.read(studyStatsProvider).totalXp;
+
+      notifier.recordAnswer(lesson: 'Tarih', isCorrect: true);
+      notifier.recordAnswer(lesson: 'Tarih', isCorrect: false);
+      notifier.recordAnswer(lesson: 'Tarih', isCorrect: true);
+
+      final xpAfterAnswers = container.read(studyStatsProvider).totalXp;
+      expect(xpAfterAnswers - initialXp, equals(15 + 5 + 15));
+
+      notifier.recordQuizSession(
+        QuizSessionRecord(
+          id: 'xp_no_double_count_test',
+          title: 'Tarih Deneme',
+          lesson: 'Tarih',
+          totalQuestions: 3,
+          correctCount: 2,
+          wrongCount: 1,
+          emptyCount: 0,
+          netScore: 1.75,
+          earnedXp: 35,
+          durationSeconds: 60,
+          completedAt: DateTime.now(),
+        ),
       );
-      expect(purged, equals(0));
+
+      final xpAfterSession = container.read(studyStatsProvider).totalXp;
+      expect(xpAfterSession, equals(xpAfterAnswers));
+      expect(
+        container.read(studyStatsProvider).sessionHistory.first.id,
+        equals('xp_no_double_count_test'),
+      );
     });
   });
 }

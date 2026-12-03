@@ -193,7 +193,8 @@ void main() {
         );
 
         statsNotifier.recordQuizSession(session);
-        expect(container.read(studyStatsProvider).totalXp, equals(130));
+        // TASK-186: XP yalnızca recordAnswer ile verilir; recordQuizSession totalXp artırmaz
+        expect(container.read(studyStatsProvider).totalXp, equals(0));
         expect(
           container.read(studyStatsProvider).sessionHistory.length,
           equals(1),

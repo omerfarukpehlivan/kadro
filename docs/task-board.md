@@ -226,6 +226,8 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-182** | **[Aktif Evre · Faz 4] Performans, Bellek, Ağ & Paket Boyutu Optimizasyonu (Startup, Isolate/Cache, SVG/Asset, Web Vitals & APK/AAB Profiling)** | Soğuk açılış süresi, gereksiz Riverpod/widget rebuild'leri, büyük SVG/HTML/JSON önbellek maliyeti, Supabase sorgu/egress sayıları, 60/120 fps liste/quiz kaydırma akıcılığı, Android Release APK/AAB (`--split-per-abi` / tree-shake-icons / asset temizliği) ve Web Core Web Vitals (`LCP/CLS/RSC`) optimizasyonu | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-183** | **Marka Adı Değişikliği: Kadro → Sınavist (Mobil, Web, Yasal Metinler & Mağaza Girişi)** | Kullanıcıya görünen ad `Sınavist`, abonelik `Sınavist PRO`, alan adı `sinavist.app`, destek `destek@sinavist.app`; yasal metinler `docs/legal/` kaynağından iki platform için yeniden üretildi; mağaza adı kalıbı `Sınavist: <sınav> Hazırlık`. İç tanımlayıcılar (`kadro` paket/depo adları, `com.omer.kadro`, kayıt anahtarları, Supabase şeması) ve KPSS anlamındaki lig adları (`Bronz/Gümüş/Altın Kadro`) değişmez | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-184** | **Haftalık Lig Kademesi (`league_tier`) Eşleniklik Hizalaması** | Mobil (`200/500/1000`, TASK-24) ve web (`1000/2500/5000`, `Elmas Kadro`) farklı XP eşikleri kullanıyordu. Kanonik kural TASK-24: `Bronz Kadro 0 · Gümüş Kadro 200 · Altın Kadro 500 · Müsteşar Ligi 1000`; `docs/parity_fixtures/league_tier.json` ile iki depoda test edilir. Mobil `LeagueTiers`, web `src/domain/league.ts`; "Gümüş Kadro" rozeti, profil/istatistik ilerleme çubukları ve web'in kendi profil kademesi aynı kuraldan beslenir; saklı değerler `14_task184_league_tier_backfill.sql` ile yeniden hesaplanır | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
+| **TASK-185** | **Ana Sayfa: Saate Göre Selam, Kompakt Sınav Geri Sayımı & Görev Öncelikli Sıralama** | Ana sayfa başlığı saate göre "Günaydın / Hoş geldin / İyi akşamlar" + kullanıcının ilk adı; sınav geri sayımı tek satırlık şerit (sınav adı, tahmini ay/gün dökümü, büyük gün sayısı); hemen altında Bugünün Çalışma Planı, ardından Leitner kuyruğu, zayıf ders ve hatırlatıcılar | 🟡 **Kısmi (Web bekliyor)** | ✅ | ❌ |
+| **TASK-186** | **Senkron Faz 0: Güvenlik, XP Kilidi & Boşa Giden Web Trafiği** | Herkese açık log silme/hız limiti fonksiyonlarının yetkisini kapatma + gece `pg_cron` temizliği; XP tetikleyici sınırı 250 → 1800 ve mobildeki çift XP sayımının kaldırılması (`xp_award` parity fixture); web'de sonucu kullanılmayan `SyncCoordinator`'ın kaldırılması; `planner_state`'in `user_metadata`'dan çıkarılması. İstemler: [`docs/gorev_istemleri/TASK-186_gemini.md`](gorev_istemleri/TASK-186_gemini.md) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
 ### 📊 Aktif Mobil & Web Eşleniklik Özeti
@@ -7598,3 +7600,36 @@ ADIM 2: `public-cache.ts` (`unstable_cache` / revalidate) isabet oranını, TTFB
 - [x] Aynı XP için iki platform aynı kademe adını ve ilerleme yüzdesini veriyor
 - [x] `docs/parity_fixtures/league_tier.json` vakaları `flutter test` ve `npm run test:parity` içinde yeşil
 - [ ] `14_task184_league_tier_backfill.sql` Supabase SQL Editor'de çalıştırıldı (kullanıcı; MCP salt okuma)
+
+---
+
+### 📦 TASK-185: Ana Sayfa — Saate Göre Selam, Kompakt Sınav Geri Sayımı & Görev Öncelikli Sıralama
+
+- **Durum:** 🟡 Kısmi (Web bekliyor) · 📱 Mobil ✅ · 🌐 Web ❌
+- **Kullanıcı isteği (2026-12-03):** En üstte kullanıcının adıyla dinamik selam; sınava kalan süre alanı daha az yer kaplasın; hemen altında günlük görevler, diğer kartlar görevlerin altında. İçerikte görevler önceliklidir.
+
+#### 🔗 Ortak Sözleşme (İki platform birebir uyar)
+- **Selam kuralı:** 05:00–11:59 "Günaydın", 12:00–17:59 "Hoş geldin", 18:00–04:59 "İyi akşamlar" (cihaz saati). Ad biliniyorsa `"<Selam>, <İlk ad>"`, bilinmiyorsa yalnızca selam.
+- **İlk ad:** `display_name` / `full_name` içindeki ilk kelime; ilk harf Türkçe kurala göre büyütülür (i → İ, ı → I). Değer boşsa, yer tutucuysa ("Memur Adayı", "Google ile Giriş Yapan Aday") veya `@ . _` ya da rakam içeriyorsa (e-posta / kullanıcı adı gibi) ad kullanılmaz. Misafirde ad yoktur.
+- **Hedef tamamlanınca** başlık yine selamdır; tamamlandı bilgisi alt satırda verilir.
+- **Geri sayım şeridi:** tek satır — sınav adı, altında `Tahmini takvim · <yıl/ay/gün dökümü>`, sağda büyük gün sayısı ve "gün kaldı"; ÖSYM tahmini takvim notu ipucunda; şeride dokunmak hedef sınav seçicisini açar. Sınav günü geldiyse sayı yerine "Sınav günü".
+- **Sıralama (telefon):** selam/hedef kartı → geri sayım şeridi → Bugünün Çalışma Planı → Leitner tekrar kuyruğu → zayıf ders önerisi → hatırlatıcılar.
+
+#### 📱 Mobil Kapsamı
+- `lib/features/home/data/home_greeting.dart` (`HomeGreeting.salutationFor / firstNameFrom / build`) ve `test/home_greeting_test.dart`.
+- `lib/features/home/presentation/home_screen.dart`: selam başlığı (`ValueKey('home_greeting')`), kompakt `_ExamCountdownBanner` (`home_exam_countdown_card`, `home_exam_countdown_days`), eski YIL/AY/GÜN kutuları kaldırıldı; tablet bento düzeninde sol sütun selam kartı → plan → Leitner → zayıf ders, sağ sütun geri sayım → hatırlatıcılar.
+- Ana sayfayı "Hoş geldin" metniyle arayan testler selam anahtarına geçirildi.
+
+#### 🌐 Web Kapsamı
+- `src/app/(app)/panel/page.tsx`: başlık bugün `Hoş geldiniz, ${display_name ?? "Memur Adayı"}`; Ortak Sözleşme'deki selam ve ilk ad kuralına geçirilecek (saf yardımcı fonksiyon + test).
+- Paneldeki geri sayım alanı tek satırlık şeride indirgenecek ve günlük plan hemen altına alınacak.
+
+---
+
+### 📦 TASK-186: Senkron Faz 0 — Güvenlik, XP Kilidi & Boşa Giden Web Trafiği
+
+- **Durum:** ✅ Tamamlandı · 🌐 Web ✅ · 📱 Mobil ✅
+- **Amaç:** Cihazlar arası senkron incelemesinin (Claude, 2026-12-03) Faz 0 önerileri: açık silme fonksiyonunu kapatmak, büyük testlerden sonra profil senkronunu kalıcı kilitleyen XP sınırını ve mobildeki çift XP sayımını düzeltmek, web'de sonucu kullanılmayan ve dakikada ~20 istek atan istemci senkronunu kaldırmak, plan durumunu JWT/çerezlerden çıkarmak.
+- **Platform Uygulanabilirliği:** Ortak (iki platform + Supabase migration)
+- **Ortak Sözleşme, Mobil ve Web istemleri:** [`docs/gorev_istemleri/TASK-186_gemini.md`](gorev_istemleri/TASK-186_gemini.md) (İstem 1: `16_task186_sync_hardening.sql`, İstem 2: Mobil, İstem 3: Web).
+- **Sonraki fazlar (ayrı görev):** test kaydını tek RPC'ye taşıma (`record_quiz_result`), mobil kalıcı giden kutusu, açılış verisini tek pakette çekme, yanlış defteri tablosu, misafir verisi taşıma, yarım test kaydı.

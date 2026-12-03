@@ -195,25 +195,6 @@ class CloudSyncRepository {
     }
   }
 
-  /// 30 günden eski veya Yanlış Defteri'nde çözülmüş mikro-analitik kayıtlarını temizler (TASK-95).
-  ///
-  /// Veritabanı disk kotasını korur ve sorgu performansını artırır.
-  Future<int> purgeExpiredAttemptLogs({int retentionDays = 30}) async {
-    final client = SupabaseConfig.clientOrNull;
-    if (client == null) return 0;
-
-    try {
-      final response = await client.rpc(
-        'purge_expired_attempt_logs',
-        params: {'p_retention_days': retentionDays},
-      );
-      return (response as num?)?.toInt() ?? 0;
-    } catch (e) {
-      debugPrint('[CloudSyncRepository] purgeExpiredAttemptLogs hatası: $e');
-      return 0;
-    }
-  }
-
   /// Testler için kuyruğu ve hız sınırlarını temizler.
   static void clearQueueForTest() {
     _attemptQueue.clear();
@@ -362,9 +343,10 @@ class CloudSyncRepository {
   }
 
   /// Çalışma planının gün, kilit ve görev tamamlanma durumunu (snapshot)
-  /// Supabase üzerinde hem Auth `user_metadata` hem de `profiles` tablosuna
-  /// çift katmanlı olarak senkronize eder.
+  /// Supabase üzerinde yalnızca `public.profiles.planner_state` kolonuna senkronize eder.
   ///
+  /// Not (`TASK-186`): JWT/oturum boyutunu şişirmemek için Auth `user_metadata`
+  /// içine artık yazılmaz.
   /// Web/Angular Benzetmesi: Backend'e state senkronizasyonu isteği gönderme.
   Future<void> syncPlannerSnapshot(PlannerSyncSnapshot snapshot) async {
     final client = SupabaseConfig.clientOrNull;
@@ -373,16 +355,7 @@ class CloudSyncRepository {
 
     final payload = snapshot.toJson();
 
-    // Katman 1: Supabase Auth user_metadata (anında erişilebilir oturum önbelleği)
-    try {
-      await client.auth.updateUser(
-        UserAttributes(data: {'planner_state': payload}),
-      );
-    } catch (e) {
-      debugPrint('Supabase auth planner_state hatası: $e');
-    }
-
-    // Katman 2: public.profiles tablosu (kalıcı veritabanı JSONB kaydı)
+    // public.profiles tablosu (tekil kalıcı veritabanı JSONB kaydı)
     try {
       await client
           .from('profiles')
@@ -396,26 +369,12 @@ class CloudSyncRepository {
     }
   }
 
-  /// Kullanıcının bulutta kayıtlı çalışma planı durumunu (snapshot) çeker.
-  ///
-  /// Hem `user_metadata` hem `profiles` tablosunu kontrol eder; her ikisinde de veri varsa
-  /// `mergeWith` ile High-Water Mark prensibine göre birleştirip döndürür.
+  /// Kullanıcının bulutta kayıtlı çalışma planı durumunu (snapshot)
+  /// yalnızca `public.profiles.planner_state` üzerinden çeker (`TASK-186`).
   Future<PlannerSyncSnapshot?> fetchPlannerSnapshot() async {
     final client = SupabaseConfig.clientOrNull;
     final user = client?.auth.currentUser;
     if (client == null || user == null) return null;
-
-    PlannerSyncSnapshot? metaSnapshot;
-    final rawMeta = user.userMetadata?['planner_state'];
-    if (rawMeta is Map) {
-      try {
-        metaSnapshot = PlannerSyncSnapshot.fromJson(
-          Map<String, dynamic>.from(rawMeta),
-        );
-      } catch (e) {
-        debugPrint('Meta planner_state parse hatası: $e');
-      }
-    }
 
     PlannerSyncSnapshot? profileSnapshot;
     try {
@@ -434,10 +393,7 @@ class CloudSyncRepository {
       debugPrint('Profile planner_state parse hatası: $e');
     }
 
-    if (metaSnapshot != null && profileSnapshot != null) {
-      return metaSnapshot.mergeWith(profileSnapshot);
-    }
-    return metaSnapshot ?? profileSnapshot;
+    return profileSnapshot;
   }
 
   /// Çözülen konu bazlı başarı matrisini `public.user_topic_mastery` tablosuna kaydeder/günceller (upsert).
@@ -784,9 +740,10 @@ class CloudSyncRepository {
     final result = <String, dynamic>{};
     final meta = user.userMetadata ?? const <String, dynamic>{};
 
-    // 1. Önce user_metadata'dan al
+    // 1. Önce user_metadata'dan al (eski planner_state kalıntısı varsa temizle; plan yalnızca profiles'tan gelir)
     if (meta.isNotEmpty) {
       result.addAll(meta);
+      result.remove('planner_state');
     }
 
     // 2. profiles tablosundan da al
