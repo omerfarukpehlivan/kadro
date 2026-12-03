@@ -12,6 +12,9 @@
   Kalıp: `Sınavist: <sınav> Hazırlık`. AGS içeriği açıldığında `Sınavist: KPSS & AGS Hazırlık` (29) yapılır; kilitli bir sınav ailesinin adı başlıkta yer almaz.
 - **App Store Alt Başlık (Subtitle - Max 30 Karakter):** `Lisans, Ön Lisans, Ortaöğretim` (30 karakter)
 - **Cihazdaki Ad (launcher):** `Sınavist` (`AndroidManifest.xml` / `Info.plist`)
+- **Marka Sloganı:** `Sınavın uzmanı ol.` (mobil açılış ekranı, web alt bilgi ve paylaşım görseliyle aynı)
+- **App Store Tanıtım Metni (Promotional Text - Max 170 Karakter):**
+  `Sınavın uzmanı ol. KPSS GY-GK için özgün sorular, çeldirici analizi ve gerçek sınav düzeninde 120 soruluk denemeler tek uygulamada.` (131 karakter)
 - **Kısa Açıklama (Short Description - Max 80 Karakter):**
   `KPSS GY-GK için özgün sorular, çeldirici analizi ve 120 soruluk denemeler.` (74 karakter)
 - **Varsayılan Dil:** Türkçe (`tr-TR`)
@@ -25,6 +28,8 @@
 ## 📝 2. Tam Mağaza Açıklaması (Full Description - Max 4000 Karakter)
 
 ```text
+Sınavın uzmanı ol.
+
 Sınavist, KPSS Lisans, Ön Lisans ve Ortaöğretim adayları için Genel Yetenek ve Genel Kültür'ü tek uygulamada toplayan bir çalışma platformudur. Konu anlatımını oku, konu testlerini çöz, yanlışlarını tekrar et ve gerçek sınav düzenindeki denemelerle netini takip et.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━

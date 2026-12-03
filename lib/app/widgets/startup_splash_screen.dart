@@ -312,7 +312,7 @@ class _StartupSplashScreenState extends State<StartupSplashScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'KPSS Hazırlık Ekosistemi',
+                    'Sınavın uzmanı ol.',
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: colorScheme.onSurfaceVariant,

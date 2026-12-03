@@ -7536,6 +7536,7 @@ ADIM 2: `public-cache.ts` (`unstable_cache` / revalidate) isabet oranını, TTFB
 
 #### 🔗 Ortak Sözleşme (İki platform birebir uyar)
 - Kullanıcıya görünen ad `Sınavist`; büyük harf `SINAVİST` (noktalı İ). Abonelik adı `Sınavist PRO`.
+- Marka sloganı `Sınavın uzmanı ol.`: mobil açılış ekranı alt yazısı, web alt bilgisi (`src/domain/brand.ts` → `BRAND_SLOGAN`), paylaşım (OG) görseli ve App Store tanıtım metni. Web ana başlığı ve meta açıklaması arama için KPSS odaklı kalır.
 - Alan adı `sinavist.app`; gizlilik `/gizlilik`, koşullar `/kullanim-kosullari`, hesap silme `/hesap-silme`; iletişim `destek@sinavist.app`.
 - Türkçe ek uyumu: Sınavist'i, Sınavist'in, Sınavist'e, Sınavist'te, Sınavist'ten, Sınavist'teki.
 - Yasal metinler yalnızca `docs/legal/*.md` + `legal-config.json` kaynağından `node tools/legal/build_legal_texts.mjs` ile üretilir (elle düzenlenmez).
