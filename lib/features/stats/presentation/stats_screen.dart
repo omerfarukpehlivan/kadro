@@ -13,9 +13,15 @@ import 'package:kadro/features/lessons/data/models/exam_curriculum.dart';
 import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
 import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
 import 'package:kadro/features/stats/data/league_tiers.dart';
+import 'package:kadro/features/stats/data/stats_analytics_calculator.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:kadro/features/stats/presentation/quiz_history_screen.dart';
 import 'package:kadro/features/stats/presentation/quiz_session_detail_screen.dart';
+import 'package:kadro/features/stats/presentation/widgets/league_journey_card.dart';
+import 'package:kadro/features/stats/presentation/widgets/stats_kpi_grid.dart';
+import 'package:kadro/features/stats/presentation/widgets/stats_lesson_comparison_card.dart';
+import 'package:kadro/features/stats/presentation/widgets/stats_trend_chart_card.dart';
+import 'package:kadro/features/stats/presentation/widgets/study_activity_heatmap_card.dart';
 import 'package:kadro/shared/widgets/kadro_error_state.dart';
 import 'package:kadro/shared/widgets/kadro_skeleton.dart';
 import 'package:kadro/shared/widgets/tactile_card.dart';
@@ -83,6 +89,44 @@ class StatsScreen extends ConsumerStatefulWidget {
 class _StatsScreenState extends ConsumerState<StatsScreen> {
   bool _onlyActiveScope = true;
 
+  // Ağır analitik hesaplamaları yalnızca state/kapsam değiştiğinde yeniden üret.
+  StudyStatsState? _cachedStats;
+  String? _cachedScope;
+  bool? _cachedOnlyActiveScope;
+  String? _cachedCurriculumKey;
+  late StatsAnalyticsSnapshot _cachedAnalytics;
+  late List<LessonComparisonRow> _cachedLessonRows;
+  late StudyHeatmapData _cachedHeatmap;
+
+  void _ensureAnalyticsCache({
+    required StudyStatsState stats,
+    required ScopedStatsSummary summary,
+    required String? activeScope,
+    required ExamCurriculum curriculum,
+  }) {
+    final curriculumKey = curriculum.allLessons.map((l) => l.name).join('|');
+    if (identical(_cachedStats, stats) &&
+        _cachedScope == activeScope &&
+        _cachedOnlyActiveScope == _onlyActiveScope &&
+        _cachedCurriculumKey == curriculumKey) {
+      return;
+    }
+    _cachedStats = stats;
+    _cachedScope = activeScope;
+    _cachedOnlyActiveScope = _onlyActiveScope;
+    _cachedCurriculumKey = curriculumKey;
+    _cachedAnalytics = StatsAnalyticsSnapshot.compute(
+      stats: stats,
+      summary: summary,
+    );
+    _cachedLessonRows = buildLessonComparisonRows(
+      summary: summary,
+      curriculum: curriculum,
+      includeAllSolved: !_onlyActiveScope,
+    );
+    _cachedHeatmap = StudyHeatmapData.build(summary.sessions, weeks: 12);
+  }
+
   @override
   Widget build(BuildContext context) {
     final stats = ref.watch(studyStatsProvider);
@@ -90,9 +134,17 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
     final curriculum = readOrWatchCurriculum(ref);
     final activeScope = _onlyActiveScope ? selection.scopeKey : null;
     final summary = stats.statsSummaryForScope(activeScope);
+    _ensureAnalyticsCache(
+      stats: stats,
+      summary: summary,
+      activeScope: activeScope,
+      curriculum: curriculum,
+    );
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final isLargeTablet = ResponsiveBreakpoints.isLargeTablet(context);
+    final isLargeTablet =
+        ResponsiveBreakpoints.isLargeTablet(context) ||
+        MediaQuery.sizeOf(context).width >= 960;
 
     final headerRow = Padding(
       padding: const EdgeInsets.only(bottom: 4),
@@ -111,7 +163,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Ders bazlı doğruluk oranların ve haftalık sıralama gelişimin.',
+                  'Net eğilimin, çalışma istikrarın ve haftalık lig gelişimin.',
                   style: textTheme.bodyMedium?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),
@@ -153,22 +205,6 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
       ),
     );
 
-    final solvedStatCard = _StatCard(
-      label: 'Çözülen soru',
-      value: '${summary.totalSolved}',
-      icon: PhosphorIconsRegular.check,
-    );
-    final accuracyStatCard = _StatCard(
-      label: 'Doğru oranı',
-      value: summary.totalSolved == 0 ? '–' : '%${summary.accuracyPercent}',
-      icon: PhosphorIconsRegular.target,
-    );
-    final weakStatCard = _StatCard(
-      label: 'En zayıf ders',
-      value: summary.weakestLesson,
-      icon: PhosphorIconsRegular.warningCircle,
-    );
-
     if (isLargeTablet) {
       return ResponsiveContentWrapper(
         maxWidth: 1240,
@@ -186,23 +222,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                 ],
               ),
               AppSpacing.gapMd,
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(
-                      flex: 5,
-                      child: _LeagueAndStreakCard(stats: stats),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(flex: 2, child: solvedStatCard),
-                    const SizedBox(width: 12),
-                    Expanded(flex: 2, child: accuracyStatCard),
-                    const SizedBox(width: 12),
-                    Expanded(flex: 3, child: weakStatCard),
-                  ],
-                ),
-              ),
+              StatsKpiGrid(analytics: _cachedAnalytics),
               AppSpacing.gapMd,
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -219,6 +239,10 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                           ),
                           AppSpacing.gapMd,
                         ],
+                        StatsTrendChartCard(sessions: summary.sessions),
+                        AppSpacing.gapMd,
+                        StatsLessonComparisonCard(rows: _cachedLessonRows),
+                        AppSpacing.gapMd,
                         _LessonAccuracyChartCard(
                           summary: summary,
                           curriculum: curriculum,
@@ -239,12 +263,19 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        _AchievementsCard(stats: stats),
+                        StudyActivityHeatmapCard(
+                          data: _cachedHeatmap,
+                          streakDays: stats.streakDays,
+                        ),
+                        AppSpacing.gapMd,
+                        LeagueJourneyCard(analytics: _cachedAnalytics),
                         AppSpacing.gapMd,
                         _LeaderboardCard(
                           stats: stats,
                           examFamily: selection.family,
                         ),
+                        AppSpacing.gapMd,
+                        _AchievementsCard(stats: stats),
                         AppSpacing.gapMd,
                         _RecentSessionsCard(stats: stats, summary: summary),
                       ],
@@ -262,23 +293,14 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
       maxWidth: 720,
       padding: EdgeInsets.zero,
       child: ListView(
+        cacheExtent: 1400,
         padding: AppSpacing.pagePadding(context),
         children: [
           headerRow,
           const SizedBox(height: 8),
           scopeChips,
           AppSpacing.gapMd,
-          _LeagueAndStreakCard(stats: stats),
-          AppSpacing.gapMd,
-          Row(
-            children: [
-              Expanded(child: solvedStatCard),
-              AppSpacing.gapHorizontalSm,
-              Expanded(child: accuracyStatCard),
-            ],
-          ),
-          AppSpacing.gapSm,
-          weakStatCard,
+          StatsKpiGrid(analytics: _cachedAnalytics),
           if (summary.weakestLesson != 'Henüz veri yok') ...[
             AppSpacing.gapSm,
             _WeakLessonActionCard(
@@ -287,9 +309,20 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
             ),
           ],
           AppSpacing.gapMd,
-          _AchievementsCard(stats: stats),
+          StatsTrendChartCard(sessions: summary.sessions),
+          AppSpacing.gapMd,
+          StatsLessonComparisonCard(rows: _cachedLessonRows),
+          AppSpacing.gapMd,
+          StudyActivityHeatmapCard(
+            data: _cachedHeatmap,
+            streakDays: stats.streakDays,
+          ),
+          AppSpacing.gapMd,
+          LeagueJourneyCard(analytics: _cachedAnalytics),
           AppSpacing.gapMd,
           _LeaderboardCard(stats: stats, examFamily: selection.family),
+          AppSpacing.gapMd,
+          _AchievementsCard(stats: stats),
           AppSpacing.gapMd,
           _LessonAccuracyChartCard(
             summary: summary,
@@ -304,77 +337,6 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
           ),
           AppSpacing.gapMd,
           _RecentSessionsCard(stats: stats, summary: summary),
-        ],
-      ),
-    );
-  }
-}
-
-class _LeagueAndStreakCard extends StatelessWidget {
-  final StudyStatsState stats;
-
-  const _LeagueAndStreakCard({required this.stats});
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return TactileCard(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Expanded(
-            child: Row(
-              children: [
-                PhosphorIcon(
-                  PhosphorIconsRegular.trophy,
-                  color: colorScheme.tertiary,
-                  size: 24,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        stats.leagueTier,
-                        style: textTheme.titleMedium,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      Text(
-                        '${stats.totalXp} XP',
-                        style: textTheme.labelMedium?.copyWith(
-                          color: colorScheme.primary,
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              KadroBadge(
-                label: '${stats.streakDays} Gün Seri',
-                icon: PhosphorIconsFill.fire,
-                tone: KadroBadgeTone.tertiary,
-              ),
-              const SizedBox(height: 4),
-              Text(
-                'Ort. ${stats.averageSecondsPerQuestion} sn/soru',
-                style: textTheme.labelSmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-            ],
-          ),
         ],
       ),
     );
@@ -635,9 +597,16 @@ class _LeaderboardCardState extends State<_LeaderboardCard> {
                 ),
               ),
               const SizedBox(width: 8),
-              KadroBadge(
-                label: '${widget.examFamily.shortLabel} · Bu Hafta',
-                tone: KadroBadgeTone.secondary,
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 145),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
+                  child: KadroBadge(
+                    label: '${widget.examFamily.shortLabel} · Bu Hafta',
+                    tone: KadroBadgeTone.secondary,
+                  ),
+                ),
               ),
             ],
           ),
@@ -716,29 +685,55 @@ class _LeaderboardRow extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
+    final Color? medalBg = switch (rank) {
+      1 => colorScheme.tertiaryContainer,
+      2 => colorScheme.surfaceContainerHighest,
+      3 => colorScheme.secondaryContainer,
+      _ => null,
+    };
+    final Color medalFg = switch (rank) {
+      1 => colorScheme.onTertiaryContainer,
+      2 => colorScheme.onSurface,
+      3 => colorScheme.onSecondaryContainer,
+      _ => colorScheme.onSurfaceVariant,
+    };
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 9),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 9),
       decoration: BoxDecoration(
         color: isCurrentUser
-            ? colorScheme.primaryContainer.withAlpha(90)
-            : colorScheme.surface.withAlpha(0),
-        borderRadius: BorderRadius.circular(6),
+            ? colorScheme.primaryContainer.withValues(alpha: 0.45)
+            : Colors.transparent,
+        borderRadius: BorderRadius.circular(10),
+        border: isCurrentUser
+            ? Border.all(
+                color: colorScheme.primary.withValues(alpha: 0.5),
+                width: 1.2,
+              )
+            : null,
       ),
       child: Row(
         children: [
-          SizedBox(
-            width: 28,
+          Container(
+            width: 30,
+            height: 26,
+            alignment: Alignment.center,
+            decoration: medalBg != null
+                ? BoxDecoration(
+                    color: medalBg,
+                    borderRadius: BorderRadius.circular(8),
+                  )
+                : null,
             child: Text(
               '$rank.',
-              style: textTheme.titleSmall?.copyWith(
-                color: rank <= 3
-                    ? colorScheme.onTertiaryContainer
-                    : colorScheme.onSurfaceVariant,
+              style: textTheme.labelLarge?.copyWith(
+                color: medalFg,
+                fontWeight: rank <= 3 ? FontWeight.w800 : FontWeight.w600,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),
           ),
-          const SizedBox(width: 6),
+          const SizedBox(width: 8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -749,8 +744,8 @@ class _LeaderboardRow extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: textTheme.bodyMedium?.copyWith(
                     fontWeight: isCurrentUser
-                        ? FontWeight.w600
-                        : FontWeight.w400,
+                        ? FontWeight.w700
+                        : FontWeight.w500,
                     color: isCurrentUser
                         ? colorScheme.primary
                         : colorScheme.onSurface,
@@ -769,7 +764,10 @@ class _LeaderboardRow extends StatelessWidget {
           Text(
             '${item.totalXp} XP',
             style: textTheme.labelMedium?.copyWith(
-              color: colorScheme.onSurface,
+              color: isCurrentUser
+                  ? colorScheme.primary
+                  : colorScheme.onSurface,
+              fontWeight: isCurrentUser ? FontWeight.w700 : FontWeight.w600,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
@@ -984,68 +982,6 @@ class _RecentSessionsCard extends StatelessWidget {
   }
 }
 
-class _StatCard extends StatelessWidget {
-  final String label;
-  final String value;
-  final IconData? icon;
-
-  const _StatCard({required this.label, required this.value, this.icon});
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return TactileCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: Text(
-                  label,
-                  style: textTheme.labelMedium?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              if (icon != null) ...[
-                const SizedBox(width: 4),
-                Container(
-                  width: 28,
-                  height: 28,
-                  decoration: BoxDecoration(
-                    color: colorScheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  alignment: Alignment.center,
-                  child: PhosphorIcon(
-                    icon!,
-                    size: 15,
-                    color: colorScheme.primary,
-                  ),
-                ),
-              ],
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            value,
-            style: textTheme.headlineMedium?.copyWith(
-              color: colorScheme.onSurface,
-              fontFeatures: const [FontFeature.tabularFigures()],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _LessonAccuracyChartCard extends StatelessWidget {
   final ScopedStatsSummary summary;
   final ExamCurriculum curriculum;
@@ -1134,7 +1070,7 @@ class _LessonAccuracyChartCard extends StatelessWidget {
           Semantics(
             label: accessibleSummary,
             child: SizedBox(
-              height: 200,
+              height: 170,
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   final minWidth = math.max(
@@ -1143,7 +1079,7 @@ class _LessonAccuracyChartCard extends StatelessWidget {
                   );
                   final chart = SizedBox(
                     width: minWidth,
-                    height: 200,
+                    height: 170,
                     child: RepaintBoundary(
                       child: BarChart(
                         BarChartData(
