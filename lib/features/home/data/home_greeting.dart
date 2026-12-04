@@ -9,6 +9,7 @@ class HomeGreeting {
   static const Set<String> _placeholderNames = {
     'Memur Adayı',
     'Google ile Giriş Yapan Aday',
+    'Apple ile Giriş Yapan Aday',
   };
 
   /// Kullanıcı adı veya e-posta parçası gibi görünen değerleri ayıklar

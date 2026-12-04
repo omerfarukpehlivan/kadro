@@ -207,5 +207,52 @@ void main() {
         expect(container.read(authProvider).isAuthenticated, isTrue);
       },
     );
+
+    testWidgets(
+      'TASK-188: AuthScreen Apple ile Devam Et düğmesini Google ile birlikte gösterir ve demo modunda oturum açar',
+      (WidgetTester tester) async {
+        tester.view.physicalSize = const Size(1080, 2400);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        final container = ProviderContainer();
+        addTearDown(container.dispose);
+
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: const MaterialApp(home: AuthScreen()),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final appleButton = find.byKey(
+          const ValueKey('auth_apple_sign_in_button'),
+        );
+        expect(find.text('Google ile Devam Et'), findsOneWidget);
+        expect(appleButton, findsOneWidget);
+        expect(find.text('Apple ile Devam Et'), findsOneWidget);
+
+        // App Store 4.8: Apple düğmesi Google düğmesiyle eşit genişlikte olmalı
+        final googleButton = find.ancestor(
+          of: find.text('Google ile Devam Et'),
+          matching: find.byType(OutlinedButton),
+        );
+        expect(
+          tester.getSize(appleButton).width,
+          tester.getSize(googleButton).width,
+        );
+
+        await tester.tap(appleButton);
+        await tester.pumpAndSettle();
+
+        final state = container.read(authProvider);
+        expect(state.isAuthenticated, isTrue);
+        expect(state.displayName, 'Apple ile Giriş Yapan Aday');
+      },
+    );
   });
 }

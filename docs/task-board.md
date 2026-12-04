@@ -228,6 +228,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-184** | **Haftalık Lig Kademesi (`league_tier`) Eşleniklik Hizalaması** | Mobil (`200/500/1000`, TASK-24) ve web (`1000/2500/5000`, `Elmas Kadro`) farklı XP eşikleri kullanıyordu. Kanonik kural TASK-24: `Bronz Kadro 0 · Gümüş Kadro 200 · Altın Kadro 500 · Müsteşar Ligi 1000`; `docs/parity_fixtures/league_tier.json` ile iki depoda test edilir. Mobil `LeagueTiers`, web `src/domain/league.ts`; "Gümüş Kadro" rozeti, profil/istatistik ilerleme çubukları ve web'in kendi profil kademesi aynı kuraldan beslenir; saklı değerler `14_task184_league_tier_backfill.sql` ile yeniden hesaplanır | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-185** | **Ana Sayfa: Saate Göre Selam, Kompakt Sınav Geri Sayımı & Görev Öncelikli Sıralama** | Ana sayfa başlığı saate göre "Günaydın / Hoş geldin / İyi akşamlar" + kullanıcının ilk adı; sınav geri sayımı tek satırlık şerit (sınav adı, tahmini ay/gün dökümü, büyük gün sayısı); hemen altında Bugünün Çalışma Planı, ardından Leitner kuyruğu, zayıf ders ve hatırlatıcılar | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-186** | **Senkron Faz 0: Güvenlik, XP Kilidi & Boşa Giden Web Trafiği** | Herkese açık log silme/hız limiti fonksiyonlarının yetkisini kapatma + gece `pg_cron` temizliği; XP tetikleyici sınırı 250 → 1800 ve mobildeki çift XP sayımının kaldırılması (`xp_award` parity fixture); web'de sonucu kullanılmayan `SyncCoordinator`'ın kaldırılması; `planner_state`'in `user_metadata`'dan çıkarılması. İstemler: [`docs/gorev_istemleri/TASK-186_gemini.md`](gorev_istemleri/TASK-186_gemini.md) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
+| **TASK-188** | **Apple ile Giriş (Sign in with Apple) — Mobil & Web** | App Store kuralı 4.8 gereği Google ile birlikte "Apple ile Devam Et": mobil `AuthNotifier.signInWithApple` + giriş ekranı düğmesi, web `auth-form.tsx`; üç platform aynı Supabase OAuth akışı; Apple/Supabase panel ayarları `docs/apple_sign_in_setup.md` | 🟢 **Tamamlandı (Eşlenik · panel ayarları kullanıcıda)** | ✅ | ✅ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
 ### 📊 Aktif Mobil & Web Eşleniklik Özeti
@@ -7635,3 +7636,27 @@ ADIM 2: `public-cache.ts` (`unstable_cache` / revalidate) isabet oranını, TTFB
 - **Platform Uygulanabilirliği:** Ortak (iki platform + Supabase migration)
 - **Ortak Sözleşme, Mobil ve Web istemleri:** [`docs/gorev_istemleri/TASK-186_gemini.md`](gorev_istemleri/TASK-186_gemini.md) (İstem 1: `16_task186_sync_hardening.sql`, İstem 2: Mobil, İstem 3: Web).
 - **Sonraki fazlar (ayrı görev):** test kaydını tek RPC'ye taşıma (`record_quiz_result`), mobil kalıcı giden kutusu, açılış verisini tek pakette çekme, yanlış defteri tablosu, misafir verisi taşıma, yarım test kaydı.
+
+---
+
+### 📦 TASK-188: Apple ile Giriş (Sign in with Apple) — Mobil & Web
+
+- **Durum:** 🟢 Tamamlandı (Eşlenik) · 📱 Mobil ✅ · 🌐 Web ✅ · Apple Developer + Supabase sağlayıcı ayarı kullanıcıda ([`docs/apple_sign_in_setup.md`](apple_sign_in_setup.md))
+- **Neden:** App Store İnceleme Kuralı 4.8 — üçüncü taraf girişi (Google) sunan uygulama Apple ile girişi de eşit önemde sunmalıdır. TASK-164 yayın kapısının iOS engelleyicisi.
+
+#### 🔗 Ortak Sözleşme
+- Sağlayıcı: Supabase OAuth `apple`; mobil dönüş adresi `com.omer.kadro://login-callback`, web `/auth/callback` (Google ile aynı). Üç platform aynı akışı kullandığı için Apple ile açılan hesap her cihazda aynı düğmeyle açılır.
+- Düğme: "Apple ile Devam Et", Google düğmesiyle eşit genişlik; dolu koyu düğme (koyu temada açık), Apple logosu (`PhosphorIconsFill.appleLogo` / Phosphor `AppleLogo`).
+- Ad: Apple ilk girişte `full_name` verir; ana sayfa selamı bunu kullanır. Demo/test modu yer tutucu adı "Apple ile Giriş Yapan Aday" selamda ad olarak kullanılmaz (`home_greeting.json`).
+- Yerel (native) Apple sayfası bu görevde yok: `com.apple.developer.applesignin` yetkisi ücretli hesap ve imzalı profil gerektirir. İnceleme isterse `sign_in_with_apple` + `signInWithIdToken` ayrı görevde eklenecek.
+
+#### 📱 Mobil Kapsamı
+- `lib/features/auth/data/auth_notifier.dart`: Google ve Apple ortak `_signInWithOAuth`; yeni `signInWithApple()`.
+- `lib/features/auth/presentation/auth_screen.dart`: `auth_apple_sign_in_button`.
+- `test/auth_screen_test.dart`: düğme görünürlüğü, Google ile eşit genişlik, demo modunda oturum.
+
+#### 🌐 Web Kapsamı
+- `src/features/auth/auth-form.tsx`: `handleOAuthSignIn("google" | "apple")` ve "Apple ile Devam Et"; `oauth-error.ts` mesajları sağlayıcıdan bağımsız.
+
+#### Açık kalan (yayın öncesi)
+- Hesap silmede Apple token iptali (Kural 5.1.1(v)): Apple REST `/auth/revoke`; Supabase Edge Function veya `delete_user_account` akışına eklenmeli.

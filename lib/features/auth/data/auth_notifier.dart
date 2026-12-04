@@ -365,7 +365,36 @@ class AuthNotifier extends Notifier<AuthUserState> {
   ///
   /// Web/Angular Karşılığı:
   /// `authService.loginWithGoogle()` — Supabase OAuth 2.0 flow.
-  Future<bool> signInWithGoogle() async {
+  Future<bool> signInWithGoogle() => _signInWithOAuth(
+    provider: OAuthProvider.google,
+    providerLabel: 'Google',
+    demoUserId: 'google_demo_user',
+    demoEmail: 'demo_kpss@gmail.com',
+  );
+
+  /// Apple ile oturum açar (TASK-188).
+  ///
+  /// App Store kuralı 4.8: Google ile giriş sunan uygulama Apple ile girişi de
+  /// sunmalıdır. Android, iOS ve web aynı Supabase OAuth akışını kullanır; böylece
+  /// iPhone'da Apple ile açılan hesap Android tablette ve web'de de aynı düğmeyle açılır.
+  /// Ad bilgisi Apple'ın ilk girişte verdiği `full_name` alanından okunur.
+  ///
+  /// Web/Angular Karşılığı: `authService.loginWithApple()`.
+  Future<bool> signInWithApple() => _signInWithOAuth(
+    provider: OAuthProvider.apple,
+    providerLabel: 'Apple',
+    demoUserId: 'apple_demo_user',
+    demoEmail: 'demo_kpss@privaterelay.appleid.com',
+  );
+
+  /// Google ve Apple için ortak Supabase OAuth akışı. İstemci yoksa (test /
+  /// demo modu) yerel bir demo oturumu açar.
+  Future<bool> _signInWithOAuth({
+    required OAuthProvider provider,
+    required String providerLabel,
+    required String demoUserId,
+    required String demoEmail,
+  }) async {
     state = state.copyWith(isLoading: true, errorMessage: null);
     final client = SupabaseConfig.clientOrNull;
     if (client == null) {
@@ -373,9 +402,9 @@ class AuthNotifier extends Notifier<AuthUserState> {
       state = state.copyWith(
         isAuthenticated: true,
         isHydrating: true,
-        userId: 'google_demo_user',
-        email: 'demo_kpss@gmail.com',
-        displayName: 'Google ile Giriş Yapan Aday',
+        userId: demoUserId,
+        email: demoEmail,
+        displayName: '$providerLabel ile Giriş Yapan Aday',
       );
       await _hydrateAllFromCloud();
       if (ref.mounted) {
@@ -385,7 +414,7 @@ class AuthNotifier extends Notifier<AuthUserState> {
     }
     try {
       final res = await client.auth.signInWithOAuth(
-        OAuthProvider.google,
+        provider,
         redirectTo: 'com.omer.kadro://login-callback',
       );
       if (!ref.mounted) return res;
@@ -395,7 +424,7 @@ class AuthNotifier extends Notifier<AuthUserState> {
       if (!ref.mounted) return false;
       state = state.copyWith(
         isLoading: false,
-        errorMessage: 'Google ile giriş hatası: ${e.toString()}',
+        errorMessage: '$providerLabel ile giriş hatası: ${e.toString()}',
       );
       return false;
     }

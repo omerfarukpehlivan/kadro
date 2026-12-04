@@ -73,6 +73,14 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     }
   }
 
+  Future<void> _handleAppleSignIn() async {
+    final success = await ref.read(authProvider.notifier).signInWithApple();
+    if (!mounted) return;
+    if (success && !widget.isInitialGate && Navigator.of(context).canPop()) {
+      Navigator.of(context).pop();
+    }
+  }
+
   void _openGuestCalculator(BuildContext context) {
     final router = GoRouter.maybeOf(context);
     if (router != null) {
@@ -330,6 +338,19 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                 ),
               ),
               label: const Text('Google ile Devam Et'),
+            ),
+            const SizedBox(height: 10),
+            // Apple tasarım kuralı: siyah (koyu temada açık) dolu düğme, Google
+            // düğmesiyle eşit boyut ve önem. Renkler temadan gelir: onSurface/surface.
+            FilledButton.icon(
+              key: const ValueKey('auth_apple_sign_in_button'),
+              onPressed: authState.isLoading ? null : _handleAppleSignIn,
+              style: FilledButton.styleFrom(
+                backgroundColor: colorScheme.onSurface,
+                foregroundColor: colorScheme.surface,
+              ),
+              icon: const PhosphorIcon(PhosphorIconsFill.appleLogo, size: 18),
+              label: const Text('Apple ile Devam Et'),
             ),
             const SizedBox(height: 10),
             TextButton(

@@ -20,6 +20,7 @@
     { "displayName": "", "expected": null },
     { "displayName": "Memur Adayı", "expected": null },
     { "displayName": "Google ile Giriş Yapan Aday", "expected": null },
+    { "displayName": "Apple ile Giriş Yapan Aday", "expected": null },
     { "displayName": "pehlivan.omer", "expected": null },
     { "displayName": "aday_2027", "expected": null },
     { "displayName": "ali@ornek.com", "expected": null },
