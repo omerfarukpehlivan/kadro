@@ -96,6 +96,14 @@ Okurken hem snake_case hem camelCase anahtarları kabul et (`cycle_day`/`cycleDa
 - `user_topic_mastery` upsert, `onConflict: 'user_id,exam_scope,lesson,topic'`. Alanlar: `total_solved, total_correct, total_time_seconds, mastery_percent = round(correct/solved*100), last_studied_at`. Conflict hatası gelirse `exam_scope`'suz, `onConflict: 'user_id,lesson,topic'` ile tekrar dene.
 - Hidrasyonda: `quiz_sessions` (oturum geçmişi), `user_topic_mastery` (`select * where user_id`) ve `profiles` (XP, lig, seri, günlük sayaç) okunur.
 
+**TASK-187 güncellemesi (geçerli kural):** Test sonucu artık tek çağrıyla kaydedilir: `rpc('record_quiz_result', { p_session, p_attempts })`. `p_session.id` istemcinin test başında ürettiği uuid'dir (yarım test `attempt_id`'siyle aynı); aynı id ikinci kez gelirse sunucu hiçbir şeyi tekrar uygulamaz. RPC oturumu, soru loglarını (`session_id` + geçerli `question_id`), konu ustalığı artırımını ve profil XP/seri/günlük sayaç/kotasını tek transaction'da yazar ve yarım test kaydını siler. `apply_profile: false` profil güncellemesini atlar. RPC yoksa (migration 17 çalıştırılmadıysa) yukarıdaki doğrudan insert yolu kullanılır.
+
+### 2.3b Yarım kalan test (TASK-187)
+
+- `user_active_attempts` (PK `user_id`): `attempt_id, exam_scope, platform('mobile'|'web'), title, session_mode, quiz_mode('learning'|'exam'), question_ids text[], answers {"<soru sırası>": <şık indeksi>}, confirmed int[], flagged int[], current_index, max_reached_index, duration_seconds (ek süre dahil, süresizse null), elapsed_seconds, context {lesson, topic, task_id, mock_exam_number, topic_test_number, back_href}, started_at, updated_at`.
+- Yazma: ilk cevaptan sonra; her etkileşimde ertelenmiş (mobil 15 sn, web 5 sn), ekrandan çıkışta / arka plana geçişte hemen, süreli testte 30 sn'de bir. Okuma kuralları `docs/parity_fixtures/active_attempt.json`.
+- Devam: soruları `question_ids` sırasıyla yükle; cevap/işaret/konum/süreyi geri yükle; kalan süre = `duration_seconds - elapsed_seconds`.
+
 ### 2.4 Yanlış defteri (Leitner)
 
 Kaynak `question_attempt_logs`. Okuma: `select question_id, question_text, lesson, topic, exam_scope, review_box, next_review_at, box4_streak where user_id = me and is_correct = false and is_resolved_in_mistakes = false order by attempted_at desc limit 100`. Yeni kolonlar yoksa yalnızca `question_id, question_text, lesson, topic` ile tekrar dene.

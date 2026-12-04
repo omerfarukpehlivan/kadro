@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kadro/features/quiz/presentation/widgets/resume_attempt_card.dart';
 import 'package:kadro/shared/widgets/kadro_badge.dart';
 import 'package:kadro/core/theme/app_spacing.dart';
 import 'package:kadro/core/utils/responsive_layout.dart';
@@ -37,6 +38,8 @@ class LessonsScreen extends ConsumerWidget {
         child: ListView(
           padding: AppSpacing.pagePadding(context),
           children: [
+            // Yarım kalan test varsa en üstte (TASK-187)
+            const ResumeAttemptCard(),
             if (activeLessons.isNotEmpty) ...[
               SectionTitle(curriculum.activeSectionTitle),
               ResponsiveGrid(

@@ -15,6 +15,9 @@ import 'package:kadro/features/mistakes/data/mistake_repository.dart';
 import 'package:kadro/features/planner/data/study_planner_notifier.dart';
 import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
 import 'package:kadro/features/profile/presentation/paywall_screen.dart';
+import 'package:kadro/core/utils/uuid_v4.dart';
+import 'package:kadro/features/quiz/data/active_attempt_repository.dart';
+import 'package:kadro/features/quiz/data/models/active_attempt.dart';
 import 'package:kadro/features/quiz/data/models/question.dart';
 import 'package:kadro/features/quiz/data/models/quiz_mode.dart';
 import 'package:kadro/features/quiz/data/models/quiz_result.dart';
@@ -119,6 +122,10 @@ class QuizScreen extends ConsumerStatefulWidget {
   final List<BlueprintSectionRange>? prebuiltSectionRanges;
   final String? taskId;
 
+  /// Yarım kalan testten devam ediliyorsa kayıt (`TASK-187`). Verildiğinde
+  /// [questions] kayıttaki sırayla dolu gelmelidir.
+  final ActiveAttempt? resumeAttempt;
+
   const QuizScreen({
     super.key,
     this.questions,
@@ -141,6 +148,7 @@ class QuizScreen extends ConsumerStatefulWidget {
     this.isBranchMock = false,
     this.prebuiltSectionRanges,
     this.taskId,
+    this.resumeAttempt,
   });
 
   @override
@@ -174,6 +182,15 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
 
   QuizMode? _runtimeMode;
 
+  /// Yarım test kaydı ve bulut oturumu için ortak kimlik (`TASK-187`).
+  late final String _attemptId;
+  final ActiveAttemptRepository _attemptRepository =
+      const ActiveAttemptRepository();
+  final Stopwatch _stopwatch = Stopwatch();
+  int _baseElapsedSeconds = 0;
+  DateTime _startedAt = DateTime.now().toUtc();
+  bool _isFinishing = false;
+
   ExamSelection _activeExamSelection() {
     if (widget.examSelection != null) return widget.examSelection!;
     try {
@@ -202,6 +219,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
     setState(() {
       _runtimeMode = _isExamMode ? QuizMode.learning : QuizMode.exam;
     });
+    _persistProgress();
     final isNowExam = _isExamMode;
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     ScaffoldMessenger.of(context).showSnackBar(
@@ -254,8 +272,16 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
   void initState() {
     super.initState();
     final selection = _activeExamSelection();
+    final resume = widget.resumeAttempt;
+    _attemptId = resume?.attemptId ?? generateUuidV4();
+    _stopwatch.start();
 
-    if (widget.blueprint != null) {
+    if (resume != null) {
+      // Kaydedilen süre ek süreyi zaten içerir; tekrar eklenmez.
+      _effectiveExamDuration = resume.durationSeconds != null
+          ? Duration(seconds: resume.durationSeconds!)
+          : null;
+    } else if (widget.blueprint != null) {
       _extraTimeMinutes = widget.blueprint!.extraMinutesFor(
         selection,
         applyExtraTime: widget.applyExtraTime,
@@ -305,8 +331,16 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       }
     }
 
+    if (resume != null) {
+      _restoreFromAttempt(resume);
+    }
+
     if (_effectiveExamDuration != null) {
       _remainingSeconds = _effectiveExamDuration!.inSeconds;
+      final resumedRemaining = resume?.remainingSeconds;
+      if (resumedRemaining != null) {
+        _remainingSeconds = resumedRemaining < 1 ? 1 : resumedRemaining;
+      }
       // Timer.periodic: JavaScript/Web'deki setInterval() mantığı gibidir.
       // Her saniye kalan süreyi 1 azaltır ve süre bitince sınavı otomatik noktalar.
       _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
@@ -314,6 +348,8 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
           setState(() {
             _remainingSeconds--;
           });
+          // Süreli testte kalan süre 30 sn'de bir yarım test kaydına yazılır.
+          if (_remainingSeconds % 30 == 0) _persistProgress();
         } else {
           _timer?.cancel();
           setState(() {
@@ -407,7 +443,137 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
   void dispose() {
     // Bellek sızıntısını önlemek için timer nesnesini hafızadan temizliyoruz.
     _timer?.cancel();
+    // Test bitmeden çıkıldıysa son durumu kaydet ve buluta hemen gönder.
+    if (!_isFinishing && _hasProgress) {
+      final snapshot = _buildAttemptSnapshot();
+      unawaited(
+        _attemptRepository
+            .save(snapshot)
+            .then((_) => _attemptRepository.flushCloud()),
+      );
+    }
+    _stopwatch.stop();
     super.dispose();
+  }
+
+  /// Kaydedilecek bir ilerleme var mı? Yalnızca açılıp hiç cevaplanmayan
+  /// testler "yarım test" sayılmaz.
+  bool get _hasProgress =>
+      _questions.isNotEmpty &&
+      (_userAnswers.isNotEmpty || widget.resumeAttempt != null);
+
+  int get _elapsedSeconds {
+    final total = _effectiveExamDuration;
+    if (total != null && _timer != null) {
+      return (total.inSeconds - _remainingSeconds).clamp(0, total.inSeconds);
+    }
+    return _baseElapsedSeconds + _stopwatch.elapsed.inSeconds;
+  }
+
+  /// Yarım kalan testin durumunu ekrana geri yükler (`TASK-187`).
+  ///
+  /// Web/Angular karşılığı: kaydedilmiş form taslağını `patchValue` ile geri
+  /// doldurmak.
+  void _restoreFromAttempt(ActiveAttempt attempt) {
+    _runtimeMode = attempt.isExamMode ? QuizMode.exam : QuizMode.learning;
+    _baseElapsedSeconds = attempt.elapsedSeconds;
+    _startedAt = attempt.startedAt;
+    final count = _questions.length;
+    for (final entry in attempt.answers.entries) {
+      if (entry.key < count) _userAnswers[entry.key] = entry.value;
+    }
+    if (attempt.isExamMode) {
+      for (final index in _userAnswers.keys) {
+        _answeredStatus[index] = true;
+      }
+    } else {
+      for (final index in attempt.confirmed) {
+        if (index >= count) continue;
+        final answer = _userAnswers[index];
+        if (answer == null) continue;
+        _answeredStatus[index] = true;
+        if (_questions[index].isCorrect(answer)) {
+          _correctCount++;
+        } else {
+          _wrongCount++;
+        }
+      }
+    }
+    _flaggedQuestions.addAll(attempt.flagged.where((i) => i < count));
+    _currentIndex = attempt.currentIndex.clamp(0, count - 1);
+    _maxReachedIndex = attempt.maxReachedIndex.clamp(_currentIndex, count - 1);
+    _selectedOptionIndex = _userAnswers[_currentIndex];
+    _isAnswered = _answeredStatus[_currentIndex] ?? false;
+  }
+
+  ActiveAttempt _buildAttemptSnapshot() {
+    final confirmed = _isExamMode
+        ? <int>{}
+        : _answeredStatus.entries
+              .where((e) => e.value && _userAnswers[e.key] != null)
+              .map((e) => e.key)
+              .toSet();
+    final answers = <int, int>{
+      for (final e in _userAnswers.entries)
+        if (e.value != null) e.key: e.value!,
+    };
+    return ActiveAttempt(
+      attemptId: _attemptId,
+      examScope: widget.blueprint?.scopeKey ?? _activeExamSelection().scopeKey,
+      platform: 'mobile',
+      title: widget.resumeAttempt?.title ?? _sessionTitle,
+      sessionMode: _sessionMode,
+      quizMode: _isExamMode ? 'exam' : 'learning',
+      questionIds: _questions.map((q) => q.id).toList(),
+      answers: answers,
+      confirmed: confirmed,
+      flagged: Set<int>.from(_flaggedQuestions),
+      currentIndex: _currentIndex,
+      maxReachedIndex: _maxReachedIndex,
+      durationSeconds: _effectiveExamDuration?.inSeconds,
+      elapsedSeconds: _elapsedSeconds,
+      context: {
+        ...?widget.resumeAttempt?.context,
+        'lesson':
+            ?(widget.lessonFilter ??
+            widget.resumeAttempt?.contextString('lesson')),
+        'topic':
+            ?(widget.topicFilter ??
+            widget.resumeAttempt?.contextString('topic')),
+        'topic_test_number': ?widget.topicTestNumber,
+        'mock_exam_number':
+            ?(widget.mockExamNumber ?? widget.blueprint?.mockNumber),
+        'task_id': ?widget.taskId,
+        if (widget.isBranchMock) 'is_branch_mock': true,
+      },
+      startedAt: _startedAt,
+      updatedAt: DateTime.now().toUtc(),
+    );
+  }
+
+  String get _sessionTitle =>
+      widget.customTitle ??
+      widget.blueprint?.title ??
+      (widget.lessonFilter != null
+          ? '${widget.lessonFilter} Testi'
+          : '${_questions.isNotEmpty ? _currentQuestion.lesson : 'Genel Kültür'} Testi');
+
+  String get _sessionMode {
+    if (widget.resumeAttempt != null) return widget.resumeAttempt!.sessionMode;
+    if (widget.blueprint != null ||
+        widget.mockExamNumber != null ||
+        widget.isBranchMock) {
+      return 'mock_exam';
+    }
+    if (widget.onlyDistractorTraps) return 'trap_hunt';
+    return 'topic_quiz';
+  }
+
+  /// Her etkileşimden sonra yarım test durumunu cihaza (anında) ve buluta
+  /// (ertelenmiş) kaydeder.
+  void _persistProgress() {
+    if (_isFinishing || !_hasProgress || _isLoading) return;
+    unawaited(_attemptRepository.save(_buildAttemptSnapshot()));
   }
 
   /// Şıkkın mevcut durumuna (normal, seçili, doğru, yanlış) karar veren metot.
@@ -452,6 +618,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
         _answeredStatus[_currentIndex] = true;
       }
     });
+    if (_isExamMode) _persistProgress();
   }
 
   void _toggleEliminateOption(int index) {
@@ -480,6 +647,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
         _flaggedQuestions.add(_currentIndex);
       }
     });
+    _persistProgress();
   }
 
   void _submitAnswer() {
@@ -497,6 +665,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             questionText: _currentQuestion.text,
             isCorrect: isCorrect,
             examScope: _activeExamSelection().scopeKey,
+            deferCloudSync: true,
           );
     } catch (_) {
       // ProviderScope bulunmayan izole test ortamlarında güvenli fallback
@@ -525,6 +694,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
         }
       }
     });
+    _persistProgress();
   }
 
   void _previousQuestion() {
@@ -535,6 +705,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       _isAnswered = _answeredStatus[_currentIndex] ?? false;
       _showMistakeNotice = false;
     });
+    _persistProgress();
   }
 
   void _goToNextQuestion() {
@@ -546,6 +717,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       _isAnswered = _answeredStatus[_currentIndex] ?? false;
       _showMistakeNotice = false;
     });
+    _persistProgress();
   }
 
   void _goToQuestion(int index) {
@@ -559,6 +731,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       _isAnswered = _answeredStatus[_currentIndex] ?? false;
       _showMistakeNotice = false;
     });
+    _persistProgress();
   }
 
   void _showQuestionPaletteBottomSheet() {
@@ -630,9 +803,12 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       _isAnswered = _answeredStatus[_currentIndex] ?? false;
       _showMistakeNotice = false;
     });
+    _persistProgress();
   }
 
   void _finishQuiz() {
+    if (_isFinishing) return;
+    _isFinishing = true;
     _timer?.cancel();
 
     // Sınav modunda tüm cevaplar test bitiminde topluca değerlendirilir
@@ -667,6 +843,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                   questionText: q.text,
                   isCorrect: isCorrect,
                   examScope: _activeExamSelection().scopeKey,
+                  deferCloudSync: true,
                 );
           } catch (_) {}
         }
@@ -758,9 +935,12 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       final scopeKey = widget.blueprint?.scopeKey ?? activeSelection.scopeKey;
       final effectiveDuration = _effectiveExamDuration;
       final sessionRecord = QuizSessionRecord(
-        id: DateTime.now().microsecondsSinceEpoch.toString(),
+        // Yarım test kaydıyla aynı uuid: bulutta tekrar gönderime dayanıklı
+        // ve yerel/bulut geçmişinde aynı test iki kez görünmez (TASK-187).
+        id: _attemptId,
         title:
             widget.customTitle ??
+            widget.resumeAttempt?.title ??
             widget.blueprint?.title ??
             '${_currentQuestion.lesson} Testi',
         lesson: _currentQuestion.lesson,
@@ -779,7 +959,17 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             : _questions.length * 20,
         completedAt: DateTime.now(),
       );
-      ref.read(studyStatsProvider.notifier).recordQuizSession(sessionRecord);
+      ref
+          .read(studyStatsProvider.notifier)
+          .recordQuizSession(
+            sessionRecord,
+            attempts: _buildCloudAttempts(),
+            applyProfileInCloud: true,
+            sessionMode: _sessionMode,
+            topic:
+                widget.topicFilter ??
+                widget.resumeAttempt?.contextString('topic'),
+          );
       ref
           .read(studyPlannerProvider.notifier)
           .markMatchingTestCompleted(
@@ -793,6 +983,13 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
     } catch (_) {
       // ProviderScope bulunmayan izole test ortamlarında güvenli fallback
     }
+
+    // Yarım test kaydı kapanır; bulut kaydını test sonucu RPC'si siler.
+    unawaited(
+      _attemptRepository.clear(_attemptId, deleteInCloud: false).then((_) {
+        if (mounted) ref.invalidate(activeAttemptProvider);
+      }),
+    );
 
     try {
       widget.onCompleted?.call();
@@ -813,6 +1010,40 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
         ),
       ),
     );
+  }
+
+  /// Test sonundaki soru logları (`record_quiz_result` için `p_attempts`).
+  List<Map<String, dynamic>> _buildCloudAttempts() {
+    final answeredCount = _answeredStatus.values.where((v) => v).length;
+    final perQuestionSeconds = answeredCount == 0
+        ? 0
+        : (_elapsedSeconds / answeredCount).round().clamp(0, 3600);
+    return [
+      for (var i = 0; i < _questions.length; i++)
+        _attemptRow(i, perQuestionSeconds),
+    ];
+  }
+
+  Map<String, dynamic> _attemptRow(int index, int seconds) {
+    final q = _questions[index];
+    final answered = _isExamMode || (_answeredStatus[index] ?? false);
+    final selected = answered ? _userAnswers[index] : null;
+    final isEmpty = selected == null;
+    return {
+      'question_id': q.id,
+      'question_text': q.text,
+      'lesson': q.lesson,
+      'topic': q.topic,
+      'is_correct': !isEmpty && q.isCorrect(selected),
+      'is_empty': isEmpty,
+      'selected_answer': (!isEmpty && selected < q.options.length)
+          ? q.options[selected]
+          : null,
+      'correct_answer': q.correctIndex >= 0 && q.correctIndex < q.options.length
+          ? q.options[q.correctIndex]
+          : null,
+      'time_spent_seconds': isEmpty ? 0 : seconds,
+    };
   }
 
   @override

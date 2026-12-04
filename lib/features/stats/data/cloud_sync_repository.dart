@@ -1,12 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:kadro/core/config/supabase_config.dart';
 import 'package:kadro/core/network/client_rate_limiter.dart';
+import 'package:kadro/core/utils/uuid_v4.dart';
 import 'package:kadro/features/flashcards/data/models/flashcard_review_progress.dart';
 import 'package:kadro/features/planner/data/models/planner_sync_snapshot.dart';
 import 'package:kadro/features/planner/data/models/study_task.dart';
+import 'package:kadro/features/quiz/data/models/active_attempt.dart';
+import 'package:kadro/features/stats/data/sync_outbox.dart';
 import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
 import 'package:kadro/features/topic_lessons/data/models/topic_lesson_models.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show UserAttributes;
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show PostgrestException, SupabaseClient, UserAttributes;
 
 /// Kullanıcının çözdüğü test oturumlarını, soru loglarını, profil istatistiklerini,
 /// konu ustalık matrisini ve çalışma planlayıcı görevlerini
@@ -21,55 +27,92 @@ class CloudSyncRepository {
 
   const CloudSyncRepository();
 
-  /// Tamamlanan test oturumunu Supabase `public.quiz_sessions` tablosuna kaydeder.
-  /// Ayrıca oturum boyunca biriken soru deneme loglarını otomatik olarak tek bir
-  /// toplu (bulk) INSERT ile veritabanına iletir.
-  Future<void> saveQuizSession(QuizSessionRecord session) async {
-    // 1. Önce biriken soru loglarını topluca gönder
-    await flushQuestionAttempts();
+  /// Kalıcı kuyruğa (`SyncOutbox`) bu deponun yürütücüsünü bağlar.
+  /// Uygulama açılışında bir kez çağrılır; tekrar çağrılması zararsızdır.
+  static void ensureOutboxReady() {
+    SyncOutbox.instance.setExecutor(
+      const CloudSyncRepository().executeOutboxOp,
+    );
+    SyncOutbox.instance.start();
+  }
 
+  /// Tamamlanan test oturumunu kaydeder (`TASK-187`).
+  ///
+  /// Geriye dönük uyumluluk için korunur; soru logu göndermeden
+  /// [recordQuizResult] çağırır.
+  Future<void> saveQuizSession(QuizSessionRecord session) async {
+    await recordQuizResult(session: session);
+  }
+
+  /// Test sonucunu tek bir `record_quiz_result` RPC çağrısıyla kaydeder:
+  /// oturum + soru logları + konu ustalığı + XP/seri/günlük sayaç tek transaction.
+  ///
+  /// İşlem önce diskteki kalıcı kuyruğa yazılır, sonra hemen gönderilmeye
+  /// çalışılır. Çevrimdışıysa uygulama kapansa bile kuyrukta kalır ve bağlantı
+  /// gelince gönderilir. Oturum id'si istemcide üretildiği için aynı kayıt iki kez
+  /// gönderilse bile sunucu yalnızca bir kez uygular.
+  ///
+  /// Dönüş: sunucu hemen yanıt verdiyse RPC sonucu (`profile` alanıyla), aksi
+  /// halde `null` (kayıt kuyrukta bekliyor).
+  Future<Map<String, dynamic>?> recordQuizResult({
+    required QuizSessionRecord session,
+    List<Map<String, dynamic>> attempts = const [],
+    String sessionMode = 'topic_quiz',
+    String? topic,
+    bool applyProfile = true,
+  }) async {
     final client = SupabaseConfig.clientOrNull;
     final userId = client?.auth.currentUser?.id;
-    if (client == null || userId == null) return;
+    if (client == null || userId == null) return null;
 
+    // Bellekte biriken (ör. bilgi kartı) logları da kalıcı kuyruğa taşı.
+    await flushQuestionAttempts();
+
+    final sessionId = isUuid(session.id) ? session.id : generateUuidV4();
     final payload = <String, dynamic>{
-      'user_id': userId,
-      'session_title': session.title,
-      'session_mode': 'topic_quiz',
-      'lesson': session.lesson,
-      'exam_scope': session.examScope,
-      'total_questions': session.totalQuestions,
-      'correct_count': session.correctCount,
-      'wrong_count': session.wrongCount,
-      'empty_count': session.emptyCount,
-      'net_score': session.netScore,
-      'earned_xp': session.earnedXp,
-      'duration_seconds': session.durationSeconds,
-      'completed_at': session.completedAt.toIso8601String(),
+      'session': {
+        'id': sessionId,
+        'exam_scope': session.examScope,
+        'session_title': session.title,
+        'session_mode': sessionMode,
+        'lesson': session.lesson,
+        'topic': ?topic,
+        'total_questions': session.totalQuestions,
+        'correct_count': session.correctCount,
+        'wrong_count': session.wrongCount,
+        'empty_count': session.emptyCount,
+        'net_score': session.netScore,
+        'duration_seconds': session.durationSeconds,
+        'completed_at': session.completedAt.toUtc().toIso8601String(),
+        'apply_profile': applyProfile,
+      },
+      'attempts': attempts,
     };
 
-    try {
-      await client.from('quiz_sessions').insert(payload);
-    } catch (e) {
-      if (e.toString().contains('exam_scope')) {
-        try {
-          payload.remove('exam_scope');
-          await client.from('quiz_sessions').insert(payload);
-          return;
-        } catch (fallbackErr) {
-          debugPrint('Supabase saveQuizSession fallback hatası: $fallbackErr');
-          return;
-        }
+    // Yarım test kaydı artık gereksiz; sunucu RPC'si de siler, eski şemada da silinsin.
+    await SyncOutbox.instance.enqueue(outboxDeleteActiveAttempt, {
+      'attempt_id': sessionId,
+    }, dedupeKey: activeAttemptDedupeKey);
+    final queued = await SyncOutbox.instance.enqueue(
+      outboxRecordQuizResult,
+      payload,
+    );
+    if (!queued) return null;
+    final results = await SyncOutbox.instance.flush();
+    for (final response in results.values) {
+      if (response is Map && response['session_id']?.toString() == sessionId) {
+        return Map<String, dynamic>.from(response);
       }
-      debugPrint('Supabase saveQuizSession hatası: $e');
     }
+    return null;
   }
 
   /// Her çözülen sorunun mikro analitiğini toplu kuyruğa (`_attemptQueue`) ekler.
   ///
   /// Her soru için tekil HTTP isteği göndermek yerine kuyruk 10 adede ulaştığında
-  /// veya [flushImmediately] istendiğinde tek bir toplu INSERT yapar.
-  /// Bu sayede sunucu trafiği ve maliyeti %90+ oranında korunur.
+  /// veya [flushImmediately] istendiğinde kalıcı kuyruğa (`SyncOutbox`) tek paket
+  /// olarak yazar ve gönderir. Testlerdeki sorular bunun yerine
+  /// [recordQuizResult] ile oturumla birlikte gider.
   Future<void> saveQuestionAttempt({
     required String questionText,
     required String lesson,
@@ -95,7 +138,9 @@ class CloudSyncRepository {
       'is_correct': isCorrect,
       'time_spent_seconds': timeSpentSeconds,
     };
-    if (questionId != null) entry['question_id'] = questionId;
+    if (questionId != null && isUuid(questionId)) {
+      entry['question_id'] = questionId;
+    }
     if (selectedAnswer != null) entry['selected_answer'] = selectedAnswer;
     if (correctAnswer != null) entry['correct_answer'] = correctAnswer;
 
@@ -106,7 +151,9 @@ class CloudSyncRepository {
     }
   }
 
-  /// Kuyrukta bekleyen soru loglarını tek bir toplu istekte Supabase'e gönderir.
+  /// Bellekteki soru loglarını kalıcı kuyruğa tek paket olarak yazar ve gönderir.
+  ///
+  /// Eskiden gönderim başarısız olursa paket kayboluyordu; artık diskte bekler.
   Future<void> flushQuestionAttempts() async {
     if (_attemptQueue.isEmpty) return;
     final client = SupabaseConfig.clientOrNull;
@@ -117,30 +164,216 @@ class CloudSyncRepository {
 
     final batch = List<Map<String, dynamic>>.from(_attemptQueue);
     _attemptQueue.clear();
+    final queued = await SyncOutbox.instance.enqueue(outboxInsertAttemptLogs, {
+      'rows': batch,
+    }, userId: batch.first['user_id']?.toString());
+    if (queued) {
+      unawaited(SyncOutbox.instance.flush());
+    }
+  }
 
+  // ---------------------------------------------------------------------------
+  // Yarım kalan test (user_active_attempts) — TASK-187
+  // ---------------------------------------------------------------------------
+
+  /// Kuyruk işlem türleri (diskte saklanır; değiştirmeyin).
+  static const String outboxRecordQuizResult = 'record_quiz_result';
+  static const String outboxInsertAttemptLogs = 'insert_attempt_logs';
+  static const String outboxUpsertActiveAttempt = 'upsert_active_attempt';
+  static const String outboxDeleteActiveAttempt = 'delete_active_attempt';
+
+  /// Yarım test işlemleri aynı anahtarla kuyruğa girer; yalnızca en sonuncusu kalır.
+  static const String activeAttemptDedupeKey = 'active_attempt';
+
+  /// Yarım testi kalıcı kuyruğa yazar (aynı anahtarlı eski kayıt silinir).
+  /// [sendNow] `true` ise hemen göndermeyi dener.
+  Future<void> queueActiveAttemptUpsert(
+    ActiveAttempt attempt, {
+    bool sendNow = false,
+  }) async {
+    final queued = await SyncOutbox.instance.enqueue(
+      outboxUpsertActiveAttempt,
+      attempt.toJson(),
+      dedupeKey: activeAttemptDedupeKey,
+    );
+    if (queued && sendNow) {
+      await SyncOutbox.instance.flush();
+    }
+  }
+
+  /// Yarım test kaydının buluttan silinmesini kuyruğa yazar ve göndermeyi dener.
+  Future<void> queueActiveAttemptDelete(String attemptId) async {
+    final queued = await SyncOutbox.instance.enqueue(
+      outboxDeleteActiveAttempt,
+      {'attempt_id': attemptId},
+      dedupeKey: activeAttemptDedupeKey,
+    );
+    if (queued) {
+      unawaited(SyncOutbox.instance.flush());
+    }
+  }
+
+  /// Buluttaki yarım testi çeker (yoksa veya hata olursa `null`).
+  Future<ActiveAttempt?> fetchActiveAttempt() async {
+    final client = SupabaseConfig.clientOrNull;
+    final userId = client?.auth.currentUser?.id;
+    if (client == null || userId == null) return null;
     try {
-      await client.from('question_attempt_logs').insert(batch);
-      debugPrint(
-        '[CloudSyncRepository] ${batch.length} soru analitiği tek bir toplu (bulk) istek ile gönderildi.',
-      );
+      final row = await client
+          .from('user_active_attempts')
+          .select(activeAttemptColumns)
+          .eq('user_id', userId)
+          .maybeSingle();
+      return ActiveAttempt.tryParse(row);
     } catch (e) {
-      if (e.toString().contains('exam_scope')) {
-        try {
-          final legacyBatch = batch
-              .map(
-                (row) => Map<String, dynamic>.from(row)..remove('exam_scope'),
-              )
-              .toList(growable: false);
-          await client.from('question_attempt_logs').insert(legacyBatch);
-          return;
-        } catch (fallbackErr) {
-          debugPrint(
-            'Supabase flushQuestionAttempts fallback hatası: $fallbackErr',
-          );
-          return;
-        }
+      debugPrint('Supabase fetchActiveAttempt hatası: $e');
+      return null;
+    }
+  }
+
+  @visibleForTesting
+  static const String activeAttemptColumns =
+      'attempt_id, exam_scope, platform, title, session_mode, quiz_mode, '
+      'question_ids, answers, confirmed, flagged, current_index, '
+      'max_reached_index, duration_seconds, elapsed_seconds, context, '
+      'started_at, updated_at';
+
+  /// Kalıcı kuyruktaki tek bir işlemi Supabase'e iletir (`SyncOutbox` yürütücüsü).
+  ///
+  /// Hata sınıflandırması: ağ/oturum hataları tekrar denenir; geçersiz veri ve
+  /// eksik tablo gibi kalıcı hatalar bırakılır. `record_quiz_result` RPC'si henüz
+  /// kurulmamışsa (migration 17 çalıştırılmadıysa) eski doğrudan insert yoluna düşer.
+  Future<OutboxOpResult> executeOutboxOp(SyncOutboxOp op) async {
+    final client = SupabaseConfig.clientOrNull;
+    final userId = client?.auth.currentUser?.id;
+    if (client == null || userId == null || userId != op.userId) {
+      return OutboxOpResult.retry;
+    }
+    try {
+      switch (op.type) {
+        case outboxRecordQuizResult:
+          try {
+            final response = await client.rpc(
+              'record_quiz_result',
+              params: {
+                'p_session': op.payload['session'],
+                'p_attempts': op.payload['attempts'] ?? const [],
+              },
+            );
+            return OutboxOpResult(OutboxOpOutcome.done, response);
+          } on PostgrestException catch (e) {
+            if (_isMissingFunction(e)) {
+              await _legacyRecordQuizResult(client, userId, op.payload);
+              return const OutboxOpResult(OutboxOpOutcome.done, {
+                'legacy': true,
+              });
+            }
+            rethrow;
+          }
+        case outboxInsertAttemptLogs:
+          final rows = (op.payload['rows'] as List? ?? const [])
+              .whereType<Map>()
+              .map((r) => Map<String, dynamic>.from(r))
+              .toList();
+          if (rows.isEmpty) return const OutboxOpResult(OutboxOpOutcome.done);
+          await client.from('question_attempt_logs').insert(rows);
+          return const OutboxOpResult(OutboxOpOutcome.done);
+        case outboxUpsertActiveAttempt:
+          final row = Map<String, dynamic>.from(op.payload)
+            ..['user_id'] = userId;
+          await client
+              .from('user_active_attempts')
+              .upsert(row, onConflict: 'user_id');
+          return const OutboxOpResult(OutboxOpOutcome.done);
+        case outboxDeleteActiveAttempt:
+          await client
+              .from('user_active_attempts')
+              .delete()
+              .eq('user_id', userId)
+              .eq('attempt_id', op.payload['attempt_id'].toString());
+          return const OutboxOpResult(OutboxOpOutcome.done);
+        default:
+          return OutboxOpResult.drop;
       }
-      debugPrint('Supabase flushQuestionAttempts hatası: $e');
+    } on PostgrestException catch (e) {
+      debugPrint('Supabase outbox ${op.type} hatası: ${e.code} ${e.message}');
+      return _classifyPostgrestError(e);
+    } catch (e) {
+      debugPrint('Supabase outbox ${op.type} geçici hata: $e');
+      return OutboxOpResult.retry;
+    }
+  }
+
+  static bool _isMissingFunction(PostgrestException e) =>
+      e.code == 'PGRST202' ||
+      e.code == '42883' ||
+      e.message.contains('Could not find the function');
+
+  /// Kalıcı (tekrar denemenin işe yaramayacağı) Postgres/PostgREST hataları.
+  static OutboxOpResult _classifyPostgrestError(PostgrestException e) {
+    const permanent = {
+      '22023', // geçersiz parametre (RPC doğrulaması)
+      '22P02', // geçersiz metin → tür dönüşümü
+      '23502', // not null ihlali
+      '23503', // foreign key ihlali
+      '23514', // check kısıtı ihlali
+      '42501', // yetki / başka kullanıcının kaydı
+      '42P01', // tablo yok (migration çalıştırılmamış)
+      'PGRST204', // kolon yok
+      'PGRST205', // tablo şema önbelleğinde yok
+    };
+    if (permanent.contains(e.code)) return OutboxOpResult.drop;
+    return OutboxOpResult.retry;
+  }
+
+  /// `record_quiz_result` RPC'si yoksa eski yol: oturum + loglar doğrudan insert.
+  /// XP/seri bu yolda `syncProfileStats` ile (yerel toplam) gönderilmeye devam eder.
+  Future<void> _legacyRecordQuizResult(
+    SupabaseClient client,
+    String userId,
+    Map<String, dynamic> payload,
+  ) async {
+    final session = Map<String, dynamic>.from(
+      payload['session'] as Map? ?? const {},
+    );
+    final correct = (session['correct_count'] as num?)?.toInt() ?? 0;
+    final wrong = (session['wrong_count'] as num?)?.toInt() ?? 0;
+    final sessionRow = <String, dynamic>{
+      ...session..remove('apply_profile'),
+      'user_id': userId,
+      'earned_xp': correct * 15 + wrong * 5,
+    };
+    try {
+      await client
+          .from('quiz_sessions')
+          .upsert(sessionRow, onConflict: 'id', ignoreDuplicates: true);
+    } on PostgrestException catch (e) {
+      if (e.code != '23505') rethrow;
+    }
+    final attempts = (payload['attempts'] as List? ?? const [])
+        .whereType<Map>()
+        .map((a) {
+          final row = Map<String, dynamic>.from(a);
+          final qid = row['question_id']?.toString();
+          return <String, dynamic>{
+            'user_id': userId,
+            'session_id': session['id'],
+            'exam_scope': session['exam_scope'],
+            'question_text': row['question_text'] ?? 'Soru',
+            'lesson': row['lesson'] ?? 'Genel',
+            'topic': row['topic'] ?? 'Genel',
+            'is_correct': row['is_correct'] == true,
+            'is_empty': row['is_empty'] == true,
+            'selected_answer': row['selected_answer'],
+            'correct_answer': row['correct_answer'],
+            'time_spent_seconds': row['time_spent_seconds'] ?? 0,
+            'is_resolved_in_mistakes': row['is_correct'] == true,
+            if (qid != null && isUuid(qid)) 'question_id': qid,
+          };
+        })
+        .toList();
+    if (attempts.isNotEmpty) {
+      await client.from('question_attempt_logs').insert(attempts);
     }
   }
 
@@ -171,6 +404,11 @@ class CloudSyncRepository {
     final client = SupabaseConfig.clientOrNull;
     final userId = client?.auth.currentUser?.id;
     if (client == null || userId == null) return;
+
+    // Kuyrukta bekleyen test sonucu varsa mutlak toplamı şimdi yazma: RPC aynı
+    // XP'yi sunucuda ekleyeceği için çift sayılırdı. Kuyruk boşalınca sonraki
+    // güncelleme yerel toplamı zaten taşır (TASK-187).
+    if (SyncOutbox.instance.hasPendingForCurrentUser) return;
 
     try {
       final payload = <String, dynamic>{

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kadro/core/utils/leitner_scheduler.dart';
 import 'package:kadro/features/exams/data/mock_difficulty_cap.dart';
 import 'package:kadro/features/exams/data/models/exam_selection.dart';
+import 'package:kadro/features/quiz/data/models/active_attempt.dart';
 import 'package:kadro/features/quiz/data/models/question.dart';
 import 'package:kadro/features/score_calculator/data/kpss_score_calculator.dart';
 import 'package:kadro/features/stats/data/league_tiers.dart';
@@ -28,6 +29,41 @@ Map<String, dynamic> _loadFixture(String name) {
 }
 
 void main() {
+  group('Eşleniklik: Yarım test kaydı (active_attempt.json)', () {
+    final fixture = _loadFixture('active_attempt.json');
+    final cases = (fixture['cases'] as List).cast<Map<String, dynamic>>();
+
+    for (final c in cases) {
+      test(c['name'] as String, () {
+        final parsed = ActiveAttempt.tryParse(
+          Map<String, dynamic>.from(c['row'] as Map),
+        );
+        final expected = c['expected'] as Map<String, dynamic>;
+        if (expected['valid'] == false) {
+          expect(parsed, isNull);
+          return;
+        }
+        expect(parsed, isNotNull);
+        final a = parsed!;
+        expect(a.quizMode, expected['quizMode']);
+        expect(
+          a.answers.map((k, v) => MapEntry('$k', v)),
+          Map<String, dynamic>.from(expected['answers'] as Map),
+        );
+        expect(a.answeredCount, expected['answeredCount']);
+        expect(a.confirmed.toList()..sort(), expected['confirmed']);
+        expect(a.flagged.toList()..sort(), expected['flagged']);
+        expect(a.currentIndex, expected['currentIndex']);
+        expect(a.maxReachedIndex, expected['maxReachedIndex']);
+        expect(a.remainingSeconds, expected['remainingSeconds']);
+        // Yazılan JSON tekrar okununca aynı durumu vermeli (gidiş-dönüş).
+        final roundTrip = ActiveAttempt.tryParse(a.toJson());
+        expect(roundTrip?.answers, a.answers);
+        expect(roundTrip?.currentIndex, a.currentIndex);
+      });
+    }
+  });
+
   group('Eşleniklik: KPSS B Grubu puan motoru', () {
     final fixture = _loadFixture('score_b_group.json');
     final levels = fixture['levels'] as Map<String, dynamic>;

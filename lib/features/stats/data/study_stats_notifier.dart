@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
+
 import 'package:kadro/core/services/local_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
@@ -534,6 +536,7 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
 
   @override
   StudyStatsState build() {
+    CloudSyncRepository.ensureOutboxReady();
     unawaited(_loadFromStorage());
     return const StudyStatsState();
   }
@@ -578,6 +581,7 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
     String? topic,
     String? questionText,
     String examScope = 'lisans_gk',
+    bool deferCloudSync = false,
   }) {
     final newWrongByLesson = Map<String, int>.from(state.wrongByLesson);
     if (!isCorrect) {
@@ -679,6 +683,10 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
       unawaited(_storage.saveAccountStudyStats(_accountKey!, state));
     }
 
+    // Test içindeki cevaplar (`deferCloudSync`) buluta tek tek gitmez; test
+    // bitince `recordQuizSession` hepsini tek RPC ile gönderir (TASK-187).
+    if (deferCloudSync) return;
+
     // Supabase arka plan senkronizasyonu
     final effectiveTopic = (topic == null || topic.isEmpty) ? 'Genel' : topic;
     _cloudSync.saveQuestionAttempt(
@@ -718,7 +726,22 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
   /// `recordAnswer` içinde verilir. `recordQuizSession` artık `totalXp`'ye
   /// `session.earnedXp` eklemez; `session.earnedXp` yalnızca oturum kaydında
   /// bilgi amaçlı saklanır (Web/Angular karşılığı: `quiz_sessions.earned_xp`).
-  void recordQuizSession(QuizSessionRecord session) {
+  ///
+  /// XP burada eklenmez; cevap başına `recordAnswer` ile verilir (TASK-186).
+  ///
+  /// Bulut (TASK-187): oturum, [attempts] (soru logları) ve XP/seri tek
+  /// `record_quiz_result` RPC çağrısıyla kalıcı kuyruk üzerinden gönderilir.
+  /// - [applyProfileInCloud] `true` (test ekranı): cevaplar buluta tek tek
+  ///   gitmediği için XP ve günlük sayaç sunucuda eklenir.
+  /// - `false` (mini oyunlar): XP cevap başına zaten yazıldı; RPC yalnızca
+  ///   oturumu kaydeder.
+  void recordQuizSession(
+    QuizSessionRecord session, {
+    List<Map<String, dynamic>> attempts = const [],
+    bool applyProfileInCloud = false,
+    String sessionMode = 'topic_quiz',
+    String? topic,
+  }) {
     state = state.copyWith(sessionHistory: [session, ...state.sessionHistory]);
 
     final now = DateTime.now();
@@ -735,15 +758,63 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
       unawaited(_storage.saveAccountStudyStats(_accountKey!, state));
     }
 
-    // Supabase oturum ve profil senkronizasyonu
-    _cloudSync.saveQuizSession(session);
-    _cloudSync.syncProfileStats(
-      totalXp: state.totalXp,
-      leagueTier: state.leagueTier,
-      dailyGoalQuestions: state.dailyGoal,
-      currentStreakDays: state.streakDays,
-      dailySolvedCount: todaySolved,
-      force: true,
+    unawaited(
+      _recordSessionInCloud(
+        session,
+        attempts: attempts,
+        applyProfileInCloud: applyProfileInCloud,
+        sessionMode: sessionMode,
+        topic: topic,
+      ),
+    );
+  }
+
+  Future<void> _recordSessionInCloud(
+    QuizSessionRecord session, {
+    required List<Map<String, dynamic>> attempts,
+    required bool applyProfileInCloud,
+    required String sessionMode,
+    String? topic,
+  }) async {
+    Map<String, dynamic>? response;
+    try {
+      response = await _cloudSync.recordQuizResult(
+        session: session,
+        attempts: attempts,
+        sessionMode: sessionMode,
+        topic: topic,
+        applyProfile: applyProfileInCloud,
+      );
+    } catch (e) {
+      debugPrint('[StudyStatsNotifier] recordQuizResult hatası: $e');
+    }
+    if (!ref.mounted) return;
+
+    final profile = response?['profile'];
+    if (profile is Map && response?['legacy'] != true) {
+      // Sunucu toplamı başka cihazdan gelen XP'yi de içerebilir: büyük olan kazanır.
+      final serverXp = (profile['total_xp'] as num?)?.toInt() ?? 0;
+      if (serverXp > state.totalXp) {
+        state = state.copyWith(totalXp: serverXp);
+        unawaited(_storage.saveStudyStats(state));
+        if (_accountKey != null) {
+          unawaited(_storage.saveAccountStudyStats(_accountKey!, state));
+        }
+      }
+      if (applyProfileInCloud) return;
+    }
+
+    // Eski şema (RPC yok), mini oyun veya kuyrukta bekleyen kayıt: yerel toplamı
+    // gönder (kuyruk doluysa `syncProfileStats` kendisi erteler).
+    unawaited(
+      _cloudSync.syncProfileStats(
+        totalXp: state.totalXp,
+        leagueTier: state.leagueTier,
+        dailyGoalQuestions: state.dailyGoal,
+        currentStreakDays: state.streakDays,
+        dailySolvedCount: state.effectiveDailySolvedCount(DateTime.now()),
+        force: true,
+      ),
     );
   }
 

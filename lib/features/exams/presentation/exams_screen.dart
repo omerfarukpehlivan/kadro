@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kadro/features/quiz/presentation/widgets/resume_attempt_card.dart';
 import 'package:kadro/core/services/offline_download_service.dart';
 import 'package:kadro/core/theme/app_spacing.dart';
 import 'package:kadro/core/utils/responsive_layout.dart';
@@ -177,6 +178,8 @@ class ExamsScreen extends ConsumerWidget {
         child: ListView(
           padding: AppSpacing.pagePadding(context),
           children: [
+            // Yarım kalan test varsa en üstte (TASK-187)
+            const ResumeAttemptCard(),
             // Sınav Simülasyonu Hero Kartı (Tuğrul optik form ve kronometre ile)
             TactileCard(
               backgroundColor: colorScheme.primaryContainer,

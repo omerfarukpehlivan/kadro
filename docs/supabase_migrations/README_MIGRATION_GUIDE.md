@@ -57,6 +57,12 @@ Supabase projenizde (`https://supabase.com/dashboard/project/<project-id>/sql`):
 - **Not:** `02`, `04` ve `05` sonrasında **postgres** rolüyle çalıştırılmalıdır; idempotenttir.
 - **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın.
 
+### 7. Adım: Senkron Faz 1 — Yarım Test Kaydı & Tek RPC ile Test Sonucu (`TASK-187`)
+- **Dosya:** `docs/supabase_migrations/17_task187_resume_and_quiz_rpc.sql`
+- **İçerik:** `public.user_active_attempts` (kullanıcı başına tek yarım test, RLS), `public.record_quiz_result(jsonb, jsonb)` RPC'si (oturum + soru logları + konu ustalığı artırımı + XP/seri/kota tek transaction, istemci uuid'siyle tekrar gönderime dayanıklı) ve `quiz_sessions` hız limitinin 60 sn'de 2 → 10 yapılması.
+- **Not:** `16_task186_sync_hardening.sql` sonrasında **postgres** rolüyle çalıştırılmalıdır; idempotenttir. Yerelde PGlite ile 27 vakalık testten geçti.
+- **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın.
+
 ---
 
 ## 🛡️ Çevrimdışı ve Offline-First Güvencesi

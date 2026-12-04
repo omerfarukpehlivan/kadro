@@ -228,7 +228,9 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-184** | **Haftalık Lig Kademesi (`league_tier`) Eşleniklik Hizalaması** | Mobil (`200/500/1000`, TASK-24) ve web (`1000/2500/5000`, `Elmas Kadro`) farklı XP eşikleri kullanıyordu. Kanonik kural TASK-24: `Bronz Kadro 0 · Gümüş Kadro 200 · Altın Kadro 500 · Müsteşar Ligi 1000`; `docs/parity_fixtures/league_tier.json` ile iki depoda test edilir. Mobil `LeagueTiers`, web `src/domain/league.ts`; "Gümüş Kadro" rozeti, profil/istatistik ilerleme çubukları ve web'in kendi profil kademesi aynı kuraldan beslenir; saklı değerler `14_task184_league_tier_backfill.sql` ile yeniden hesaplanır | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-185** | **Ana Sayfa: Saate Göre Selam, Kompakt Sınav Geri Sayımı & Görev Öncelikli Sıralama** | Ana sayfa başlığı saate göre "Günaydın / Hoş geldin / İyi akşamlar" + kullanıcının ilk adı; sınav geri sayımı tek satırlık şerit (sınav adı, tahmini ay/gün dökümü, büyük gün sayısı); hemen altında Bugünün Çalışma Planı, ardından Leitner kuyruğu, zayıf ders ve hatırlatıcılar | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-186** | **Senkron Faz 0: Güvenlik, XP Kilidi & Boşa Giden Web Trafiği** | Herkese açık log silme/hız limiti fonksiyonlarının yetkisini kapatma + gece `pg_cron` temizliği; XP tetikleyici sınırı 250 → 1800 ve mobildeki çift XP sayımının kaldırılması (`xp_award` parity fixture); web'de sonucu kullanılmayan `SyncCoordinator`'ın kaldırılması; `planner_state`'in `user_metadata`'dan çıkarılması. İstemler: [`docs/gorev_istemleri/TASK-186_gemini.md`](gorev_istemleri/TASK-186_gemini.md) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
+| **TASK-187** | **Senkron Faz 1: Yarım Test Kaydı, Tek RPC ile Test Sonucu & Mobil Kalıcı Gönderim Kuyruğu** | Yarım kalan test `user_active_attempts` tablosunda (kullanıcı başına tek satır: soru id'leri, cevaplar, işaretler, geçen süre) tutulur; telefonda başlanan test tablette, webde veya yeniden kurulumda kaldığı sorudan devam eder (Dersler/Denemeler sayfalarında "Kaldığın yerden devam et"). Test sonucu `record_quiz_result` RPC'siyle tek transaction (oturum + soru logları + konu ustalığı + XP/seri/kota; istemci UUID'siyle tekrar gönderime dayanıklı). Mobilde çevrimdışı kayıtlar diskteki `SyncOutbox` kuyruğunda bekler. Migration: `17_task187_resume_and_quiz_rpc.sql` | 🟢 **Tamamlandı (Eşlenik)** — migration SQL Editor'de çalıştırılmalı | ✅ | ✅ |
 | **TASK-188** | **Apple ile Giriş (Sign in with Apple) — Mobil & Web** | App Store kuralı 4.8 gereği Google ile birlikte "Apple ile Devam Et": mobil `AuthNotifier.signInWithApple` + giriş ekranı düğmesi, web `auth-form.tsx`; üç platform aynı Supabase OAuth akışı; Apple/Supabase panel ayarları `docs/apple_sign_in_setup.md` | 🟢 **Tamamlandı (Eşlenik · panel ayarları kullanıcıda)** | ✅ | ✅ |
+| **TASK-189** | **Senkron Faz 2: Açılış Paketi (Bootstrap RPC), Yanlış Defteri Tablosu & Misafir Verisinin Hesaba Aktarılması** | Açılıştaki 8–12 sıralı isteği tek `get_sync_bundle` RPC'sine indirmek; yanlış defterini `user_mistakes` tablosuna ayırmak; misafirken biriken oturum/yanlış/XP'yi girişte `import_guest_progress` ile hesaba aktarmak (web'de şu an yalnızca konu anlatımı, mobilde hiç). TASK-187'den ayrıldı: mobil hidrasyon `auth_notifier.dart` içinde (paralel oturum alanı) | ⏳ **Planlandı** | ❌ | ❌ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
 ### 📊 Aktif Mobil & Web Eşleniklik Özeti
@@ -7660,3 +7662,54 @@ ADIM 2: `public-cache.ts` (`unstable_cache` / revalidate) isabet oranını, TTFB
 
 #### Açık kalan (yayın öncesi)
 - Hesap silmede Apple token iptali (Kural 5.1.1(v)): Apple REST `/auth/revoke`; Supabase Edge Function veya `delete_user_account` akışına eklenmeli.
+
+---
+
+### 📦 TASK-187: Senkron Faz 1 — Yarım Test Kaydı, Tek RPC ile Test Sonucu & Mobil Kalıcı Gönderim Kuyruğu
+
+- **Durum:** 🟢 Tamamlandı (Eşlenik) · 🌐 Web ✅ · 📱 Mobil ✅ — canlıya alma: `docs/supabase_migrations/17_task187_resume_and_quiz_rpc.sql` Supabase SQL Editor'de (postgres rolüyle) çalıştırılmalı. Çalıştırılana kadar iki istemci de eski doğrudan insert yoluna düşer; yarım test kaydı yalnızca cihazda (mobil) kalır.
+- **Amaç:** Kullanıcı testi bitirmeden çıkarsa aynı hesapla başka cihazda, webde veya yeniden kurulumda kaldığı sorudan devam etsin; test sonucu tek istekle, kayıpsız ve çift sayılmadan kaydedilsin.
+- **Platform Uygulanabilirliği:** Ortak (Supabase + iki istemci). Kalıcı gönderim kuyruğu mobile özgü (Web 🚫: sunucu eylemleri anlık çalışır).
+
+#### 🔗 Ortak Sözleşme
+- **Supabase (migration 17):**
+  - `public.user_active_attempts` — PK `user_id` (kullanıcı başına tek yarım test; yeni test eskisinin üzerine yazar). Kolonlar: `attempt_id uuid`, `exam_scope`, `platform ('mobile'|'web')`, `title`, `session_mode`, `quiz_mode ('learning'|'exam')`, `question_ids text[] (1–300)`, `answers jsonb {"<soru sırası>": <şık indeksi>}`, `confirmed int[]`, `flagged int[]`, `current_index`, `max_reached_index`, `duration_seconds` (ek süre dahil; süresizse null), `elapsed_seconds`, `context jsonb` (lesson, topic, task_id, mock_exam_number, topic_test_number, back_href…), `started_at`, `updated_at`. RLS: yalnızca kendi satırı.
+  - `public.record_quiz_result(p_session jsonb, p_attempts jsonb) returns jsonb` (security definer, yalnızca `authenticated`): `quiz_sessions` (id = istemcinin ürettiği uuid; çakışmada hiçbir şey uygulanmaz → `duplicate: true`), `question_attempt_logs` (`session_id`, geçerli ve var olan `question_id`; `is_resolved_in_mistakes = is_correct`), `user_topic_mastery` konu bazında **artırım** (boşlar hariç), `profiles` XP/lig/günlük sayaç/kota/seri (Türkiye tarihi), aynı `attempt_id`'li yarım testi siler. `apply_profile: false` → profil güncellenmez (XP'yi cevap başına yazan mobil mini oyunlar).
+  - `quiz_sessions` hız limiti 60 sn'de 2 → 10.
+- **İş kuralları:** XP = doğru×15 + yanlış×5, tek oturumda en fazla 1800 (`xp_award.json`). Günlük sayaç += doğru+yanlış; yeni günde kota 30'a döner. Seri: dün çalışıldıysa +1, daha eskiyse 1, aynı gün değişmez. Lig eşikleri `league_tier.json`.
+- **Yarım test kimliği = oturum kimliği:** Test başlarken istemci uuid üretir; yarım test kaydı ve bitişteki `quiz_sessions.id` aynıdır.
+- **Eşleniklik örnekleri:** `docs/parity_fixtures/active_attempt.json` (satır okuma kuralları: geçersiz cevap/indeks atma, indeks sıkıştırma, kalan süre).
+
+#### 📱 Mobil Kapsamı (yapıldı)
+- `lib/features/stats/data/sync_outbox.dart`: diskte (`SharedPreferences`) kalıcı kuyruk; kullanıcıya etiketli; sıra korunur; geçici hata → üstel bekleme ile tekrar, kalıcı hata → bırak; uygulama öne/arka plana geçince gönderir.
+- `cloud_sync_repository.dart`: `recordQuizResult` (RPC, yoksa eski insert yolu), `executeOutboxOp`, yarım test upsert/delete/fetch; soru log paketleri artık kuyruğa yazılır; kuyrukta test sonucu varken mutlak XP gönderimi ertelenir (çift sayım önlemi).
+- `study_stats_notifier.dart`: `recordAnswer(deferCloudSync)`, `recordQuizSession(attempts, applyProfileInCloud…)`; RPC yanıtındaki sunucu XP'si yerelden büyükse benimsenir.
+- `lib/features/quiz/data/models/active_attempt.dart`, `active_attempt_repository.dart` (cihaza anında, buluta 15 sn ertelemeyle; yerel/bulut arasında yeni olan kazanır), `quiz_screen.dart` (uuid oturum id'si, kaydetme/geri yükleme, süreli testte 30 sn'de bir), `widgets/resume_attempt_card.dart` (Dersler ve Denemeler ekranlarında).
+- Testler: `test/sync_outbox_test.dart`, `test/parity_fixtures_test.dart` (active_attempt).
+
+#### 🌐 Web Kapsamı (yapıldı)
+- `src/app/(app)/coz/actions.ts`: `record_quiz_result` RPC (RPC yoksa eski yol); `sessionId` istemciden gelir; plan güncellemesi ayrı.
+- `src/features/quiz/quiz-studio-workspace.tsx`: giriş yapmış kullanıcıda yarım test kaydı (5 sn erteleme, sekme gizlenince/çıkışta hemen, süreli testte 30 sn'de bir), `resumeState` ile geri yükleme.
+- `src/app/(app)/coz/page.tsx`: `/coz?devam=1` (sorular id sırasıyla; webde bulunmayan yerel mobil soruları varsa açıklama).
+- `src/features/quiz/resume-attempt-banner.tsx` (Dersler, Denemeler), `src/domain/active-attempt.ts`, `src/features/quiz/active-attempt-sync.ts`, `src/lib/supabase/active-attempt-queries.ts`, `database.types.ts` (yeni tablo + RPC), `tests/parity/parity.test.ts`.
+
+#### Açık kalan
+- Ana sayfa/panel kartı: "Kaldığın yerden devam et" bileşeni hazır (mobil `ResumeAttemptCard`, web `ResumeAttemptBanner`); ana sayfa ve panel başka oturumun alanında olduğu için eklenmedi.
+- Mobil mini oyunlar (blitz, kavram eşleştirme) cevap başına eski yolla yazar (ustalık satırına ders toplamı yazma sorunu sürüyor); yarım kaydedilmez.
+- Yalnızca mobil yerel pakette olan (uuid olmayan) sorularla başlanan test webde devam ettirilemez (sayfa açıklama gösterir).
+
+---
+
+### 📦 TASK-189: Senkron Faz 2 — Açılış Paketi, Yanlış Defteri Tablosu & Misafir Verisinin Hesaba Aktarılması
+
+- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Amaç:** Açılışta tek istekle (yalnızca değişenler) veri çekmek; yanlış defterini log tablosundan ayırıp cihazlar arası doğru Leitner durumu; misafirken biriken ilerlemenin girişte hesaba taşınması.
+- **Platform Uygulanabilirliği:** Ortak.
+- **Neden ayrı:** Mobil hidrasyon sırası `lib/features/auth/data/auth_notifier.dart` içinde; bu dosya TASK-187 sırasında paralel oturumun (TASK-188 Apple ile Giriş) alanındaydı.
+
+#### 🔗 Ortak Sözleşme (taslak)
+- `get_sync_bundle(p_scope text, p_since timestamptz)` → tek JSON: profil (plan hariç), son 50 oturum, çözülmemiş yanlışlar + Leitner, aktif kapsam kart tekrarları, konu anlatımı ilerlemesi, ders bazlı ustalık özeti, yarım test. `p_since` sonrası değişmeyen bölümler boş döner (`updated_at` tetikleyicileri gerekir).
+- `user_mistakes(user_id, exam_scope, question_id, review_box, next_review_at, box4_streak, wrong_count, last_wrong_at, resolved_at, updated_at, PK(user_id, exam_scope, question_id))`; `record_quiz_result` yanlışları buraya da upsert eder; mevcut loglardan backfill.
+- `import_guest_progress(p_payload jsonb)`: misafir oturumları (istemci uuid ile idempotent), yanlışlar, kart tekrarları, konu anlatımı; XP için makul tavan. Başarıda istemci yerel misafir verisini temizler.
+- Parity fixture: `sync_bundle.json` (since davranışı), `guest_import.json` (birleştirme kuralları).
+
