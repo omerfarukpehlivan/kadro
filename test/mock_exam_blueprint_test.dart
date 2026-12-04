@@ -12,6 +12,42 @@ import 'package:kadro/features/quiz/data/question_repository.dart';
 import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
 import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
 
+const MockExamBlueprint _dynamicGkBlueprint = MockExamBlueprint(
+  id: 'test_gk_60',
+  title: 'GK Oturumu (test)',
+  subtitle: '60 Soru',
+  badgeLabel: '60 Soru',
+  family: KpssExamFamily.bGrubu,
+  scopeKey: 'lisans_gk',
+  sections: [
+    ExamSectionSpec(
+      id: 'tarih',
+      lesson: 'Tarih',
+      title: 'Tarih',
+      questionCount: 27,
+    ),
+    ExamSectionSpec(
+      id: 'cografya',
+      lesson: 'Coğrafya',
+      title: 'Coğrafya',
+      questionCount: 18,
+    ),
+    ExamSectionSpec(
+      id: 'vatandaslik',
+      lesson: 'Vatandaşlık',
+      title: 'Vatandaşlık',
+      questionCount: 9,
+    ),
+    ExamSectionSpec(
+      id: 'guncel',
+      lesson: 'Güncel Bilgiler',
+      title: 'Güncel',
+      questionCount: 6,
+    ),
+  ],
+  standardDurationMinutes: 65,
+);
+
 void main() {
   group('TASK-130: MockExamBlueprint & Çok Bölümlü Sınav Motoru', () {
     test('ExamBlueprintRegistry tüm sınav aileleri için geçerli süre ve soru şablonları üretmeli', () {
@@ -29,16 +65,27 @@ void main() {
       // Matematik havuzu eklendikten sonra Tam GY-GK denemeleri açıktır (TASK-174)
       expect(gyGkPrimary.isComingSoon, isFalse);
 
+      // TASK-190: B Grubu yalnızca sabit, özel hazırlanmış denemeyi listeler;
+      // eski dinamik paketler (Tam #2, GK oturum, kamp, 15 dk) kaldırılmıştır.
       final bGroupPacks = ExamBlueprintRegistry.forSelection(bGroupLisans);
-      final tamGygk2 = bGroupPacks.firstWhere((b) => b.id == 'b_gygk_tam_2');
-      expect(tamGygk2.totalQuestionCount, equals(120));
-      expect(tamGygk2.isComingSoon, isFalse);
-      final gkSessionPack = bGroupPacks.firstWhere(
-        (b) => b.id == 'b_gk_oturum_1',
+      expect(bGroupPacks.map((b) => b.id), equals(['sinavist_gygk_01']));
+      expect(gyGkPrimary.id, equals(ExamBlueprintRegistry.bGroupFixedExamId));
+      expect(gyGkPrimary.isFixedExam, isTrue);
+      expect(gyGkPrimary.isProOnly, isFalse);
+      expect(
+        gyGkPrimary.sections.map((s) => s.questionCount),
+        equals([30, 30, 27, 18, 9, 6]),
       );
-      expect(gkSessionPack.totalQuestionCount, equals(60));
-      expect(gkSessionPack.standardDurationMinutes, equals(65));
-      expect(gkSessionPack.isComingSoon, isFalse);
+      for (final level in EducationLevel.values) {
+        final levelPacks = ExamBlueprintRegistry.forSelection(
+          ExamSelection(family: KpssExamFamily.bGrubu, educationLevel: level),
+        );
+        expect(levelPacks.single.id, equals('sinavist_gygk_01'));
+      }
+      expect(
+        ExamBlueprintRegistry.practicePacksFor(bGroupLisans).map((b) => b.id),
+        equals(['sinavist_gygk_01']),
+      );
 
       const ekpssSelection = ExamSelection(
         family: KpssExamFamily.ekpss,
@@ -110,7 +157,19 @@ void main() {
         educationLevel: EducationLevel.lisans,
         bGroupProfile: BGroupProfile.fullGyGk,
       );
-      final blueprint = ExamBlueprintRegistry.primaryFullExamFor(selection);
+      // Havuzdan dinamik üretim (branş/diğer aileler) motoru: sabit deneme değil,
+      // aynı 6 bölümlü GY-GK düzeniyle kurulan dinamik bir şablon kullanılır.
+      final fixed = ExamBlueprintRegistry.primaryFullExamFor(selection);
+      final blueprint = MockExamBlueprint(
+        id: 'test_dynamic_gygk',
+        title: 'Dinamik GY-GK',
+        subtitle: 'Test',
+        badgeLabel: '120 Soru',
+        family: KpssExamFamily.bGrubu,
+        scopeKey: selection.scopeKey,
+        sections: fixed.sections,
+        standardDurationMinutes: 130,
+      );
 
       final generated = await repo.generateMockExamFromBlueprint(
         blueprint,
@@ -318,9 +377,7 @@ void main() {
         family: KpssExamFamily.bGrubu,
         educationLevel: EducationLevel.ortaogretim,
       );
-      final gkBlueprint = ExamBlueprintRegistry.forSelection(
-        ortaogretimSelection,
-      ).firstWhere((b) => b.id == 'b_gk_oturum_1');
+      const gkBlueprint = _dynamicGkBlueprint;
 
       final ortaGenerated = await repo.generateMockExamFromBlueprint(
         gkBlueprint,
@@ -353,9 +410,7 @@ void main() {
         family: KpssExamFamily.bGrubu,
         educationLevel: EducationLevel.lisans,
       );
-      final lisansGkBlueprint = ExamBlueprintRegistry.forSelection(
-        lisansSelection,
-      ).firstWhere((b) => b.id == 'b_gk_oturum_1');
+      const lisansGkBlueprint = _dynamicGkBlueprint;
       final lisansGenerated = await repo.generateMockExamFromBlueprint(
         lisansGkBlueprint,
         selection: lisansSelection,
@@ -453,8 +508,8 @@ void main() {
         educationLevel: EducationLevel.lisans,
       );
       const mathSectionBp = MockExamBlueprint(
-        id: 'b_gygk_tam_1',
-        title: 'Lisans Tam GY-GK Deneme #1',
+        id: 'test_math_30',
+        title: 'Matematik Bölümü (test)',
         subtitle: 'Matematik bölümü testi',
         badgeLabel: '30 Soru',
         family: KpssExamFamily.bGrubu,

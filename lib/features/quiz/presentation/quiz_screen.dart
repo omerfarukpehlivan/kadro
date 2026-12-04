@@ -319,9 +319,6 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       if (widget.blueprint != null) {
         _isLoading = !SupabaseConfig.isFlutterTest;
         _fetchBlueprintMockExam();
-      } else if (widget.mockExamNumber != null) {
-        _isLoading = !SupabaseConfig.isFlutterTest;
-        _fetchMockExam();
       } else if (widget.onlyDistractorTraps ||
           widget.fetchAllFromPool ||
           widget.lessonFilter != null ||
@@ -381,21 +378,6 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
         _sectionRanges = generated.sectionRanges.isNotEmpty
             ? generated.sectionRanges
             : _deriveLessonRanges(_questions);
-      }
-      _isLoading = false;
-    });
-  }
-
-  Future<void> _fetchMockExam() async {
-    final fetched = await widget.questionRepository
-        .generateGeneralCultureMockExam(examNumber: widget.mockExamNumber ?? 1);
-    if (!mounted) return;
-    setState(() {
-      if (fetched.isNotEmpty) {
-        _questions = widget.limit != null
-            ? fetched.take(widget.limit!).toList()
-            : fetched;
-        _sectionRanges = _deriveLessonRanges(_questions);
       }
       _isLoading = false;
     });

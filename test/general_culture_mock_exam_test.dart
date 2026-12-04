@@ -7,68 +7,55 @@ import 'package:kadro/features/quiz/presentation/quiz_result_screen.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  group('TASK-87: 60 Soru, 65 Dakika Gerçek KPSS Genel Kültür Deneme Sınavı Motoru & Net Karnesi', () {
+  group('TASK-87/189: Sabit Deneme Okuyucusu & Net Karnesi', () {
     const repository = QuestionRepository();
 
-    test('generateGeneralCultureMockExam tam 60 soru ve doğru ders dağılımı üretmeli', () async {
-      final exam = await repository.generateGeneralCultureMockExam(
-        examNumber: 1,
-      );
+    Map<String, dynamic> row(
+      int position,
+      String lesson, {
+      bool valid = true,
+    }) => {
+      'position': position,
+      'section_id': lesson,
+      'question': valid
+          ? {
+              'id': 'q_$position',
+              'lesson': lesson,
+              'topic': 'Konu',
+              'prompt_text': '$lesson soru $position',
+              'interaction_data': {
+                'options': ['A', 'B', 'C', 'D', 'E'],
+                'correctIndex': position % 5,
+              },
+              'explanation': 'Açıklama',
+              'distractor_trap': 'B şıkkı tuzaktır.',
+              'difficulty': 2,
+            }
+          : null,
+    };
 
-      expect(exam.length, equals(60), reason: 'Deneme tam 60 soru olmalıdır');
-
-      // 1..27 Tarih
-      final tarihQuestions = exam.sublist(0, 27);
-      expect(tarihQuestions.every((q) => q.lesson == 'Tarih'), isTrue);
-
-      // 28..45 Coğrafya
-      final cografyaQuestions = exam.sublist(27, 45);
-      expect(cografyaQuestions.every((q) => q.lesson == 'Coğrafya'), isTrue);
-
-      // 46..54 Vatandaşlık
-      final vatandaslikQuestions = exam.sublist(45, 54);
-      expect(
-        vatandaslikQuestions.every((q) => q.lesson == 'Vatandaşlık'),
-        isTrue,
-      );
-
-      // 55..60 Güncel Bilgiler
-      final guncelQuestions = exam.sublist(54, 60);
-      expect(
-        guncelQuestions.every((q) => q.lesson == 'Güncel Bilgiler'),
-        isTrue,
-      );
-
-      // orderIndex sıralı olmalı (1..60)
-      for (var i = 0; i < exam.length; i++) {
-        expect(exam[i].orderIndex, equals(i + 1));
-        expect(exam[i].options.length, equals(5));
-        expect(exam[i].correctIndex, inInclusiveRange(0, 4));
-        expect(exam[i].text.trim(), isNotEmpty);
-      }
+    test('TASK-190: Sabit deneme satırları position sırasıyla okunur, orderIndex 1..N yeniden yazılır', () {
+      final parsed = QuestionRepository.parseFixedMockExamRows([
+        row(3, 'Tarih'),
+        row(1, 'Türkçe'),
+        row(2, 'Matematik & Geometri'),
+      ]);
+      expect(parsed.map((q) => q.id), equals(['q_1', 'q_2', 'q_3']));
+      expect(parsed.map((q) => q.orderIndex), equals([1, 2, 3]));
+      expect(parsed.first.options.length, equals(5));
+      expect(parsed.last.correctIndex, equals(3));
     });
 
-    test(
-      'Farklı examNumber farklı soru setleri getirmeli (tekrara düşmeme)',
-      () async {
-        final exam1 = await repository.generateGeneralCultureMockExam(
-          examNumber: 1,
-        );
-        final exam2 = await repository.generateGeneralCultureMockExam(
-          examNumber: 2,
-        );
-
-        expect(exam1.length, equals(60));
-        expect(exam2.length, equals(60));
-
-        final ids1 = exam1.map((q) => q.id).toSet();
-        final ids2 = exam2.map((q) => q.id).toSet();
-
-        // Farklı denemelerin soruları tamamen aynı olmamalı
-        final commonIds = ids1.intersection(ids2);
-        expect(commonIds.length < 60, isTrue);
-      },
-    );
+    test('TASK-190: Sorusu okunamayan (RLS ile gizli) satırlar atlanır, deneme çökmez', () {
+      final parsed = QuestionRepository.parseFixedMockExamRows([
+        row(1, 'Türkçe'),
+        row(2, 'Türkçe', valid: false),
+        'bozuk satır',
+        row(3, 'Tarih'),
+      ]);
+      expect(parsed.map((q) => q.id), equals(['q_1', 'q_3']));
+      expect(parsed.map((q) => q.orderIndex), equals([1, 2]));
+    });
 
     test('QuizResult ve LessonResult 4 yanlış 1 doğru net hesabını ders bazında doğru yapmalı', () {
       final lessonBreakdown = {

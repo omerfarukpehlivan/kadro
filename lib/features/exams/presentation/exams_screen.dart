@@ -54,9 +54,15 @@ class ExamsScreen extends ConsumerWidget {
       selection,
       curriculum: curriculum,
     );
-    final heroTitle = primaryBlueprint.id == 'gk_deneme_1'
-        ? 'Genel Kültür Denemesi #1'
-        : primaryBlueprint.title;
+    final heroTitle = primaryBlueprint.title;
+    // Sabit denemelerde (TASK-190) yayımlanan tüm denemeler kart olarak listelenir
+    // (indirme ve PDF eylemleri kartta); dinamik paketlerde ana deneme tekrar edilmez.
+    final listedBlueprints = primaryBlueprint.isFixedExam
+        ? blueprints
+        : [
+            for (final blueprint in blueprints)
+              if (blueprint.id != primaryBlueprint.id) blueprint,
+          ];
     final screenWidth = MediaQuery.sizeOf(context).width;
     final isLargeTablet = ResponsiveBreakpoints.isLargeTablet(context);
     final isWideHero = ResponsiveBreakpoints.usesDialogOverlay(context);
@@ -315,17 +321,23 @@ class ExamsScreen extends ConsumerWidget {
                     ),
             ),
             AppSpacing.gapXl,
-            const SectionTitle('Hazır Deneme Paketleri'),
-            ResponsiveGrid(
-              columns: gridColumns,
-              spacing: 12,
-              runSpacing: 12,
-              children: [
-                for (final blueprint in blueprints)
-                  _ExamPackCard(blueprint: blueprint, selection: selection),
-              ],
-            ),
-            AppSpacing.gapXl,
+            if (listedBlueprints.isNotEmpty) ...[
+              SectionTitle(
+                primaryBlueprint.isFixedExam
+                    ? 'Yayımlanan Denemeler'
+                    : 'Hazır Deneme Paketleri',
+              ),
+              ResponsiveGrid(
+                columns: gridColumns,
+                spacing: 12,
+                runSpacing: 12,
+                children: [
+                  for (final blueprint in listedBlueprints)
+                    _ExamPackCard(blueprint: blueprint, selection: selection),
+                ],
+              ),
+              AppSpacing.gapXl,
+            ],
             _BranchExamsSection(
               selection: selection,
               curriculum: curriculum,
@@ -404,14 +416,13 @@ class _ExamPackCard extends ConsumerWidget {
 
     try {
       final questionRepo = ref.read(questionRepositoryProvider);
-      final questions = packageId.contains('gk_prova')
-          ? await questionRepo.generateGeneralCultureMockExam(
-              examNumber: blueprint.mockNumber ?? 1,
-            )
-          : (await questionRepo.generateMockExamFromBlueprint(
-              blueprint,
-              selection: selection,
-            )).questions;
+      final questions = (await questionRepo.generateMockExamFromBlueprint(
+        blueprint,
+        selection: selection,
+      )).questions;
+      if (questions.isEmpty) {
+        throw StateError('Deneme soruları şu an yüklenemedi');
+      }
       await ref
           .read(downloadedPackagesProvider.notifier)
           .downloadPackage(

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
 import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
-import 'package:kadro/features/exams/presentation/exams_screen.dart';
 import 'package:kadro/features/exams/presentation/widgets/blueprint_exam_launcher.dart';
 import 'package:kadro/features/flashcards/presentation/flashcards_screen.dart';
 import 'package:kadro/features/games/presentation/concept_match_screen.dart';
@@ -13,7 +11,6 @@ import 'package:kadro/features/map_practice/presentation/map_practice_hub_screen
 import 'package:kadro/features/mistakes/presentation/mistakes_screen.dart';
 import 'package:kadro/features/planner/data/models/study_task.dart';
 import 'package:kadro/features/planner/data/study_planner_notifier.dart';
-import 'package:kadro/features/quiz/data/models/quiz_mode.dart';
 import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
 
 /// Çalışma planlayıcıdaki herhangi bir [StudyTask] öğesini doğrudan ilgili
@@ -57,33 +54,17 @@ class StudyTaskLauncher {
 
       case StudyTaskActionType.exam:
         if (!context.mounted) return;
+        // TASK-190: Tüm sınav aileleri aynı yoldan, seçili profilin birincil
+        // denemesiyle (B Grubu'nda sabit 120 soruluk deneme) açılır.
         final selection = readOrWatchExamSelection(ref);
-        if (selection.family != KpssExamFamily.bGrubu) {
-          final blueprint = ExamBlueprintRegistry.primaryFullExamFor(selection);
-          await launchBlueprintExamWithGuard(
-            context: context,
-            ref: ref,
-            blueprint: blueprint,
-            selection: selection,
-            onCompleted: markDone,
-            taskId: task.id,
-          );
-          break;
-        }
-        await Navigator.of(context, rootNavigator: true).push(
-          MaterialPageRoute(
-            builder: (_) => task.targetExamNumber != null
-                ? QuizScreen(
-                    mockExamNumber: task.targetExamNumber,
-                    examSelection: selection,
-                    examDuration: const Duration(minutes: 65),
-                    mode: QuizMode.exam,
-                    customTitle: task.title,
-                    onCompleted: markDone,
-                    taskId: task.id,
-                  )
-                : const ExamsScreen(),
-          ),
+        final blueprint = ExamBlueprintRegistry.primaryFullExamFor(selection);
+        await launchBlueprintExamWithGuard(
+          context: context,
+          ref: ref,
+          blueprint: blueprint,
+          selection: selection,
+          onCompleted: markDone,
+          taskId: task.id,
         );
         break;
 

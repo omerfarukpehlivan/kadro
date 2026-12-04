@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kadro/core/utils/leitner_scheduler.dart';
 import 'package:kadro/features/exams/data/mock_difficulty_cap.dart';
 import 'package:kadro/features/exams/data/models/exam_selection.dart';
+import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
+import 'package:kadro/features/quiz/data/question_repository.dart';
 import 'package:kadro/features/quiz/data/models/active_attempt.dart';
 import 'package:kadro/features/quiz/data/models/question.dart';
 import 'package:kadro/features/score_calculator/data/kpss_score_calculator.dart';
@@ -171,6 +173,48 @@ void main() {
             (expected['acceptedQuestionScopes'] as List).cast<String>().toList()
               ..sort();
         expect(actualScopes, expectedScopes);
+      });
+    }
+  });
+
+  group('Eşleniklik: Sabit deneme (fixed_mock_exam.json, TASK-190)', () {
+    final fixture = _loadFixture('fixed_mock_exam.json');
+    final exam = fixture['bGroupFixedExam'] as Map<String, dynamic>;
+
+    test('B Grubu sabit deneme şablonu ortak sözleşmeyle aynı', () {
+      for (final levelKey in (exam['educationLevels'] as List).cast<String>()) {
+        final blueprint = ExamBlueprintRegistry.primaryFullExamFor(
+          ExamSelection(
+            family: KpssExamFamily.bGrubu,
+            educationLevel: EducationLevel.fromKey(levelKey),
+          ),
+        );
+        expect(blueprint.fixedExamId, equals(exam['id']));
+        expect(blueprint.title, equals(exam['title']));
+        expect(
+          blueprint.standardDurationMinutes,
+          equals(exam['durationMinutes']),
+        );
+        expect(blueprint.totalQuestionCount, equals(exam['totalQuestions']));
+        expect(blueprint.isProOnly, equals(exam['isProOnly']));
+        expect([
+          for (final s in blueprint.sections)
+            {'id': s.id, 'lesson': s.lesson, 'questionCount': s.questionCount},
+        ], equals(exam['sections']));
+      }
+    });
+
+    for (final c
+        in (fixture['parseCases'] as List).cast<Map<String, dynamic>>()) {
+      test(c['description'] as String, () {
+        final parsed = QuestionRepository.parseFixedMockExamRows(
+          c['rows'] as List<dynamic>,
+        );
+        expect(parsed.map((q) => q.id).toList(), equals(c['expectedIds']));
+        expect(
+          parsed.map((q) => q.correctIndex).toList(),
+          equals(c['expectedCorrectIndexes']),
+        );
       });
     }
   });

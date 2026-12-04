@@ -131,18 +131,19 @@ void main() {
         await tester.tap(find.text('Deneme sınavı'));
         await tester.pumpAndSettle();
 
+        // TASK-190: B Grubu'nda yalnızca yayımlanan sabit deneme seçilebilir
         expect(find.text('Deneme Sınavı Seçin'), findsOneWidget);
-        expect(find.text('Genel Kültür Denemesi #1'), findsOneWidget);
-        expect(find.text('Genel Kültür Denemesi #2'), findsOneWidget);
-        expect(find.text('Genel Kültür Denemesi #3'), findsOneWidget);
-        expect(find.text('Hızlı Mini Deneme'), findsOneWidget);
+        expect(find.text('Sınavist KPSS GY-GK Denemesi 1'), findsOneWidget);
+        expect(find.text('Genel Kültür Denemesi #1'), findsNothing);
+        expect(find.text('Hızlı Mini Deneme'), findsNothing);
         expect(tester.takeException(), isNull);
 
-        await tester.tap(find.text('Hızlı Mini Deneme'));
+        await tester.tap(find.text('Sınavist KPSS GY-GK Denemesi 1'));
         await tester.pumpAndSettle();
 
-        expect(find.byType(QuizScreen), findsOneWidget);
-        expect(find.text('Hızlı Mini Deneme'), findsOneWidget);
+        // Test ortamında Supabase yoktur: deneme yüklenemeyince bilgi diyaloğu açılır
+        expect(find.byType(QuizScreen), findsNothing);
+        expect(find.text('Soru Havuzu Hazırlanıyor'), findsOneWidget);
       },
     );
 

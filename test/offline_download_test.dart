@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
 import 'package:kadro/core/services/local_storage_service.dart';
 import 'package:kadro/core/services/offline_download_service.dart';
 import 'package:kadro/features/exams/data/models/exam_selection.dart';
@@ -54,6 +55,15 @@ class FakeQuestionRepository extends QuestionRepository {
   @override
   Future<List<Question>> getQuestionsByLesson(String lessonName) async =>
       testQuestions;
+
+  @override
+  Future<GeneratedBlueprintExam> fetchFixedMockExam(
+    MockExamBlueprint blueprint,
+  ) async => GeneratedBlueprintExam(
+    blueprint: blueprint,
+    questions: testQuestions,
+    sectionRanges: const [],
+  );
 }
 
 void main() {
@@ -292,7 +302,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // İndirilmemiş bir denemeye tıkla
-        await tester.tap(find.text('Genel Kültür Bölümü Denemesi #1'));
+        await tester.tap(find.text('Sınavist KPSS GY-GK Denemesi 1'));
         await tester.pumpAndSettle();
 
         // Diyalog metnini doğrula
@@ -316,7 +326,10 @@ void main() {
 
         final prefs = await SharedPreferences.getInstance();
         final storage = LocalStorageService(prefs: prefs);
-        await storage.saveDownloadedPackage('exam_gk_prova_1', sampleQuestions);
+        await storage.saveDownloadedPackage(
+          'exam_sinavist_gygk_01',
+          sampleQuestions,
+        );
 
         final service = OfflineDownloadService(
           storage: storage,
@@ -337,7 +350,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // İndirilmiş denemeyi başlat
-        await tester.tap(find.text('Genel Kültür Bölümü Denemesi #1'));
+        await tester.tap(find.text('Sınavist KPSS GY-GK Denemesi 1'));
         await tester.pumpAndSettle();
 
         // QuizScreen açılmış olmalı ve indirilen sorular render edilmeli

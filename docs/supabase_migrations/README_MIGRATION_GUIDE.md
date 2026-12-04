@@ -63,6 +63,12 @@ Supabase projenizde (`https://supabase.com/dashboard/project/<project-id>/sql`):
 - **Not:** `16_task186_sync_hardening.sql` sonrasında **postgres** rolüyle çalıştırılmalıdır; idempotenttir. Yerelde PGlite ile 27 vakalık testten geçti.
 - **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın.
 
+### 8. Adım: Sabit Deneme Sınavları — Sınavist KPSS GY-GK Denemesi 1 (`TASK-190`)
+- **Dosya:** `docs/supabase_migrations/18_task190_mock_exams.sql` (elle düzenlenmez; kaynak `docs/denemeler/gygk_01/`, üretici `tools/mock_exam/build_mock_exam.mjs`)
+- **İçerik:** `public.mock_exams` ve `public.mock_exam_items` tabloları (herkese salt okuma RLS), 120 özgün deneme sorusu (`questions.question_type = 'mock_exam'`, konu testlerine karışmaz) ve ÖSYM sırası. Sonunda 120 sıra / 120 aktif soru denetimi yapar; eksikse işlem geri alınır.
+- **Not:** `12_math_figures.sql` sonrasında çalıştırılmalıdır; idempotenttir (tekrar çalıştırılırsa sorular ve sıra güncellenir). Yerelde PGlite ile iki kez art arda çalıştırılıp RLS ile denendi. Eski dinamik denemelerin ayrı verisi olmadığı için silinen veri yoktur; `quiz_sessions` geçmişi korunur.
+- **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın. Geri alma: dosyanın başındaki "Geri Alma" notu.
+
 ---
 
 ## 🛡️ Çevrimdışı ve Offline-First Güvencesi

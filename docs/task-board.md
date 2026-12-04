@@ -231,6 +231,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-187** | **Senkron Faz 1: Yarım Test Kaydı, Tek RPC ile Test Sonucu & Mobil Kalıcı Gönderim Kuyruğu** | Yarım kalan test `user_active_attempts` tablosunda (kullanıcı başına tek satır: soru id'leri, cevaplar, işaretler, geçen süre) tutulur; telefonda başlanan test tablette, webde veya yeniden kurulumda kaldığı sorudan devam eder (Dersler/Denemeler sayfalarında "Kaldığın yerden devam et"). Test sonucu `record_quiz_result` RPC'siyle tek transaction (oturum + soru logları + konu ustalığı + XP/seri/kota; istemci UUID'siyle tekrar gönderime dayanıklı). Mobilde çevrimdışı kayıtlar diskteki `SyncOutbox` kuyruğunda bekler. Migration: `17_task187_resume_and_quiz_rpc.sql` | 🟢 **Tamamlandı (Eşlenik)** — migration SQL Editor'de çalıştırılmalı | ✅ | ✅ |
 | **TASK-188** | **Apple ile Giriş (Sign in with Apple) — Mobil & Web** | App Store kuralı 4.8 gereği Google ile birlikte "Apple ile Devam Et": mobil `AuthNotifier.signInWithApple` + giriş ekranı düğmesi, web `auth-form.tsx`; üç platform aynı Supabase OAuth akışı; Apple/Supabase panel ayarları `docs/apple_sign_in_setup.md` | 🟢 **Tamamlandı (Eşlenik · panel ayarları kullanıcıda)** | ✅ | ✅ |
 | **TASK-189** | **Senkron Faz 2: Açılış Paketi (Bootstrap RPC), Yanlış Defteri Tablosu & Misafir Verisinin Hesaba Aktarılması** | Açılıştaki 8–12 sıralı isteği tek `get_sync_bundle` RPC'sine indirmek; yanlış defterini `user_mistakes` tablosuna ayırmak; misafirken biriken oturum/yanlış/XP'yi girişte `import_guest_progress` ile hesaba aktarmak (web'de şu an yalnızca konu anlatımı, mobilde hiç). TASK-187'den ayrıldı: mobil hidrasyon `auth_notifier.dart` içinde (paralel oturum alanı) | ⏳ **Planlandı** | ❌ | ❌ |
+| **TASK-190** | **Deneme 2.0: Sabit, Özgün 120 Soruluk KPSS GY-GK Denemesi & Eski Dinamik Denemelerin Kaldırılması** | Denemeler listesindeki, konu havuzundan anlık seçilen eski denemeler (Tam #1/#2, GK oturum, kamp, 15 dk, mini, çeldirici avı) kaldırıldı (Pratik Merkezi'ndeki Çeldirici Avı modu kalır); yerine ÖSYM sırasında, özel yazılmış 120 soru / 130 dk "Sınavist KPSS GY-GK Denemesi 1" geldi (tüm düzeyler, ücretsiz). Veri `mock_exams` + `mock_exam_items`, sorular `question_type = 'mock_exam'` (konu testlerine karışmaz). Kaynak `docs/denemeler/gygk_01/`, derleyici `tools/mock_exam/build_mock_exam.mjs`, migration `18_task190_mock_exams.sql`. Branş denemeleri korunur | 🟢 **Tamamlandı (Eşlenik)** — migration SQL Editor'de çalıştırılmalı | ✅ | ✅ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
 ### 📊 Aktif Mobil & Web Eşleniklik Özeti
@@ -7712,4 +7713,35 @@ ADIM 2: `public-cache.ts` (`unstable_cache` / revalidate) isabet oranını, TTFB
 - `user_mistakes(user_id, exam_scope, question_id, review_box, next_review_at, box4_streak, wrong_count, last_wrong_at, resolved_at, updated_at, PK(user_id, exam_scope, question_id))`; `record_quiz_result` yanlışları buraya da upsert eder; mevcut loglardan backfill.
 - `import_guest_progress(p_payload jsonb)`: misafir oturumları (istemci uuid ile idempotent), yanlışlar, kart tekrarları, konu anlatımı; XP için makul tavan. Başarıda istemci yerel misafir verisini temizler.
 - Parity fixture: `sync_bundle.json` (since davranışı), `guest_import.json` (birleştirme kuralları).
+
+---
+
+### 📦 TASK-190: Deneme 2.0 — Sabit, Özgün 120 Soruluk KPSS GY-GK Denemesi & Eski Dinamik Denemelerin Kaldırılması
+
+- **Durum:** 🟢 Tamamlandı (Eşlenik) · 📱 Mobil ✅ · 🌐 Web ✅ · `18_task190_mock_exams.sql` canlıya uygulanmalı (kullanıcı)
+- **Neden (2026-12-04 incelemesi):** Eski denemelerin sabit bir verisi yoktu; açıldığı anda konu havuzundan seçiliyordu. Sorunlar: (1) havuz `order_index = 0` olduğu için "ilk 120 soru" penceresi rastgele, aynı "Deneme #1" her açılışta farklı; (2) mobil ve web farklı algoritmayla farklı sınav veriyordu; (3) deneme soruları konu testlerinde zaten görülmüştü; (4) Güncel Bilgiler havuzunda 480 sorunun 460'ının cevabı A (denemenin 6 Güncel sorusunun 6'sı A), Tarih'te %51 A; (5) yaklaşık zorluk 23 kolay / 58 orta / 39 zor; (6) tuzak metinleri çoğunlukla doğru cevabı tekrarlıyordu.
+- **Kullanıcı kararları:** Tek ortak deneme (Lisans / Ön Lisans / Ortaöğretim aynı denemeyi çözer), branş denemeleri kalır, deneme ücretsiz (PDF kitapçık PRO'da kalır).
+
+#### 🔗 Ortak Sözleşme
+- **Veri:** `public.mock_exams` (id, family, title, subtitle, duration_minutes, total_questions, sections jsonb, education_levels, is_pro, is_active, sort_order, version, published_at) ve `public.mock_exam_items` (exam_id, position 1..N, question_id → questions, section_id). Herkese salt okuma RLS; `mock_exam_items` yalnızca aktif denemeler için okunur.
+- **Sorular:** `public.questions` içinde `question_type = 'mock_exam'`, `exam_scopes = {b_grubu_gygk, lisans_gygk, onlisans_gygk, ortaogretim_gygk}`, kimlik `uuidV5("gygk01-<ders>-NN")`. Konu testi/branş/oyun sorguları `multiple_choice` filtrelediği için karışmaz; Yanlış Defteri ve geçmiş id ile çalışır.
+- **Okuma kuralı:** `mock_exam_items?select=position,section_id,question:questions(...)&exam_id=eq.<id>&order=position` → `position` sırası, sorusu okunamayan/şıksız satır atlanır (`docs/parity_fixtures/fixed_mock_exam.json`).
+- **Katalog:** B Grubu yalnızca `sinavist_gygk_01` "Sınavist KPSS GY-GK Denemesi 1" (120 soru / 130 dk, Türkçe 30 · Matematik 30 · Tarih 27 · Coğrafya 18 · Vatandaşlık 9 · Güncel 6, ücretsiz). Eski kimlikler (`gk_deneme_*`, `b_gygk_tam_*`, `b_gk_*`, `practice_gk_*`, `sprint_15`, `trap_hunt`) ve planlayıcının `primary` kimliği bu denemeye açılır. Diğer aileler ("Çok yakında") değişmedi.
+- **İçerik kuralları:** 120 soru ÖSYM sırasında; cevap anahtarı A–E 24'er; zorluk 29 kolay / 66 orta / 25 zor; her soruda açıklama + yanlış şıkkı harfiyle anan "ÖSYM Çeldirici Tuzağı"; Matematik cevapları hesaplanarak doğrulandı, 7 şekil (`figure_svg`); Güncel sorular tarihli ve kaynaklı (COP31 Antalya, 2026 NATO Ankara Zirvesi, Sardes UNESCO 2025, EuroBasket 2025, 2025 Nobel Edebiyat ve Kimya).
+- **Araç:** `node tools/mock_exam/build_mock_exam.mjs --check` (doğrulayıcı) / `--preview` / üretim. Biçim: [`docs/denemeler/README.md`](denemeler/README.md).
+
+#### 📱 Mobil Kapsamı (yapıldı)
+- `MockExamBlueprint.fixedExamId` / `isFixedExam`; `ExamBlueprintRegistry.bGroupFixedExam` ve B Grubu `forSelection`/`practicePacksFor` yalnızca sabit deneme.
+- `QuestionRepository.fetchFixedMockExam` + `parseFixedMockExamRows`; `generateMockExamFromBlueprint` sabit denemede havuz seçimi yapmaz. Eski `generateGeneralCultureMockExam` ve hızlı GK yolu kaldırıldı.
+- `ExamsScreen` "Yayımlanan Denemeler" kartı (indirme/PDF), planlayıcı deneme görevi birincil denemeyi açar, çevrimdışı paket anahtarı `exam_sinavist_gygk_01`.
+- Testler: `mock_exam_blueprint_test`, `general_culture_mock_exam_test`, `pro_freemium_gates_test`, `offline_download_test`, `exam_timer_test`, `practice_hub_and_reminders_test`, `parity_fixtures_test`.
+
+#### 🌐 Web Kapsamı (yapıldı)
+- `src/domain/question.ts`: `fixedExamId`, `parseFixedMockExamRows`; `src/domain/exam-blueprints.ts`: `B_GROUP_FIXED_EXAM_ID`, `buildBGroupFixedExamBlueprint`, eski kimlik/`primary` yönlendirmesi.
+- `public-cache.ts` `fetchCachedFixedMockExamQuestions`, `studio-queries.ts` sabit deneme dalı, `database.types.ts` yeni tablolar, `/coz` boş durum metni, `/denemeler` maskot eşlemesi, planlayıcı `/coz?blueprint=primary`.
+- Testler: `tests/parity/parity.test.ts` (sabit deneme), `tests/curriculum-task165.test.ts`.
+
+#### Açık kalan
+- Planlayıcı görev başlıkları hâlâ "60 Soruluk Genel Kültür Deneme Simülasyonu" diyor (görev 120 soruluk denemeyi açar).
+- Soru havuzu kalite sorunları (Güncel'de cevap A yığılması, Tarih'te A ağırlığı, tarihsiz Güncel soruları) konu testlerini etkilemeye devam ediyor; ayrı görev.
 

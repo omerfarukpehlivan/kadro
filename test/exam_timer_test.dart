@@ -91,21 +91,22 @@ void main() {
         expect(find.text('130 dakika'), findsOneWidget);
         expect(find.text('Net hesabı'), findsOneWidget);
         expect(find.text('4 yanlış 1 doğruyu götürür'), findsOneWidget);
-        expect(find.text('Tam GY-GK Denemesi Başlat'), findsWidgets);
+        expect(find.text('Denemeyi Başlat'), findsWidgets);
 
-        // Hazır deneme paketleri
-        expect(find.text('Hazır Deneme Paketleri'), findsOneWidget);
-        expect(find.text('Genel Kültür Bölümü Denemesi #1'), findsWidgets);
-        expect(find.text('Tarih & Coğrafya Kamp Denemesi'), findsOneWidget);
-        expect(find.text('15 Dakika Hızlı Mola Denemesi'), findsOneWidget);
+        // TASK-190: Eski dinamik paketler yerine yayımlanan sabit deneme listelenir
+        expect(find.text('Yayımlanan Denemeler'), findsOneWidget);
+        expect(find.text('Sınavist KPSS GY-GK Denemesi 1'), findsOneWidget);
+        expect(find.text('Hazır Deneme Paketleri'), findsNothing);
+        expect(find.text('Tarih & Coğrafya Kamp Denemesi'), findsNothing);
+        expect(find.text('15 Dakika Hızlı Mola Denemesi'), findsNothing);
 
-        // Bir deneme paketine tıklandığında QuizScreen açılır
-        await tester.tap(find.text('Genel Kültür Bölümü Denemesi #1'));
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 300));
+        // Test ortamında Supabase yoktur: sabit deneme yüklenemeyince çökmeden
+        // kullanıcıya bilgi verilir (havuzdan rastgele soru seçilmez).
+        await tester.tap(find.text('Sınavist KPSS GY-GK Denemesi 1'));
+        await tester.pumpAndSettle();
 
-        expect(find.byType(QuizScreen), findsOneWidget);
-        expect(find.text('Genel Kültür Bölümü Denemesi #1'), findsWidgets);
+        expect(find.byType(QuizScreen), findsNothing);
+        expect(find.text('Soru Havuzu Hazırlanıyor'), findsOneWidget);
       },
     );
   });

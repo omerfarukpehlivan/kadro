@@ -1,0 +1,26 @@
+{
+  "id": "sinavist_gygk_01",
+  "code": "gygk01",
+  "family": "b_grubu",
+  "title": "Sınavist KPSS GY-GK Denemesi 1",
+  "subtitle": "ÖSYM düzeninde 120 soru · 130 dakika · Türkçe 30, Matematik 30, Tarih 27, Coğrafya 18, Vatandaşlık 9, Güncel 6",
+  "durationMinutes": 130,
+  "totalQuestions": 120,
+  "educationLevels": ["lisans", "onlisans", "ortaogretim"],
+  "examScopes": ["b_grubu_gygk", "lisans_gygk", "onlisans_gygk", "ortaogretim_gygk"],
+  "isPro": false,
+  "sortOrder": 1,
+  "version": 1,
+  "publishedAt": "2026-12-04",
+  "migrationFile": "18_task190_mock_exams.sql",
+  "expectedLessonOrder": ["Türkçe", "Matematik & Geometri", "Tarih", "Coğrafya", "Vatandaşlık", "Güncel Bilgiler"],
+  "sharedStemKeys": [],
+  "sections": [
+    { "id": "turkce", "code": "tr", "lesson": "Türkçe", "title": "Türkçe", "questionCount": 30, "file": "01_turkce.md" },
+    { "id": "matematik", "code": "mat", "lesson": "Matematik & Geometri", "title": "Matematik", "questionCount": 30, "file": "02_matematik.md" },
+    { "id": "tarih", "code": "tar", "lesson": "Tarih", "title": "Tarih", "questionCount": 27, "file": "03_tarih.md" },
+    { "id": "cografya", "code": "cog", "lesson": "Coğrafya", "title": "Coğrafya", "questionCount": 18, "file": "04_cografya.md" },
+    { "id": "vatandaslik", "code": "vat", "lesson": "Vatandaşlık", "title": "Vatandaşlık", "questionCount": 9, "file": "05_vatandaslik.md" },
+    { "id": "guncel", "code": "gun", "lesson": "Güncel Bilgiler", "title": "Güncel", "questionCount": 6, "file": "06_guncel.md" }
+  ]
+}

@@ -114,6 +114,13 @@ class MockExamBlueprint {
   /// eklenene kadar 120 soruluk Tam GY-GK denemesi) kilitli / "Yakında" gösterilen deneme (`TASK-166`).
   final bool isComingSoon;
 
+  /// Sabit (önceden hazırlanmış) denemenin Supabase `mock_exams.id` kimliği (`TASK-190`).
+  ///
+  /// Doluysa sorular havuzdan seçilmez; `mock_exam_items` tablosundaki ÖSYM sırasıyla
+  /// birebir okunur. Angular/Web karşılığı: rastgele üretim yerine kimlikle çekilen
+  /// sabit bir sınav kitapçığı (`GET /mock-exams/:id/items`).
+  final String? fixedExamId;
+
   const MockExamBlueprint({
     required this.id,
     required this.title,
@@ -130,7 +137,11 @@ class MockExamBlueprint {
     this.isProOnly = false,
     this.supportsExtraTime = false,
     this.isComingSoon = false,
+    this.fixedExamId,
   });
+
+  /// Sabit (önceden hazırlanmış, `mock_exam_items` sıralı) bir deneme mi?
+  bool get isFixedExam => fixedExamId != null && fixedExamId!.isNotEmpty;
 
   /// Şablondaki tüm bölümlerin toplam hedef soru sayısı.
   int get totalQuestionCount =>
@@ -223,31 +234,29 @@ class ExamBlueprintRegistry {
     ..._bGroupGkSections,
   ];
 
-  /// Klasik KPSS Lisans/Ortak Genel Kültür 60 soru / 65 dk şablonunu üretir.
-  static MockExamBlueprint generalCultureTrial({
-    int examNumber = 1,
-    ExamSelection selection = ExamSelection.initial,
-  }) {
-    final isFirst = examNumber == 1;
+  /// Yayımlanmış ilk sabit KPSS B Grubu GY-GK denemesinin kimliği (`TASK-190`).
+  ///
+  /// `docs/denemeler/gygk_01/deneme.json` → `18_task190_mock_exams.sql` ile aynıdır;
+  /// web istemcisi de aynı kimliği kullanır (Ortak Sözleşme).
+  static const String bGroupFixedExamId = 'sinavist_gygk_01';
+
+  /// KPSS B Grubu için yayımlanmış sabit denemeyi tarif eden şablon (`TASK-190`).
+  ///
+  /// Lisans, Ön Lisans ve Ortaöğretim aynı denemeyi çözer (2026-12-04 kararı).
+  static MockExamBlueprint bGroupFixedExam(ExamSelection selection) {
     return MockExamBlueprint(
-      id: 'gk_deneme_$examNumber',
-      title: 'Türkiye Geneli GK Provası #$examNumber',
-      subtitle: isFirst
-          ? 'Tarih (27), Coğrafya (18), Vatandaşlık (9) ve Güncel Bilgiler (6) karma sınavı'
-          : examNumber == 2
-          ? 'Tarih ve Coğrafya ağırlıklı zorlu ÖSYM simülasyon paketi'
-          : 'Güncel mevzuat ve çeldiricisi güçlü karma genel tekrar sınavı',
-      badgeLabel: isFirst
-          ? 'ÖSYM Standardı (Ücretsiz)'
-          : 'ÖSYM Prova #$examNumber',
-      primaryButtonLabel: 'Genel Kültür Denemesi Başlat',
-      family: selection.family,
+      id: bGroupFixedExamId,
+      title: 'Sınavist KPSS GY-GK Denemesi 1',
+      subtitle: 'ÖSYM düzeninde özgün 120 soru: Türkçe 30 · Matematik 30 · Tarih 27 · Coğrafya 18 · Vatandaşlık 9 · Güncel 6',
+      badgeLabel: 'ÖSYM Düzeni · 120 Soru · 130 dk',
+      primaryButtonLabel: 'Denemeyi Başlat',
+      family: KpssExamFamily.bGrubu,
       scopeKey: selection.scopeKey,
-      sections: _bGroupGkSections,
-      standardDurationMinutes: 65,
-      mockNumber: examNumber,
-      isPrimaryFullExam: isFirst,
-      isProOnly: !isFirst,
+      sections: _bGroupGyGkSections,
+      standardDurationMinutes: 130,
+      mockNumber: 1,
+      isPrimaryFullExam: true,
+      fixedExamId: bGroupFixedExamId,
     );
   }
 
@@ -258,125 +267,9 @@ class ExamBlueprintRegistry {
   }) {
     switch (selection.family) {
       case KpssExamFamily.bGrubu:
-        return [
-          MockExamBlueprint(
-            id: 'b_gygk_tam_1',
-            title: '${selection.educationLevel.label} Tam GY-GK Deneme #1',
-            subtitle: '30 Türkçe · 30 Matematik · 27 Tarih · 18 Coğrafya · 9 Vatandaşlık · 6 Güncel',
-            badgeLabel: 'ÖSYM Tam Oturum · 120 Soru',
-            primaryButtonLabel: 'Tam GY-GK Denemesi Başlat',
-            family: selection.family,
-            scopeKey: selection.scopeKey,
-            sections: _bGroupGyGkSections,
-            standardDurationMinutes: 130,
-            mockNumber: 1,
-            isPrimaryFullExam: true,
-          ),
-          MockExamBlueprint(
-            id: 'b_gygk_tam_2',
-            title: '${selection.educationLevel.label} Tam GY-GK Deneme #2',
-            subtitle: 'Zaman yönetimi ve tam oturum dayanıklılığı için ikinci 120 soruluk tam deneme',
-            badgeLabel: 'ÖSYM Tam Oturum #2 · 120 Soru',
-            primaryButtonLabel: 'Tam GY-GK Denemesi Başlat',
-            family: selection.family,
-            scopeKey: selection.scopeKey,
-            sections: _bGroupGyGkSections,
-            standardDurationMinutes: 130,
-            mockNumber: 2,
-            isProOnly: true,
-          ),
-          MockExamBlueprint(
-            id: 'b_gk_oturum_1',
-            title: 'Genel Kültür Bölümü Denemesi #1',
-            subtitle: 'Sadece 60 soruluk GK oturumu (Hazır soru havuzuyla tam uyumlu)',
-            badgeLabel: 'ÖSYM Standardı (Ücretsiz)',
-            primaryButtonLabel: 'Genel Kültür Denemesi Başlat',
-            family: selection.family,
-            scopeKey: '${selection.educationLevel.key}_gk',
-            sections: _bGroupGkSections,
-            standardDurationMinutes: 65,
-            mockNumber: 1,
-          ),
-          MockExamBlueprint(
-            id: 'b_gk_oturum_2',
-            title: 'Genel Kültür Bölümü Denemesi #2',
-            subtitle:
-                'Tarih ve Coğrafya ağırlıklı zorlu ÖSYM GK simülasyon paketi',
-            badgeLabel: 'ÖSYM Prova #2',
-            primaryButtonLabel: 'Genel Kültür Denemesi Başlat',
-            family: selection.family,
-            scopeKey: '${selection.educationLevel.key}_gk',
-            sections: _bGroupGkSections,
-            standardDurationMinutes: 65,
-            mockNumber: 2,
-            isProOnly: true,
-          ),
-          MockExamBlueprint(
-            id: 'b_gk_tarih_cografya_kamp',
-            title: 'Tarih & Coğrafya Kamp Denemesi',
-            subtitle: 'En yüksek katsayılı iki GK dersine (27 Tarih + 18 Coğrafya) odaklı 45 soruluk kamp provası',
-            badgeLabel: '45 Soru · 45 dk',
-            primaryButtonLabel: 'Kamp Denemesi Başlat',
-            family: selection.family,
-            scopeKey: '${selection.educationLevel.key}_gk',
-            sections: const [
-              ExamSectionSpec(
-                id: 'tarih',
-                lesson: 'Tarih',
-                title: 'Tarih',
-                questionCount: 27,
-              ),
-              ExamSectionSpec(
-                id: 'cografya',
-                lesson: 'Coğrafya',
-                title: 'Coğrafya',
-                questionCount: 18,
-              ),
-            ],
-            standardDurationMinutes: 45,
-            mockNumber: 2,
-            isProOnly: true,
-          ),
-          MockExamBlueprint(
-            id: 'b_gk_sprint_15',
-            title: '15 Dakika Hızlı Mola Denemesi',
-            subtitle:
-                'Tarih, Coğrafya ve Güncel konularından 15 soruluk mini prova',
-            badgeLabel: '15 Soru · 15 dk',
-            primaryButtonLabel: 'Hızlı Mola Başlat',
-            family: selection.family,
-            scopeKey: '${selection.educationLevel.key}_gk',
-            sections: const [
-              ExamSectionSpec(
-                id: 'tarih',
-                lesson: 'Tarih',
-                title: 'Tarih',
-                questionCount: 6,
-              ),
-              ExamSectionSpec(
-                id: 'cografya',
-                lesson: 'Coğrafya',
-                title: 'Coğrafya',
-                questionCount: 4,
-              ),
-              ExamSectionSpec(
-                id: 'vatandaslik',
-                lesson: 'Vatandaşlık',
-                title: 'Vatandaşlık',
-                questionCount: 3,
-              ),
-              ExamSectionSpec(
-                id: 'guncel',
-                lesson: 'Güncel Bilgiler',
-                title: 'Güncel',
-                questionCount: 2,
-              ),
-            ],
-            standardDurationMinutes: 15,
-            mockNumber: 3,
-            isMiniPractice: true,
-          ),
-        ];
+        // TASK-190: Eski dinamik paketler (Tam #1/#2, GK oturum, kamp, 15 dk) kaldırıldı;
+        // B Grubu yalnızca sabit, özel hazırlanmış denemeleri listeler.
+        return [bGroupFixedExam(selection)];
 
       case KpssExamFamily.ekpss:
         const ekpssSections = [
@@ -663,56 +556,8 @@ class ExamBlueprintRegistry {
     ExamCurriculum? curriculum,
   }) {
     if (selection.family == KpssExamFamily.bGrubu) {
-      final base1 = generalCultureTrial(examNumber: 1, selection: selection);
-      return [
-        MockExamBlueprint(
-          id: 'practice_gk_1',
-          title: 'Genel Kültür Denemesi #1',
-          subtitle: '60 Soru · 65 Dakika (ÖSYM Standart Dağılım)',
-          badgeLabel: '60 Soru · 65 dk',
-          family: selection.family,
-          scopeKey: '${selection.educationLevel.key}_gk',
-          sections: _bGroupGkSections,
-          standardDurationMinutes: 65,
-          mockNumber: 1,
-          isPrimaryFullExam: true,
-        ),
-        MockExamBlueprint(
-          id: 'practice_gk_2',
-          title: 'Genel Kültür Denemesi #2',
-          subtitle: '60 Soru · 65 Dakika (Alternatif Konu Dengesi)',
-          badgeLabel: '60 Soru · 65 dk',
-          family: selection.family,
-          scopeKey: '${selection.educationLevel.key}_gk',
-          sections: _bGroupGkSections,
-          standardDurationMinutes: 65,
-          mockNumber: 2,
-          isProOnly: true,
-        ),
-        MockExamBlueprint(
-          id: 'practice_gk_3',
-          title: 'Genel Kültür Denemesi #3',
-          subtitle: '60 Soru · 65 Dakika (Zorlayıcı Karma Paket)',
-          badgeLabel: '60 Soru · 65 dk',
-          family: selection.family,
-          scopeKey: '${selection.educationLevel.key}_gk',
-          sections: _bGroupGkSections,
-          standardDurationMinutes: 65,
-          mockNumber: 3,
-          isProOnly: true,
-        ),
-        _scaleBlueprint(
-          base: base1,
-          id: 'practice_gk_mini',
-          title: 'Hızlı Mini Deneme',
-          subtitle: '20 Soru · 20 Dakika (Karma Hızlı Tekrar)',
-          badgeLabel: '20 Soru · 20 dk',
-          targetTotal: 20,
-          durationMinutes: 20,
-          mockNumber: 2,
-          scopeKeyOverride: '${selection.educationLevel.key}_gk',
-        ),
-      ];
+      // Sabit denemeler ölçeklenmez (soru seti ve sırası sabittir).
+      return forSelection(selection, curriculum: curriculum);
     }
 
     final primary = primaryFullExamFor(selection, curriculum: curriculum);

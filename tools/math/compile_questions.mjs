@@ -56,6 +56,11 @@ async function loadKatex() {
     return null;
   }
 }
+/** Başka araçların (ör. tools/mock_exam) validateQuestion çağrısında KaTeX denetimini açar. */
+export async function enableKatexCheck() {
+  katex = await loadKatex();
+  return Boolean(katex);
+}
 function katexErrors(raw, where) {
   if (!katex || !raw) return [];
   const errors = [];
@@ -144,7 +149,7 @@ export function parseQuestionFile(content, { fileName, curriculum }) {
   return { meta: { lesson, topic, code, scopes, fileNo }, questions, errors, warnings };
 }
 
-function validateQuestion(q, where) {
+export function validateQuestion(q, where) {
   const E = (m) => q.errors.push(`${where}: ${m}`);
   const W = (m) => q.warnings.push(`${where}: ${m}`);
   const f = q.fields;

@@ -13,24 +13,11 @@ import 'package:kadro/shared/widgets/kadro_confirm_dialog.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Bir [MockExamBlueprint] şablonu için çevrimdışı indirme paket anahtarını döner.
-String blueprintPackageIdFor(MockExamBlueprint blueprint) {
-  switch (blueprint.id) {
-    case 'gk_deneme_1':
-    case 'b_gk_oturum_1':
-      return 'exam_gk_prova_1';
-    case 'gk_deneme_2':
-    case 'b_gk_oturum_2':
-      return 'exam_gk_prova_2';
-    case 'gk_deneme_3':
-      return 'exam_gk_prova_3';
-    case 'b_gk_tarih_cografya_kamp':
-      return 'exam_tarih_cografya_kamp';
-    case 'b_gk_sprint_15':
-      return 'exam_hizli_mola';
-    default:
-      return 'exam_${blueprint.id}';
-  }
-}
+///
+/// Sabit denemelerde (`TASK-190`) anahtar deneme kimliğinden türetilir
+/// (`exam_sinavist_gygk_01`); eski dinamik paket anahtarları kaldırılmıştır.
+String blueprintPackageIdFor(MockExamBlueprint blueprint) =>
+    'exam_${blueprint.fixedExamId ?? blueprint.id}';
 
 /// Deneme sınavı başlatılmadan önce PRO erişimi, çevrimdışı durum ve çok bölümlü
 /// şablonlarda soru havuzu doluluk kontrolünü ortak yöneten yardımcı.
@@ -54,7 +41,7 @@ Future<void> launchBlueprintExamWithGuard({
       icon: PhosphorIconsRegular.hourglassMedium,
       title: 'Çok Yakında',
       message:
-          '${blueprint.title} kapsamındaki Matematik & Geometri soru havuzu hazırlanıyor. Şimdilik Genel Kültür Bölümü Denemesi veya Türkçe Branş Denemesi çözebilirsin.',
+          '${blueprint.title} hazırlanıyor. Şimdilik branş denemeleri ve konu testleriyle çalışabilirsin.',
       buttonLabel: 'Tamam',
     );
     return;
@@ -123,51 +110,6 @@ Future<void> launchBlueprintExamWithGuard({
     return;
   }
 
-  final isFastLegacyGk =
-      blueprint.scopeKey == 'lisans_gk' &&
-      selection.family == KpssExamFamily.bGrubu &&
-      selection.educationLevel == EducationLevel.lisans &&
-      (blueprint.id.startsWith('gk_deneme_') ||
-          blueprint.id.startsWith('practice_gk_') ||
-          blueprint.id.startsWith('b_gk_oturum_') ||
-          blueprint.id == 'b_gk_tarih_cografya_kamp' ||
-          blueprint.id == 'b_gk_sprint_15');
-
-  if (isFastLegacyGk) {
-    Navigator.of(context, rootNavigator: true).push(
-      MaterialPageRoute(
-        builder: (_) => QuizScreen(
-          mockExamNumber:
-              blueprint.id == 'b_gk_tarih_cografya_kamp' ||
-                  blueprint.id == 'b_gk_sprint_15'
-              ? null
-              : (blueprint.mockNumber ?? 1),
-          blueprint:
-              blueprint.id == 'b_gk_tarih_cografya_kamp' ||
-                  blueprint.id == 'b_gk_sprint_15'
-              ? null
-              : blueprint,
-          examSelection: selection,
-          applyExtraTime: applyExtraTime,
-          isBranchMock: isBranchMock,
-          examDuration: blueprint.resolveDuration(
-            selection,
-            applyExtraTime: applyExtraTime,
-          ),
-          limit: blueprint.id == 'practice_gk_mini' ? 20 : null,
-          customTitle: effectiveTitle,
-          mode: QuizMode.exam,
-          fetchAllFromPool:
-              blueprint.id == 'b_gk_tarih_cografya_kamp' ||
-              blueprint.id == 'b_gk_sprint_15',
-          onCompleted: onCompleted,
-          taskId: taskId,
-        ),
-      ),
-    );
-    return;
-  }
-
   final generated = await ref
       .read(questionRepositoryProvider)
       .generateMockExamFromBlueprint(blueprint, selection: selection);
@@ -178,8 +120,9 @@ Future<void> launchBlueprintExamWithGuard({
       context,
       icon: PhosphorIconsRegular.hourglassMedium,
       title: 'Soru Havuzu Hazırlanıyor',
-      message:
-          '${blueprint.title} kapsamındaki bölüm soruları henüz yüklenmedi. Şimdilik Genel Kültür ortak oturumunu veya konu çalışmalarını kullanabilirsin.',
+      message: blueprint.isFixedExam
+          ? '${blueprint.title} şu an yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.'
+          : '${blueprint.title} kapsamındaki bölüm soruları henüz yüklenmedi. Şimdilik konu testleriyle çalışabilirsin.',
       buttonLabel: 'Tamam',
     );
     return;

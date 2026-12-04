@@ -1,0 +1,42 @@
+{
+  "$comment": "TASK-190 Ortak Sözleşme: Sabit deneme kataloğu ve mock_exam_items satırlarının okunma kuralı. Mobil QuestionRepository.parseFixedMockExamRows ile web parseFixedMockExamRows aynı çıktıyı vermelidir.",
+  "bGroupFixedExam": {
+    "id": "sinavist_gygk_01",
+    "title": "Sınavist KPSS GY-GK Denemesi 1",
+    "durationMinutes": 130,
+    "totalQuestions": 120,
+    "isProOnly": false,
+    "sections": [
+      { "id": "turkce", "lesson": "Türkçe", "questionCount": 30 },
+      { "id": "matematik", "lesson": "Matematik & Geometri", "questionCount": 30 },
+      { "id": "tarih", "lesson": "Tarih", "questionCount": 27 },
+      { "id": "cografya", "lesson": "Coğrafya", "questionCount": 18 },
+      { "id": "vatandaslik", "lesson": "Vatandaşlık", "questionCount": 9 },
+      { "id": "guncel", "lesson": "Güncel Bilgiler", "questionCount": 6 }
+    ],
+    "educationLevels": ["lisans", "onlisans", "ortaogretim"]
+  },
+  "parseCases": [
+    {
+      "description": "Satırlar position'a göre sıralanır (yanıt sırası önemsizdir)",
+      "rows": [
+        { "position": 3, "section_id": "tarih", "question": { "id": "q3", "lesson": "Tarih", "topic": "Osmanlı Kültür ve Uygarlığı", "prompt_text": "Soru 3", "interaction_data": { "options": ["A", "B", "C", "D", "E"], "correctIndex": 2 }, "explanation": "Açıklama 3", "distractor_trap": "B şıkkı tuzaktır.", "difficulty": 2 } },
+        { "position": 1, "section_id": "turkce", "question": { "id": "q1", "lesson": "Türkçe", "topic": "Sözcükte Anlam", "prompt_text": "Soru 1", "interaction_data": { "options": ["A", "B", "C", "D", "E"], "correctIndex": 4 }, "explanation": "Açıklama 1", "distractor_trap": "D şıkkı tuzaktır.", "difficulty": 1 } },
+        { "position": 2, "section_id": "matematik", "question": { "id": "q2", "lesson": "Matematik & Geometri", "topic": "Üslü ve Köklü İfadeler", "prompt_text": "Soru 2", "interaction_data": { "options": ["1", "2", "3", "4", "5"], "correctIndex": 0 }, "explanation": "Açıklama 2", "distractor_trap": "C şıkkı tuzaktır.", "difficulty": 3 } }
+      ],
+      "expectedIds": ["q1", "q2", "q3"],
+      "expectedCorrectIndexes": [4, 0, 2]
+    },
+    {
+      "description": "Sorusu okunamayan (RLS ile gizli) veya şıksız satırlar atlanır",
+      "rows": [
+        { "position": 1, "section_id": "turkce", "question": { "id": "q1", "lesson": "Türkçe", "topic": "Sözcükte Anlam", "prompt_text": "Soru 1", "interaction_data": { "options": ["A", "B", "C", "D", "E"], "correctIndex": 1 }, "explanation": "Açıklama", "distractor_trap": null, "difficulty": 2 } },
+        { "position": 2, "section_id": "turkce", "question": null },
+        { "position": 3, "section_id": "turkce", "question": { "id": "q3", "lesson": "Türkçe", "topic": "Sözcükte Anlam", "prompt_text": "Şıksız soru", "interaction_data": { "options": [], "correctIndex": 0 }, "explanation": "Açıklama", "distractor_trap": null, "difficulty": 2 } },
+        { "position": 4, "section_id": "tarih", "question": { "id": "q4", "lesson": "Tarih", "topic": "İlk Türk-İslam Devletleri", "prompt_text": "Soru 4", "interaction_data": { "options": ["A", "B", "C", "D", "E"], "correctIndex": 3 }, "explanation": "Açıklama", "distractor_trap": null, "difficulty": 2 } }
+      ],
+      "expectedIds": ["q1", "q4"],
+      "expectedCorrectIndexes": [1, 3]
+    }
+  ]
+}

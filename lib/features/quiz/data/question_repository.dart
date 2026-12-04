@@ -240,111 +240,76 @@ class QuestionRepository {
     return [...trapQuestions, ...remaining];
   }
 
-  /// 60 Soruluk Resmi KPSS Lisans Genel Kültür Deneme Sınavı Motoru (TASK-87).
+  /// Sabit denemenin `mock_exam_items` satırlarını (`position`, `question`) ÖSYM
+  /// sırasıyla [Question] listesine çevirir (`TASK-190`).
   ///
-  /// ÖSYM standart soru dağılımı:
-  /// - Tarih: 27 Soru (1..27)
-  /// - Coğrafya: 18 Soru (28..45)
-  /// - Vatandaşlık: 9 Soru (46..54)
-  /// - Güncel Bilgiler: 6 Soru (55..60)
-  /// Toplam: 60 Soru, 65 Dakika.
+  /// Satırlar `position`a göre sıralanır; sorusu okunamayan (RLS ile gizlenmiş,
+  /// şıksız) satırlar atlanır ve `orderIndex` 1..N olarak yeniden yazılır.
+  /// Angular/Web karşılığı: API yanıtını DTO'ya eşleyen saf `mapMockExamItems()` fonksiyonu.
+  @visibleForTesting
+  static List<Question> parseFixedMockExamRows(List<dynamic> rows) {
+    final ordered =
+        rows.whereType<Map<String, dynamic>>().toList(growable: false)..sort(
+          (a, b) => ((a['position'] as num?)?.toInt() ?? 0).compareTo(
+            (b['position'] as num?)?.toInt() ?? 0,
+          ),
+        );
+    final questions = <Question>[];
+    for (final row in ordered) {
+      final raw = row['question'];
+      if (raw is! Map<String, dynamic>) continue;
+      final question = Question.fromSupabase(raw);
+      if (question.id.isEmpty || question.options.isEmpty) continue;
+      questions.add(question.copyWith(orderIndex: questions.length + 1));
+    }
+    return questions;
+  }
+
+  /// Sabit bir denemenin sorularını Supabase'den ÖSYM sırasıyla okur (`TASK-190`).
   ///
-  /// [examNumber] (1, 2, 3...) parametresiyle her deneme paketi için
-  /// tekrara düşmeyen, dengeli konu dağılımlı deterministik soru seti üretir.
-  Future<List<Question>> generateGeneralCultureMockExam({
-    int examNumber = 1,
-  }) async {
-    final allQuestions = await loadAllQuestions();
-
-    List<Question> pickTopicQuestions(
-      String lesson,
-      String topic,
-      int count,
-      int examIdx,
-    ) {
-      final matching = allQuestions
-          .where((q) => q.lesson == lesson && q.topic == topic)
-          .toList();
-      if (matching.isEmpty) return [];
-
-      final startIndex = ((examIdx - 1) * count) % matching.length;
-      final selected = <Question>[];
-      for (var i = 0; i < count; i++) {
-        selected.add(matching[(startIndex + i) % matching.length]);
+  /// Sorular havuzdan seçilmez: `mock_exam_items` (exam_id, position) sırası ve
+  /// bu sıraya bağlı `questions` satırları (question_type = 'mock_exam') birebir
+  /// kullanılır; böylece mobil ve web aynı denemeyi aynı sırayla gösterir.
+  /// Bağlantı yoksa boş sonuç döner (çevrimdışı çözüm indirilen paketten yapılır).
+  Future<GeneratedBlueprintExam> fetchFixedMockExam(
+    MockExamBlueprint blueprint,
+  ) async {
+    final examId = blueprint.fixedExamId ?? '';
+    final cacheKey = 'fixed_mock_exam::$examId';
+    var questions = _cachedQuestions.get(cacheKey);
+    final client = assetLoader == null ? SupabaseConfig.clientOrNull : null;
+    if (questions == null && client != null && examId.isNotEmpty) {
+      try {
+        final List<dynamic> rows = await client
+            .from('mock_exam_items')
+            .select(
+              'position, section_id, question:questions($questionColumns)',
+            )
+            .eq('exam_id', examId)
+            .order('position', ascending: true);
+        questions = parseFixedMockExamRows(rows);
+        if (questions.isNotEmpty) _cachedQuestions.put(cacheKey, questions);
+      } catch (_) {
+        questions = null;
       }
-      return selected;
     }
-
-    final examQuestions = <Question>[];
-
-    // 1. Tarih (27 Soru)
-    final tarihSpecs = [
-      ('İslamiyet Öncesi Türk Tarihi', 4),
-      ('İlk Türk-İslam Devletleri', 4),
-      ('Osmanlı Kültür ve Uygarlığı', 6),
-      ('Osmanlı Dağılma Dönemi', 4),
-      ('Kurtuluş Savaşı Hazırlık ve Cepheler', 3),
-      ('Atatürk İlke ve İnkılapları', 3),
-      ('Çağdaş Türk ve Dünya Tarihi', 3),
-    ];
-    for (final spec in tarihSpecs) {
-      examQuestions.addAll(
-        pickTopicQuestions('Tarih', spec.$1, spec.$2, examNumber),
-      );
-    }
-
-    // 2. Coğrafya (18 Soru)
-    final cografyaSpecs = [
-      ("Türkiye'nin Coğrafi Konumu", 3),
-      ("Türkiye'nin Yer Şekilleri ve İklimi", 3),
-      ("Türkiye'de Nüfus ve Yerleşme", 3),
-      ("Türkiye'de Tarım ve Hayvancılık", 3),
-      ('Madenler ve Enerji Kaynakları', 3),
-      ('Sanayi, Ticaret ve Ulaşım', 3),
-    ];
-    for (final spec in cografyaSpecs) {
-      examQuestions.addAll(
-        pickTopicQuestions('Coğrafya', spec.$1, spec.$2, examNumber),
-      );
-    }
-
-    // 3. Vatandaşlık (9 Soru)
-    final vatandaslikSpecs = [
-      ('Temel Hukuk Kavramları', 2),
-      ('1982 Anayasası ve Temel İlkeler', 2),
-      ('Temel Hak ve Ödevler', 1),
-      ('Yasama, Yürütme ve Yargı', 2),
-      ('İdare Hukuku', 1),
-      ('Uluslararası Kuruluşlar', 1),
-    ];
-    for (final spec in vatandaslikSpecs) {
-      examQuestions.addAll(
-        pickTopicQuestions('Vatandaşlık', spec.$1, spec.$2, examNumber),
-      );
-    }
-
-    // 4. Güncel Bilgiler (6 Soru)
-    final guncelSpecs = [
-      ('Türkiye ve Dünya Gündemi', 1),
-      ('Kültür, Sanat ve Edebiyat', 1),
-      ('Bilim ve Teknoloji Gelişmeleri', 1),
-      ('Spor ve Olimpiyatlar', 1),
-      ('UNESCO Miras Listesi', 1),
-      ('Önemli Günler ve Zirveler', 1),
-    ];
-    for (final spec in guncelSpecs) {
-      examQuestions.addAll(
-        pickTopicQuestions('Güncel Bilgiler', spec.$1, spec.$2, examNumber),
-      );
-    }
-
-    // Sınav içindeki sıra numarasını 1..60 olarak kopyala
-    final indexedExam = <Question>[];
-    for (var i = 0; i < examQuestions.length; i++) {
-      indexedExam.add(examQuestions[i].copyWith(orderIndex: i + 1));
-    }
-
-    return indexedExam;
+    final resolved = questions ?? const <Question>[];
+    final ranges = _inferSectionRanges(blueprint.sections, resolved);
+    final present = {for (final r in ranges) r.section.id: r};
+    return GeneratedBlueprintExam(
+      blueprint: blueprint,
+      questions: resolved,
+      sectionRanges: resolved.isEmpty ? const [] : ranges,
+      missingSections: [
+        for (final section in blueprint.sections)
+          if (!present.containsKey(section.id)) section.title,
+      ],
+      partialSections: {
+        for (final r in ranges)
+          if (r.actualCount < r.section.questionCount)
+            r.section.title: r.actualCount,
+      },
+    );
   }
 
   static const Map<String, List<(String, int)>> _balancedGkTopicQuotas = {
@@ -457,26 +422,8 @@ class QuestionRepository {
     final resolvedVariant =
         preferredSourceVariant ?? preferredSourceVariantFor(effectiveSelection);
 
-    final isClassicGkPackage =
-        (blueprint.id.startsWith('gk_deneme_') ||
-            blueprint.id.startsWith('practice_gk_1') ||
-            blueprint.id.startsWith('practice_gk_2') ||
-            blueprint.id.startsWith('practice_gk_3')) &&
-        effectiveSelection.family == KpssExamFamily.bGrubu &&
-        effectiveSelection.educationLevel == EducationLevel.lisans &&
-        resolvedVariant == null &&
-        assetLoader == null;
-
-    if (isClassicGkPackage) {
-      final legacyQuestions = await generateGeneralCultureMockExam(
-        examNumber: effectiveMockNumber,
-      );
-      final ranges = _inferSectionRanges(blueprint.sections, legacyQuestions);
-      return GeneratedBlueprintExam(
-        blueprint: blueprint,
-        questions: legacyQuestions,
-        sectionRanges: ranges,
-      );
+    if (blueprint.isFixedExam) {
+      return fetchFixedMockExam(blueprint);
     }
 
     final collected = <Question>[];
