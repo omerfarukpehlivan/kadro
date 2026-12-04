@@ -226,7 +226,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-182** | **[Aktif Evre · Faz 4] Performans, Bellek, Ağ & Paket Boyutu Optimizasyonu (Startup, Isolate/Cache, SVG/Asset, Web Vitals & APK/AAB Profiling)** | Soğuk açılış süresi, gereksiz Riverpod/widget rebuild'leri, büyük SVG/HTML/JSON önbellek maliyeti, Supabase sorgu/egress sayıları, 60/120 fps liste/quiz kaydırma akıcılığı, Android Release APK/AAB (`--split-per-abi` / tree-shake-icons / asset temizliği) ve Web Core Web Vitals (`LCP/CLS/RSC`) optimizasyonu | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-183** | **Marka Adı Değişikliği: Kadro → Sınavist (Mobil, Web, Yasal Metinler & Mağaza Girişi)** | Kullanıcıya görünen ad `Sınavist`, abonelik `Sınavist PRO`, alan adı `sinavist.app`, destek `destek@sinavist.app`; yasal metinler `docs/legal/` kaynağından iki platform için yeniden üretildi; mağaza adı kalıbı `Sınavist: <sınav> Hazırlık`. İç tanımlayıcılar (`kadro` paket/depo adları, `com.omer.kadro`, kayıt anahtarları, Supabase şeması) ve KPSS anlamındaki lig adları (`Bronz/Gümüş/Altın Kadro`) değişmez | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-184** | **Haftalık Lig Kademesi (`league_tier`) Eşleniklik Hizalaması** | Mobil (`200/500/1000`, TASK-24) ve web (`1000/2500/5000`, `Elmas Kadro`) farklı XP eşikleri kullanıyordu. Kanonik kural TASK-24: `Bronz Kadro 0 · Gümüş Kadro 200 · Altın Kadro 500 · Müsteşar Ligi 1000`; `docs/parity_fixtures/league_tier.json` ile iki depoda test edilir. Mobil `LeagueTiers`, web `src/domain/league.ts`; "Gümüş Kadro" rozeti, profil/istatistik ilerleme çubukları ve web'in kendi profil kademesi aynı kuraldan beslenir; saklı değerler `14_task184_league_tier_backfill.sql` ile yeniden hesaplanır | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
-| **TASK-185** | **Ana Sayfa: Saate Göre Selam, Kompakt Sınav Geri Sayımı & Görev Öncelikli Sıralama** | Ana sayfa başlığı saate göre "Günaydın / Hoş geldin / İyi akşamlar" + kullanıcının ilk adı; sınav geri sayımı tek satırlık şerit (sınav adı, tahmini ay/gün dökümü, büyük gün sayısı); hemen altında Bugünün Çalışma Planı, ardından Leitner kuyruğu, zayıf ders ve hatırlatıcılar | 🟡 **Kısmi (Web bekliyor)** | ✅ | ❌ |
+| **TASK-185** | **Ana Sayfa: Saate Göre Selam, Kompakt Sınav Geri Sayımı & Görev Öncelikli Sıralama** | Ana sayfa başlığı saate göre "Günaydın / Hoş geldin / İyi akşamlar" + kullanıcının ilk adı; sınav geri sayımı tek satırlık şerit (sınav adı, tahmini ay/gün dökümü, büyük gün sayısı); hemen altında Bugünün Çalışma Planı, ardından Leitner kuyruğu, zayıf ders ve hatırlatıcılar | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-186** | **Senkron Faz 0: Güvenlik, XP Kilidi & Boşa Giden Web Trafiği** | Herkese açık log silme/hız limiti fonksiyonlarının yetkisini kapatma + gece `pg_cron` temizliği; XP tetikleyici sınırı 250 → 1800 ve mobildeki çift XP sayımının kaldırılması (`xp_award` parity fixture); web'de sonucu kullanılmayan `SyncCoordinator`'ın kaldırılması; `planner_state`'in `user_metadata`'dan çıkarılması. İstemler: [`docs/gorev_istemleri/TASK-186_gemini.md`](gorev_istemleri/TASK-186_gemini.md) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
@@ -7605,7 +7605,7 @@ ADIM 2: `public-cache.ts` (`unstable_cache` / revalidate) isabet oranını, TTFB
 
 ### 📦 TASK-185: Ana Sayfa — Saate Göre Selam, Kompakt Sınav Geri Sayımı & Görev Öncelikli Sıralama
 
-- **Durum:** 🟡 Kısmi (Web bekliyor) · 📱 Mobil ✅ · 🌐 Web ❌
+- **Durum:** 🟢 Tamamlandı (Eşlenik) · 📱 Mobil ✅ · 🌐 Web ✅
 - **Kullanıcı isteği (2026-12-03):** En üstte kullanıcının adıyla dinamik selam; sınava kalan süre alanı daha az yer kaplasın; hemen altında günlük görevler, diğer kartlar görevlerin altında. İçerikte görevler önceliklidir.
 
 #### 🔗 Ortak Sözleşme (İki platform birebir uyar)
@@ -7622,7 +7622,9 @@ ADIM 2: `public-cache.ts` (`unstable_cache` / revalidate) isabet oranını, TTFB
 
 #### 🌐 Web Kapsamı
 - `src/app/(app)/panel/page.tsx`: başlık bugün `Hoş geldiniz, ${display_name ?? "Memur Adayı"}`; Ortak Sözleşme'deki selam ve ilk ad kuralına geçirilecek (saf yardımcı fonksiyon + test).
-- Paneldeki geri sayım alanı tek satırlık şeride indirgenecek ve günlük plan hemen altına alınacak.
+- ✅ `src/domain/home-greeting.ts` (`buildHomeGreeting`, `turkeyHour`): panel sunucuda çizildiği için saat Europe/Istanbul'a göre alınır.
+- ✅ Panel başlığı selam + ilk ad; geri sayım başlık açıklamasında tek satır (`<gün> gün kaldı · tahmini takvim`); Leitner tekrar kuyruğu günlük plan ızgarasının altına alındı.
+- ✅ Eşleniklik: `docs/parity_fixtures/home_greeting.json` → web `tests/parity/home-greeting.test.ts` (`npm run test:parity`), mobil `test/home_greeting_test.dart`.
 
 ---
 

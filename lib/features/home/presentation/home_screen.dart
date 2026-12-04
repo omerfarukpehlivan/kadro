@@ -7,8 +7,10 @@ import 'package:kadro/core/theme/app_spacing.dart';
 import 'package:kadro/core/utils/exam_calendar_utils.dart';
 import 'package:kadro/core/utils/leitner_queue_summary.dart';
 import 'package:kadro/core/utils/responsive_layout.dart';
+import 'package:kadro/features/auth/data/auth_notifier.dart';
 import 'package:kadro/features/exams/data/models/exam_selection.dart';
 import 'package:kadro/features/flashcards/presentation/flashcards_screen.dart';
+import 'package:kadro/features/home/data/home_greeting.dart';
 import 'package:kadro/features/lessons/data/curriculum_registry.dart';
 import 'package:kadro/features/mistakes/presentation/mistakes_screen.dart';
 import 'package:kadro/features/planner/data/study_planner_notifier.dart';
@@ -22,7 +24,11 @@ import 'package:kadro/shared/widgets/target_exam_selector_bottom_sheet.dart';
 import 'package:kadro/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-/// Ana sayfa: Tuğrul koçluk sahnesi, günlük hedef barı, sınav takvimi, çalışma planı ve hatırlatıcılar.
+/// Ana sayfa: saate göre selamlayan Tuğrul sahnesi, kompakt sınav geri sayımı,
+/// günün çalışma görevleri, ardından tekrar kuyruğu ve hatırlatıcılar.
+///
+/// Sıralama kuralı: görevler önceliklidir; geri sayım tek satırlık kısa bir
+/// bilgi şeridi olarak hemen üstlerinde durur.
 ///
 /// Web/Angular benzetmesi: KPSS adayının günlük ilerlemesini ve araçlarını yöneten `HomeDashboardComponent`.
 class HomeScreen extends ConsumerWidget {
@@ -30,6 +36,11 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final auth = ref.watch(authProvider);
+    final greeting = HomeGreeting.build(
+      time: DateTime.now(),
+      displayName: auth.isAuthenticated ? auth.displayName : null,
+    );
     final stats = ref.watch(studyStatsProvider);
     final plannerState = ref.watch(studyPlannerProvider);
     final pendingCount = plannerState.remainingCount;
@@ -53,6 +64,7 @@ class HomeScreen extends ConsumerWidget {
           child: SingleChildScrollView(
             padding: AppSpacing.pagePadding(context),
             child: _DesktopHomeBentoLayout(
+              greeting: greeting,
               solved: stats.dailySolvedCount,
               goal: stats.dailyGoal,
               streakDays: stats.streakDays,
@@ -73,8 +85,9 @@ class HomeScreen extends ConsumerWidget {
       child: ListView(
         padding: AppSpacing.pagePadding(context),
         children: [
-          // 1. Tuğrul Karşılama & Günlük Hedef Sahnesi (tek bütünleşik hero bloğu)
+          // 1. Saate göre selam + Tuğrul & Günlük Hedef Sahnesi
           _HomeHeroStage(
+            greeting: greeting,
             solved: stats.dailySolvedCount,
             goal: stats.dailyGoal,
             streakDays: stats.streakDays,
@@ -83,28 +96,28 @@ class HomeScreen extends ConsumerWidget {
           ),
           AppSpacing.gapMd,
 
-          // 2. Sınav Takvimi (ana kontrol paneli)
+          // 2. Sınava kalan süre (tek satırlık kompakt şerit)
           const _ExamCountdownBanner(),
           AppSpacing.gapMd,
 
-          // 2B. Leitner Akıllı Aralıklı Tekrar Kuyruğu
+          // 3. Bugünün Çalışma Planı (öncelikli içerik: görevler)
+          const HomeDailyPlanCard(),
+          AppSpacing.gapMd,
+
+          // 4. Leitner Akıllı Aralıklı Tekrar Kuyruğu
           if (leitnerSummary.hasDueItems) ...[
             _LeitnerQueueHomeBanner(summary: leitnerSummary),
             AppSpacing.gapMd,
           ],
 
-          // 3. Zayıf Konu Önerisi (yanlış verisi oluştuğunda öne çıkar)
+          // 5. Zayıf Konu Önerisi (yanlış verisi oluştuğunda öne çıkar)
           if (stats.weakestLesson.isNotEmpty &&
               stats.weakestLesson != 'Henüz veri yok') ...[
             _WeakLessonHomeBanner(weakestLesson: stats.weakestLesson),
             AppSpacing.gapMd,
           ],
 
-          // 4. Bugünün Çalışma Planı
-          const HomeDailyPlanCard(),
-          AppSpacing.gapMd,
-
-          // 5. Hatırlatıcılar
+          // 6. Hatırlatıcılar
           const SectionTitle('Hatırlatıcılar'),
           _SmartRemindersCard(
             pendingCount: pendingCount,
@@ -121,10 +134,11 @@ class HomeScreen extends ConsumerWidget {
 
 /// Web/Masaüstü (`>= 1024px`) için 12 kolon mantığında 2 sütunlu Bento kokpit düzeni.
 ///
-/// Sol ana akış (`flex: 7`) Tuğrul hedef kartı, zayıf ders radarını ve günlük
-/// çalışma planını; sağ aksiyon sütunu (`flex: 5`) ise sınav geri sayımı ile
-/// akıllı hatırlatıcıları sergiler.
+/// Sol ana akış (`flex: 7`) selamlı Tuğrul hedef kartını, hemen altında günün
+/// görevlerini, ardından tekrar kuyruğu ve zayıf ders radarını; sağ aksiyon
+/// sütunu (`flex: 5`) ise kompakt sınav geri sayımı ile akıllı hatırlatıcıları sergiler.
 class _DesktopHomeBentoLayout extends StatelessWidget {
+  final String greeting;
   final int solved;
   final int goal;
   final int streakDays;
@@ -135,6 +149,7 @@ class _DesktopHomeBentoLayout extends StatelessWidget {
   final LeitnerQueueSummary leitnerSummary;
 
   const _DesktopHomeBentoLayout({
+    required this.greeting,
     required this.solved,
     required this.goal,
     required this.streakDays,
@@ -159,12 +174,15 @@ class _DesktopHomeBentoLayout extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _HomeHeroStage(
+                greeting: greeting,
                 solved: solved,
                 goal: goal,
                 streakDays: streakDays,
                 isGoalMet: isGoalMet,
                 remaining: remaining,
               ),
+              AppSpacing.gapMd,
+              const HomeDailyPlanCard(),
               if (leitnerSummary.hasDueItems) ...[
                 AppSpacing.gapMd,
                 _LeitnerQueueHomeBanner(summary: leitnerSummary),
@@ -173,8 +191,6 @@ class _DesktopHomeBentoLayout extends StatelessWidget {
                 AppSpacing.gapMd,
                 _WeakLessonHomeBanner(weakestLesson: weakestLesson),
               ],
-              AppSpacing.gapMd,
-              const HomeDailyPlanCard(),
             ],
           ),
         ),
@@ -203,7 +219,11 @@ class _DesktopHomeBentoLayout extends StatelessWidget {
 }
 
 /// Tuğrul portresini günlük hedef çubuğu ve seri durumuyla tek sahnede buluşturan hero kartı.
+///
+/// Başlık, saate ve kullanıcının adına göre değişen selamdır ([HomeGreeting]);
+/// hedefin tamamlandığı bilgisi alt satırda verilir.
 class _HomeHeroStage extends StatelessWidget {
+  final String greeting;
   final int solved;
   final int goal;
   final int streakDays;
@@ -211,6 +231,7 @@ class _HomeHeroStage extends StatelessWidget {
   final int remaining;
 
   const _HomeHeroStage({
+    required this.greeting,
     required this.solved,
     required this.goal,
     required this.streakDays,
@@ -257,11 +278,14 @@ class _HomeHeroStage extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      isGoalMet ? 'Günlük hedef tamamlandı' : 'Hoş geldin',
+                      greeting,
+                      key: const ValueKey('home_greeting'),
                       style: textTheme.titleLarge?.copyWith(
                         color: colorScheme.onSurface,
                         fontWeight: FontWeight.w700,
                       ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 4),
                     Text(
@@ -728,9 +752,25 @@ class _WeakLessonHomeBanner extends StatelessWidget {
   }
 }
 
-/// KPSS hedef sınav takvimi geri sayım kartı.
+/// Hedef sınava kalan süreyi tek satırda gösteren kompakt geri sayım şeridi.
+///
+/// Solda sınav adı ve tahmini ay/gün dökümü, sağda büyük gün sayısı durur;
+/// kartın tamamına dokunmak hedef sınav seçicisini açar. Ana sayfada görevlerin
+/// önüne geçmemesi için eski 3 kutulu (YIL/AY/GÜN) sayaç yerine bu şerit kullanılır.
+///
+/// Web/Angular benzetmesi: tıklanabilir bir `mat-list-item` gibi; tüm satır tek aksiyondur.
 class _ExamCountdownBanner extends ConsumerWidget {
   const _ExamCountdownBanner();
+
+  /// "9 ay 2 gün" veya "1 yıl 3 ay" gibi kısa, küçük harfli döküm.
+  static String _breakdown(ExamRemainingDetails remaining) {
+    final parts = <String>[
+      if (remaining.years > 0) '${remaining.years} yıl',
+      if (remaining.months > 0) '${remaining.months} ay',
+      if (remaining.days > 0) '${remaining.days} gün',
+    ];
+    return parts.join(' ');
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -744,154 +784,101 @@ class _ExamCountdownBanner extends ConsumerWidget {
         AppRemoteConfig.fallback;
     final selection = ExamSelection.fromLegacyTarget(prefs.targetExam);
     final remaining = selection.detailedRemaining(config: remoteConfig);
+    final hasArrived = remaining.hasArrived;
+    final breakdown = _breakdown(remaining);
 
     return TactileCard(
+      key: const ValueKey('home_exam_countdown_card'),
       onTap: () => TargetExamSelectorBottomSheet.show(context),
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      child: Row(
         children: [
-          Row(
-            children: [
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: colorScheme.surfaceContainerLow,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: colorScheme.outlineVariant),
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: colorScheme.surfaceContainerLow,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: colorScheme.outlineVariant),
+            ),
+            alignment: Alignment.center,
+            child: PhosphorIcon(
+              PhosphorIconsFill.calendarBlank,
+              size: 18,
+              color: colorScheme.primary,
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  selection.displayTitle,
+                  style: textTheme.titleSmall?.copyWith(
+                    color: colorScheme.onSurface,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                alignment: Alignment.center,
-                child: PhosphorIcon(
-                  PhosphorIconsFill.calendarBlank,
-                  size: 20,
-                  color: colorScheme.primary,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      selection.displayTitle,
-                      style: textTheme.titleSmall?.copyWith(
-                        color: colorScheme.onSurface,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                const SizedBox(height: 2),
+                Tooltip(
+                  message: KpssExamTarget.osymDisclaimer,
+                  child: Text(
+                    hasArrived || breakdown.isEmpty
+                        ? 'Tahmini takvim'
+                        : 'Tahmini takvim · $breakdown',
+                    style: textTheme.bodySmall?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
                     ),
-                    Text(
-                      selection.subtitle,
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          if (hasArrived)
+            Text(
+              'Sınav günü',
+              style: textTheme.titleSmall?.copyWith(
+                color: colorScheme.primary,
+                fontWeight: FontWeight.w700,
+              ),
+            )
+          else
+            Semantics(
+              label: 'Sınava ${remaining.totalDays} gün kaldı',
+              excludeSemantics: true,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '${remaining.totalDays}',
+                    key: const ValueKey('home_exam_countdown_days'),
+                    style: textTheme.titleLarge?.copyWith(
+                      color: colorScheme.primary,
+                      fontWeight: FontWeight.w700,
+                      height: 1.1,
+                      fontFeatures: const [FontFeature.tabularFigures()],
                     ),
-                  ],
-                ),
+                  ),
+                  Text(
+                    'gün kaldı',
+                    style: textTheme.labelSmall?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 8),
-              TextButton(
-                onPressed: () => TargetExamSelectorBottomSheet.show(context),
-                style: TextButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                ),
-                child: const Text('Değiştir'),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-
-          // Fiziksel takvim taşlarıyla YIL / AY / GÜN sayaç sırası (sakin, tek tip ve prestijli)
-          Row(
-            children: [
-              Expanded(
-                child: _CountdownMetricTile(
-                  value: remaining.years.toString(),
-                  label: 'YIL',
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _CountdownMetricTile(
-                  value: remaining.months.toString(),
-                  label: 'AY',
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _CountdownMetricTile(
-                  value: remaining.days.toString(),
-                  label: 'GÜN',
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-
-          Text(
-            'Toplam ${remaining.totalDays} gün kaldı',
-            style: textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-              fontFeatures: const [FontFeature.tabularFigures()],
             ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const SizedBox(height: 6),
-          Text(
-            KpssExamTarget.osymDisclaimer,
-            style: textTheme.labelSmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _CountdownMetricTile extends StatelessWidget {
-  final String value;
-  final String label;
-
-  const _CountdownMetricTile({required this.value, required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: colorScheme.outlineVariant),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            value,
-            style: textTheme.titleLarge?.copyWith(
-              color: colorScheme.onSurface,
-              fontWeight: FontWeight.w700,
-              fontFeatures: const [FontFeature.tabularFigures()],
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            label,
-            style: textTheme.labelSmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-              letterSpacing: 0.5,
-              fontWeight: FontWeight.w500,
-            ),
+          const SizedBox(width: 4),
+          PhosphorIcon(
+            PhosphorIconsRegular.caretRight,
+            size: 16,
+            color: colorScheme.onSurfaceVariant,
           ),
         ],
       ),

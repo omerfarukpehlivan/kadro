@@ -131,7 +131,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Hoş geldin'), findsOneWidget);
+      expect(find.byKey(const ValueKey('home_greeting')), findsOneWidget);
       expect(find.text('Bugünkü hedefin'), findsOneWidget);
 
       // Aşağı kaydırarak hatırlatıcıları görüntüle

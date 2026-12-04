@@ -22,12 +22,12 @@ void main() {
   ) async {
     // Uygulamayı çiz: ilk açılışta ana sayfa görünür.
     await tester.pumpWidget(_onboardedApp());
-    expect(find.text('Hoş geldin'), findsOneWidget);
+    expect(find.byKey(const ValueKey('home_greeting')), findsOneWidget);
 
     // Alt menüde "Dersler"e dokun ve animasyonların bitmesini bekle.
     await tester.tap(find.text('Dersler'));
     await tester.pumpAndSettle();
-    expect(find.text('Hoş geldin'), findsNothing);
+    expect(find.byKey(const ValueKey('home_greeting')), findsNothing);
     expect(find.text('Tarih'), findsOneWidget);
 
     // "Pratik"e geç.

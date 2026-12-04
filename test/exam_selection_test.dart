@@ -240,7 +240,14 @@ void main() {
 
         expect(find.text('2027 KPSS Lisans (GY-GK)'), findsOneWidget);
         expect(find.textContaining('KPSS 2027:'), findsNothing);
-        expect(find.textContaining('Toplam 100 gün kaldı'), findsOneWidget);
+        expect(
+          tester
+              .widget<Text>(
+                find.byKey(const ValueKey('home_exam_countdown_days')),
+              )
+              .data,
+          '100',
+        );
       },
     );
 

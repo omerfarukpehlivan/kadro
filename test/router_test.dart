@@ -51,7 +51,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Sınavist'), findsOneWidget);
-      expect(find.text('Hoş geldin'), findsOneWidget);
+      expect(find.byKey(const ValueKey('home_greeting')), findsOneWidget);
     });
 
     testWidgets(
@@ -120,7 +120,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('Sınavist'), findsOneWidget);
-        expect(find.text('Hoş geldin'), findsOneWidget);
+        expect(find.byKey(const ValueKey('home_greeting')), findsOneWidget);
       },
     );
 
@@ -347,9 +347,9 @@ void main() {
         await tester.tap(find.text('Ana Sayfaya Dön'));
         await tester.pumpAndSettle();
 
-        // QuizResultScreen kapanmalı ve doğrudan Ana Sayfa ('Hoş geldin') görünmeli
+        // QuizResultScreen kapanmalı ve doğrudan Ana Sayfa (selam başlığı) görünmeli
         expect(find.byType(QuizResultScreen), findsNothing);
-        expect(find.text('Hoş geldin'), findsOneWidget);
+        expect(find.byKey(const ValueKey('home_greeting')), findsOneWidget);
       },
     );
   });

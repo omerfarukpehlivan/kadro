@@ -1,0 +1,33 @@
+{
+  "$comment": "TASK-185 · Ana sayfa selamı. Mobil HomeGreeting (lib/features/home/data/home_greeting.dart) ve web src/domain/home-greeting.ts bu örneklerle birebir aynı sonucu vermelidir. Saat: mobilde cihaz saati, web panelinde Europe/Istanbul.",
+  "salutations": [
+    { "hour": 5, "minute": 0, "expected": "Günaydın" },
+    { "hour": 11, "minute": 59, "expected": "Günaydın" },
+    { "hour": 12, "minute": 0, "expected": "Hoş geldin" },
+    { "hour": 17, "minute": 59, "expected": "Hoş geldin" },
+    { "hour": 18, "minute": 0, "expected": "İyi akşamlar" },
+    { "hour": 23, "minute": 30, "expected": "İyi akşamlar" },
+    { "hour": 0, "minute": 0, "expected": "İyi akşamlar" },
+    { "hour": 4, "minute": 59, "expected": "İyi akşamlar" }
+  ],
+  "firstNames": [
+    { "displayName": "Ömer Faruk Pehlivan", "expected": "Ömer" },
+    { "displayName": "  Zeynep  ", "expected": "Zeynep" },
+    { "displayName": "irem", "expected": "İrem" },
+    { "displayName": "ılgaz", "expected": "Ilgaz" },
+    { "displayName": "çağrı", "expected": "Çağrı" },
+    { "displayName": null, "expected": null },
+    { "displayName": "", "expected": null },
+    { "displayName": "Memur Adayı", "expected": null },
+    { "displayName": "Google ile Giriş Yapan Aday", "expected": null },
+    { "displayName": "pehlivan.omer", "expected": null },
+    { "displayName": "aday_2027", "expected": null },
+    { "displayName": "ali@ornek.com", "expected": null },
+    { "displayName": "A", "expected": null }
+  ],
+  "greetings": [
+    { "hour": 21, "minute": 15, "displayName": "Ömer Faruk", "expected": "İyi akşamlar, Ömer" },
+    { "hour": 8, "minute": 0, "displayName": "Memur Adayı", "expected": "Günaydın" },
+    { "hour": 14, "minute": 0, "displayName": null, "expected": "Hoş geldin" }
+  ]
+}

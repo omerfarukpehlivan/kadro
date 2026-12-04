@@ -165,7 +165,7 @@ void main() {
     );
 
     testWidgets(
-      'HomeScreen üzerinde Yıl / Ay / Gün sayaç kutuları ve Değiştir butonu render edilmeli',
+      'HomeScreen üzerinde kompakt geri sayım şeridi render edilmeli ve dokununca sınav seçici açılmalı',
       (WidgetTester tester) async {
         final container = ProviderContainer();
         addTearDown(container.dispose);
@@ -183,23 +183,24 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // 1. Sayaç kutuları görünmeli (YIL, AY, GÜN)
-        expect(find.text('YIL'), findsOneWidget);
-        expect(find.text('AY'), findsOneWidget);
-        expect(find.text('GÜN'), findsOneWidget);
-
-        // 2. Seçili sınav başlığı ve Değiştir butonu görünmeli
-        expect(find.textContaining('2028 KPSS Ön Lisans'), findsOneWidget);
-        expect(find.text('Değiştir'), findsOneWidget);
-
-        // 3. ÖSYM resmi takvim bilgilendirme notu görünmeli
+        // 1. Tek satırlık şerit: kalan gün sayısı ve etiketi görünmeli
         expect(
-          find.textContaining('ÖSYM geçmiş sınav takvimi baz alınarak'),
+          find.byKey(const ValueKey('home_exam_countdown_days')),
           findsOneWidget,
         );
+        expect(find.text('gün kaldı'), findsOneWidget);
 
-        // 4. Değiştir butonuna tıklayınca TargetExamSelectorBottomSheet açılmalı
-        await tester.tap(find.text('Değiştir'));
+        // 2. Seçili sınav başlığı görünmeli
+        expect(find.textContaining('2028 KPSS Ön Lisans'), findsOneWidget);
+
+        // 3. Tarihin tahmini olduğu belirtilmeli; ÖSYM notu ipucunda (Tooltip) durur
+        expect(find.textContaining('Tahmini takvim'), findsOneWidget);
+        expect(find.byTooltip(KpssExamTarget.osymDisclaimer), findsOneWidget);
+
+        // 4. Şeride dokununca TargetExamSelectorBottomSheet açılmalı
+        await tester.tap(
+          find.byKey(const ValueKey('home_exam_countdown_card')),
+        );
         await tester.pumpAndSettle();
 
         expect(find.byType(TargetExamSelectorBottomSheet), findsOneWidget);

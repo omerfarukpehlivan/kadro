@@ -101,7 +101,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(HomeScreen), findsOneWidget);
-        expect(find.text('Hoş geldin'), findsOneWidget);
+        expect(find.byKey(const ValueKey('home_greeting')), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );

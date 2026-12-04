@@ -29,7 +29,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // 1. Hero sahnesi doğrulaması
-        expect(find.text('Hoş geldin'), findsOneWidget);
+        expect(find.byKey(const ValueKey('home_greeting')), findsOneWidget);
         expect(find.text('Bugünkü hedefin'), findsOneWidget);
 
         // Ana sayfada hero alanında TuğrulAvatar bulunur
@@ -37,9 +37,8 @@ void main() {
 
         // 2. Takvim bannerı doğrulaması
         expect(find.byIcon(PhosphorIconsFill.calendarBlank), findsOneWidget);
-        expect(find.text('YIL'), findsOneWidget);
-        expect(find.text('AY'), findsOneWidget);
-        expect(find.text('GÜN'), findsOneWidget);
+        expect(find.text('gün kaldı'), findsOneWidget);
+        expect(find.textContaining('Tahmini takvim'), findsOneWidget);
 
         // 3. Hatırlatıcılar doğrulaması
         expect(find.text('Hatırlatıcılar'), findsOneWidget);
