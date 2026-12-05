@@ -248,6 +248,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-204** | **E-KPSS İşitme-1 ve Zihinsel İçeriğini Güçlendirme** | Bu iki kitapçık için Tarih, Güncel ve sınav düzeyi içerik artırılır | ⏳ **Planlandı** | ❌ | ❌ |
 | **TASK-205** | **Tarih, Coğrafya ve Vatandaşlık Doğru Şık Dağılımı** | B Grubu'nda doğru şık harfi yığılması giderilir | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-206** | **Tarih Soruları Okuması & Kaynak Atfı Temizliği** | Paylaşılan İnkılap sorularının kalanı okunur; olgu hataları ve kişi eseri atıfları düzeltilir | ✅ **Tamamlandı** | ✅ | ✅ |
+| **TASK-207** | **KPSS B Tarih Soruları Okuması** | E-KPSS'ye paylaşılmayan Tarih soruları okunur ve hatalar düzeltilir | ✅ **Tamamlandı** | ✅ | ✅ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
 ### 📊 Aktif Mobil & Web Eşleniklik Özeti
@@ -8207,3 +8208,22 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 #### ✅ Kabul Kriterleri
 - [x] 118 soru okundu, bulgular kayıt altında (alan uzmanı okuması değil)
 - [x] Migration canlıda çalıştırıldı ve doğrulandı (`31` ve `26`; salt okuma dökümü 3.201 soruda yerel beklenen sonuçla aynı, kişi adlı atıf 0)
+
+### 📦 TASK-207: KPSS B Tarih Soruları Okuması
+
+- **Durum:** ✅ Tamamlandı (2026-12-06) · 🌐 Web ✅ · 📱 Mobil ✅
+- **Amaç:** E-KPSS'ye paylaşılmayan Tarih soruları okunur ve hatalar düzeltilir.
+- **Bağımlılık:** TASK-206
+
+#### 🔗 Ortak Sözleşme
+- `32_task207_tarih_b_content_fixes.sql` (75 soru; doğru şık harfleri değişmez). `26` gerekmez. Kayıt: `docs/soru_havuzu/tarih/OKUMA_TASK207.md`.
+
+#### 📱 Mobil Kapsamı
+- Yedek `sample_questions.json` aynı düzeltmeleri alır.
+
+#### 🌐 Web Kapsamı
+- Kod değişikliği yok.
+
+#### ✅ Kabul Kriterleri
+- [x] 522 soru okundu, bulgular kayıt altında (alan uzmanı okuması değil)
+- [x] Migration canlıda çalıştırıldı ve doğrulandı (salt okuma dökümü 3.201 soruda yerel beklenen sonuçla aynı)

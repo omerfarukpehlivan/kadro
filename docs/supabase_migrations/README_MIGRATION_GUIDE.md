@@ -130,6 +130,12 @@ Supabase projenizde (`https://supabase.com/dashboard/project/<project-id>/sql`):
 - **Not:** İkisi de idempotenttir; beklenmeyen satır varsa `31` hiçbir şey değiştirmez. Yerelde canlı veri kopyasıyla PGlite'ta denendi, 2026-12-06'da canlıda çalıştırıldı.
 - **İşlem:** Her dosyayı SQL Editör'de ayrı ayrı **RUN** edin. `31` sonucu `duzeltilmis = 27` göstermelidir.
 
+### 19. Adım: KPSS B Tarih Düzeltmeleri (`TASK-207`)
+- **Dosya:** `docs/supabase_migrations/32_task207_tarih_b_content_fixes.sql`
+- **İçerik:** 75 Tarih sorusunda olgu, ifade ve çoklu doğru cevap hatalarını düzeltir; doğru şık harfleri değişmez.
+- **Not:** Idempotenttir; beklenmeyen satır varsa hiçbir şey değiştirmez. Yerelde canlı veri kopyasıyla PGlite'ta denendi (`26` ek değişiklik yapmıyor), 2026-12-06'da canlıda çalıştırıldı.
+- **İşlem:** SQL Editör'de **RUN** edin; sonuç `duzeltilmis = 75` göstermelidir.
+
 ---
 
 ## 🛡️ Çevrimdışı ve Offline-First Güvencesi
