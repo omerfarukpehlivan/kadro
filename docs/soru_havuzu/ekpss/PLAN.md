@@ -1,6 +1,6 @@
 # E-KPSS Soru Havuzu Planı (TASK-141)
 
-> **Durum:** Plan onaylandı (2026-12-05). Parti 1 (40 soru) ve Parti 2 (70 soru) üretildi; derleyici toplamı 110 soru. Yüklemeyi kullanıcı yapar. Biçim: [FORMAT.md](FORMAT.md).
+> **Durum:** Plan onaylandı (2026-12-05). Parti 1 (40), Parti 2 (70) ve Parti 3 (90) üretildi; derleyici toplamı 200 soru. Yüklemeyi kullanıcı yapar. Biçim: [FORMAT.md](FORMAT.md).
 > **Veri:** 2026-12-05'te canlı `public.questions` salt okuma ile incelendi (3.480 aktif `multiple_choice`).
 
 ## 1. Hedef yapı (resmî)
@@ -118,10 +118,12 @@ Bu, yayındaki B Grubu'nu da etkiler. Güncel paylaşımı düzeltmeden yapılma
 |---|---|---:|
 | **1 (üretildi)** | Türk Kültür ve Medeniyetleri: 20 standart + 20 sade | 40 |
 | **2 (üretildi)** | Kültür kalan 20 standart + sade İnkılap 50 (`Atatürk İlke ve İnkılapları` 30, `Kurtuluş Savaşı Hazırlık ve Cepheler` 20) | 70 |
-| 3 | Sade Yurttaşlık, Coğrafya, Güncel | 90 |
+| **3 (üretildi)** | Sade Yurttaşlık, Coğrafya, Güncel (her derste 3 konu × 10; aşağıdaki not) | 90 |
 | 4 | Sade Türkçe | 80 |
 | 5 | Sade Matematik | 80 |
 | — | Paylaşım migration'ı (2.354 aday, elle gözden geçirme sonrası) | 0 yeni |
+
+Parti 3 konuları: Yurttaşlık (`Temel Hukuk Kavramları`, `Yasama, Yürütme ve Yargı`, `İdare Hukuku`), Coğrafya (`Yer Şekilleri ve İklimi`, `Nüfus ve Yerleşme`, `Tarım ve Hayvancılık`), Güncel (`UNESCO Miras Listesi`, `Önemli Günler ve Zirveler`, `Kültür, Sanat ve Edebiyat`). Diğer konularda henüz sade soru yok. Güncel soruları kalıcı genel kültür olgularıdır; yakın dönem gündemi içermez.
 
 - Kaynak: `docs/soru_havuzu/ekpss/*.md` (Matematik `FORMAT.md` düzeni + `varyant` alanı).
 - SQL: küçük bir derleyici (`tools/ekpss/`) üretir; sabit kimlik, `on conflict` güncellemesi.

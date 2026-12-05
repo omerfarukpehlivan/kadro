@@ -5952,7 +5952,7 @@ ADIM 1: `tools/` içindeki soru doğrulama ve ayrıştırma betiklerini güncell
 - **Kapsam:**
   - Ortaöğretim (`EKPSSP1`), Ön Lisans (`EKPSSP2`), Lisans (`EKPSSP3`) için özgün 30 GY + 30 GK soruları (özellikle **Türk Kültür ve Medeniyetleri** ve **Engelli Hakları Mevzuatı**).
   - `İşitme-1` ve `Zihinsel` adayları için sadeleştirilmiş/yalın cümle yapılı `source_variant = 'simplified'` soru varyantları ve hap bilgi kartları.
-- **İlerleme (2026-12-05):** Plan `docs/soru_havuzu/ekpss/PLAN.md`; derleyici `tools/ekpss/`. Parti 1: `Türk Kültür ve Medeniyetleri` 20 standart + 20 sade soru (`docs/soru_havuzu/ekpss/sql/`), Supabase'e yüklenmedi; SQL satırları `is_active = false` ekler. Parti 2: standart kültür 40'a tamamlandı, 50 sade İnkılap Tarihi sorusu eklendi (toplam 110). Yayın ön koşulları PLAN.md §4 (mobil + web).
+- **İlerleme (2026-12-05):** Plan `docs/soru_havuzu/ekpss/PLAN.md`; derleyici `tools/ekpss/`. Parti 1: `Türk Kültür ve Medeniyetleri` 20 standart + 20 sade soru (`docs/soru_havuzu/ekpss/sql/`), Supabase'e yüklenmedi; SQL satırları `is_active = false` ekler. Parti 2: standart kültür 40'a tamamlandı, 50 sade İnkılap Tarihi sorusu eklendi. Parti 3: 90 sade Yurttaşlık, Coğrafya ve Güncel sorusu (toplam 200); sade Türkçe ve Matematik bekliyor. Yayın ön koşulları PLAN.md §4 (mobil + web).
 
 ### 📦 TASK-142 [Ertelendi · İleri Faz]: KPSS DHBT (DHBT-1 Ortak + DHBT-2 3 Öğrenim Düzeyi) Soru, Bilgi Kartı & Eşleştirme Havuzu
 

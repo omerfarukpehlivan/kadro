@@ -51,7 +51,7 @@ insert into public.questions (
  array['ekpss_common']::text[], 'simplified', 5, false),
 -- ekpss-aii-sd-006
 ('5987846c-90a5-5f9b-8b4d-ccc3187b557a', 'Tarih', 'Atatürk İlke ve İnkılapları', 'multiple_choice', 2,
- 'Türkiye Cumhuriyeti''nin ilk başbakanı kimdir?',
+ 'Cumhuriyet’in ilanından sonra ilk başbakanlık görevini kim üstlendi?',
  '{"options":["İsmet İnönü","Fethi Okyar","Celal Bayar","Refik Saydam","Rauf Orbay"],"correctIndex":0}'::jsonb,
  'Cumhuriyet''in ilk başbakanı İsmet İnönü''dür. İnönü daha sonra cumhurbaşkanı da oldu.',
  '"Fethi Okyar" da Atatürk döneminde başbakanlık yaptı. Ama ilk başbakan İsmet İnönü''dür.',

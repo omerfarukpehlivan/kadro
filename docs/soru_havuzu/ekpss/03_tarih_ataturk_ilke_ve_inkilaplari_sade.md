@@ -110,7 +110,7 @@ E) Kazım Karabekir
 - dogru: A
 
 **Soru:**
-Türkiye Cumhuriyeti'nin ilk başbakanı kimdir?
+Cumhuriyet’in ilanından sonra ilk başbakanlık görevini kim üstlendi?
 
 **Şıklar:**
 A) İsmet İnönü
