@@ -5963,7 +5963,7 @@ ADIM 1: `tools/` içindeki soru doğrulama ve ayrıştırma betiklerini güncell
 - [x] 2026 lisans kitapçıkları (%10) ile tarz karşılaştırması: sade sorular gerçek sınavdan basit (`PLAN.md`)
 - [x] İşitme-1 / Zihinsel için karar: B Grubu'ndan kurala dayalı karma paylaşım
 - [x] Kural tabanlı paylaşım SQL'i (`26_task141_ekpss_sharing_rules.sql`, yerelde denendi)
-- [ ] `26` migration'ının canlıda çalıştırılması ve doğrulanması
+- [x] `26` migration'ının canlıda çalıştırılması ve doğrulanması (2026-12-05: standart 1.569, İşitme-1 / Zihinsel 796)
 - [ ] Hatalı tombolo sorusunun (`3178033d`) B Grubu'nda düzeltilmesi
 - [x] 📱 Konu adlarının havuzla eşitlenmesi (`PLAN.md` §4 #1)
 - [x] 🌐 Konu adlarının havuzla eşitlenmesi (`PLAN.md` §4 #1)

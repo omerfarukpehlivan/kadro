@@ -33,7 +33,7 @@ Kapsam dışı: Osmanlı siyasi tarihi, Çağdaş Türk ve Dünya Tarihi.
 
 ### Kurala dayalı paylaşım (güncel yöntem)
 
-`docs/supabase_migrations/26_task141_ekpss_sharing_rules.sql` aşağıdaki sabit listenin yerini alır. Yerel kopyada: standart kitapçık 1.569 (hatalı tombolo sorusu dışarıda), bunların 796'sı İşitme-1 / Zihinsel'e de açık (`source_variant = NULL`): Türkçe 319, Matematik 309, Vatandaşlık 92, Coğrafya 57, Tarih 19. Ölçütler dosyanın başındadır; sözcüklerin günlük dilde olup olmadığını ölçmez.
+`docs/supabase_migrations/26_task141_ekpss_sharing_rules.sql` aşağıdaki sabit listenin yerini alır. 2026-12-05'te canlıda çalıştırıldı ve doğrulandı: standart kitapçık 1.569 (hatalı tombolo sorusu dışarıda), bunların 796'sı İşitme-1 / Zihinsel'e de açık (`source_variant = NULL`): Türkçe 319, Matematik 309, Vatandaşlık 92, Coğrafya 57, Tarih 19. Ölçütler dosyanın başındadır; sözcüklerin günlük dilde olup olmadığını ölçmez.
 
 ### Paylaşım listesi (`docs/supabase_migrations/24_task141_ekpss_shared_pool.sql`)
 
