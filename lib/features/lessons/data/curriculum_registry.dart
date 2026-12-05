@@ -414,21 +414,6 @@ abstract final class CurriculumRegistry {
     );
   }
 
-  static List<LessonSpec> _buildGyUpcomingLessons({
-    Map<String, int>? questionCountOverrides,
-    bool excludeTurkce = false,
-  }) {
-    return kpssGeneralAbilityLessons
-        .where((lesson) => !excludeTurkce || lesson.id != 'turkce')
-        .map(
-          (lesson) => LessonSpec.fromLegacyLesson(
-            lesson,
-            questionCountOverride: questionCountOverrides?[lesson.id],
-          ),
-        )
-        .toList(growable: false);
-  }
-
   static ExamCurriculum _resolveBGrubu(ExamSelection selection) {
     final gkLessons = _buildGkLessons();
     final activeLessons = [
@@ -450,48 +435,47 @@ abstract final class CurriculumRegistry {
     );
   }
 
-  static ExamCurriculum _resolveEkpss(ExamSelection selection) {
-    final baseGkLessons = _buildGkLessons(
-      questionCountOverrides: _ekpssGkQuestionOverrides,
-    );
-    final gkLessons = baseGkLessons
-        .map((lesson) {
-          if (lesson.name == 'Tarih') {
-            return lesson.copyWith(
-              topics: const [
-                'Atatürk İlkeleri ve İnkılap Tarihi',
-                'Türk Kültür ve Medeniyetleri',
-                'Osmanlı Devleti Siyasi ve Kültür Tarihi',
-                'Çağdaş Türk ve Dünya Tarihi (Temel Çerçeve)',
-              ],
-            );
-          }
-          if (lesson.name == 'Coğrafya') {
-            return lesson.copyWith(
-              topics: const [
-                'Türkiye’nin Coğrafi Konumu ve Yerşekilleri',
-                'Türkiye’nin İklimi ve Doğal Afetler',
-                'Türkiye’de Nüfus, Yerleşme ve Ekonomik Coğrafya',
-              ],
-            );
-          }
-          if (lesson.name == 'Vatandaşlık') {
-            return lesson.copyWith(
-              topics: const [
-                'Temel Hukuk ve Devlet Kavramları',
-                'T.C. Anayasası (Yasama, Yürütme, Yargı)',
-                'İdare Hukuku ve Uluslararası Kuruluşlar',
-                'Engelli Hakları Mevzuatı (5378 Sayılı Kanun)',
-              ],
-            );
-          }
-          return lesson;
-        })
-        .toList(growable: false);
+  /// E-KPSS konu listeleri (`TASK-141`). Adlar soru havuzundaki `topic`
+  /// değerleriyle birebir aynıdır; aksi halde konu testleri boş görünür.
+  static const List<String> _ekpssTarihTopics = [
+    'Kurtuluş Savaşı Hazırlık ve Cepheler',
+    'Atatürk İlke ve İnkılapları',
+    'Türk Kültür ve Medeniyetleri',
+  ];
 
-    final gyLessons = _buildGyUpcomingLessons(
-      questionCountOverrides: _ekpssGyQuestionOverrides,
-    );
+  /// E-KPSS'de B Grubu listesinden çıkarılan konular: kapsam dışı olanlar ile
+  /// havuzda E-KPSS sorusu bulunmayan geometri ve sözel mantık.
+  static const Set<String> _ekpssExcludedTopics = {
+    'Uluslararası Kuruluşlar',
+    'Sözel Mantık ve Muhakeme',
+    'Doğruda ve Üçgende Açılar, Üçgenler',
+    'Çokgenler, Dörtgenler ve Çember-Daire',
+    'Analitik Geometri ve Katı Cisimler',
+  };
+
+  /// B Grubu ders tanımını E-KPSS'ye uyarlar. B Grubu test sayıları taşınmaz;
+  /// gerçek sayı havuzdan gelir, 1 yalnızca veri gelene kadarki yedektir.
+  static LessonSpec _toEkpssLesson(Lesson lesson, int questionCount) {
+    final topics = lesson.id == 'tarih'
+        ? _ekpssTarihTopics
+        : lesson.topics
+              .where((topic) => !_ekpssExcludedTopics.contains(topic))
+              .toList(growable: false);
+    return LessonSpec.fromLegacyLesson(
+      lesson,
+      questionCountOverride: questionCount,
+      availabilityOverride: CurriculumAvailability.ready,
+      fallbackTestCount: 1,
+    ).copyWith(topics: topics);
+  }
+
+  static ExamCurriculum _resolveEkpss(ExamSelection selection) {
+    final lessons = [
+      for (final lesson in kpssLessons)
+        _toEkpssLesson(lesson, _ekpssGkQuestionOverrides[lesson.id]!),
+      for (final lesson in kpssGeneralAbilityLessons)
+        _toEkpssLesson(lesson, _ekpssGyQuestionOverrides[lesson.id]!),
+    ];
     final levelLabel = selection.educationLevel.label;
     final extraMinutes = selection.includeExtraTime
         ? selection.disabilityGroup.standardExtraMinutes
@@ -505,11 +489,10 @@ abstract final class CurriculumRegistry {
       totalQuestions: 60,
       standardDurationMinutes: 60 + extraMinutes,
       availability: CurriculumAvailability.partial,
-      activeSectionTitle: 'E-KPSS Genel Kültür (30 Soru)',
-      upcomingSectionTitle: 'E-KPSS Genel Yetenek (30 Soru · Yakında)',
-      activeLessons: gkLessons,
-      upcomingLessons: gyLessons,
-      upcomingContextLabel: 'E-KPSS Genel Yetenek',
+      activeSectionTitle: 'E-KPSS Genel Kültür & Genel Yetenek (60 Soru)',
+      upcomingSectionTitle: '',
+      activeLessons: lessons,
+      upcomingLessons: const [],
       supportsTurkeyMapWorkshop: true,
       supportsMiniGames: true,
       supportsFlashcards: true,

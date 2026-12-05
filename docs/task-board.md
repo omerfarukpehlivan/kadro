@@ -182,7 +182,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-138** | **[Atölyeler & Oyunlar Uyumu] Harita Atölyesi, 60 Saniyede Pençe, Kavram Eşleştirme & Hap Bilgi Kartlarının Çoklu Sınav Kapsamına Uyarlanması** | `MapPracticeHubScreen`, `TrueFalseBlitzScreen`, `ConceptMatchScreen` ve `FlashcardsScreen` modüllerinin aktif `ExamSelection` kapsamına göre filtrelenmesi; henüz özel havuzu olmayan sınav türlerinde çökmeden `"Ortak Genel Kültür / Alan Yakında"` köprüsüyle güvenli boş durum yönetimi | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-139** | **[ERTELENDİ · İleri Faz — Veri Altyapısı] Çoklu Sınav İçerik Doğrulama & Seed Pipeline (`validate_sql.py` + `distractor_trap` & `exam_scopes` Linter)** | Diğer sınav aileleri (`E-KPSS / DHBT / MEB-AGS / A Grubu`) açıldığında toplu soru üretimi için `tools/validate_sql.py` / parser betiklerinin çoklu sınav allowlist kurallarıyla güncellenmesi | ⏸️ **Ertelendi (Çok Yakında / İleri Faz)** | ❌ | ❌ |
 | **TASK-140** | **[DEĞİŞTİRİLDİ] Ortak GY-GK (Türkçe, Matematik & Geometri + Ön Lisans/Ortaöğretim Seviye Varyantları) Soru & Kart Havuzu** | KPSS B Grubu için `TASK-165`, `TASK-167`, `TASK-173`, `TASK-174`, `TASK-175`, `TASK-177` ve `TASK-178` ile büyük ölçüde tamamlandı; kalan havuz rötuşları `TASK-180`'e taşındı | ⏭️ **Değiştirildi** (`TASK-165..178` & `TASK-180`) | ➖ | ➖ |
-| **TASK-141** | **[ERTELENDİ · İleri Faz — Faz B] E-KPSS Özgün Soru, `İşitme-1` / `Zihinsel` Sadeleştirilmiş Varyantlar & Engelli Hakları Havuzu Üretimi** | `TASK-179` kapsamında seçime kapalı/"Çok yakında" tutulan E-KPSS için ileri faz soru ve sadeleştirilmiş metin varyantları üretimi | ⏸️ **Ertelendi (Çok Yakında / İleri Faz)** | ❌ | ❌ |
+| **TASK-141** | **[Devam Ediyor — Faz B] E-KPSS Özgün Soru, `İşitme-1` / `Zihinsel` Sadeleştirilmiş Varyantlar & Engelli Hakları Havuzu Üretimi** | `TASK-179` kapsamında seçime kapalı/"Çok yakında" tutulan E-KPSS için ileri faz soru ve sadeleştirilmiş metin varyantları üretimi | 🔄 **Devam Ediyor** (içerik üretildi; yayın işleri bekliyor, E-KPSS kilitli) | ❌ | ❌ |
 | **TASK-142** | **[ERTELENDİ · İleri Faz — Faz C] KPSS DHBT (DHBT-1 Ortak + DHBT-2 3 Öğrenim Düzeyi) Soru, Bilgi Kartı & Eşleştirme Havuzu Üretimi** | `TASK-179` kapsamında seçime kapalı/"Çok yakında" tutulan KPSS DHBT için ileri faz özgün soru ve kart üretimi | ⏸️ **Ertelendi (Çok Yakında / İleri Faz)** | ❌ | ❌ |
 | **TASK-143** | **[ERTELENDİ · İleri Faz — Faz D] MEB-AGS (Eğitim Bilimleri + TYMM + Mevzuat) & Öncelikli ÖABT Branşları Özgün Soru Havuzu Üretimi** | `TASK-179` kapsamında seçime kapalı/"Çok yakında" tutulan MEB-AGS & ÖABT için ileri faz özgün soru üretimi | ⏸️ **Ertelendi (Çok Yakında / İleri Faz)** | ❌ | ❌ |
 | **TASK-144** | **[ERTELENDİ · İleri Faz — Faz E] KPSS A Grubu (Önce Çekirdek `P48`: Hukuk, İktisat, Maliye, Muhasebe; Sonra 5 Alan) Özgün Soru Havuzu Üretimi** | `TASK-179` kapsamında seçime kapalı/"Çok yakında" tutulan KPSS A Grubu için ileri faz özgün soru üretimi | ⏸️ **Ertelendi (Çok Yakında / İleri Faz)** | ❌ | ❌ |
@@ -248,7 +248,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
   4. `TASK-182`: Performans, Bellek, Ağ & Bundle Optimizasyonu (`📱 ✅ · 🌐 ✅`)
   5. `TASK-164`: Yayın Öncesi Mağaza Uyumluluk Kapısı (`app-store-audit`) (`📱 ❌ · 🌐 ❌`)
 - **Sonradan İptal Edilen / Başka Görevle Değiştirilen Eski Görevler (`➖` / `➖` — Ele Alınmıyor):** `TASK-11`, `TASK-12`, `TASK-14`–`TASK-17`, `TASK-31`–`TASK-33`, `TASK-56` (*eski tema/Lucide/MascotCoachBanner katmanı -> `TASK-66`, `TASK-67`, `TASK-68`, `TASK-107 - TASK-108`, `TASK-112` ile yenilendi*), `TASK-30` (*eski GK Onboarding -> `TASK-131` ile yenilendi*), `TASK-64` (*tekil konu indirme ikonu -> `TASK-75` ile sadeleştirildi*), `TASK-78` (*Pomodoro Stüdyosu `824eac4` ile kaldırıldı; Geri Sayım `TASK-126`'da*), `TASK-110` (*tempo adaptasyonu -> `TASK-116` ile yenilendi*), `TASK-111` (*GY 'Yakında' vitrini -> `TASK-133` ile gerçek müfredata geçti*), `TASK-119` (*Auth-First kapısı -> `TASK-155` Misafir Öncelikli Açılış ile iptal edildi*), `TASK-140` (*Ortak GY-GK B Grubu üretimi `TASK-165..178` ile tamamlandı; son rötuşlar `TASK-180`'de*), `TASK-156` (*Flutter Web Wasm SEO -> `kadro-web` Next.js ayrışmasıyla iptal edildi*).
-- **⏸️ İleri Faza Ertelenenler ("Çok Yakında" Kapsamı — Şu An Başlanmayacak):** `TASK-139`, `TASK-141`–`TASK-144` (E-KPSS, DHBT, MEB-AGS + ÖABT, KPSS A Grubu veri üretimi & çoklu sınav linter), `*[GELECEK FAZ]*` (Pazar 20:00 Canlı KPSS Denemesi).
+- **⏸️ İleri Faza Ertelenenler ("Çok Yakında" Kapsamı — Şu An Başlanmayacak):** `TASK-139`, `TASK-142`–`TASK-144` (DHBT, MEB-AGS + ÖABT, KPSS A Grubu veri üretimi & çoklu sınav linter; E-KPSS `TASK-141` 2026-12-05'te başlatıldı), `*[GELECEK FAZ]*` (Pazar 20:00 Canlı KPSS Denemesi).
 - **Diğer Bekleyen / Kısmi Kalemler:** `TASK-193` (Kademeli Reklam Politikası — `📱 ✅ · 🌐 ✅`; yalnızca 🌐 ADIM 3 web reklam adaptörü + çerez onayı, Google Ad Manager hesabı hazır olunca), `TASK-40` & `TASK-99` (🌐 Web ödeme — `iyzico`, kullanıcı kararıyla ertelendi), `TASK-152` (🌐 Web Billing + Vercel), `TASK-161` (`🟢 Tamamlandı (Eşlenik): 🌐 ✅ · 📱 ✅`).
 - **🌐 Web'e Özgü, `kadro-web`'de Takip Edilenler (Mobil `🚫`):** `TASK-145`, `TASK-146`, `TASK-147`, `TASK-149`, `TASK-151` (`Web ✅`) ve `TASK-152` (`Web ❌`: `06_web_subscriptions.sql` uygulandı, **`iyzico` Web Billing + Vercel** kullanıcı kararıyla ertelendi). Tablet ortak düzenlerini koruyan `TASK-148` ve `TASK-150` *(iptal edilen Pomodoro hariç)* her iki platformda da `✅`'tir.
 - **🟡 Kısmi — Mobil'de Aktif Olup Web'de Kalan Ödeme Kalemleri (`Web ❌ · Mobil ✅`):** `TASK-40` & `TASK-99` *(aktif web kredi kartı ödeme adımı `iyzico` kullanıcı talebiyle ertelendi; mevcut `PRO` kontrolleri `profiles.is_pro` ve `user_subscriptions` üzerinden aktiftir)*. Eşlenik hale getirilen görevler (`TASK-29`, `TASK-37`, `TASK-39`, `TASK-47`, `TASK-48`, `TASK-52`, `TASK-57`, `TASK-65`, `TASK-68`, `TASK-76`, `TASK-90`, `TASK-94`, `TASK-113`, `TASK-116`, `TASK-121`, `TASK-124`, `TASK-130`–`TASK-138`, `TASK-154`, `TASK-155`, `TASK-157`–`TASK-159`, `TASK-162`, `TASK-163`, `TASK-165`–`TASK-168`, `TASK-172`, `TASK-174`–`TASK-176`) `kadro-web` üzerinde uygulanıp **`Web ✅`** durumuna geçirildi.
@@ -5947,13 +5947,37 @@ ADIM 1: `tools/` içindeki soru doğrulama ve ayrıştırma betiklerini güncell
   - Türkçe (`710` soru, `45` konu anlatımı bölümü -> `TASK-165`, `TASK-170`), Matematik & Geometri (`590` soru / `168` SVG + `48` konu anlatımı bölümü -> `TASK-173`, `TASK-174`, `TASK-177`, `TASK-178`) ve Ön Lisans/Ortaöğretim ortak GY-GK etiketlemesi + zorluk tavanı (`TASK-167`, `TASK-176`) tamamlandı.
   - Kalan B Grubu havuz/bülten/çeldirici rötuşları `TASK-180`'e devredildi.
 
-### 📦 TASK-141 [Ertelendi · İleri Faz]: E-KPSS Özgün Soru, Sadeleştirilmiş (`İşitme-1` / `Zihinsel`) Metin Varyantları & Engelli Hakları Havuzu
+### 📦 TASK-141 [Devam Ediyor]: E-KPSS Özgün Soru, Sadeleştirilmiş (`İşitme-1` / `Zihinsel`) Metin Varyantları & Engelli Hakları Havuzu
 
-- **Durum:** ⏸️ **Ertelendi *(Çok Yakında / İleri Faz)***
+- **Durum:** 🔄 **Devam Ediyor** · E-KPSS seçimi `TASK-179` gereği kilitli
 - **Kapsam:**
   - Ortaöğretim (`EKPSSP1`), Ön Lisans (`EKPSSP2`), Lisans (`EKPSSP3`) için özgün 30 GY + 30 GK soruları (özellikle **Türk Kültür ve Medeniyetleri** ve **Engelli Hakları Mevzuatı**).
   - `İşitme-1` ve `Zihinsel` adayları için sadeleştirilmiş/yalın cümle yapılı `source_variant = 'simplified'` soru varyantları ve hap bilgi kartları.
-- **İlerleme (2026-12-05):** Plan `docs/soru_havuzu/ekpss/PLAN.md`; derleyici `tools/ekpss/`. Parti 1: `Türk Kültür ve Medeniyetleri` 20 standart + 20 sade soru (`docs/soru_havuzu/ekpss/sql/`), SQL satırları `is_active = false` ekler. Parti 2: standart kültür 40'a tamamlandı, 50 sade İnkılap Tarihi sorusu eklendi. Parti 3: 90 sade Yurttaşlık, Coğrafya ve Güncel sorusu (toplam 200). Parti 4: 80 sade Türkçe sorusu (toplam 280). Parti 5: 80 sade Matematik sorusu (cevap anahtarı hesapla doğrulanır); planlanan 360 soru tamamlandı. Paylaşım migration'ı `24_task141_ekpss_shared_pool.sql` hazır (1.570 soru, Güncel hariç; 2026-12-05'te canlıda çalıştırıldı). 360 yeni soru aynı gün `00_tum_ekpss_yukleme.sql` ile pasif yüklendi (kullanıcı sayımı 360). Kalan: alan okuması, PLAN.md §4 kod işleri ve Güncel paylaşımı. Yayın ön koşulları PLAN.md §4 (mobil + web).
+- **İlerleme (2026-12-05):** Plan `docs/soru_havuzu/ekpss/PLAN.md`; derleyici `tools/ekpss/`. Parti 1: `Türk Kültür ve Medeniyetleri` 20 standart + 20 sade soru (`docs/soru_havuzu/ekpss/sql/`), SQL satırları `is_active = false` ekler. Parti 2: standart kültür 40'a tamamlandı, 50 sade İnkılap Tarihi sorusu eklendi. Parti 3: 90 sade Yurttaşlık, Coğrafya ve Güncel sorusu (toplam 200). Parti 4: 80 sade Türkçe sorusu (toplam 280). Parti 5: 80 sade Matematik sorusu (cevap anahtarı hesapla doğrulanır); planlanan 360 soru tamamlandı. Paylaşım migration'ı `24_task141_ekpss_shared_pool.sql` hazır (1.570 soru, Güncel hariç; 2026-12-05'te canlıda çalıştırıldı). 360 yeni soru aynı gün `00_tum_ekpss_yukleme.sql` ile pasif yüklendi (kullanıcı sayımı 360). Kalan: alan okuması, PLAN.md §4 kod işleri ve Güncel paylaşımı. Yayın ön koşulları PLAN.md §4 (mobil + web). §4 #1 mobil (2026-12-05): E-KPSS konu adları havuzla eşitlendi, GY Türkçe ve Matematik listeye açıldı (aile kilidi sürüyor). 🌐 Web (2026-12-05): aynı liste `src/domain/curriculum.ts` içine uygulandı. Listede: Tarih `Kurtuluş Savaşı Hazırlık ve Cepheler`, `Atatürk İlke ve İnkılapları`, `Türk Kültür ve Medeniyetleri`; diğer derslerde B Grubu adları, `Uluslararası Kuruluşlar`, `Sözel Mantık ve Muhakeme` ve üç geometri konusu hariç.
+
+#### ✅ Yapılacaklar
+- [x] Soru planı ve derleyici (`PLAN.md`, `tools/ekpss/`)
+- [x] 360 yeni soru (40 standart, 320 sade)
+- [x] B Grubu'ndan 1.570 sorunun paylaşımı canlıda (`24_task141`)
+- [x] 360 sorunun Supabase'e pasif yüklenmesi
+- [x] 2026 lisans kitapçıkları (%10) ile tarz karşılaştırması: sade sorular gerçek sınavdan basit (`PLAN.md`)
+- [x] İşitme-1 / Zihinsel için karar: B Grubu'ndan kurala dayalı karma paylaşım
+- [x] Kural tabanlı paylaşım SQL'i (`26_task141_ekpss_sharing_rules.sql`, yerelde denendi)
+- [ ] `26` migration'ının canlıda çalıştırılması ve doğrulanması
+- [ ] Hatalı tombolo sorusunun (`3178033d`) B Grubu'nda düzeltilmesi
+- [x] 📱 Konu adlarının havuzla eşitlenmesi (`PLAN.md` §4 #1)
+- [x] 🌐 Konu adlarının havuzla eşitlenmesi (`PLAN.md` §4 #1)
+- [ ] 🌐 `simplified` varyantının `zihinsel` için de istenmesi (§4 #2)
+- [ ] 🌐 Boş süzgeçte süzülmemiş havuza düşmenin kaldırılması (§4 #3)
+- [ ] 📱🌐 `preferred` verilmeyen yollarda `zihinsel` görünürlüğü (§4 #4)
+- [ ] 📱🌐 `standard` / `simplified` eşleniklik örnekleri (§4 #5)
+- [ ] 📱🌐 Seçim süzmeyen havuz yollarının kapatılması (§4 #7)
+- [ ] 📱🌐 Sorusu olmayan konuların boş test göstermemesi
+- [ ] Soruların uzman içerik kontrolü
+- [ ] Güncel sorularının paylaşımı (doğru şık yığılması düzeltildikten sonra)
+- [ ] Engelli Hakları içeriği (sınavda çıktığı teyit edilirse)
+- [ ] E-KPSS konu anlatımı, deneme ve etkileşimli içerik
+- [ ] Soruların yayına alınması (`is_active = true`) ve aile kilidinin açılması
 
 ### 📦 TASK-142 [Ertelendi · İleri Faz]: KPSS DHBT (DHBT-1 Ortak + DHBT-2 3 Öğrenim Düzeyi) Soru, Bilgi Kartı & Eşleştirme Havuzu
 

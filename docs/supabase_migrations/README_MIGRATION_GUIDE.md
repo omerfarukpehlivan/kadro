@@ -93,6 +93,12 @@ Supabase projenizde (`https://supabase.com/dashboard/project/<project-id>/sql`):
 - **Not:** `postgres` rolüyle çalıştırılır; idempotenttir ve `24` ile sıra bağımsızdır. Denetim tutmazsa hiçbir şey değişmez. Eski kopyayı üreten yükleme SQL'lerini yeniden çalıştırmayın.
 - **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın. Geri ekleme: dosyanın başındaki not.
 
+### 13. Adım: E-KPSS Kurala Dayalı Paylaşım (`TASK-141`)
+- **Dosya:** `docs/supabase_migrations/26_task141_ekpss_sharing_rules.sql`
+- **İçerik:** B Grubu sorularını kurala göre E-KPSS'ye paylaşır; kolay/orta ve kısa olanları İşitme-1 ve Zihinsel kitapçığına da açar. `24` listesinin yerini alır.
+- **Not:** Idempotenttir. B sorusu ekleyip düzelttikten sonra yeniden çalıştırın. Yerelde PGlite ile denendi.
+- **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın. Geri alma: dosyanın başındaki not.
+
 ---
 
 ## 🛡️ Çevrimdışı ve Offline-First Güvencesi

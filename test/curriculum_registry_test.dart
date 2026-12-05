@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -138,14 +140,11 @@ void main() {
         educationLevel: EducationLevel.lisans,
       );
       final ekpssCurriculum = CurriculumRegistry.resolve(ekpssSel);
-      expect(
-        ekpssCurriculum.activeLessons.any((l) => l.name == 'Türkçe'),
-        isFalse,
-      );
-      final ekpssTurkce = ekpssCurriculum.upcomingLessons.firstWhere(
+      final ekpssTurkce = ekpssCurriculum.activeLessons.firstWhere(
         (l) => l.name == 'Türkçe',
       );
-      expect(ekpssTurkce.isComingSoon, isTrue);
+      expect(ekpssTurkce.isComingSoon, isFalse);
+      expect(ekpssCurriculum.upcomingLessons, isEmpty);
 
       // Eski onlyGk ile oluşturulan veya JSON'dan okunan Lisans B Grubu da Türkçe'yi aktif içerir (TASK-166)
       final legacyLisansSelection = ExamSelection.fromJson(const {
@@ -180,6 +179,40 @@ void main() {
       expect(gkQuestion.matchesSelection(lisansGyGk), isTrue);
     });
 
+    test('E-KPSS konu adları soru havuzuyla birebir eşleşir (TASK-141)', () {
+      final curriculum = CurriculumRegistry.resolve(
+        const ExamSelection(family: KpssExamFamily.ekpss),
+      );
+      final listed = {
+        for (final lesson in curriculum.activeLessons)
+          for (final topic in lesson.topics) '${lesson.name}|$topic',
+      };
+      // Yeni E-KPSS soruları ve paylaşılan B Grubu soruları (SQL dosyalarından).
+      final load = File('docs/soru_havuzu/ekpss/00_tum_ekpss_yukleme.sql')
+          .readAsStringSync();
+      final share = File(
+        'docs/supabase_migrations/24_task141_ekpss_shared_pool.sql',
+      ).readAsStringSync();
+      String unquote(String value) => value.replaceAll("''", "'");
+      final pool = {
+        for (final m in RegExp(
+          r"'([^'\n]+)', '((?:[^'\n]|'')+)', 'multiple_choice'",
+        ).allMatches(load))
+          '${m[1]}|${unquote(m[2]!)}',
+        for (final m in RegExp(
+          r'^  -- (.+?) · (.+)$',
+          multiLine: true,
+        ).allMatches(share))
+          '${m[1]}|${m[2]}',
+      };
+
+      expect(pool.length, greaterThan(30));
+      expect(pool.difference(listed), isEmpty);
+      expect(listed, isNot(contains('Tarih|Osmanlı Dağılma Dönemi')));
+      expect(listed, isNot(contains('Tarih|Çağdaş Türk ve Dünya Tarihi')));
+      expect(listed, isNot(contains('Vatandaşlık|Uluslararası Kuruluşlar')));
+    });
+
     test('E-KPSS ek süre ve 30 GY + 30 GK dağılımını doğru hesaplar', () {
       const selection = ExamSelection(
         family: KpssExamFamily.ekpss,
@@ -199,8 +232,8 @@ void main() {
       );
 
       expect(curriculum.totalQuestions, 60);
-      expect(activeQ, 30);
-      expect(upcomingQ, 30);
+      expect(activeQ, 60);
+      expect(upcomingQ, 0);
       expect(curriculum.standardDurationMinutes, 90);
     });
 

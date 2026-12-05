@@ -31,6 +31,10 @@ Kapsam dışı: Osmanlı siyasi tarihi, Çağdaş Türk ve Dünya Tarihi.
 
 `disability_variant` kullanılamadığı için "yalnız Görme'den gizle" yapılamaz. Şekilli ve görsele atıflı sorular E-KPSS'ye hiç paylaşılmaz.
 
+### Kurala dayalı paylaşım (güncel yöntem)
+
+`docs/supabase_migrations/26_task141_ekpss_sharing_rules.sql` aşağıdaki sabit listenin yerini alır. Yerel kopyada: standart kitapçık 1.569 (hatalı tombolo sorusu dışarıda), bunların 796'sı İşitme-1 / Zihinsel'e de açık (`source_variant = NULL`): Türkçe 319, Matematik 309, Vatandaşlık 92, Coğrafya 57, Tarih 19. Ölçütler dosyanın başındadır; sözcüklerin günlük dilde olup olmadığını ölçmez.
+
 ### Paylaşım listesi (`docs/supabase_migrations/24_task141_ekpss_shared_pool.sql`)
 
 Üretici: `tools/ekpss/build_share_migration.mjs`. Supabase'de çalıştırıldı (2026-12-05); 1.570 satır doğrulandı.
@@ -82,7 +86,9 @@ Sade sayılar yaklaşık 5 tekrarsız denemeye yeter.
 - Şekil, grafik, tablo yok.
 - `explanation` ve `distractor_trap` da sade dille yazılır.
 
-Bu kurallar varsayımdır: yerel arşivde E-KPSS kitapçığı yok. 2026 EKPSS temel kitapçıkları indirilirse (ayrı onay) kalıp karşılaştırılıp güncellenir.
+**Gerçek sınavla karşılaştırma (2026-12-05):** 2026 EKPSS lisans kitapçıklarının yayımlanan %10'u (üç kitapçık, her birinden birkaç soru; telifli, depoya alınmadı) okundu. İşitme-1 ve Zihinsel sorularında bizim sınırlarımızın çok üstünde paragraflar, İşitme-1'de olumsuz kökler, hukuk terimi soran sorular var. Bu kurallarla yazılan 320 soru **gerçek sınavdan belirgin biçimde basittir**; temel alıştırma sayılmalı, sınav provası değil. Örneklem küçüktür ve yalnız lisans düzeyini kapsar.
+
+Kılavuz (2026, bölüm 1.2 ve 3.1) ders ve soru sayılarını tüm kitapçıklar için tek tabloda verir; Engelli Hakları tabloda yoktur.
 
 ## 4. Yayından önce gereken kod işleri (bu görevin soru üretimi dışında)
 
@@ -90,7 +96,7 @@ E-KPSS şu an seçime kapalı (`TASK-179`), yani acil kullanıcı etkisi yok.
 
 | # | Yer | Sorun |
 |---|---|---|
-| 1 | Mobil `_resolveEkpss` + web `curriculum.ts` | Konu adları havuzdakilerle eşleşmiyor; paylaşılan sorular konu testlerinde görünmez. Kapsam dışı Osmanlı ve Çağdaş konuları listede. GY "Yakında". |
+| 1 | Mobil `_resolveEkpss` (✅ 2026-12-05) + web `curriculum.ts` (✅ 2026-12-05) | Konu adları havuzdakilerle eşleşmiyor; paylaşılan sorular konu testlerinde görünmez. Kapsam dışı Osmanlı ve Çağdaş konuları listede. GY "Yakında". İki istemcide düzeltildi: geometri, sözel mantık ve Uluslararası Kuruluşlar listede yok; `Engelli Hakları` konusu kaldırıldı (soru yok). |
 | 2 | Web `studio-queries.ts` | `simplified` yalnız `isitme1` için isteniyor; mobil `zihinsel` için de istiyor. Web'de zihinsel adayı standart soru görür. |
 | 3 | Web `studio-queries.ts` | Süzgeç boş dönerse süzülmemiş havuza düşüyor; kapsam dışı soru sızabilir. |
 | 4 | Web `question.ts` `matchesExamSelection` | `preferred` verilmeyen yollarda `zihinsel` sade soruyu göremiyor (mobilde de aynı dal yalnız `isitme1`). |

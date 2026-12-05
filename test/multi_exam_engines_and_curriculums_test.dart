@@ -48,7 +48,7 @@ void main() {
       },
     );
 
-    test('Faz B: E-KPSS 3 düzeyde 30 GY + 30 GK ve Engelli Hakları içerir', () {
+    test('Faz B: E-KPSS 3 düzeyde 30 GY + 30 GK dağılımını korur', () {
       for (final level in EducationLevel.values) {
         final curriculum = CurriculumRegistry.resolve(
           ExamSelection(
@@ -69,7 +69,7 @@ void main() {
         expect(tarih.questionCount, 13);
         expect(tarih.topics, contains('Türk Kültür ve Medeniyetleri'));
         expect(vat.questionCount, 6);
-        expect(vat.topics.join(' '), contains('Engelli Hakları'));
+        expect(vat.topics, isNot(contains('Uluslararası Kuruluşlar')));
       }
     });
 
