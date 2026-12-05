@@ -1,0 +1,818 @@
+-- =============================================================================
+-- 25_task195_delete_duplicate_questions.sql — TASK-195: Birebir kopya soruları silme
+-- =============================================================================
+-- Canlı public.questions içinde 580 soru iki kez kayıtlı (Vatandaşlık 300,
+-- Güncel Bilgiler 240, Tarih 40): prompt_text, interaction_data, açıklama, tuzak,
+-- konu ve zorluk aynı, yalnız id farklı. Neden: id / on conflict içermeyen yükleme
+-- SQL'leri iki kez çalıştırılmış.
+--
+-- Her çiftte küçük kimlik KALIR, diğeri SİLİNİR (3.480 → 2.900 çoktan seçmeli).
+--   • Soru logları, yanlış defteri, hata bildirimleri, yarım testler ve konu
+--     anlatımı kontrol soruları kalan kimliğe taşınır. Aynı kullanıcıda iki yanlış
+--     defteri satırı varsa birleştirilir.
+--   • Silinen satırlar public.questions_dedupe_backup tablosuna kopyalanır
+--     (istemcilere kapalı).
+--
+-- 24_task141_ekpss_shared_pool.sql listesindeki kimliklerin tümü kalır; iki dosya
+-- hangi sırayla çalıştırılırsa çalıştırılsın sonuç aynıdır.
+-- Idempotenttir. Supabase SQL Editor'da postgres rolüyle tek seferde çalıştırın.
+-- Bir denetim tutmazsa hiçbir şey değişmez.
+--
+-- Silinen soruları geri eklemek (taşınan atıflar geri alınmaz):
+--   insert into public.questions
+--   select (jsonb_populate_record(null::public.questions, row_data)).*
+--     from public.questions_dedupe_backup
+--   on conflict (id) do nothing;
+-- =============================================================================
+
+begin;
+
+create temp table dedupe_pairs (keep_id uuid not null, drop_id uuid primary key) on commit drop;
+
+insert into dedupe_pairs (keep_id, drop_id) values
+  -- Güncel Bilgiler · Bilim ve Teknoloji Gelişmeleri
+  ('0c6d87ef-bc2d-4482-9334-4abb8393325e', '8c33497f-aaf3-4a7c-8732-7baae9cb7cd3'),
+  ('0e5d9db7-d544-4b5e-9fbd-8ae081ae8a7c', 'a2c6e176-40a1-4b7b-8427-781887e20a75'),
+  ('0f742b06-a736-479d-af5e-ffbaba0c626f', 'f0ae7513-25c9-4a3b-86ac-306496c99d8b'),
+  ('12b79110-adfd-4de9-8916-0eed5840bec0', 'ed7de7c6-1d1b-41b0-be90-52d837b25b6a'),
+  ('1c53a400-3cdd-4989-bccb-096428e6216c', '76054d2f-7f44-4718-870b-7b3b9a5b5056'),
+  ('2e5e1cff-e3b0-41eb-9a37-44bde71dc75a', '3333c1c3-bf0f-40b8-ac99-9a2e014ad9a1'),
+  ('305da5e5-143f-4c47-b50f-7d457c76f22e', '408a2a72-75dc-407f-8bf1-ed65d799411e'),
+  ('36ea0d38-7cdf-44e2-bae9-c1955f97fdfd', '710fbcdd-feef-423f-9546-0a34e06e1314'),
+  ('39b5aed0-e90a-4522-94d9-b736213e4b60', '5f6b6491-850c-45cd-9d05-15371e0c8778'),
+  ('3b91680f-83df-4151-8e8b-761f3df161c8', '911e7d13-f3c7-4d23-891b-c2db94cb73f9'),
+  ('3f74f264-97cc-41dd-95cb-9d505615f6a8', '4ef71d7d-a71b-4318-9fa1-61c7ff2ac7ad'),
+  ('42589df0-a794-4354-9149-72dd35812a88', 'fa919c8d-030d-415c-bcfc-91a8dec08027'),
+  ('44b5336b-cbe6-457a-8ad3-cf6a996a7375', '6045d1fe-4c4a-4cb2-8b9a-03bf831ad50c'),
+  ('48daef0b-bf1a-4b1a-a693-d4dca6a5aebb', '94ac7c72-c3f0-4a83-bf3f-f253be4191e7'),
+  ('49a23029-99f8-4e0a-aa00-efd2639ac3e5', 'ea1ca666-32bf-4718-a106-0c329288b48c'),
+  ('4e0ef2a2-74bb-45ba-82b1-4d59ba4d6905', 'aed0cd36-85ca-4b47-8b7c-65da6c2cf75a'),
+  ('51af21f7-9889-4d5c-b9ad-76e52eee8c0d', 'f685591c-e610-471e-8fc5-5c63710829b8'),
+  ('5b1e8587-b907-459c-a0e1-da74955f2cc0', 'a62532aa-f87a-449e-975a-e8b2a708f7c7'),
+  ('5bcfb334-afac-47e2-a270-c384b8f0ae63', '8d4d3cd8-40a2-4750-889e-7237434d0db2'),
+  ('5f43a5d0-5e21-476a-bea3-cd75b6d95006', 'e69c8f8a-5842-4918-a1c1-e661f9bce6db'),
+  ('62b0f0f8-62d5-456b-b827-abd10c43f72b', 'c018aebf-c2d5-45ae-af95-6c6de569513c'),
+  ('62be107c-a02c-41c1-b261-e1db3285ff87', '7c52a545-b32e-4d5a-a6d8-d93ecac54314'),
+  ('64313869-620c-4c58-aad0-62eae0903051', '8c2b22ef-c9c4-4c4a-8329-0af29fb53fbc'),
+  ('662b0ee6-e85f-4045-a2a2-0dc9fadfea96', 'a91409e1-1eea-423a-85ce-d6f4e6d47b01'),
+  ('67b6a4b6-a40b-45d8-a4d8-63abcf62e28f', 'e13cfb27-4863-4de3-b2ab-cf04d9aecf23'),
+  ('67fc10c7-746a-43b3-a6f2-31257f7e0fef', '8122ebf8-bc27-472b-b8fa-cf202bd3ad0d'),
+  ('697785d7-b5cc-4d12-83a3-0595abc62461', 'bd914729-cd91-48b0-a182-0a46495b8213'),
+  ('720acc72-d9df-4cb0-bd09-48d32a253c80', 'e7072504-b399-465d-9339-1e27f53f70e8'),
+  ('72191e30-986e-46fa-9e8b-0d7381dbffd3', 'a6d120cd-9373-42f5-9aaa-6a2a270c0e60'),
+  ('781776f0-f35b-4207-abfc-3b2dc126f9aa', 'a3241a82-13a5-4e60-baf9-8dac45049a74'),
+  ('7866a348-9c22-4022-9587-0fe2816b03e2', 'f4633a1e-570c-4253-82de-886886a8535e'),
+  ('7c737f0a-8747-41bc-87e0-826793c99c04', '8988c8ea-2d57-4eb2-9df7-da3e595b3f39'),
+  ('802f5d80-058c-45db-b357-f99218d9a684', 'cb641e3b-34a4-4b64-8fa9-f8d8d553e75e'),
+  ('80eff546-e623-41af-9b9b-2a9681089cb3', '96264331-f20f-4e6d-92e0-b278ad52f7dc'),
+  ('8521c188-1d13-4e20-bf9e-f1db5f8ccb37', '8579817d-b2d5-422e-ac3f-5fc0417c51e5'),
+  ('8a20353b-f7ec-428d-92b0-4397613c2e6c', 'e9deec88-f299-454a-ab07-d38c13a746c1'),
+  ('8cc02edd-bc20-418c-9ade-26f5b7b8d2e3', 'cd47ba68-00cd-4b4f-a7b4-ab7acf8b4d73'),
+  ('98012902-6203-49c7-bd35-d8d89802b734', 'ed1cc8ce-a0c1-4a01-b22d-36d2ff9b43e1'),
+  ('a2835783-f45f-480e-9e0e-640234f02919', 'ed82a39a-d5cc-4456-83e0-6c891d89b0e8'),
+  ('dbad871e-45c9-4ac6-b8ac-efc0ff3e075d', 'fe5b85a3-9d68-441a-9eef-22c73e0f2955'),
+  -- Güncel Bilgiler · Kültür, Sanat ve Edebiyat
+  ('0481f47b-70ed-4bab-9d91-fa7a5adb5877', 'c8762aff-f72e-41d2-b711-683dfc6f9c91'),
+  ('08c154a8-b1f9-4237-96dd-777c2788b639', 'aa549cb3-42e4-4740-8c41-9af1d72299ea'),
+  ('094ed1b4-a5e9-4661-acd0-946776e1649f', '0cd80e13-cb3b-40d1-a3b3-daf16cd3a0ba'),
+  ('0a5c19e6-a36e-4c84-ae13-dfa6d1f10146', '0b5c3e9e-d496-4cc4-b96d-87b4a7911f96'),
+  ('0c0dd62b-47f3-4018-ae83-a260eedbc879', 'ce3377f9-9943-4a13-bb0b-6468efc819c0'),
+  ('0ef01da1-87a3-4948-baf8-8ad53297c3d3', '5aeb0fdd-de13-4296-b281-e9bc985e8b18'),
+  ('0f3b6cfc-5712-4d6c-b7cd-a3b39d5ed59a', '5344afce-3a95-4267-bd6d-a8b3933c1ffe'),
+  ('14332385-7bb4-4904-a97e-d8ad06fb9271', '7ceede8e-5b24-4c6d-a7c1-ce9d41e9cf61'),
+  ('1e870c70-485c-443a-94de-5375299c886a', 'bdaf4895-1aa1-4764-95d8-8cb1cab35b7a'),
+  ('1fcb27e1-c014-4b20-8968-aba94005ede0', '1fe671ef-0429-4429-8ffc-854ef230200b'),
+  ('21ee71e1-ce7f-40ed-81e7-c572487c5aa9', '500a2eaa-f11b-45e5-9cbd-a1c989c4679f'),
+  ('2aeeb58c-7d99-4512-9c86-cdf614e7cb1e', '9c743c5c-0101-43a5-a998-3bbb5d28b232'),
+  ('2eea41c9-8c85-41ce-830d-768a6d94d0ef', 'ba9c3683-48e9-46f2-a540-21a3c32d157e'),
+  ('2f7f1742-a895-4004-94bf-c745cea03728', 'e07b8b33-23fa-48f3-8e53-3d171d11bcae'),
+  ('3092b11c-118b-478e-9f0f-8571fbeb4f51', 'e4b160a5-f413-46a4-bb76-0d9ed85717d6'),
+  ('3ad641c5-983d-48a4-a4a4-3e4009d02f8b', 'e4078d7c-1abd-4d01-80ab-503b14667dbd'),
+  ('3c874b27-47ff-43bf-85a4-f9703a121fa1', 'defc4d14-9f0a-4421-828d-d395c3d8e1e9'),
+  ('4219c4d7-50ba-4bb3-a68e-49db2ee85000', 'a4f70687-8601-4725-8e16-d591a9cdb955'),
+  ('4cd0b793-8839-48c8-a895-b45bbdafb209', '760f8b2e-d499-47b8-8c37-aa3835a4fb0e'),
+  ('5186f0f1-d47a-4ed1-8aea-538841dcea21', 'a229ec31-f441-4ce0-8687-e50d36e8fb38'),
+  ('51b3340f-ffe4-4249-a4a6-f3191fb95812', 'af2e17e5-e5b1-4b3b-b766-ffe4c9315f74'),
+  ('52a9a8db-34a4-4516-9851-688dda383ac5', 'dc3b1eab-51cf-42f0-af28-3963614d6d4b'),
+  ('5a943e87-5f73-4b59-92f8-8bb6c1eaeaaf', '9c92f674-cd9c-4d66-a38e-d38563462ce8'),
+  ('5ce300e4-b675-40ab-96ae-9bcf12c5b3e7', 'a6667c5f-27bc-43ae-a16d-751b7b2b3301'),
+  ('62db27bd-a7b5-4082-aa4f-85e99ea33623', '7a28d3fd-b927-4514-8d5b-18c3cfb1bd6f'),
+  ('64d1a958-f31f-4e04-acda-24af4f50b112', 'c4ea366a-8ded-4c41-b214-5b4d8844c4ce'),
+  ('6df4c8be-6b83-42c5-9933-196bd2c657a4', '9b878fbf-5369-4e99-917a-d86a7e9ba342'),
+  ('7f34c0b0-7761-4831-8131-2247cb7ebbcb', 'daa868a7-c15f-4761-8578-12a9f1fcf7f4'),
+  ('89d8e866-cefd-4139-b55a-b8e434473ace', 'b801a0d4-d32c-48bf-a0c5-1d6a82858457'),
+  ('8dfce04c-0169-47e6-ae9c-bd67f7fbbc8e', '92947031-ef09-4464-a4c0-5d7a5085a918'),
+  ('95ee1d43-f05d-44ff-84d1-3a6860cd553d', 'ab00b34f-7d0f-4c1a-a2ce-da3a8c63e1b5'),
+  ('9707ac1e-5ca4-4671-8406-e658028e3475', 'e0739f9d-ef6e-4280-93aa-faa56c971fc6'),
+  ('9d5b2ed1-cc36-4657-89a0-b3ad709c03ca', 'f439aeb9-92a9-4180-8c94-c04e7da0bfa8'),
+  ('a65124dd-95ac-41df-900b-c7f60380814c', 'c4b38b5f-4a55-4e84-a951-353e5dddfbfe'),
+  ('b00a0d3f-b8ac-4295-b7ad-a0ae0ddae080', 'bd2e5940-417f-4a57-b36a-72755d839a01'),
+  ('b924b416-e19a-435d-8497-fa48bf8a9489', 'c86859c9-2ee0-47b2-8810-3ab57215abb7'),
+  ('b97ae91d-b000-4cf4-acbb-fad035c10c17', 'f4d03ee5-f86c-4ad3-9a2e-18a32aeb17c3'),
+  ('c89a5867-ba7c-43fc-9ad7-e085a118f20f', 'f7a76436-aa79-4991-b0db-b4e0047dc0e3'),
+  ('d3679f53-7533-4c06-b4ba-4686d9606e7a', 'ef488adf-f96b-4f35-9664-9aa67a1754eb'),
+  ('d97cc4cf-cb63-494f-a0df-a4e243d52b29', 'e004ba6c-cc6f-419a-a05b-852d16eda943'),
+  -- Güncel Bilgiler · Spor ve Olimpiyatlar
+  ('006ae630-cf85-4659-b21c-7384da05c068', 'f40c1428-a38c-4da6-90f0-e8ac89d5acc4'),
+  ('03a7cd21-b44c-40f2-a968-cfaf023b95b0', 'c206efa7-c5a1-4b6f-ae16-fc8f61de1bfd'),
+  ('04aea551-ef2a-4234-a238-567a613de1be', '2a84daf6-f2f1-414a-b06e-ce29fa494438'),
+  ('0537e499-01ea-4213-bd14-dc8456b8247a', 'e38606f7-eb4a-4c92-bd53-cee94ac07327'),
+  ('10a97f57-5a6b-4062-bc2e-5ec98c2f47e3', '144f2483-7383-4952-9aa1-bc958b1077d2'),
+  ('1205ee61-90c9-4f1b-840d-5edac37fc214', '329a91c8-a419-4ffd-8613-32d411d60faf'),
+  ('1c3f91b7-87c6-480b-a023-698c260ba6b7', '37d594a0-fd6e-40fc-9abd-86e7e0668ab9'),
+  ('1c9530cf-8620-4ab6-a7d5-8a5aadfef3f3', '9827e9fc-1279-43da-8619-bdb5d62a9669'),
+  ('2324c965-cbad-43ae-8f29-79028f04ddf3', '3f681854-ff11-498c-b88d-a6935eedb629'),
+  ('294c9d0c-8354-45b4-b7a4-0cebe07ae1b0', '93ff4ce3-3de1-4af0-ada4-eb812f56703d'),
+  ('30e85224-0edd-46f9-95b8-5133e3600171', 'c468e23f-28d2-4a71-b9f9-0a2f122bdcf8'),
+  ('32646d1e-2eea-4b20-83a2-c27c73328357', '675be471-4518-4edb-8ba7-c126913714d2'),
+  ('345dad1e-b826-442b-a411-ca80dfecf447', '9dbb544f-f398-43e2-8232-a2e8ff4aec12'),
+  ('36a7a747-517b-41aa-b9a9-af6dc570b339', '4d3a1fbc-9546-4ebd-a6e0-4dc873280e99'),
+  ('38fe504e-0c30-4bec-b09f-df035ecc1988', '39e0b811-3e5a-4f6c-aa91-0120612f61c4'),
+  ('3cd6fc6c-7b3c-4fb7-a02d-00d9ab8b8e6d', 'dd927e69-0b70-48f4-9a67-e5c19e50700b'),
+  ('3efdfb63-8d30-42b2-80e1-103784ace393', '7bdfb669-8783-491e-99ed-012d64d64876'),
+  ('41359e32-9e79-4b67-bc9a-a726b90db686', '7a59b984-3cd4-4291-b2f5-c6eef9de01d0'),
+  ('4a80717c-0f40-404a-855e-8507e4a3e8e0', 'eec7ac44-2375-4279-9f9f-d24ba0dcd9f6'),
+  ('53a803c6-bf56-45d8-a513-955437ed61b5', 'eeacd5b3-c0ae-49f7-abf3-1c432b24c406'),
+  ('58792d00-331c-4416-bbbe-b3109cc262ff', 'bb66ee49-5b15-41ae-b292-e462d85b18e0'),
+  ('5c8475e5-222d-4172-b60a-d7d61d43b1d4', 'a893634b-7ef4-4202-9530-286f12e8649d'),
+  ('5d5c93ba-4c5c-44c0-b2e3-90ae074a7226', 'cd965136-e8db-421a-960c-921fe28a611d'),
+  ('5d6dcd03-908c-48a0-ab12-868413b2025a', 'de67913b-78a8-43ee-939d-2484ba7ec104'),
+  ('5fb128cd-7d82-4551-adec-1aec70be4b9b', 'be714164-547d-4863-8f24-02978cdc0baf'),
+  ('643f7bf0-2725-42f1-97e6-f33332ad0a9f', 'd3695e91-9844-4a72-a039-42c8046fa695'),
+  ('64791bfe-21ab-4bb3-990b-4ece32c1729d', '9d3e2e23-9c1b-4328-b8a9-03f2437aaba2'),
+  ('65d0b67d-af98-4081-bc6a-1c335143ee1a', '7320526e-86db-430b-86e7-a4903a146bb1'),
+  ('7c6a63bb-4b96-4c7e-a491-2ec0ae0a0eaa', 'a45092da-dc68-45b8-a38a-fb11223edce1'),
+  ('81079090-6528-4ef7-8faa-62fbba6c49d1', 'b2715643-f2ab-494a-a238-b001d6353828'),
+  ('829056a9-a72d-48f0-a33a-3a574568cb93', 'c8ef60f9-2004-4b9f-8dcc-890c17d100b2'),
+  ('82dceb84-b943-49cc-901e-03a769ece32d', 'd4ad04c8-75af-4f3c-b440-3debf231ea1b'),
+  ('8751cf04-7a75-486e-969c-110d7dc682ef', 'a69612cc-f47c-42fc-b54d-1c05f6615327'),
+  ('8d22b78f-234c-483b-82d6-a1395e9fb56a', 'db0aa385-783a-4d6c-8130-4c9fcf060e26'),
+  ('9680fbd3-8cd1-4593-990c-122c2b9bb014', 'd5e1900c-1bf4-4656-b43c-e12e94486deb'),
+  ('9da44cb8-ee9f-4d48-8c3a-6523dc5eb4b6', 'f3bea46d-b6c4-46a3-93c7-e79a8ee86ef1'),
+  ('ae761b3f-917f-4251-b953-f4b506988fe0', 'f9c0f953-68e1-4094-92d4-2d60fbc92164'),
+  ('c8aeed71-7b1a-4fe5-9519-d29047748f0c', 'd024d91b-d4e2-46bb-84b3-ccbf202d4fc5'),
+  ('cb24dbfc-0010-4b0b-af3e-3f91e1eb61e4', 'ec092aa2-57f6-47fc-ac8f-c0e09e6a8302'),
+  ('dae32d84-687d-4581-b0c8-276b706fb87d', 'f19113cb-7e6c-4883-87b2-e31a67c6fd76'),
+  -- Güncel Bilgiler · Türkiye ve Dünya Gündemi
+  ('001557df-e4b9-4475-8cf7-34a0c7f533b7', 'dadb0941-3db7-4bf3-894a-391b016ef4fa'),
+  ('075a985a-42f7-4df7-b5ee-1e0c4dc12fbb', '817a268b-0afb-4473-b128-b563a9f5e2fe'),
+  ('0c7b0695-07f9-4b70-9c32-001093de167f', '39a22759-1f04-4104-b5e6-ce37030300a2'),
+  ('0daff6f8-c06f-4cc9-ba9c-b941b22a7615', 'b937dea7-735a-4eb3-a877-f79ce9771075'),
+  ('0f07a445-2eb6-41e2-8222-bc7119907807', 'a9e4ef13-889e-47bd-8cee-bf35b9782083'),
+  ('13776f33-61f2-4afb-9eb5-8724cb7621dd', '4351a656-9473-47e3-bf9e-803c627f6d47'),
+  ('1718ab0e-c61d-4b96-afcd-80e9895b6d8e', 'd0243889-ac9b-45af-8ebc-69523180c651'),
+  ('18d60eff-7ed3-46bb-b431-15eba9e7a605', 'ef4c24ad-1e64-4c9c-a57f-2ac88f87f6d6'),
+  ('18e2d905-aa80-4e42-8a1c-22d9632c0eca', 'a88fbee2-8418-44b6-bbd4-3e01c3513365'),
+  ('23e80e82-3c54-4862-8c43-2d7f6744f74c', '7d157745-08d3-4b89-b62b-749676ec77d0'),
+  ('253e093b-eab6-450a-aa92-a83c0134232a', '9de4a4f4-763b-4852-ba93-b15ed2c6d278'),
+  ('3113140b-2e05-4636-a61c-942cea4f8b09', '9a4ef664-0ea0-4ed7-9571-76ec1903baf2'),
+  ('3368a34a-349e-4449-9fec-1efe7c955aff', 'ee94fe47-395f-404a-9334-ff2696bcb800'),
+  ('35fe3230-7539-4a48-8541-28f18ffd9e92', 'c4968187-a6aa-47eb-aa76-531ba2fb25d2'),
+  ('3689577f-4002-4139-bfda-66e4200af120', '8de059b9-2c4d-4ba9-b5bc-b3f51257a511'),
+  ('3abc392d-a9c6-455b-aadb-cd248428603c', 'e668708b-1c36-4f87-b118-49bd09c1f0a5'),
+  ('4ac27f28-a1c2-476b-8c05-b12e7cceb9b1', 'a3ecb81e-7e7a-49e2-9f76-3a2913b88271'),
+  ('55476b82-97b3-41dc-aa8c-9776194797f2', 'c1f627b0-eb26-4094-bedb-9550058bea57'),
+  ('57f82032-9a05-4f98-9a1a-18541d885067', 'a4b39513-7f4a-4752-bbd0-a888627b69d0'),
+  ('5caae8fa-1c6c-40a1-b2ab-6a1876b423fa', 'cde916ec-8673-4ede-952b-c1f4e07976c3'),
+  ('5eb08c67-d2b6-41a7-b732-eb159b4f2bd8', '6301a25a-95a2-44ee-bf92-b8bd4d5b88e6'),
+  ('62f69877-9160-43da-8050-4252ac8b2a14', 'ab251ca1-8ce5-48f1-acb3-4dd68876b0e0'),
+  ('64b9a330-805b-41df-aadf-f8ffa91b5d9e', '675df1f8-b5e7-4410-8c79-d3bce0d47f9b'),
+  ('699cacd7-d1e1-4106-9911-1efd69050e42', 'c890dfe8-6fb7-4922-816a-e909ab901ad9'),
+  ('6b504e37-5b28-4ba8-95f1-a598e6529e11', 'c41ae2c6-31a4-4f51-bada-3e8da00ad1e4'),
+  ('779468e4-708b-4562-8c93-89edfa1c64a3', 'a2a6f2df-5947-40a1-9104-842c97f6b5dd'),
+  ('784b9c7e-020d-4a25-a0ef-c62c0009dd49', 'c764a7c4-e5e3-4dd3-9644-41afb1765ece'),
+  ('78e749aa-252c-466a-80d4-80328d42cb6e', 'b01365e1-d9bb-4742-8220-8204726914d7'),
+  ('7af2524d-1785-46b3-ade6-064e097fa5d2', '7b4b99bf-07bd-426e-809b-3f47a57552f8'),
+  ('817e4546-2e7c-49c4-9681-ee0d8135eee2', 'bfacc4a8-715c-40c0-8ce6-46b40819203f'),
+  ('926d77f5-748d-43d8-a59d-fc7f8a5272e9', 'd7e01005-4f65-43ef-9e61-30c302c1a400'),
+  ('9543e792-e1d9-4570-9408-3ae8b8977e8b', 'd9173270-5327-4382-8ae0-6f09f0dfc6a3'),
+  ('96c5ab15-8493-4319-8b8f-177c4e18aa38', 'cc3a14f6-8048-431c-8a58-39e26b08b7d8'),
+  ('980ccda7-e3d2-419b-b2f1-13017f9df794', 'd7e9df77-ae77-4002-9a12-425c66a96d63'),
+  ('9dee922e-6db7-4803-a2c0-c3c3b6797135', 'cfd33def-d460-44b9-8ba0-5fa2c5213f30'),
+  ('ac1bb408-e961-461f-b2c1-6e40be4c4c62', 'ef408f9e-0650-412c-82cd-fb7cbee1d374'),
+  ('b9fe0107-145b-43fd-a646-d32379fd0309', 'e7f1faf0-efd6-40da-9cc2-18c1f9bde493'),
+  ('d3f52138-b297-48a8-abfd-e3fb512dfaf5', 'e1cb7221-32de-48c3-a757-ac6c484cb1d4'),
+  ('db1898b7-2718-4c5f-883d-2fac5cae6800', 'eb85d35a-38ac-4281-bc56-f8452f81ee07'),
+  ('e6275e1c-c185-4fa5-90a0-5246be2aff6c', 'ec1e99b6-9355-4449-be8f-1c6e30784521'),
+  -- Güncel Bilgiler · UNESCO Miras Listesi
+  ('000e850e-8b88-4bab-9b9e-8d3e3ebd5de6', '9acb953c-b5c6-4388-abe1-8ad27a6d3f85'),
+  ('016a8e80-ec79-421a-8281-75daf50841da', '5cd3da9f-fc5a-4c0e-a6e7-5cabd366729a'),
+  ('09a1d01e-ce71-4348-b67e-f54f49d7a69f', 'c57131c5-3c19-4599-a69d-4c7a5fd944cf'),
+  ('0c2db86b-acac-4f83-9d22-9f86362c5797', 'e1abbba2-7fdf-47bb-b7b4-cfa8dfb77d0f'),
+  ('0ff8528e-2b03-4233-a39b-2f059e128032', '3b1cffe5-7819-434a-9bf6-8abb4620ea90'),
+  ('10b43ed7-23f4-480b-8b5a-cdc63fb05ad6', '7365ebb1-6688-46bf-98cd-5ce9088431fb'),
+  ('130dbf32-3a9c-472c-931d-1e36edaf8e4a', '151b9cbc-4ba2-433b-b755-5494a9c8a19f'),
+  ('14603b84-34c6-4e5c-955d-5b1fb491e857', 'b2ee17ee-943a-4d1e-8015-5ebd44e02523'),
+  ('15c301fd-5875-47ef-b178-ab2cbc474678', '322d6bbd-ec65-4929-9933-c789bca79bd4'),
+  ('1896abca-be88-4840-9277-7a75d120470a', '29d486df-e294-4fec-845a-50a8bb75d331'),
+  ('1ab3b2f7-4e56-4600-b4a6-2f14cbc0ba2f', 'd3015832-0a50-4d65-9eed-1bdb97b58a69'),
+  ('20bc513f-3be6-4783-b394-640b2177084a', '9236688c-a925-4a06-84ba-b0dbdf8d625a'),
+  ('214c8f9d-c1c6-4aac-94c0-81ceb2e13ca6', '94d8491e-fb41-4d0e-be52-69ed4652eeb1'),
+  ('22102c77-06d7-43d2-910d-1976d781fce2', 'ef283415-b70e-4582-8c00-80aa83cf94ba'),
+  ('22593b99-f4e4-4672-b563-f24a7c9fce0b', '8b07dec0-8bd7-404b-93da-441a98f41fc5'),
+  ('2a4bea2b-218a-4c85-b911-6684b60d446d', 'da73c631-6e46-4778-b2ae-e5704d8d5a1e'),
+  ('2f0790ea-f476-483e-8b38-3d1e8acdf753', 'cbff0ad2-26c4-4e5d-81d3-21fe318e9836'),
+  ('39bd4838-d86b-4daa-aaa3-6cdf9ba5b1b1', 'fd0180bd-3cc7-47be-b2d1-131943cc76a2'),
+  ('3b426326-073c-4631-8898-90389afe0ee9', '68596998-7317-48ce-a974-887ec4a40bb0'),
+  ('41476e27-f283-4ead-ac94-71c790e30264', 'a3c430ae-43a7-4963-aaeb-d863a0b8c867'),
+  ('45fadc7b-2efe-4204-a8ad-66390606e9e1', 'c9b8fc91-5664-41df-8416-2c91679257df'),
+  ('460b3d44-d2a3-489a-bdac-3b653afef365', '647c4520-bfc3-444c-ac9c-d25b70458032'),
+  ('486cddbd-9be0-46be-9c8b-ff39d4048f02', '945b8acf-48d7-4a7f-b5bc-c12df82d87d9'),
+  ('5198d958-78b6-40ec-84f7-0454cf245a92', '800879ed-f3be-480a-b8c3-a7a40a081121'),
+  ('55509c79-0e43-4086-a93f-4d95ea39471f', '7103de41-65dd-457b-9585-3134fe6032ea'),
+  ('5c9a3fca-7966-4ad8-9181-de59b933ce90', 'e68c47b4-232f-4b99-a46a-fe963c3d1a70'),
+  ('5dd9c3da-af23-4908-b4c1-321d48dfbac9', 'e7fe0d97-ce52-449a-81fc-017b5ab9b0a5'),
+  ('5faf26d4-25e9-4f38-9a24-edcdee6a5756', '94d79375-f975-46c4-858d-f5d5eb6c3598'),
+  ('613d0177-f9cb-4fa5-8b72-04cdf662782f', '6a92fef8-f3d8-42be-a881-1c9ae8b257e5'),
+  ('653a4eb9-f84d-4a22-a65b-4720d24c8e06', '7b587b25-74b9-45dc-acb9-5cc4464ede65'),
+  ('66784879-479e-46c6-b740-2bc4595948d4', 'f6421356-dcbc-4724-93ff-f228184c22d4'),
+  ('69e746b7-dfa2-4f8d-a0f4-458e5136af5c', 'ab6d78ab-77ab-4683-895a-a1d6ca9efbe4'),
+  ('6f9828cf-6393-43d3-abd2-6b648380affc', 'b0faeba0-c13a-4e06-9d36-c2007da976d3'),
+  ('92179179-6ec1-4c39-87e1-8f30d68c9f77', 'a325e879-7fcf-462e-8455-b0db562ba416'),
+  ('a6ce6780-2a43-4ab1-a62e-7990b0e49842', 'd9634476-092a-48b3-97ae-9e22223e2501'),
+  ('ad273330-6a78-4408-a54c-fed6e95e2e0e', 'b7da47ae-b541-4edc-a16f-19bc9c83cd39'),
+  ('b29ee469-6581-4ce2-ac78-8edfe6b55b3a', 'b389dd75-9f6e-4498-a584-729bd76fe000'),
+  ('d41a7d3a-b1c7-4916-91cc-651488012493', 'ef335739-5a87-4a39-85d8-9069156f1aaf'),
+  ('d6131eaf-0ae7-4e1a-a1e2-cb9ab2bb51c5', 'd6f3c420-d060-4eba-ab5e-772dce678359'),
+  ('e0922571-28e4-4259-aeb8-0f16027e7ec5', 'e8b402d8-68cd-4ec0-b289-e4328fc0f280'),
+  -- Güncel Bilgiler · Önemli Günler ve Zirveler
+  ('01fd6b23-dc9a-498f-ae54-bfe497603c78', '6abd24ea-ac99-45bc-99c7-28c04c9dbd04'),
+  ('0d0e0b4e-b672-4f84-a605-719498769d29', 'ef31fdab-0461-4db0-9628-421c30c80b5a'),
+  ('17017d01-1fd6-4de1-a3a6-909da3bcebf6', '2a900936-9ace-4cbb-a165-026c93d27b86'),
+  ('1ef5b1e3-853c-4f10-8992-c961ef4eb4b9', '62364cac-08b1-4a45-8494-1aaad9cd116e'),
+  ('1f3f04c7-9144-4b31-b3d5-077d4a6b4ce0', '6c87d1ed-cbfe-4f89-ba51-0ee6087c365a'),
+  ('2026f3fb-ac78-468e-8d12-4ea3225f3fe1', '286bbe62-70bb-4b4e-823c-ee0c8fd54f2c'),
+  ('22e7b073-cf9b-4ffb-a6b2-104c297c6ef5', '53ee2443-58ec-4520-a023-483f2e450a1d'),
+  ('2828f7c7-e037-4873-9bd6-bd5f4cda21bd', '86801a2c-35e0-4114-9850-b836db383596'),
+  ('30d126ca-d3eb-4f5c-8a46-775ac7c1d0a6', '5d8946f8-2b1a-4fda-8eb5-7a15eba03507'),
+  ('322c49a2-a5fd-4619-a354-712c425172ea', '538e8a0d-33ee-49e2-a659-9c440d493895'),
+  ('336e89ea-b7fe-440b-8374-c542925eb8b6', '946b4d9b-5099-426d-9684-28edb594e56c'),
+  ('39f8bfb2-697c-4beb-8c00-5fb0b2b504fa', '8368d874-e6f8-4f71-9f26-05a90c8792b9'),
+  ('3a5da6e2-023e-42b1-b0f0-b3df8091c26f', 'f037ce8a-7b1b-4ad3-9fa7-d43a0a07e3b4'),
+  ('3a842344-9feb-4fc8-a38c-8ad807d0937a', '53e99465-417e-47ff-81b6-552a01a9dcde'),
+  ('3f5b743f-f6d7-498d-a28d-627b8ee89205', '4b3a7899-1ebb-4915-8289-8d91a33c959e'),
+  ('44962408-f1b5-4630-a199-c11a724c87d1', 'da5032a8-7516-4830-bfa6-f8d747c0c85c'),
+  ('4af2645a-e292-4ae2-ae3f-19213ff2a9e6', 'e77e8753-aa3a-41d9-a6e9-0e4728bb24c7'),
+  ('4ce3ce39-a857-4779-ae7d-ab10da21b176', '6d3889b9-8e80-4cc0-ac8f-4f3d1b3a78df'),
+  ('4ebabd10-5008-4d3a-b0de-8c7e4f1cbe54', 'ba67961c-71a6-41e7-b1cd-bdd7715bd1d0'),
+  ('56d5abb3-042b-45d1-9570-b965abbf7cc0', 'acb6a7b7-43dd-4a02-823e-3d682fc204e2'),
+  ('63d8a52e-da5e-4b82-a8d1-eb9c0ad71c78', 'cc65bdc9-1374-42e6-bab8-db3b2583ecbc'),
+  ('658346f9-f6ee-4ab3-89b9-e791f0614633', 'd64828eb-e948-4ba2-b0e0-9f4ea256f1d1'),
+  ('681dd271-1406-4dd3-a70e-53fb5d31864f', 'ee8234f6-d968-42bf-b4b2-ea1dda138d04'),
+  ('686bb5ac-a2f1-4738-bd9f-c75fa59bc012', '6fe2496a-62f9-42e4-a41a-e2141ba92600'),
+  ('69910a1b-49c3-4071-9d2d-3bcdaa379069', '8de0081c-9b85-42fd-bf09-789eaf41f0a4'),
+  ('6f22c071-d16a-4ee2-8fba-d9b90f74fdae', 'd9fbfdd0-b362-49f3-891f-7aff1ded765f'),
+  ('786320eb-369c-48a8-9b81-767e78ce6292', '9a681c40-b11f-4767-88b8-9758602772ac'),
+  ('78877fd9-77bc-439a-b3cc-14aa50ce6ed5', '82e9d982-5c8b-43c3-bf06-af49514d1696'),
+  ('7a7d34fa-c3f6-4574-b24e-9c3c5621bc1f', '92c069c6-d9f7-42d2-97c5-6fee4ad027e8'),
+  ('80e3d13f-1c97-4367-bca5-71fd77d22a9e', 'c5b1e180-57ee-4a8c-8271-e1fe00339b49'),
+  ('923a0feb-32ed-47fc-833e-f94c86e72d80', '9fca3b88-e24b-4ae5-a883-a9d97de6d348'),
+  ('95d3b53e-7698-4702-b354-6e3904d94d6d', 'f4a79b61-cf00-4a22-b9ed-6ff44e53f781'),
+  ('9843e4e6-5fd2-4bb8-9f24-3a873a935b01', 'd7bca7b6-1ee5-4146-ba16-8583df66970b'),
+  ('9afa1e96-3a40-4c25-b173-f48b1d467256', '9fe3321f-0910-4f43-a2f5-22fb99a4659b'),
+  ('9d9a4d6c-c609-4896-b0a1-f61859a099c1', 'd1b72885-6596-4cd3-a3ba-338df57b652e'),
+  ('9fe6295b-fd93-43a1-b67a-4de94ff9b6b6', 'c7ddb8f3-3fe1-4d0f-9b0a-692c68be377c'),
+  ('a360bade-8e72-4bee-8288-84d187a13c13', 'cecb88f6-e8c8-462c-a9ca-4796150973ce'),
+  ('a4b93cfa-07fd-483e-adf5-71372ab92fa9', 'd1285224-2d54-4ba0-8d03-8a714ebc883e'),
+  ('a9f1117b-de5c-4442-8424-ad130b3a5138', 'b15473e1-ee55-4b53-b430-919c58680b8d'),
+  ('b7968ca3-c644-4f66-90b1-51620c1cb522', 'e29e125b-9d00-4953-b677-a489094829ea'),
+  -- Tarih · Çağdaş Türk ve Dünya Tarihi
+  ('001d8685-ada9-4d78-86bf-4359c6a64740', '7e043eeb-d1d7-4b48-a57f-50f9d599dc6d'),
+  ('02b12711-f1e3-4a70-9632-3bf28e68a119', '92ba2e87-d958-4494-bfd0-80942aaf31f3'),
+  ('02fd1c13-9c96-438f-af21-e8b8d29f0535', 'cfdfcbab-291e-400b-b0f0-2d05baeb10d6'),
+  ('0679237c-a0ca-441d-99d8-178eb4d96415', 'ccc26186-f582-40ee-9bcc-c1031dceca7f'),
+  ('13b6c3dd-83a9-4aa9-8b1a-70ae3de338f2', '35a038ff-5a84-42ac-b328-822d162a39c2'),
+  ('15e3c862-f000-43cc-ba92-e72fe5a838f8', '18c62740-26bf-489b-9786-263ad5afd517'),
+  ('16166b54-3c6c-4b35-84b5-e65b70e1a51c', '3e44623c-e8d7-4bb4-b319-6a204d85bfbf'),
+  ('175b079d-05de-4529-bfc0-77de5ddee3e5', '4afd3f28-7103-470d-a3cf-7270702204bf'),
+  ('24e3e318-456c-4dc6-aea5-ac0816acabd8', '89dd7e35-dacb-4442-a142-becec1fd75cf'),
+  ('274acca8-733b-4304-af77-ee64a973cc6e', '44fd156c-5c1f-4990-b8e3-10ceec926019'),
+  ('2c00b771-ce91-4d84-9046-26f8778f66b1', 'f54d3bad-88b1-4bfa-9178-4c851a39738d'),
+  ('2fe0f0d9-28cd-440b-a134-eed6fc04b7f3', '3fbdaee2-59b8-46f3-b4f0-20b02d8b9c20'),
+  ('33e90bfa-58f1-4392-a9d3-eadef874814f', '87ba2bd2-683e-49b9-ab64-f9d09497d3b4'),
+  ('35ac58be-b2f0-4f0e-a866-b3b8ea3b366b', 'a787a52d-df9e-41c4-835c-2e133489113e'),
+  ('36b799ed-f52b-4d05-b503-556a7cdc7171', 'b27fb65d-f68c-483f-8d7d-f727c0ee0768'),
+  ('3811f880-d110-4bbe-b69d-73727518a993', 'f4de6d62-3158-4a0c-ab46-763be9dea9ea'),
+  ('3a0ec655-abd0-4f05-b61e-3873039f2c8f', 'a6684523-17f3-4237-80c1-12558e0f5a51'),
+  ('3ec9f624-b5f9-4e45-a53c-7ec3e2eb0112', 'aff61d2b-707e-48b3-9ee9-03396397f413'),
+  ('45b1023b-c4a3-4341-93ce-bdc4727a041d', 'a5ef9bec-6bf7-4257-b66c-84b86fd554d9'),
+  ('4e4a9cb7-f658-4e29-ab0c-ea51b4e2292c', '85e2ede5-1f32-41c5-82b6-0ddc5a1343b7'),
+  ('5203d720-4fdd-45d1-bc5d-494de53ac745', '8634d842-0602-4ec6-9042-efe9df9aa981'),
+  ('532714e1-3a69-4085-ac20-8ea6cbf415a3', 'f7544e3d-8beb-4f90-b8f9-07d650110c23'),
+  ('54abdc94-5fbd-43f9-952b-0bdcfff63571', '90aa09b9-2286-45c5-b381-11af6815da88'),
+  ('626297cd-6271-4e7f-9de0-ceb168abeda9', '7137f8b6-004e-443e-ad99-aa70d323f195'),
+  ('6312ca03-63e5-4866-b75a-8443431a0448', 'b24b6fe2-852f-4dd3-bb12-fc8eea6e60bf'),
+  ('6da1306a-41ad-4369-903e-400726424b3d', '7501d7ff-07e3-472b-ba88-649123ed11e6'),
+  ('7218a10c-6b65-4b5b-b423-b2c8d4949133', 'ad4c45e9-c464-4601-8951-3f5d2f364687'),
+  ('7aecc097-02f7-477a-a5f5-331ed38a370d', 'd43d2a4b-eecc-4241-bc38-3e57782384ba'),
+  ('7e0c9a7e-8fec-455d-9222-39a5f2a296fa', 'c4d3cb31-f29f-4893-9e35-47491768e281'),
+  ('9c37594d-e1a9-4f59-9d25-99708036111e', 'afab587f-cd21-42ad-9501-eb104dc11e0c'),
+  ('a181b948-15f8-4198-917d-657b64f4a3be', 'f1ded1df-f28f-4bfa-9ee3-fb7ba200c36a'),
+  ('a82d45e3-6cda-436e-b89a-97c260fc1845', 'e1de1571-46d5-4cbc-9f2b-ca39645f4f98'),
+  ('bff8a3a6-9f13-4a89-9f58-aff0f60e0458', 'ff7b3c72-8d44-42ac-99e7-06f804eea97d'),
+  ('c53a91f6-d770-40b7-9645-9ad770f1df09', 'da1f37ff-ac53-423c-bc22-25e802b063ed'),
+  ('cace8a03-56a5-4a56-a38e-5517a924e6dc', 'fda2edad-6e92-489d-a8aa-1017e3db466b'),
+  ('cb608ea2-a5d7-41a5-a229-f95c763e21c6', 'e20e7847-1368-49b6-83ae-b015cf92cb20'),
+  ('d28ba38f-031e-4ec2-a52e-293f3443ecae', 'f0c456cb-e603-44f1-ab50-1a6c79e9a598'),
+  ('d5627378-d8ca-45aa-b775-f2a2df6a578f', 'd593c1c0-b394-4a9a-9902-91833c6b530a'),
+  ('e7e9ccc2-d889-47a8-9818-b1c5682abeb6', 'ebaa7394-da35-4795-8f89-617b2a66026b'),
+  ('e8ce69a4-6ca4-4202-848a-4b17f68406f4', 'eef0306b-93c4-40ac-b1d1-45eed274d70f'),
+  -- Vatandaşlık · 1982 Anayasası ve Temel İlkeler
+  ('023bf8ca-70d6-45db-8dce-623c4601f20b', '6ee779a3-cb8b-41e6-b216-5d4b275d6fe9'),
+  ('071a0106-d69f-4d20-8c14-dd9d7d383ee4', '3164c177-c409-4769-9adc-2f9fccd70d24'),
+  ('0a32f4aa-06f0-4166-acf0-e2baec355f25', 'e07ed105-7c5f-4980-96f9-fe3f646aaa97'),
+  ('0f433568-9687-47f6-94f2-eaae66c9f19a', 'db561257-23db-48c0-b4ce-3ac440a7249c'),
+  ('1749ec78-32fe-414f-bd25-d6745f121415', '47ea83d0-d80b-4490-85b3-41bfccedbfdc'),
+  ('176d07f2-8caf-4b9e-b970-d076e8494bc3', '88e12435-8750-430e-8973-4ebd33df3585'),
+  ('1a0b220a-443d-4a0a-9930-b9068c999416', 'db2eb547-2f04-44c4-8b8d-abee6a13d999'),
+  ('1bb2fbba-6054-4dcb-9384-c60c615c8b8d', '22916b64-492a-4450-b067-fbdd83152c7a'),
+  ('1bd6819a-6349-463b-ba8f-71c4368a1074', 'bed4fee7-554b-4e91-8e2e-3f474c902a56'),
+  ('1ea9bc51-e879-4327-8611-bea58c93f58d', 'a5592782-fe84-4ac0-942e-0cf61d7c4b66'),
+  ('1f71f862-1880-4977-8384-4a7adb00b37a', '760721be-b448-4028-a0a6-e4e7daa701bc'),
+  ('1ff8b9c8-78ca-4c9d-8d75-fc1178d56a69', 'c0752bc7-5102-4661-9f50-56556536eabe'),
+  ('210d68ad-ff7e-4490-9bdc-1215366f3a66', '47f14ad5-52f6-403e-918c-8943354f4c21'),
+  ('2619112c-17af-472b-bc60-4b80b88c1835', 'b905083c-b089-4695-a2bb-1d029a7aec63'),
+  ('28485885-ef35-42cf-9ccc-40c03d702ffd', 'ea4789bd-92ed-464f-8553-ae20f4265958'),
+  ('2c5ec8fd-b56b-48be-a843-ea2ab3a386e5', '75e08b41-220e-4173-93be-735a3081cca7'),
+  ('2cdb2f0f-c1e0-4bf6-9707-6cef9a0994ad', 'b53b0870-fa8c-4cc8-bea6-434419649494'),
+  ('2dfc9599-4e28-4c80-85ab-d8d95f106ff6', 'ebbdca5e-ea93-4cf9-8104-1163746bd132'),
+  ('31446223-7196-4ebb-9851-b1080550e706', '5f0e688f-abcb-44ff-9449-4e1bf7a09000'),
+  ('3161c739-e8a7-47e1-b074-395fbb3c022b', 'fc699b0b-4f80-4dd1-b04c-91b60ad1a2df'),
+  ('367ee4b6-dc9e-4248-a46a-e8da8fe3e6f4', 'c86ce2a9-ffa8-45ab-a608-486e5555e48f'),
+  ('3a982ec8-9406-4273-8ed6-dd9c29bcfcf3', '8b692eac-4591-415f-a2f9-b1c79ea2d254'),
+  ('401ea708-44db-4994-aece-2cf54b17bfa6', '5d1aef4e-5bed-496e-8332-000fa0168ea0'),
+  ('412d3b1d-5704-4b37-b7ca-008e7b7fb099', '7930722e-7761-4ee0-adc5-6428724dacca'),
+  ('4305a7cc-9e26-47ce-b43a-1fcec086fd49', '439f58be-2353-4014-aadf-b4f843cbfb0b'),
+  ('43829719-2a0c-49f7-9824-07bfe90a0ecc', '95cf578b-a491-4236-b254-9547ae711677'),
+  ('4fc3279e-424f-4e65-a8d4-d20aa9bc1e9c', 'd30c6532-8101-4fad-8457-1da7f752806f'),
+  ('5188f448-86cf-44f9-93b5-6dc646c576bb', 'b39a3a79-15f3-4268-aac3-b3c2adcd1b7a'),
+  ('51e2495d-7fb0-449d-8821-8af4138ea759', 'fa2f092f-ae19-40a2-bf9d-57748477dc1a'),
+  ('525b6589-8f5b-41be-aa04-3972f816a889', '63d6d286-a1e7-4ab1-ad65-d9368fea2328'),
+  ('5c728cd9-968a-45c3-ae74-76e5a0749052', '7385528f-a504-4048-9393-3549f322d3cd'),
+  ('5d1a9687-3e50-46d6-a844-bac8952dabe9', 'ccbe4c97-883b-4090-bfb4-df8183bb2bde'),
+  ('5e3582bb-1e03-48d9-9d18-8ace1219fff1', 'ad0feee8-3032-4a84-b540-a55e08ab921a'),
+  ('60d4db91-cb6d-4242-8d04-3fe5c19fb980', 'c4641597-4b1f-4b09-aa23-8bc0e87961c6'),
+  ('68b2dfad-bb47-49ed-98b5-312771811fa3', 'e3f141d4-1a98-49cc-a033-a543550916a2'),
+  ('6d6f5b95-1169-4b1f-b492-a8523d09a577', 'daf1f364-cada-485f-a8d3-e631a296b03b'),
+  ('6dfd270d-69a7-4922-ad87-53dafb11e435', 'd049f94a-5da8-44bc-870f-768fde58dc28'),
+  ('71c7735c-7d74-4642-9b31-88604fc0dac3', '73fb98f8-33d8-43e2-ada0-d179102b47be'),
+  ('742dd612-2edd-403d-a585-10cb05813c8d', 'b0b45640-bd10-4afc-b311-7e812f2b642c'),
+  ('81a2532c-e5bd-45b5-ab55-d5cd529085c0', 'a597f4ab-bc02-4223-bca9-23a726053d34'),
+  ('839cceff-31ec-46f4-828c-108bb5294fb2', 'd56782ae-5b03-4e27-82ab-f535a96acc71'),
+  ('84acb9bc-e8d5-4fce-8054-7ba2d7e99d16', 'e0ec7a8f-036a-4a04-a2c2-f0cf41b5be4e'),
+  ('8ac5085a-98d6-45cb-9d2f-72539aa8bdb6', 'eb5b5283-b6db-4cf5-b520-b7f80463f8be'),
+  ('9f131d04-1d94-4696-a0c6-51e001a12c61', 'feafd338-0aee-4451-bd78-89de3949f95b'),
+  ('b3329bb5-a1ae-412e-a540-2dc061702bbb', 'cdc1c2f7-9e2f-491f-8864-a2d977d98411'),
+  ('bbd6223a-3206-4326-a6f1-550d6bc1d75c', 'e35c96b3-e99b-4574-affb-7b3c97717820'),
+  ('c56e5688-4bc4-4514-a484-5d962326450e', 'f4d71b4e-ef05-44b6-8d2a-5c232ceb59ad'),
+  ('d3175f96-4d7c-473b-a65b-bbb3331c4a2a', 'd789e619-b903-443e-ac65-fbebf35ec78d'),
+  ('d33ddd68-021f-4e95-8944-5869119ece79', 'f32ad39e-94e9-466f-8e98-cdb16f198b33'),
+  ('e6dcd51c-e5b8-4689-995d-2338e1a6c10f', 'e73379df-8bcf-4b17-9242-78787bebdf12'),
+  -- Vatandaşlık · Temel Hak ve Ödevler
+  ('0243f7ed-d652-4077-8b55-2dedca8dadb5', 'ba9de739-73da-4ce5-81f9-2df9ea426cb3'),
+  ('08568f6d-6dbd-4953-8ec8-07535f9162b9', 'b6ca673d-7773-4f42-80e3-6049d098ab4e'),
+  ('08c19fd0-8841-41a9-abc6-69f02c9636e0', '3fd5ce6d-2bed-4ebd-a93e-86bf06618bf1'),
+  ('09d6ade2-1c5e-49be-93dd-c2e1e12507a7', '8898ebd4-5f1d-4dbb-af9a-8768ac23dacc'),
+  ('0bdb970b-8b4a-4af3-987f-3bb7b0526c6d', '4be4519f-5a28-49dd-bd76-16c6bf9578d8'),
+  ('0c9a34f4-f82f-4c54-a0ce-8f6d62331e3e', '7e306f64-fc23-4b43-800f-27fdaec8b9e6'),
+  ('116b2e99-65c5-449e-9888-100fbd44c5e9', '27c3a4d6-6bda-4eeb-ba0b-f9bf9a9dbcb2'),
+  ('1acf1962-81c4-4e90-ab01-a140e9e8a5c8', '2edf82dc-077c-44b4-aca9-72d344839c93'),
+  ('1bd2cc97-1ad4-481a-9278-8b243f24e5f5', '3cfb4e39-b818-468f-a268-e30834c9ae96'),
+  ('1bd82b5c-cf81-42d3-b688-1f28c82dc6c2', '21402e60-f5f1-4204-8c10-bd7a573b5687'),
+  ('21a61c78-b593-48d0-8f40-f3e3ef64bbaf', '577f16ed-723b-4f5b-8bad-811818dcabe0'),
+  ('222944df-15f3-4484-afba-18c669932674', 'd436c2ce-2dea-4624-86e1-31d4cc1145c9'),
+  ('25a52e49-8873-4d39-af37-2f5fcc1419c9', 'cebec1ff-1850-4212-b8d5-5acc56a10974'),
+  ('2d295c5f-e658-4136-984c-b486b2c833fa', 'd7a36803-f856-42dd-a1a3-a51ef2fac2ba'),
+  ('2d8d8d69-83ad-4d43-ac27-d160aee060a9', 'eb0a18b5-0ca8-4872-9bd8-38be77b1dcea'),
+  ('2e12fc14-05b2-4325-a5b9-1a128d0d99b6', 'ddf272d0-2e8e-4baf-af87-a43841843469'),
+  ('2fc167ed-9193-46a4-afb6-ad4be5f3aef5', '3d0df5ee-3be3-49af-8729-08c9c558b0ee'),
+  ('33469cc1-736e-44e7-aa53-5900f8721efc', 'b25d7988-2497-40ca-8eae-2b605a8bbf80'),
+  ('368dd439-a9f7-4607-95dd-0d4c1b5c30c1', 'e20e7232-9435-421b-93ca-445425e5c7b3'),
+  ('3a88d3e1-0565-4f0f-bb63-5235ef899a51', 'fa59fb0f-e180-4608-ad63-74bffeb3f8cf'),
+  ('3abc6fc4-851f-43ed-b57c-306103f870d7', 'faa9ac3f-dfdb-4bcb-bc7e-21e48dce79a2'),
+  ('3fe58c51-1013-4208-8ea4-4a331b3ac948', '7021f92e-78af-4d45-9b36-8abc42bfedd8'),
+  ('4010272e-eef7-4995-9b43-20b90a8ecd4a', '520f2410-4248-45ac-b6c9-4ed0c0a134fb'),
+  ('422aef23-e7a5-40e9-a41d-520a3b23eb2c', '8745b6cc-7d33-4a27-9f2f-f891f8389401'),
+  ('42f55605-7655-4de0-b05f-f03c111b7af2', 'b78313ed-73f7-4179-993f-9dc0e4c833ce'),
+  ('48a40fb3-388c-4b6d-a05c-01d52da4668c', 'bf537c5f-a8f7-458f-8721-4995fe2581d4'),
+  ('4a138e31-451e-4f9a-9147-60f99c581819', '715fb52f-ddb0-43c4-8061-66ca3063bb3a'),
+  ('4b3d7584-666f-4e9b-b545-c0ffffc5fe2f', 'e3c312c4-c7e3-46c5-acae-cb2358b0d7f2'),
+  ('4c4afe12-5081-4516-ad7c-cae49021534d', 'a4f1596a-64cb-4a71-a640-a8161ee20b64'),
+  ('52d2bbf6-c790-4ab2-be1d-00c4c07ae74e', 'ceda9eae-d369-4a45-90a2-c318ab9c759e'),
+  ('582ef32a-a16c-4b92-acb0-664e12c766a2', '9d16abb3-5141-4324-bed4-44768014695a'),
+  ('59041c03-4ef1-46f1-86b8-b7860a275d3b', '7e8dbbcf-b579-42dd-9e5b-de12315a0929'),
+  ('5cc7feb3-a835-4c73-842e-ee960ddd91c8', '67938e93-6b15-4d33-9d48-089a4d1b4796'),
+  ('61cb669f-9aa0-45a0-86b7-606c168be7f1', 'a119a7de-6fe1-45a0-89f5-43f964631b07'),
+  ('63a0072b-e32e-409f-bdad-5b8d84779548', 'e01d4cfb-42ac-4638-b18d-d9564eca2f1c'),
+  ('69025cd7-e11b-488f-b88e-0f82b564cdb2', 'd0c4c229-6642-4fd1-b522-bdb611271edf'),
+  ('6956d326-9751-42bf-b7b1-095c5a933331', 'a11b1bbd-d8c5-4679-96de-e09e419e415d'),
+  ('6afdb1c3-796c-447e-ace6-28e18c0c38c4', '84984a0e-68e7-4bd5-b33e-f8275a15760b'),
+  ('6c5e59b3-ae8c-48a2-9748-a832d089fd17', 'c9f55089-0732-441a-b341-6c1dba64f4da'),
+  ('70808e9f-5b2e-4d63-bf61-77eb4750d431', 'd64a84e0-2925-4693-abe9-24f16fce3bba'),
+  ('722aeded-d9fa-43fe-8ffb-d4678087c6cb', '9051beb9-53fd-4047-a2bc-c1f8dd738958'),
+  ('77444a78-6efc-4e95-b313-72b93af7a49f', '9c6815cf-31ff-4f72-9f41-e435203e7176'),
+  ('8682c185-a8a5-4c12-86cf-a7ae835014c0', 'db14d037-9b22-4551-96f2-22bbad0b3e63'),
+  ('898e7eb5-11c1-41b1-9b71-373f3831f359', 'a1044078-da66-4afb-973f-e2a043f2e02b'),
+  ('8b5be615-014c-49f6-a335-52ff373c90ef', 'ec97d296-e8fd-4d18-91f3-4df6b25a83e5'),
+  ('97ea9381-6588-4c45-97ce-6e247d79e078', 'c8f983b0-234b-4dcd-880b-cbd27928da71'),
+  ('b07a5b25-4005-4ce9-9fc0-0d109d1fda1f', 'cc695a90-670b-4a91-85f4-7a797a7cfb5b'),
+  ('bbfa71ce-c4a9-4df4-bace-e3c0cce9aecd', 'cc5817ca-3223-419e-bb7a-b636f4344df6'),
+  ('d56ee34b-717f-4aeb-af23-be0025fdd167', 'dc88c205-7013-4e68-b8ea-bad1b13a6134'),
+  ('e82313b3-cd0a-424b-ad48-77bc893a09a2', 'ff0bfb44-73e3-46f3-9155-54f8110577af'),
+  -- Vatandaşlık · Temel Hukuk Kavramları
+  ('00b54700-b100-4d0e-8761-ac19a1e21e50', '2c5ede06-4d36-4838-b8f2-9c63b9b1769a'),
+  ('01cbf200-5791-40b2-8e3b-b7f8815c4e71', '5804aecf-3e28-4dcc-a24d-a82cd9be8523'),
+  ('03ef7a1c-30df-488b-aaa5-67f2a492a284', '89bfe935-dfcf-462e-801c-077132032c3b'),
+  ('048d1abf-f2ee-43d2-94d9-2e6b446ff438', '5ee462f4-2031-4cf9-89aa-e73f1796a7f3'),
+  ('079eee22-b3b0-46e0-bfe5-a738c3ac75ff', 'ce3f0426-8c49-4b87-b4c6-c6a10c67b749'),
+  ('12ebf169-b0a3-4c14-b371-9d523c76c559', '6d1da596-c673-4845-8b96-e28135d3f8d8'),
+  ('136058f3-1664-41be-8b6f-f7ba959e01fe', '35add125-3c4b-4fc7-926b-80887f885ae2'),
+  ('1467680a-1866-4bea-a204-0f2c06576366', '5f354632-ee3f-402c-ac69-94e47c49fc10'),
+  ('15194c44-e400-4152-b8b7-ff154cb5a942', '84bdcc03-d628-4a44-980f-cbbda56e8428'),
+  ('16ae476e-2728-4ad2-acae-5822306f16c2', '43a67a01-1207-486c-9554-9a6b4b7fb7d7'),
+  ('17bbf652-6004-481a-a5f6-305027d069bc', '7f45cf88-204a-4b7a-9472-ddffbf354ce8'),
+  ('1fc83e15-dc68-4aca-bf54-5a352e60106b', 'f2c1e032-8a2e-4144-acb0-d01a864f2cdf'),
+  ('1fc865e1-6ce3-4aaa-8489-ddcaf02258e3', 'f8bbcdf9-2e17-4f31-a411-da4177e82083'),
+  ('204da8ec-e2e4-4855-94dd-bc2475ebedc8', 'a8dccfd1-36da-437c-b10c-a26cba34d6ac'),
+  ('20f8b29a-998c-4b7d-a441-db52d5ffdbec', '6a9642a4-1889-4fff-9ee5-8f757ae6f258'),
+  ('22de90b2-256a-4b05-9382-dbccd31e9349', '49a0fb25-6187-47b1-909e-651b6b3281ce'),
+  ('2756d81d-94d0-473b-a23c-e5de426d30ca', 'ab65e370-757a-4b3f-9b7b-07c3469e3539'),
+  ('279e3e37-b42c-4161-b39a-c6170a6b2281', 'f77a3d4a-52ae-4d1e-91a4-d359216e5396'),
+  ('2859f099-e0c9-4bfb-89ee-62c8aadc1d33', '4fa5fe16-7a32-4fcd-8778-5c232d4222df'),
+  ('2b2dc1c3-dce5-460f-8dcb-7ded77551a75', '39d3fd4b-12e6-49c8-a410-facaa0d2650f'),
+  ('3586f336-57ab-4147-a969-cd28d0f6d1e5', '653adf9d-058d-4311-88c6-8af2a4caa1d1'),
+  ('36b06708-6544-4dce-a25e-0b7f0e29e650', '7aab5d3f-7809-49e9-88e8-8eda21e63028'),
+  ('3d7c6035-b366-435f-b33e-95213bab0449', '677e8e2f-1b5c-4962-99c1-07c0352cb715'),
+  ('41ecedb9-aeeb-4631-9d7a-d2ee6f101187', '59ae6848-4cbd-428e-bd52-2e3eb5e97cd8'),
+  ('44d54742-b628-4c9d-9be0-6dc4b5c0cb24', '4d9fc498-ece4-41ec-a01e-45791d0699ce'),
+  ('492e5348-4e3d-41b5-a63d-2baaf028fee1', '4d5073d0-f6cf-4ffa-ba1a-c056ce9d0a94'),
+  ('51b39396-4df2-40bf-97e8-cfc0aa6cdb4e', '543b1837-2ac2-430e-a04f-fee296a3c4bc'),
+  ('534222cd-8116-4d52-9009-13a466f203cf', '850033ee-6374-4c29-a5dd-3480e1404247'),
+  ('5eaca0a1-ed8d-46db-83e7-3d01d9c02500', '9479ba13-c3f4-49c6-a9c4-d875bc741ce0'),
+  ('62a5c50a-9854-472d-9996-d421d5794be7', 'd083ed54-7cb0-46bb-8b01-ddb76326bb8b'),
+  ('62f6273c-cf87-40ef-bd02-c8c5a111ef7b', 'c06cd975-dbf3-4737-84f6-d85ccc552882'),
+  ('64c4ae1d-1b88-4465-9521-d8818f6df895', 'a360938c-e87b-41c8-b955-655081ab3e1b'),
+  ('65cdfbe1-974d-42f5-97a4-d6aacf05f3b8', 'afdf8f75-3c74-40c1-a914-dbc747551c7a'),
+  ('6895b3f0-8f93-44a2-8a83-9622903d392a', '97100eef-b5d1-4b99-a42b-f71f3f8752fd'),
+  ('70f41c70-fc4f-4724-ac3c-6003b6bb0f46', 'b43b115d-68d1-4d75-ac02-615734ae4ac2'),
+  ('8091875c-ad22-4500-a6f8-8c3ba8d179dc', 'd3bc9e2a-fbce-4ca2-8c5b-27ccc33b3e4f'),
+  ('84068c04-523f-42c1-9b26-bfb9941754fc', 'eb752df1-1226-4a18-b1b5-d15eb2f7d68c'),
+  ('86a50b9f-6020-47a3-bd0e-06f71f4d8ab6', 'be150749-865a-48c4-a468-0d074e5d4b46'),
+  ('86d90bca-5ecb-443d-be51-7df21f13a1de', 'f9d05250-3117-4505-a021-9036e3bcd29e'),
+  ('8cac547a-3031-4028-968e-b8bcc03f7248', 'f178f21d-a425-4187-ac0f-f7a0194b8d6c'),
+  ('8e213212-ff22-4ecb-92da-087bae69b946', 'a5628333-db09-4485-a18f-44ba4dc25e71'),
+  ('982f82b4-2e0d-4c42-8f74-79d0bfe8b591', 'f6b60f49-2f29-42b6-bfc1-a82e2ece17cc'),
+  ('9da5170d-26c1-4296-ba0c-a14dbf74b668', 'cc38baba-db1f-4f39-9f8b-c9a530914b59'),
+  ('9f7f3d36-cfda-4128-9943-9cdffee2795a', 'a7575599-f001-43ce-a7a3-03749b4b1878'),
+  ('a83cea5f-653e-4463-89cc-c08f3667322c', 'f5af7fb9-d0d8-4f48-aa5a-e4fcea59f06e'),
+  ('b2d8a60d-ec99-46f5-85cf-b5eade3c038e', 'b6000330-62bc-4829-a617-b582423fdd76'),
+  ('bfbb9d19-c962-4429-8091-4cc246a51a5f', 'd4800c52-fc28-42d7-8c8d-2ad6e912bb95'),
+  ('c9c450cc-d0fd-4c70-af51-513a30107944', 'f66bf7ce-16e6-402a-b17c-df84e1d95b68'),
+  ('cedcc9da-c7df-46a6-8adf-4c9b83309057', 'fd908cc3-c6a1-4c5d-a754-5e3d74bc2ac7'),
+  ('dcab2220-f5a3-4515-8128-26849d15c9de', 'ffdb293f-d6e3-4158-807d-519c494e3e17'),
+  -- Vatandaşlık · Uluslararası Kuruluşlar
+  ('04cffc8b-24d7-4c76-a6f8-4aa22ed9edc6', 'af651a5a-b720-4d02-88ce-6b59c5993b6e'),
+  ('07f6bdee-e472-4734-a065-6b2381fe6bc7', 'ae9888bd-96ea-4a2f-9bc6-8244d394d887'),
+  ('0d8d91c4-99e0-4311-8195-beffc423fd43', '60d03298-2052-4614-97dd-db632cda3c00'),
+  ('0da13bb2-e6a1-4a48-8e68-059cdbcab4cf', '766a409f-500f-454e-8ac4-5044f6e9b48e'),
+  ('0ffdf584-1f60-4d0c-8e52-1343b30f5d1b', '3eb0daef-7be2-4dd1-9e5d-de6fabb70a92'),
+  ('17ce1867-c7f1-488d-a60d-1662da85bf9c', '70d1c690-6684-4283-9292-6d5656c88472'),
+  ('1920c1dd-8d2f-4963-b9d4-3e1efbd9ed38', '53d9b300-d001-4ef9-92d8-9d179302fde3'),
+  ('1b3e0b0c-3388-4f9b-b53a-3ed2d8380694', '3a9943f6-0f86-465e-b3ff-624ee57bf7ce'),
+  ('1fc6dfc4-d9de-4b70-868c-26fd8e80d4b6', '551705b0-5ad0-4ef6-8914-d6a0338788fe'),
+  ('2125c284-c020-4eaa-98bb-5c458767f9a0', 'd00a93a3-a65f-4dea-8c55-414679728499'),
+  ('215d7cbc-3515-42d6-abae-2dc14620ff30', '2b724631-2423-4187-aba9-68cff5325ca9'),
+  ('23edeea0-427d-4f1d-bf00-e47714c9a895', '6ffafa0c-c588-4c45-b859-3bff26721a28'),
+  ('26a14b1f-b6fd-470c-ac85-c7f13c4b1868', '685df3d2-bf42-4242-8212-207ab5933a13'),
+  ('27720a89-eccb-4b14-9e21-ab067cdd75d7', '27ce111e-f691-464d-8c0a-54ccbbba06b8'),
+  ('27c19d1f-4c12-4bc5-9a05-b919ab51599d', 'b17e366a-4d35-492e-8d26-7d203919882f'),
+  ('28888209-2da7-4de7-81ce-9591054e73f4', 'c325e135-aee1-4cc4-92e9-dc4bc5d37953'),
+  ('297baa3d-fc7f-490a-a7af-dc07ae392745', 'eafa26cf-aa0c-4074-a8e1-f826c4ec6986'),
+  ('2f788c05-2643-48fa-a3df-1022e88cfc93', '55ecfc19-4e3a-474b-8888-f15c15725798'),
+  ('313f7f71-5755-4b60-9717-a226526982f2', 'a0cc671c-1c16-4c50-9173-e8a686db095c'),
+  ('3163256c-25f4-4543-bad8-9adfd1bf05d0', '6b490eda-ad98-4db9-8b3d-206054e1cc57'),
+  ('3a43f5c7-064a-4d43-ac1a-11829e49a910', '60bdf403-71af-4956-8789-c3c2068532c0'),
+  ('3f49af8b-77ca-4364-a15d-99e8e01dbd1e', '703789ef-aaec-45ea-8d51-1ba650ddee16'),
+  ('4276acac-ed3c-4d53-acb8-d6f24a535d78', 'ee517017-b6cf-4416-866c-c2bac1dae2de'),
+  ('432954d6-87da-4666-a844-6ff949b14bf1', '5094f5a5-9f6c-4890-bfd1-975107bcb466'),
+  ('494de90e-2c78-4740-82d8-f44875ba88d7', 'b3177733-3653-45b2-99bf-f3157b346748'),
+  ('5ab4451e-028c-4f81-b797-630c3f64009e', 'f3feb32d-335c-4e14-b504-5e86ab145d5a'),
+  ('5ab85299-1518-476d-b8e2-c73f1312a2f9', '6a6a5410-a3d3-4aff-a8ce-aca5931c2e9f'),
+  ('618288ef-f170-47c4-bfd4-2ca3a95c33b2', '743c2d28-c9eb-468b-b6b1-96cf9d75eea0'),
+  ('68277f2c-c874-4a4b-81bf-9ddc022ff72a', 'c10e7214-bfec-46ea-925b-80841b034b7b'),
+  ('693cf2db-8ea1-4be5-a86f-61e087629201', '904cb5ea-84b3-4f37-b157-052c79013352'),
+  ('6eadba53-0178-4f44-8094-8fb701829ef6', 'c7a70aff-e500-405a-adb2-79dcd108473e'),
+  ('6f423a95-bfd6-46cd-8362-ff52fd628816', '7f77fa2d-fdf3-47bf-90c9-4d1486826c9d'),
+  ('718b830f-27df-40a9-aea7-20670090dde9', 'd033b260-644c-44e8-8aec-b6dee809fb1c'),
+  ('722d727e-b0fc-4563-95fc-5850caaa5517', '92c67392-2221-4118-a596-087706d522eb'),
+  ('723598ac-e64d-4c60-9099-d64d3968b80e', 'b535829a-9be2-419f-b947-4827b760872b'),
+  ('76ea5f8d-36a5-4a12-b85e-8edbfc5ded3d', '9f603b47-2523-494f-908a-e9eef42780ca'),
+  ('7b039abf-384e-4850-9091-38d8ffd75062', '9819c9e9-032a-44db-b0b2-b04715a0aa3d'),
+  ('8683086a-20f6-41e0-8904-7f1835f47d80', 'fabe5726-b4f1-4a3d-b23f-d9144c5dfea7'),
+  ('88e4ba5d-99d9-41f1-b373-76f322858701', 'a0706b12-1cd5-4edd-9f48-be420e05d9b1'),
+  ('8aa2d0fa-a56c-4f16-ad9e-7d8bcfd91e29', 'c2d4d5bf-7bbe-43b3-8817-6ed50b38723a'),
+  ('8cd07975-556a-4838-b0b8-7e38bd06123e', 'f8988224-776e-4093-a229-60f9c8e33993'),
+  ('938f430a-4b07-4410-8066-c03f9a100d1d', 'd568aaed-b490-4e41-9fa0-17f0ff8447a0'),
+  ('970db938-0376-4be0-b039-2fac57ce2f50', 'fedc7928-d10b-43db-83bb-af689dfdf566'),
+  ('9b7b90ca-97b8-4f63-9902-dc0251b22834', 'd41c4203-f957-435a-bb1e-a5a8b93b4628'),
+  ('a02ced49-45df-495b-9cf8-5dca1c7f43a1', 'afd7fcc7-93d6-48eb-a8d4-69d895647e39'),
+  ('b29fddae-6412-4c87-898a-e65a5536cac0', 'f19c99a4-9271-41bd-bf88-5ebf9738b51a'),
+  ('b3311aa4-3eac-4444-a0eb-13c7fe326bf1', 'f1cdc1ec-1a7b-4560-9710-55d85116ad4f'),
+  ('cde18709-c8aa-4f95-ac0e-2079e3b84f5f', 'd849674e-b9dd-4980-9947-7edcc2e46a4b'),
+  ('dcabfca9-7217-42f5-aa40-c33ed1d14419', 'ee44fd89-cb4f-441f-a2ca-c8493245b973'),
+  ('dfc24ac9-10b4-45df-a661-3dcbd3480aa1', 'e927e043-bcb4-49f3-8785-16aa531ab718'),
+  -- Vatandaşlık · Yasama, Yürütme ve Yargı
+  ('0a405eef-35aa-4f8b-a5c1-eca7414bb5b3', '73d1de36-67a8-4b88-a87d-a44002944adb'),
+  ('0b184929-0347-49b2-b3ea-3e72d98b4e8f', '85516165-ac29-4752-a52e-7d86ca5cb5ca'),
+  ('0b6ae126-bd28-498e-b90f-ea849628bb13', 'f5453717-637e-4938-a446-9f5005b21307'),
+  ('0d2e00ab-cdc2-410b-be4d-b996dbf6f3d8', '929cbc3b-8703-477a-b694-0ccf7df9b6db'),
+  ('0f91ce5f-f607-45c3-8572-e11f38fd2cd0', '8e78381b-75d5-4d9a-ae14-734352f9e454'),
+  ('1036985a-f9f4-4516-9b2b-c37276622397', '4d73a1ea-67c8-4583-bdab-084100c8d017'),
+  ('1282cfbf-fff5-4670-88a2-09b87264e121', 'acbfd0eb-32b4-485c-aee0-fad0215bc643'),
+  ('131b2035-98e3-4caf-9227-3ddf4227e086', '32508226-4744-464c-b88d-397518deb827'),
+  ('15408d8b-6754-43bf-ac21-ef34c5461ecb', 'd5fc4d44-1700-4824-bf23-03ebf1a927da'),
+  ('1dfbb04b-56a1-47c9-8653-6e64fd872ef7', '2d54927c-56af-4d78-85a9-17b3a4a0dbb7'),
+  ('28dd4579-2c2c-49ea-80fb-2787e4cfa274', '95bb8152-8d0a-4899-a967-cb499762c51a'),
+  ('31d9518d-6e39-4976-923d-f112cf56f9ec', '7b47634f-bb59-4e95-a778-5c37f9f1d75c'),
+  ('33fcf758-0faf-4b36-aa34-e8fb8e133689', 'c9e524e1-1298-4f8e-8404-08d80e582d11'),
+  ('34163127-1c26-4f2d-9a76-9a1c9e642526', '489c5b9e-ed05-46a2-94e8-176642027291'),
+  ('3b630f7d-5d64-4a69-be1c-fe77ddd98ebb', 'b54e3d60-4ce9-46bd-895e-bbad1f7129c1'),
+  ('3d6e797f-1a78-4b92-a660-20759deeb47c', '47de828a-ea46-448e-9140-f051cd6ab09b'),
+  ('3e16cfdb-b8d6-49ae-b927-4c06e0c2bcb5', 'a81285e3-65e0-4be5-86d7-a94d688e2b7c'),
+  ('4040b567-b96f-4569-923c-d337fbe09192', 'ba666182-df36-4c98-925a-d977ee5d2212'),
+  ('4205628a-1917-426a-8dc2-a1475e59d194', 'ee39c6ad-05cf-4608-9976-0855be52e069'),
+  ('439469f7-849f-4f6e-8b3b-9880b9eba3a9', 'a070b6a7-0d8b-46e9-a468-39b9f1b7f0aa'),
+  ('43e43231-de3a-4a14-860b-313922b3d7f6', 'aa35514a-37c1-4ab8-9a1c-12a811233560'),
+  ('47d3e6d6-7bdf-40aa-9f82-fe9a4885cae5', 'e3ca5252-810a-4d4c-ac49-8305900d7819'),
+  ('4bb97d6e-2292-43b8-a160-0555be5cc4bf', 'f86dd190-c7d9-47b6-bb94-8bc2ff3f96a3'),
+  ('4d9a27e1-7a87-466f-bab6-d28b80928f0b', 'bed31a01-f8d7-4358-b660-22c1fbb7983a'),
+  ('4eb70dd9-f191-464a-8614-90615ab00b90', '92a09ba3-20cc-4a72-b037-efd6e32a7e6b'),
+  ('56607497-6ef9-42d7-98f8-17eaf08165e7', 'fe2f4da7-1713-4193-b473-12d907057bae'),
+  ('5aa97dd8-844a-40da-9528-a6c5244c59a8', '77c28118-ace7-41c5-becc-7b99d5a9b32a'),
+  ('5b3d5e97-7914-4093-873c-132b888e230c', 'd7cacad9-873d-4cd1-ad22-69efd77f01be'),
+  ('60c06460-8d00-43c9-981d-74431d5eb7c3', 'fc5c42d0-0e2f-41c1-abaf-57154163349e'),
+  ('648811ee-86f3-4500-a0ae-14b544c21897', '9c4db7fb-0071-4f05-80ae-1cf291834472'),
+  ('6b714d1a-3d47-4ea3-82cf-eacbaf276422', 'f3474eae-abb8-4490-afcb-6b7e56ad5d17'),
+  ('6ed2030c-95e9-419c-825d-b0c1d6316667', 'aec960c5-3760-4e9a-adc4-46d14b978c42'),
+  ('6ff0ffda-f697-4f37-ba9f-2cf6fe0a12e6', 'd8a8862c-d719-4c32-bf44-ad5edfdb6162'),
+  ('73edb8ce-a6bd-441e-a97e-90289069fccb', '7886537e-91ae-4b32-acca-782f28892d06'),
+  ('78eef59c-149f-4cfe-9ba2-8cc90f41c5a8', '80d40338-4f67-4d3e-8a4f-83275171b6ad'),
+  ('7c467c31-fb8e-4c87-8521-6166c453a325', 'c09ae517-c9ac-4c0a-ab3c-a16302a99fbe'),
+  ('7f3d9f61-354d-45fa-b008-d8645ac019af', '99c7dbb1-dd29-4ebd-acfc-4a13e24d4eae'),
+  ('7ffdd51e-111b-49e1-9f9e-889a3f6d6c59', 'ea9028bd-f9e0-4dfa-aab0-dd9ae064f82d'),
+  ('8443f750-9803-44f2-82af-3aa70757deea', 'e6ede2e9-99b4-4c29-9020-515804a76ee5'),
+  ('968e95c2-4e92-49e2-b813-2e92d24987fa', 'e8dbefe2-67c2-442d-abc3-2476282397eb'),
+  ('9764bec3-a140-4c5e-84e4-51ca499d2d12', 'cdc595ad-0153-4a32-91d4-96bc28a56bb7'),
+  ('9907d309-acb7-4d21-bf4d-c2e4e6f193e1', 'c0bb66ac-014e-4b2e-ae13-3e9fea07d02f'),
+  ('a50f47d3-76b8-41da-8e1c-9dac2f9b39f0', 'b71f9ae2-2009-4047-8c2c-14054cac4f55'),
+  ('aa116637-789c-4889-b361-2d1318c17b5e', 'e3be7911-5c18-454d-8c91-060eff023b2b'),
+  ('b46e58ae-9ae3-4787-b358-61a9e43cff84', 'e0b31bcf-b41f-449d-b47f-e9116366224a'),
+  ('b722ad5d-345e-463a-a314-d542014d82cc', 'b8e8b101-dd46-490e-b2b9-e7428d00037f'),
+  ('bea885f1-9ed3-429a-8d6c-f318d7009096', 'eb157445-0009-4d08-b0c2-e8ac65b1b05c'),
+  ('ca559086-66af-490e-940f-c563acace583', 'ec362d17-3239-482a-9af9-3504abaac539'),
+  ('d1746608-7df7-4b3b-94dc-4f4f14ea2768', 'd601a224-0c7d-44f7-81b3-ba6c09fd1d5e'),
+  ('e179d894-4c0b-4657-9135-80e3fd2b8967', 'fbb59f34-cae6-449e-96c6-19c10085eb16'),
+  -- Vatandaşlık · İdare Hukuku
+  ('059b2476-cd52-4514-b176-62d9ead5cd31', '21649eb6-18ef-4869-9e48-5ac5a68bf8cb'),
+  ('0b728baf-349e-41ae-b349-7820ddb09671', 'd48e319c-e0fb-402c-a8b5-54ac914704fe'),
+  ('0ea408ae-73db-4a90-95ba-3c34f84aa0e9', '24366d21-7cc5-42a9-b61d-6d6701f28d03'),
+  ('10227679-0d31-4036-8d9e-9c13a75e10e6', '84626e99-b24b-454a-938d-deef825956f7'),
+  ('1532dff7-4fba-47e0-aa3b-211b834d2ec7', '723c8ecf-5b52-4ca4-9fdd-8498aa1da2eb'),
+  ('18b19cff-a67c-46f2-b6a3-aa3c0fd71a89', 'cab54379-e26a-4fd3-bec8-6f22ceafcb5a'),
+  ('21b9d11d-4cb5-4d61-b011-5d11555fbb44', 'ce8c0c0a-601e-4a8d-b538-25f9f41afa6d'),
+  ('263b100a-bf16-4e7d-9fa8-f1ebb7df457e', 'ccd337d4-e31e-415e-84bd-09b6bd884a2c'),
+  ('2c327052-d345-4368-98ce-737e1ad8bff0', '7abf9ce2-df7d-4b36-b9ce-8f99303b9433'),
+  ('328774bc-8367-4af9-98c2-2155c8d3687c', 'd8366fc8-393b-4a23-97a7-a53d6a8c9eaf'),
+  ('338f8593-e517-4174-bdcb-848658dd6136', 'd502ddc9-b70c-4d90-b755-d6ec6f795fe4'),
+  ('370506fa-9dbd-4da4-83c5-d7e7a1bfbc38', 'f027c1f9-69d7-4e78-a361-abe46deb5149'),
+  ('37229dfd-b4f3-4e76-afe8-99e4423db40b', '691d0154-4902-4e8c-a3c2-3c9ebcde98d9'),
+  ('3cbf2105-3873-40cc-8d55-3a9d8ae6100f', 'bea07786-cf19-4e6e-a9fb-fd2c1a0c2eb1'),
+  ('3ee9cbb3-92dd-4468-bc20-efe6087f2e66', '8995225b-72f5-4044-9407-e777d2b8072d'),
+  ('409c1350-117b-4991-b868-eb11a0585d8b', 'd12e89a4-bae3-4b57-8c8c-a741fc60a9a6'),
+  ('40c41db2-0786-448b-ac22-08129880e1d3', 'bcca832c-468d-490f-8c3a-c88dfb9fa122'),
+  ('41063698-799a-4077-a499-8eadc7a2ae80', 'c9999829-a00d-43f7-8e81-83999b0ccb86'),
+  ('490f66bf-b4e0-491b-9b57-6a460431ea45', 'c704f42b-88fd-4cbc-b0ba-44996e28e32d'),
+  ('4a9cb67c-b93b-4e0c-99f9-2b83f9b9b102', '841bcc14-3e0a-4732-af4d-e5619417380f'),
+  ('4e643e46-6432-499d-a040-868605757a3e', '890e0dbd-9b18-4f70-afc4-5c1fa9f4f56f'),
+  ('52027593-1547-4e03-9bf2-193bb658fbd9', '87e4f4f2-9166-44c5-b5bd-9cdcdfb1c506'),
+  ('54ec8807-262b-422a-abe8-bade6595f9de', '6e43bbbc-1dd1-4365-bfbf-321dc14176ec'),
+  ('54fd0bd0-3383-4ea7-af3b-a5f686208476', 'bd837763-e3ad-4241-a2aa-646b33cfc1f2'),
+  ('59d7c757-56ee-4bfe-bfb2-f161c83ef0bd', 'ba7ba580-0f67-42a8-83ae-20b014a1c77c'),
+  ('5b50bf4f-876f-4a75-9ca1-7b656b6495ca', '8a119a2c-ce55-448d-b09c-328ad1a3408a'),
+  ('5bbad6c3-0128-4a09-bf8d-0719105fbab7', 'f7eba7f7-72f9-4fa7-8f66-5e3c0dcea6c5'),
+  ('5ccda174-2a8d-445b-b3f6-e9e7022403d7', 'd6c9d4b7-5d30-4d80-b188-8012c5436159'),
+  ('60203daa-799a-4043-a8af-607dcb48f8e6', '73b4afc0-2d6d-48ba-8943-a6211aa5f591'),
+  ('61ccee21-28f9-4504-89da-5a1a14594db6', 'dd269863-078b-4ec1-8f69-b47382a53926'),
+  ('62e44271-c41d-41e9-babc-826406626d9e', 'adf6fafb-8d64-4d26-b116-35cae377a1d5'),
+  ('62e75d9c-170e-4049-ab0c-e57a44c74de3', 'bf61f9d6-293c-4fa9-ae8c-0fab84c16895'),
+  ('63cf2545-aee6-4a26-a19f-9c58a7e12b27', 'd708c832-3a7d-4795-9f1a-f141466f8efe'),
+  ('699341e6-2b99-4392-b153-bd530477ca02', '8e11a18a-b8d1-4801-9173-ad0024735570'),
+  ('703bbb7e-36bc-49e0-8b90-142428441f05', 'b59b8e02-1f12-4bda-8dc5-69ea95d320d1'),
+  ('77f0886f-b7d7-433f-91ef-1caa018525a4', '9677e8c0-9814-4525-9ba7-28197e20cf0f'),
+  ('7cc6b704-c868-4f50-a36c-a54f1a36cfd7', 'f7d64619-ecab-4326-8820-b398080ccba1'),
+  ('7f669d5d-7fcb-4eae-916a-08aa6d0af5cb', 'f18dc860-9e0e-4022-94ac-9753e0b97fc3'),
+  ('8a842119-947c-46f8-b52a-2a993bb5e7f2', 'e172c12c-7754-4626-9f98-777193d0a960'),
+  ('8b7b7185-ef40-42ba-b88c-f21e1ab6e845', 'b5757c96-3a0b-4fdd-874c-6d9db2dfd669'),
+  ('8cb6f3a6-d15f-4d6a-a5ef-87f26eee52b9', 'ed9e09ea-a497-4cf8-992c-b9ac68ddde49'),
+  ('93f67e8e-b5b8-4929-942d-ee9e7ccc5389', 'fe0721a1-02df-421d-ac04-ca3b3fde82d6'),
+  ('954a2007-7b2a-41d7-baaf-8ee2ef074319', 'ce7a9bb1-06f1-4aa6-b027-814783ca2ce6'),
+  ('98e1dc6f-84d3-46ba-a746-5d4d7ed49ce2', 'd1a6ad27-b1e6-4d4f-8e49-f9731952a89d'),
+  ('9c68b39b-c89a-4830-9b5b-debfdba4357a', 'a642db62-57aa-462e-9ff2-d3e5736efa56'),
+  ('a004350d-a504-4ad2-89eb-50f1bc576ff0', 'deb6ba26-1186-4895-8645-8ab59ef81a9b'),
+  ('aeebaf28-806c-499c-8021-c09868c30690', 'ef033f3a-1282-4306-8a1e-58977794e4a0'),
+  ('c3a0afae-abd8-41ed-8168-95a9c0597d34', 'f0bb9747-ab35-4974-851b-69bce371282d'),
+  ('c3a27d52-1ad4-47a8-ad19-010f32b01ed5', 'ebac451c-0448-4243-a4c0-7af1603ba1be'),
+  ('cc286885-a1a4-49c0-a314-4195123039f5', 'de5022c8-226c-4f8f-94f6-2eef17e5b0b3');
+
+-- Konu anlatımında iki kopyayı birden kontrol sorusu yapan bölümler için yedek soru.
+create temp table dedupe_unit_fixes (unit_id text, drop_id uuid, new_id uuid) on commit drop;
+
+insert into dedupe_unit_fixes (unit_id, drop_id, new_id) values
+  ('vatandaslik.idare_hukuku.05', '21649eb6-18ef-4869-9e48-5ac5a68bf8cb', '263b100a-bf16-4e7d-9fa8-f1ebb7df457e'),
+  ('vatandaslik.idare_hukuku.05', '24366d21-7cc5-42a9-b61d-6d6701f28d03', '9c68b39b-c89a-4830-9b5b-debfdba4357a'),
+  ('tarih.cagdas_turk_ve_dunya_tarihi.05', '18c62740-26bf-489b-9786-263ad5afd517', '54abdc94-5fbd-43f9-952b-0bdcfff63571'),
+  ('vatandaslik.temel_hak_ve_odevler.05', '21402e60-f5f1-4204-8c10-bd7a573b5687', '3fe58c51-1013-4208-8ea4-4a331b3ac948');
+
+-- Daha önce silinmiş çiftleri atla (tekrar çalıştırma).
+delete from dedupe_pairs p
+ where not exists (select 1 from public.questions q where q.id = p.drop_id);
+
+-- 1. Denetimler ---------------------------------------------------------------
+do $$
+declare
+  v_bad integer;
+  v_fk text;
+begin
+  select count(*) into v_bad
+    from dedupe_pairs p
+    join public.questions d on d.id = p.drop_id
+    left join public.questions k on k.id = p.keep_id
+   where k.id is null
+      or not k.is_active
+      or k.lesson is distinct from d.lesson
+      or k.topic is distinct from d.topic
+      or k.question_type is distinct from d.question_type
+      or k.prompt_text is distinct from d.prompt_text
+      or k.interaction_data is distinct from d.interaction_data;
+  if v_bad > 0 then
+    raise exception 'Kopya silme: % çift artık birebir aynı değil; listeyi yeniden üretin.', v_bad;
+  end if;
+
+  -- Burada ele alınmayan bir yabancı anahtar varsa sessizce veri kaybetmemek için dur.
+  select string_agg(distinct c.conrelid::regclass::text, ', ') into v_fk
+    from pg_constraint c
+   where c.contype = 'f'
+     and c.confrelid = 'public.questions'::regclass
+     and c.conrelid::regclass::text not in
+         ('question_attempt_logs', 'public.question_attempt_logs',
+          'mock_exam_items', 'public.mock_exam_items');
+  if v_fk is not null then
+    raise exception 'Kopya silme: public.questions''a beklenmeyen bağımlılık: %', v_fk;
+  end if;
+
+  if to_regclass('public.mock_exam_items') is not null then
+    select count(*) into v_bad
+      from public.mock_exam_items i join dedupe_pairs p on i.question_id = p.drop_id;
+    if v_bad > 0 then
+      raise exception 'Kopya silme: % deneme sorusu silinecek kimliği kullanıyor.', v_bad;
+    end if;
+  end if;
+end $$;
+
+-- 2. Yedek ---------------------------------------------------------------------
+create table if not exists public.questions_dedupe_backup (
+  drop_id uuid primary key,
+  keep_id uuid not null,
+  row_data jsonb not null,
+  deleted_at timestamptz not null default now()
+);
+alter table public.questions_dedupe_backup enable row level security;
+revoke all on public.questions_dedupe_backup from anon, authenticated;
+
+insert into public.questions_dedupe_backup (drop_id, keep_id, row_data)
+select p.drop_id, p.keep_id, to_jsonb(q)
+  from dedupe_pairs p
+  join public.questions q on q.id = p.drop_id
+on conflict (drop_id) do nothing;
+
+-- 3. Atıfları kalan kimliğe taşı -------------------------------------------------
+do $$
+declare
+  r record;
+begin
+  if to_regclass('public.question_attempt_logs') is not null then
+    update public.question_attempt_logs l
+       set question_id = p.keep_id
+      from dedupe_pairs p
+     where l.question_id = p.drop_id;
+  end if;
+
+  if to_regclass('public.user_mistakes') is not null then
+    -- Kullanıcıda iki kopya da yanlışsa: sayaç toplanır, daha acil tekrar durumu kalır.
+    update public.user_mistakes k
+       set wrong_count = least(k.wrong_count + d.wrong_count, 100000),
+           review_box = least(k.review_box, d.review_box),
+           box4_streak = least(k.box4_streak, d.box4_streak),
+           next_review_at = least(k.next_review_at, d.next_review_at),
+           last_wrong_at = greatest(k.last_wrong_at, d.last_wrong_at),
+           last_selected_answer = case
+             when d.last_wrong_at > k.last_wrong_at then d.last_selected_answer
+             else k.last_selected_answer
+           end,
+           resolved_at = case
+             when k.resolved_at is null or d.resolved_at is null then null
+             else greatest(k.resolved_at, d.resolved_at)
+           end
+      from public.user_mistakes d
+      join dedupe_pairs p on d.question_id = p.drop_id::text
+     where k.user_id = d.user_id
+       and k.exam_scope = d.exam_scope
+       and k.question_id = p.keep_id::text;
+
+    delete from public.user_mistakes d
+     using dedupe_pairs p
+     where d.question_id = p.drop_id::text
+       and exists (
+         select 1 from public.user_mistakes k
+          where k.user_id = d.user_id
+            and k.exam_scope = d.exam_scope
+            and k.question_id = p.keep_id::text
+       );
+
+    update public.user_mistakes m
+       set question_id = p.keep_id::text
+      from dedupe_pairs p
+     where m.question_id = p.drop_id::text;
+  end if;
+
+  if to_regclass('public.question_reports') is not null then
+    update public.question_reports x
+       set question_id = p.keep_id::text
+      from dedupe_pairs p
+     where x.question_id = p.drop_id::text;
+  end if;
+
+  if to_regclass('public.user_active_attempts') is not null then
+    -- Cevaplar sıra numarasıyla tutulduğu için yalnız kimlik dizisi değişir.
+    update public.user_active_attempts a
+       set question_ids = (
+             select array_agg(coalesce(p.keep_id::text, t.qid) order by t.n)
+               from unnest(a.question_ids) with ordinality as t(qid, n)
+               left join dedupe_pairs p on p.drop_id::text = t.qid
+           )
+     where exists (select 1 from dedupe_pairs p where p.drop_id::text = any(a.question_ids));
+  end if;
+
+  if to_regclass('public.topic_lesson_units') is not null then
+    for r in
+      select f.unit_id, f.drop_id, f.new_id
+        from dedupe_unit_fixes f
+        join dedupe_pairs p on p.drop_id = f.drop_id
+    loop
+      if not exists (select 1 from public.questions q where q.id = r.new_id and q.is_active) then
+        raise exception 'Kopya silme: yedek kontrol sorusu % bulunamadı.', r.new_id;
+      end if;
+      update public.topic_lesson_units u
+         set blocks = replace(u.blocks::text, r.drop_id::text, r.new_id::text)::jsonb,
+             content_version = u.content_version + 1,
+             updated_at = now()
+       where u.id = r.unit_id
+         and position(r.drop_id::text in u.blocks::text) > 0;
+    end loop;
+
+    for r in
+      select p.drop_id, p.keep_id, u.id as unit_id
+        from dedupe_pairs p
+        join public.topic_lesson_units u on position(p.drop_id::text in u.blocks::text) > 0
+    loop
+      update public.topic_lesson_units u
+         set blocks = replace(u.blocks::text, r.drop_id::text, r.keep_id::text)::jsonb,
+             content_version = u.content_version + 1,
+             updated_at = now()
+       where u.id = r.unit_id;
+    end loop;
+  end if;
+end $$;
+
+-- 4. Sil -------------------------------------------------------------------------
+delete from public.questions q
+ using dedupe_pairs p
+ where q.id = p.drop_id;
+
+do $$
+declare
+  v_left integer;
+begin
+  select count(*) into v_left
+    from (
+      select 1 from public.questions
+       where question_type = 'multiple_choice' and is_active
+       group by lesson, topic, prompt_text, interaction_data
+      having count(*) > 1
+    ) t;
+  if v_left > 0 then
+    raise notice 'Uyarı: listede olmayan % kopya grubu daha var.', v_left;
+  end if;
+end $$;
+
+commit;

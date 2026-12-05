@@ -234,5 +234,5 @@ Soru mantığı: "Kesinleşmiş mahkeme kararının öğrenilmesinden sonra AYM'
 
 :::kontrol
 1bd82b5c-cf81-42d3-b688-1f28c82dc6c2
-21402e60-f5f1-4204-8c10-bd7a573b5687
+3fe58c51-1013-4208-8ea4-4a331b3ac948
 :::

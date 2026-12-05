@@ -60,14 +60,14 @@ void main() {
       }
     });
 
-    test('kpss_lessons defaultTopicTestCount Vatandaşlık konuları için güncel test sayılarını (63 test) dönmeli', () {
+    test('kpss_lessons defaultTopicTestCount Vatandaşlık konuları için güncel test sayılarını (33 test) dönmeli', () {
       const expectedCounts = {
-        'Temel Hukuk Kavramları': 11,
-        '1982 Anayasası ve Temel İlkeler': 10,
-        'Temel Hak ve Ödevler': 10,
-        'Yasama, Yürütme ve Yargı': 11,
-        'İdare Hukuku': 11,
-        'Uluslararası Kuruluşlar': 10,
+        'Temel Hukuk Kavramları': 6,
+        '1982 Anayasası ve Temel İlkeler': 5,
+        'Temel Hak ve Ödevler': 5,
+        'Yasama, Yürütme ve Yargı': 6,
+        'İdare Hukuku': 6,
+        'Uluslararası Kuruluşlar': 5,
       };
 
       for (final entry in expectedCounts.entries) {

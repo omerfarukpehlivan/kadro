@@ -81,6 +81,18 @@ Supabase projenizde (`https://supabase.com/dashboard/project/<project-id>/sql`):
 - **Not:** Bağımsızdır, herhangi bir sırada çalıştırılabilir; idempotenttir.
 - **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın.
 
+### 11. Adım: E-KPSS — B Grubu Sorularını Paylaşma (`TASK-141`)
+- **Dosya:** `docs/supabase_migrations/24_task141_ekpss_shared_pool.sql` (elle düzenlenmez; üretici `tools/ekpss/build_share_migration.mjs`)
+- **İçerik:** 1.570 B Grubu sorusuna `ekpss_common` / `ekpss_lisans` kapsamı ve `source_variant = 'standard'` ekler. B Grubu görünümü değişmez. Güncel Bilgiler dahil değildir.
+- **Not:** `05` ve `12` sonrasında çalıştırılır; idempotenttir. Liste hazırlandıktan sonra satırlar değiştiyse hiçbir şey yazmadan hata verir. Matematik içerik SQL'i yeniden yüklenirse tekrar çalıştırın. Yerelde PGlite ile denendi.
+- **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın. Geri alma: dosyanın başındaki not.
+
+### 12. Adım: Birebir Kopya Soruların Silinmesi (`TASK-195`)
+- **Dosya:** `docs/supabase_migrations/25_task195_delete_duplicate_questions.sql`
+- **İçerik:** İki kez yüklenmiş 580 soruyu siler (her çiftte küçük kimlik kalır), atıfları taşır ve silinen satırları istemcilere kapalı `public.questions_dedupe_backup` tablosuna kopyalar.
+- **Not:** `postgres` rolüyle çalıştırılır; idempotenttir ve `24` ile sıra bağımsızdır. Denetim tutmazsa hiçbir şey değişmez. Eski kopyayı üreten yükleme SQL'lerini yeniden çalıştırmayın.
+- **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın. Geri ekleme: dosyanın başındaki not.
+
 ---
 
 ## 🛡️ Çevrimdışı ve Offline-First Güvencesi

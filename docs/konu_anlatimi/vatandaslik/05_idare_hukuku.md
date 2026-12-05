@@ -243,6 +243,6 @@ Soru mantığı: "Bir vatandaşın arazisi belediye tarafından kamulaştırılm
 :::
 
 :::kontrol
-21649eb6-18ef-4869-9e48-5ac5a68bf8cb
-24366d21-7cc5-42a9-b61d-6d6701f28d03
+263b100a-bf16-4e7d-9fa8-f1ebb7df457e
+9c68b39b-c89a-4830-9b5b-debfdba4357a
 :::

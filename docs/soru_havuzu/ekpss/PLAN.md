@@ -31,23 +31,27 @@ Kapsam dışı: Osmanlı siyasi tarihi, Çağdaş Türk ve Dünya Tarihi.
 
 `disability_variant` kullanılamadığı için "yalnız Görme'den gizle" yapılamaz. Şekilli ve görsele atıflı sorular E-KPSS'ye hiç paylaşılmaz.
 
-### Aday sayıları
+### Paylaşım listesi (`docs/supabase_migrations/24_task141_ekpss_shared_pool.sql`)
 
-| Ders | B Grubu | Aday | Tüm düzeyler | Yalnız lisans | Dışarıda kalan |
-|---|---:|---:|---:|---:|---|
-| Türkçe | 710 | 460 | 326 | 134 | 241 uzun (>350 karakter paragraf) veya Sözel Mantık, 9 görsel atfı |
-| Matematik | 590 | 392 | 311 | 81 | 110 geometri konusu, 81 şekilli, 7 görsel atfı |
-| Tarih (İnkılap) | 710 | 180 | 169 | 11 | 530 diğer 5 konu |
-| Vatandaşlık | 630 | 530 | 426 | 104 | 100 Uluslararası Kuruluşlar |
-| Coğrafya | 360 | 320 | 265 | 55 | 29 şekilli, 11 görsel atfı |
-| Güncel | 480 | 472 | 356 | 116 | 8 görsel atfı |
-| **Toplam** | **3.480** | **2.354** | **1.853** | **501** | 1.126 |
+Üretici: `tools/ekpss/build_share_migration.mjs`. Henüz Supabase'de çalıştırılmadı.
 
-- Görsel atfı süzgeci anahtar sözcük taramasıdır. Paylaşım SQL'i, elle gözden geçirilmiş sabit kimlik listesiyle yazılacak.
-- 350 karakter sınırı bizim eşiğimizdir; ÖSYM yalnızca "karmaşık ve uzun paragraf yok" der.
-- Geometri: resmî tablo yalnızca "Matematik" diyor. Geometri sorulup sorulmadığı teyit edilene kadar dışarıda.
-- Uluslararası Kuruluşlar: `konu_matrisi.md` §7 #9'a göre Yurttaşlık değil Güncel kapsamı. İlk paylaşımda dışarıda.
-- Osmanlı öncesi ve Osmanlı kültür konularındaki kültür soruları paylaşılmaz. Konu adı farklı olduğu için kopya satır gerekirdi; Kültür ve Medeniyetleri sıfırdan, tek konu adıyla üretilecek.
+| Ders | B Grubu | Paylaşılan | Tüm düzeyler | Yalnız lisans |
+|---|---:|---:|---:|---:|
+| Türkçe | 710 | 460 | 326 | 134 |
+| Matematik | 590 | 386 | 309 | 77 |
+| Tarih (İnkılap) | 710 | 148 | 141 | 7 |
+| Vatandaşlık | 630 | 278 | 225 | 53 |
+| Coğrafya | 360 | 298 | 255 | 43 |
+| Güncel | 480 | 0 | 0 | 0 |
+| **Toplam** | **3.480** | **1.570** | **1.256** | **314** |
+
+Dışarıda kalan 1.910: Güncel 480 (doğru şık yığılması, düzeltilince eklenecek) · kapsam dışı konu 630 · 350 karakterden uzun kök 238 (artık tüm derslerde) · geometri 110 · şekilli 110 · birebir kopya 248 · Sözel Mantık 67 · görsele atıf 27.
+
+- **Birebir kopyalar:** canlı B Grubu havuzunda 580 soru iki kez kayıtlı (Vatandaşlık 300, Güncel 240, Tarih 40). E-KPSS'ye her sorudan tek kopya gider. Temizlik migration'ı `25_task195_delete_duplicate_questions.sql` (henüz çalıştırılmadı) listedeki satırları korur.
+- **Gözden geçirme kapsamı:** görsel, biçim, geometri ve numaralı yer işareti taşıyan 111 aday ile işaretsizlerden rastgele 60 aday okundu; görsele dayanan soru bulunmadı. **Listenin tamamı tek tek okunmadı.**
+- **Açık risk:** Matematik adaylarında LaTeX vardır; ekran okuyucuyla okunuşu doğrulanmadı.
+- Geometri resmî tabloda ayrıca geçmediği için dışarıda. Uluslararası Kuruluşlar `konu_matrisi.md` §7 #9 gereği dışarıda.
+- Güncel paylaşılmadığı için Genel / Görme / İşitme-2 adayında şu an Güncel sorusu yoktur.
 
 ## 3. Sıfırdan üretilecekler
 
@@ -121,7 +125,7 @@ Bu, yayındaki B Grubu'nu da etkiler. Güncel paylaşımı düzeltmeden yapılma
 | **3 (üretildi)** | Sade Yurttaşlık, Coğrafya, Güncel (her derste 3 konu × 10; aşağıdaki not) | 90 |
 | **4 (üretildi)** | Sade Türkçe: `Sözcükte Anlam` 20, `Cümlede Anlam` 20, `Paragrafta Anlam ve Yapı`, `Yazım Kuralları`, `Noktalama İşaretleri`, `Sözcük Türleri` 10'ar | 80 |
 | **5 (üretildi)** | Sade Matematik: `Temel Kavramlar ve Sayı Basamakları` 20, `Denklem Çözme ve Sayı-Kesir Problemleri` 20, `Bölme-Bölünebilme ve EBOB-EKOK`, `Rasyonel ve Ondalık Sayılar`, `Yaş, İşçi, Hareket, Yüzde ve Karışım Problemleri`, `Çarpanlara Ayırma ve Oran-Orantı` 10'ar; her cevap hesapla doğrulandı | 80 |
-| — | Paylaşım migration'ı (2.354 aday, elle gözden geçirme sonrası) | 0 yeni |
+| **— (hazır)** | Paylaşım migration'ı (1.570 soru; Güncel hariç) | 0 yeni |
 
 Parti 3 konuları: Yurttaşlık (`Temel Hukuk Kavramları`, `Yasama, Yürütme ve Yargı`, `İdare Hukuku`), Coğrafya (`Yer Şekilleri ve İklimi`, `Nüfus ve Yerleşme`, `Tarım ve Hayvancılık`), Güncel (`UNESCO Miras Listesi`, `Önemli Günler ve Zirveler`, `Kültür, Sanat ve Edebiyat`). Diğer konularda henüz sade soru yok. Güncel soruları kalıcı genel kültür olgularıdır; yakın dönem gündemi içermez.
 

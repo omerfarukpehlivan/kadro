@@ -202,7 +202,7 @@ Soru mantığı: "Küba Füze Krizi'nde Türkiye'den sökülen füze hangisidir 
 
 :::kontrol
 175b079d-05de-4529-bfc0-77de5ddee3e5
-18c62740-26bf-489b-9786-263ad5afd517
+54abdc94-5fbd-43f9-952b-0bdcfff63571
 :::
 
 ## Bölüm 6: Küreselleşen Dünya, SSCB'nin Dağılması ve Türk Dünyası

@@ -61,7 +61,7 @@ ExamCurriculum readOrWatchCurriculum(WidgetRef ref, {bool watch = true}) =>
 /// `ExamSelection` değer nesnesini alıp ilgili sınavın derslerini, soru dağılımını,
 /// süresini ve modül yeteneklerini çözen saf `CurriculumRegistry` servisi.
 abstract final class CurriculumRegistry {
-  /// KPSS Tarih 710 soruluk havuzunun 7 konuya göre 10'ar soruluk gerçek test dağılımı (Toplam 71 Test).
+  /// KPSS Tarih 670 soruluk havuzunun 7 konuya göre 10'ar soruluk gerçek test dağılımı (Toplam 67 Test).
   static const Map<String, int> _tarihTopicTestCounts = {
     'İslamiyet Öncesi Türk Tarihi': 9,
     'İlk Türk-İslam Devletleri': 9,
@@ -69,17 +69,17 @@ abstract final class CurriculumRegistry {
     'Osmanlı Dağılma Dönemi': 10,
     'Kurtuluş Savaşı Hazırlık ve Cepheler': 9,
     'Atatürk İlke ve İnkılapları': 9,
-    'Çağdaş Türk ve Dünya Tarihi': 12,
+    'Çağdaş Türk ve Dünya Tarihi': 8,
   };
 
-  /// KPSS Vatandaşlık 630 soruluk havuzunun 6 konuya göre 10'ar soruluk gerçek test dağılımı (Toplam 63 Test).
+  /// KPSS Vatandaşlık 330 soruluk havuzunun 6 konuya göre 10'ar soruluk gerçek test dağılımı (Toplam 33 Test).
   static const Map<String, int> _vatandaslikTopicTestCounts = {
-    'Temel Hukuk Kavramları': 11,
-    '1982 Anayasası ve Temel İlkeler': 10,
-    'Temel Hak ve Ödevler': 10,
-    'Yasama, Yürütme ve Yargı': 11,
-    'İdare Hukuku': 11,
-    'Uluslararası Kuruluşlar': 10,
+    'Temel Hukuk Kavramları': 6,
+    '1982 Anayasası ve Temel İlkeler': 5,
+    'Temel Hak ve Ödevler': 5,
+    'Yasama, Yürütme ve Yargı': 6,
+    'İdare Hukuku': 6,
+    'Uluslararası Kuruluşlar': 5,
   };
 
   /// KPSS GY Türkçe 710 soruluk havuzunun 11 konuya göre 10'ar soruluk gerçek test dağılımı (Toplam 71 Test).
@@ -118,8 +118,8 @@ abstract final class CurriculumRegistry {
   static const Map<String, int> _gkFallbackCountsByLessonId = {
     'tarih': 9,
     'cografya': 6,
-    'vatandaslik': 10,
-    'guncel': 8,
+    'vatandaslik': 6,
+    'guncel': 4,
     'turkce': 5,
     'matematik': 4,
   };
@@ -354,11 +354,11 @@ abstract final class CurriculumRegistry {
     }
     if (normalizedLesson == 'vatandaşlık' ||
         normalizedLesson == 'vatandaslik') {
-      return _vatandaslikTopicTestCounts[topic] ?? 10;
+      return _vatandaslikTopicTestCounts[topic] ?? 6;
     }
     if (normalizedLesson == 'güncel bilgiler' ||
         normalizedLesson == 'guncel bilgiler') {
-      return 8;
+      return 4;
     }
     if (normalizedLesson == 'türkçe' || normalizedLesson == 'turkce') {
       return _turkceTopicTestCounts[topic] ?? 5;

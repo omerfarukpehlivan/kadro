@@ -136,8 +136,8 @@ void main() {
 
         await tester.pumpAndSettle();
 
-        // 5 / 71 Test Çözüldü (%7) görünmeli (Tarih dersinde toplam 71 test vardır)
-        expect(find.textContaining('5 / 71 Test Çözüldü (%7)'), findsOneWidget);
+        // 5 / 67 Test Çözüldü (%7) görünmeli (Tarih dersinde toplam 67 test vardır)
+        expect(find.textContaining('5 / 67 Test Çözüldü (%7)'), findsOneWidget);
       },
     );
   });

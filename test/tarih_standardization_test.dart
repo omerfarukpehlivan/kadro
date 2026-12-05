@@ -61,7 +61,7 @@ void main() {
       }
     });
 
-    test('kpss_lessons defaultTopicTestCount Tarih konuları için güncel Supabase test sayılarını (71 test) dönmeli', () {
+    test('kpss_lessons defaultTopicTestCount Tarih konuları için güncel Supabase test sayılarını (67 test) dönmeli', () {
       expect(
         defaultTopicTestCount('Tarih', 'İslamiyet Öncesi Türk Tarihi'),
         equals(9),
@@ -88,7 +88,7 @@ void main() {
       );
       expect(
         defaultTopicTestCount('Tarih', 'Çağdaş Türk ve Dünya Tarihi'),
-        equals(12),
+        equals(8),
       );
     });
 

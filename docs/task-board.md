@@ -236,6 +236,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-192** | **Apple ile Giriş: Hesap Silmede Apple Yetkisinin İptali (App Store 5.1.1(v))** | Apple ile girişte `provider_refresh_token` istemciye kapalı `apple_oauth_tokens` tablosuna (`store_apple_refresh_token` RPC) yazılır; hesap silinmeden önce `revoke-apple-token` Edge Function'ı Apple `POST /auth/revoke` ile yetkiyi iptal eder (en iyi çaba, silmeyi engellemez) | 🟢 **Tamamlandı (Eşlenik · `20` SQL, Edge Function deploy ve Apple gizli değişkenleri kullanıcıda)** | ✅ | ✅ |
 | **TASK-193** | **Kademeli Reklam Politikası: Yeni Kullanıcı Balayı, Faz Geçişleri & Sunucu Taraflı Reklam Ödülü** | Kurallar [`docs/ad_policy.md`](ad_policy.md): ilk 3 aktif gün hiç reklam yok, kota bitince reklamsız "Hoş geldin hediyesi" +20 (günde 1); 4.–10. aktif gün yalnızca isteğe bağlı ödüllü reklam (+20, günde en çok 5); 11. aktif gün + 14. takvim günü sonrası günde en çok 2, 25. aktif gün + 30. takvim günü sonrası en çok 4 geçiş reklamı (yalnızca test sonucundan çıkışta; yayında kapalı başlar, deneyle açılır). İki platform aynı saf karar fonksiyonunu (`ad_policy.dart` / `ad-policy.ts`) ve `ad_policy.json` parity fixture'ını kullanır; sayaçlar `user_ad_state` tablosunda, ayarlar `app_config.ad_policy`'de, ek soru hakkı yalnızca `claim_welcome_gift` / `claim_ad_reward` RPC'leriyle verilir. Migration: `21_task193_ad_policy.sql`. İstemler: [`docs/gorev_istemleri/TASK-193_gemini.md`](gorev_istemleri/TASK-193_gemini.md) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-194** | **Karalama Kâğıdı: Matematik Sorularında Kalemle Çözüm Alanı (Tablet · Telefon · Web)** | Uygun sorularda (Matematik & Geometri vb. veya şekilli soru) "Karala" ile açılan çizim kâğıdı: ekran boyutuna göre 3 düzen (yatay tablet/masaüstü: soru solda dar panel + kâğıt; dikey tablet: soru üstte daraltılabilir; telefon: soru şeridi kâğıdın üstüne açılır), kalem (3 kalınlık × 4 renk), fosforlu, kısmi/tüm çizgi silgisi, geri al/yinele, 5 sayfa, kareli/çizgili/düz kâğıt, avuç içi reddi (ilk kalem dokunuşunda), cevap şeridi (A–E + Onayla/Sonraki). Karalamalar yalnızca bellekte, Supabase değişikliği yok; ortak kurallar `docs/parity_fixtures/scratchpad.json`. Spesifikasyon ve istemler: [`docs/gorev_istemleri/TASK-194_karalama_kagidi.md`](gorev_istemleri/TASK-194_karalama_kagidi.md) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
+| **TASK-195** | **B Grubu Birebir Kopya Soruların Silinmesi (580 Kayıt) & Test Sayısı Hizalaması** | `25_task195_delete_duplicate_questions.sql` ile iki kez yüklenmiş 580 soru silinir (3.480 → 2.900; yedek tablolu), atıflar kalan kimliğe taşınır; test sayıları 348 → 290. Migration SQL Editor'de çalıştırılmadı | 🟡 **Kısmi (Web bekliyor)** — migration SQL Editor'de çalıştırılmalı | ✅ | ❌ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
 ### 📊 Aktif Mobil & Web Eşleniklik Özeti
@@ -5952,7 +5953,7 @@ ADIM 1: `tools/` içindeki soru doğrulama ve ayrıştırma betiklerini güncell
 - **Kapsam:**
   - Ortaöğretim (`EKPSSP1`), Ön Lisans (`EKPSSP2`), Lisans (`EKPSSP3`) için özgün 30 GY + 30 GK soruları (özellikle **Türk Kültür ve Medeniyetleri** ve **Engelli Hakları Mevzuatı**).
   - `İşitme-1` ve `Zihinsel` adayları için sadeleştirilmiş/yalın cümle yapılı `source_variant = 'simplified'` soru varyantları ve hap bilgi kartları.
-- **İlerleme (2026-12-05):** Plan `docs/soru_havuzu/ekpss/PLAN.md`; derleyici `tools/ekpss/`. Parti 1: `Türk Kültür ve Medeniyetleri` 20 standart + 20 sade soru (`docs/soru_havuzu/ekpss/sql/`), Supabase'e yüklenmedi; SQL satırları `is_active = false` ekler. Parti 2: standart kültür 40'a tamamlandı, 50 sade İnkılap Tarihi sorusu eklendi. Parti 3: 90 sade Yurttaşlık, Coğrafya ve Güncel sorusu (toplam 200). Parti 4: 80 sade Türkçe sorusu (toplam 280). Parti 5: 80 sade Matematik sorusu (cevap anahtarı hesapla doğrulanır); planlanan 360 soru tamamlandı. Kalan: alan okuması, paylaşım migration'ı, PLAN.md §4 kod işleri ve yükleme. Yayın ön koşulları PLAN.md §4 (mobil + web).
+- **İlerleme (2026-12-05):** Plan `docs/soru_havuzu/ekpss/PLAN.md`; derleyici `tools/ekpss/`. Parti 1: `Türk Kültür ve Medeniyetleri` 20 standart + 20 sade soru (`docs/soru_havuzu/ekpss/sql/`), Supabase'e yüklenmedi; SQL satırları `is_active = false` ekler. Parti 2: standart kültür 40'a tamamlandı, 50 sade İnkılap Tarihi sorusu eklendi. Parti 3: 90 sade Yurttaşlık, Coğrafya ve Güncel sorusu (toplam 200). Parti 4: 80 sade Türkçe sorusu (toplam 280). Parti 5: 80 sade Matematik sorusu (cevap anahtarı hesapla doğrulanır); planlanan 360 soru tamamlandı. Paylaşım migration'ı `24_task141_ekpss_shared_pool.sql` hazır (1.570 soru, Güncel hariç; SQL Editor'de çalıştırılmadı). Kalan: alan okuması, PLAN.md §4 kod işleri, Güncel paylaşımı ve yükleme. Yayın ön koşulları PLAN.md §4 (mobil + web).
 
 ### 📦 TASK-142 [Ertelendi · İleri Faz]: KPSS DHBT (DHBT-1 Ortak + DHBT-2 3 Öğrenim Düzeyi) Soru, Bilgi Kartı & Eşleştirme Havuzu
 
@@ -7898,3 +7899,27 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 #### ✅ Kabul Kriterleri
 - Spesifikasyon §6 listesi.
+
+---
+
+### 📦 TASK-195: B Grubu Birebir Kopya Soruların Silinmesi & Test Sayısı Hizalaması
+
+- **Durum:** 🟡 Kısmi (Web bekliyor) · 📱 Mobil ✅ · 🌐 Web ❌ · Supabase migration'ı henüz çalıştırılmadı
+- **Neden (2026-12-05):** `id` / `on conflict` içermeyen yükleme SQL'leri iki kez çalıştığı için 580 soru çift kayıtlıydı (Vatandaşlık 300, Güncel Bilgiler 240, Tarih 40).
+
+#### 🔗 Ortak Sözleşme
+- **Supabase:** `docs/supabase_migrations/25_task195_delete_duplicate_questions.sql`. Her çiftte küçük kimlik kalır; silinen satırlar `questions_dedupe_backup`'a kopyalanır; `question_attempt_logs`, `user_mistakes`, `question_reports`, `user_active_attempts`, `topic_lesson_units` atıfları taşınır.
+- **Yeni sayılar:** 2.900 çoktan seçmeli soru, 290 konu testi. Tarih 670 / 67 test (`Çağdaş Türk ve Dünya Tarihi` 8), Vatandaşlık 330 / 33 test (`Temel Hukuk Kavramları` 6, `1982 Anayasası ve Temel İlkeler` 5, `Temel Hak ve Ödevler` 5, `Yasama, Yürütme ve Yargı` 6, `İdare Hukuku` 6, `Uluslararası Kuruluşlar` 5), Güncel Bilgiler 240 / 24 test (konu başına 4).
+- **Uyarı:** `docs/soru_havuzu/` altındaki korumasız (`on conflict` içermeyen) yükleme SQL'leri yeniden çalıştırılmamalı.
+
+#### 📱 Mobil Kapsamı
+- `curriculum_registry.dart` test sayıları ve ilgili testler güncellendi; 4 konu anlatımı kontrol sorusu kimliği (`docs/konu_anlatimi/`, `docs/supabase_migrations/konu_anlatimi/`) değiştirildi.
+
+#### 🌐 Web Kapsamı
+- `src/domain/curriculum.ts` test sayılarını ve vitrin metinlerindeki "3.480 soru / 348 test" ifadelerini yeni sayılarla güncelle; `npm run test:parity` ve testleri çalıştır.
+
+#### ✅ Kabul Kriterleri
+- [x] Migration yerel PostgreSQL'de (PGlite) silme, atıf taşıma, tekrar çalıştırma ve yedekten geri ekleme senaryolarıyla denendi
+- [ ] Migration canlı Supabase'de çalıştırıldı
+- [ ] Web test sayıları ve vitrin metinleri güncellendi
+

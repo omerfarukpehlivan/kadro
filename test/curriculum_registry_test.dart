@@ -22,7 +22,7 @@ void main() {
   });
 
   group('CurriculumRegistry & ExamCurriculum Birim Testleri', () {
-    test('Varsayılan Lisans B Grubu müfredatı 120 soru, 130 dk ve 348 test (218 GK + 71 Türkçe + 59 Matematik) döner', () {
+    test('Varsayılan Lisans B Grubu müfredatı 120 soru, 130 dk ve 290 test (160 GK + 71 Türkçe + 59 Matematik) döner', () {
       final curriculum = CurriculumRegistry.resolve(ExamSelection.initial);
 
       expect(curriculum.scopeKey, 'lisans_gygk');
@@ -32,18 +32,18 @@ void main() {
       expect(curriculum.availability, CurriculumAvailability.ready);
       expect(curriculum.activeLessons.length, 6);
       expect(curriculum.upcomingLessons, isEmpty);
-      expect(curriculum.totalTestCount, 348);
-      expect(totalCurriculumTestCount, 348);
+      expect(curriculum.totalTestCount, 290);
+      expect(totalCurriculumTestCount, 290);
       expect(defaultTopicTestCount('Tarih', 'Osmanlı Kültür ve Uygarlığı'), 13);
-      expect(defaultTopicTestCount('Tarih', 'Çağdaş Türk ve Dünya Tarihi'), 12);
+      expect(defaultTopicTestCount('Tarih', 'Çağdaş Türk ve Dünya Tarihi'), 8);
       expect(
         defaultTopicTestCount('Coğrafya', 'Madenler ve Enerji Kaynakları'),
         6,
       );
-      expect(defaultTopicTestCount('Vatandaşlık', 'İdare Hukuku'), 11);
+      expect(defaultTopicTestCount('Vatandaşlık', 'İdare Hukuku'), 6);
       expect(
         defaultTopicTestCount('Güncel Bilgiler', 'UNESCO Miras Listesi'),
-        8,
+        4,
       );
       expect(defaultTopicTestCount('Türkçe', 'Paragrafta Anlam ve Yapı'), 31);
       expect(
