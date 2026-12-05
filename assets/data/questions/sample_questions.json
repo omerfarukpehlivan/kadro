@@ -15399,9 +15399,9 @@
     "id": "tar_top5_005",
     "lesson": "Tarih",
     "topic": "Kurtuluş Savaşı Hazırlık ve Cepheler",
-    "text": "I. Balkan Savaşı'nda yer almadığı halde, Bulgaristan'ın fazla toprak almasını kabullenemeyerek II. Balkan Savaşı'na katılan ve savaşı başlatan devlet ile bu kargaşadan yararlanarak Edirne ve Kırklareli'yi (Doğu Trakya) savaşarak geri alan ve \"Edirne Fatihi\" unvanını kazanan Osmanlı komutanı aşağıdakilerin hangisinde doğru verilmiştir?",
-    "prompt_text": "I. Balkan Savaşı'nda yer almadığı halde, Bulgaristan'ın fazla toprak almasını kabullenemeyerek II. Balkan Savaşı'na katılan ve savaşı başlatan devlet ile bu kargaşadan yararlanarak Edirne ve Kırklareli'yi (Doğu Trakya) savaşarak geri alan ve \"Edirne Fatihi\" unvanını kazanan Osmanlı komutanı aşağıdakilerin hangisinde doğru verilmiştir?",
-    "prompt": "I. Balkan Savaşı'nda yer almadığı halde, Bulgaristan'ın fazla toprak almasını kabullenemeyerek II. Balkan Savaşı'na katılan ve savaşı başlatan devlet ile bu kargaşadan yararlanarak Edirne ve Kırklareli'yi (Doğu Trakya) savaşarak geri alan ve \"Edirne Fatihi\" unvanını kazanan Osmanlı komutanı aşağıdakilerin hangisinde doğru verilmiştir?",
+    "text": "I. Balkan Savaşı'nda yer almadığı halde, Bulgaristan'ın fazla toprak almasını kabullenemeyerek II. Balkan Savaşı'na katılan devlet ile bu kargaşadan yararlanarak Edirne ve Kırklareli'yi (Doğu Trakya) savaşarak geri alan ve \"Edirne Fatihi\" unvanını kazanan Osmanlı komutanı aşağıdakilerin hangisinde doğru verilmiştir?",
+    "prompt_text": "I. Balkan Savaşı'nda yer almadığı halde, Bulgaristan'ın fazla toprak almasını kabullenemeyerek II. Balkan Savaşı'na katılan devlet ile bu kargaşadan yararlanarak Edirne ve Kırklareli'yi (Doğu Trakya) savaşarak geri alan ve \"Edirne Fatihi\" unvanını kazanan Osmanlı komutanı aşağıdakilerin hangisinde doğru verilmiştir?",
+    "prompt": "I. Balkan Savaşı'nda yer almadığı halde, Bulgaristan'ın fazla toprak almasını kabullenemeyerek II. Balkan Savaşı'na katılan devlet ile bu kargaşadan yararlanarak Edirne ve Kırklareli'yi (Doğu Trakya) savaşarak geri alan ve \"Edirne Fatihi\" unvanını kazanan Osmanlı komutanı aşağıdakilerin hangisinde doğru verilmiştir?",
     "options": [
       "Karadağ – Rauf Orbay",
       "Sırbistan – Kazım Karabekir",
@@ -16761,7 +16761,7 @@
     "prompt": "Milli Mücadele aleyhine Şeyhülislam Dürrizade Abdullah Efendi'nin yayınladığı ölüm fetvasına karşı, 153 din adamının imzasıyla 'Milli Mücadele meşrudur ve vatan savunması farzdır' fetvasını kaleme alan ve Ankara Müftüsü olan büyük vatanperver din bilgini kimdir?",
     "options": [
       "Rıfat Börekçi",
-      "Mehmet Rifat Efendi",
+      "Mustafa Sabri Efendi",
       "Mustafa Fehmi Gerçeker",
       "Ahmet Hamdi Akseki",
       "Şemsettin Günaltay"
@@ -17354,14 +17354,14 @@
     "id": "tar_top6_010",
     "lesson": "Tarih",
     "topic": "Atatürk İlke ve İnkılapları",
-    "text": "1924 Anayasası, Türkiye Cumhuriyeti'nin en uzun süre yürürlükte kalan kurucu anayasasıdır. Dönemin şartları gereği meclis hükümeti sistemi ile parlamenter sistem arasında karma bir yapı benimsemiştir.\n\n1924 Anayasası'nda laikleşme yolunda atılan ilk anayasal adım aşağıdakilerden hangisidir?",
-    "prompt_text": "1924 Anayasası, Türkiye Cumhuriyeti'nin en uzun süre yürürlükte kalan kurucu anayasasıdır. Dönemin şartları gereği meclis hükümeti sistemi ile parlamenter sistem arasında karma bir yapı benimsemiştir.\n\n1924 Anayasası'nda laikleşme yolunda atılan ilk anayasal adım aşağıdakilerden hangisidir?",
-    "prompt": "1924 Anayasası, Türkiye Cumhuriyeti'nin en uzun süre yürürlükte kalan kurucu anayasasıdır. Dönemin şartları gereği meclis hükümeti sistemi ile parlamenter sistem arasında karma bir yapı benimsemiştir.\n\n1924 Anayasası'nda laikleşme yolunda atılan ilk anayasal adım aşağıdakilerden hangisidir?",
+    "text": "1924 Anayasası, Türkiye Cumhuriyeti'nin en uzun süre yürürlükte kalan kurucu anayasasıdır. Dönemin şartları gereği meclis hükümeti sistemi ile parlamenter sistem arasında karma bir yapı benimsemiştir.\r\n\r\n1924 Anayasası'nda laikleşme yolunda atılan ilk anayasal adım aşağıdakilerden hangisidir?",
+    "prompt_text": "1924 Anayasası, Türkiye Cumhuriyeti'nin en uzun süre yürürlükte kalan kurucu anayasasıdır. Dönemin şartları gereği meclis hükümeti sistemi ile parlamenter sistem arasında karma bir yapı benimsemiştir.\r\n\r\n1924 Anayasası'nda laikleşme yolunda atılan ilk anayasal adım aşağıdakilerden hangisidir?",
+    "prompt": "1924 Anayasası, Türkiye Cumhuriyeti'nin en uzun süre yürürlükte kalan kurucu anayasasıdır. Dönemin şartları gereği meclis hükümeti sistemi ile parlamenter sistem arasında karma bir yapı benimsemiştir.\r\n\r\n1924 Anayasası'nda laikleşme yolunda atılan ilk anayasal adım aşağıdakilerden hangisidir?",
     "options": [
       "'Devletin dini İslam'dır' ibaresinin anayasa metninden çıkarılması (1928)",
       "Atatürk ilkelerinin anayasaya dahil edilmesi (1937)",
       "Kadınlara milletvekili seçme ve seçilme hakkının verilmesi (1934)",
-      "Milletvekili yemin metnindeki dini ifadelerin kaldırılması (1928)",
+      "Seçmen yaşının 18'den 22'ye yükseltilmesi (1934)",
       "Çok partili hayata geçişin anayasada güvenceye alınması (1946)"
     ],
     "correctIndex": 0,
@@ -18688,9 +18688,9 @@
     "id": "tar_top6_068",
     "lesson": "Tarih",
     "topic": "Atatürk İlke ve İnkılapları",
-    "text": "Atatürk döneminde tarımda çiftçilere örnek olmak, modern ziraat yöntemlerini, tohum ıslahını ve hayvancılığı geliştirmek amacıyla bizzat Mustafa Kemal'in kendi parasıyla satın alıp kurduğu ve vasiyetiyle devlete bağışladığı tesis hangisidir?",
-    "prompt_text": "Atatürk döneminde tarımda çiftçilere örnek olmak, modern ziraat yöntemlerini, tohum ıslahını ve hayvancılığı geliştirmek amacıyla bizzat Mustafa Kemal'in kendi parasıyla satın alıp kurduğu ve vasiyetiyle devlete bağışladığı tesis hangisidir?",
-    "prompt": "Atatürk döneminde tarımda çiftçilere örnek olmak, modern ziraat yöntemlerini, tohum ıslahını ve hayvancılığı geliştirmek amacıyla bizzat Mustafa Kemal'in kendi parasıyla satın alıp kurduğu ve vasiyetiyle devlete bağışladığı tesis hangisidir?",
+    "text": "Atatürk döneminde tarımda çiftçilere örnek olmak, modern ziraat yöntemlerini, tohum ıslahını ve hayvancılığı geliştirmek amacıyla bizzat Mustafa Kemal'in kendi parasıyla satın alıp kurduğu ve daha sonra Hazine'ye bağışladığı tesis hangisidir?",
+    "prompt_text": "Atatürk döneminde tarımda çiftçilere örnek olmak, modern ziraat yöntemlerini, tohum ıslahını ve hayvancılığı geliştirmek amacıyla bizzat Mustafa Kemal'in kendi parasıyla satın alıp kurduğu ve daha sonra Hazine'ye bağışladığı tesis hangisidir?",
+    "prompt": "Atatürk döneminde tarımda çiftçilere örnek olmak, modern ziraat yöntemlerini, tohum ıslahını ve hayvancılığı geliştirmek amacıyla bizzat Mustafa Kemal'in kendi parasıyla satın alıp kurduğu ve daha sonra Hazine'ye bağışladığı tesis hangisidir?",
     "options": [
       "Dalaman Tarım İşletmesi",
       "Yalova Çiftliği",
@@ -24863,7 +24863,7 @@
       "TBMM Başkanı"
     ],
     "correctIndex": 4,
-    "explanation": "TBMM Başkanı yasama organının başıdır; yürütmenin danışma organı olan MGK'nın üyesi DEĞİLDİR! MGK üyeleri: Cumhurbaşkanı, CB Yardımcıları, Adalet, İçişleri, Dışişleri ve Milli Savunma Bakanları ile Genelkurmay Başkanı, Kara, Deniz ve Hava Kuvvetleri Komutanlarıdır (Jandarma 2016'da çıkarıldı!).",
+    "explanation": "TBMM Başkanı yasama organının başıdır; yürütmenin danışma organı olan MGK'nın üyesi DEĞİLDİR! MGK üyeleri: Cumhurbaşkanı, CB Yardımcıları, Adalet, İçişleri, Dışişleri ve Milli Savunma Bakanları ile Genelkurmay Başkanı, Kara, Deniz ve Hava Kuvvetleri Komutanlarıdır (Jandarma Genel Komutanı 2017 Anayasa değişikliğiyle çıkarıldı).",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "TBMM Başkanı ve Jandarma Genel Komutanı MGK ÜYESİ DEĞİLDİR!",

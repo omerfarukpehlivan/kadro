@@ -29,8 +29,10 @@
 -- =============================================================================
 
 with dislanan (id) as (
-  values
-    ('3178033d-bc76-441f-b143-a3c0d5ad685e'::uuid)  -- tombolo sorusunun kökü hatalı
+  -- Hatalı soruların kimlikleri buraya eklenir (şu an yok; tombolo sorusu
+  -- 30_task202_content_fixes.sql ile düzeltildi):
+  --   union all select '...'::uuid
+  select null::uuid where false
 ),
 aday as (
   select

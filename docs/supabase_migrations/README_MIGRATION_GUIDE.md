@@ -118,6 +118,12 @@ Supabase projenizde (`https://supabase.com/dashboard/project/<project-id>/sql`):
 - **Not:** Idempotenttir; beklenmeyen bir satır varsa hiçbir şey değişmez. Yerelde canlı veri kopyasıyla PGlite'ta denendi, 2026-12-06'da canlıda çalıştırıldı. Bu derslerin eski içerik SQL'leri yeniden çalıştırılmaz.
 - **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın.
 
+### 17. Adım: İçerik Düzeltmeleri (`TASK-202`)
+- **Dosyalar (sırayla):** `docs/supabase_migrations/30_task202_content_fixes.sql`, ardından `26_task141_ekpss_sharing_rules.sql`
+- **İçerik:** 7 sorunun metin / şık / açıklama hatasını düzeltir; `26` düzeltilen tombolo sorusunu E-KPSS'ye paylaşır.
+- **Not:** İkisi de idempotenttir; beklenmeyen satır varsa `30` hiçbir şey değiştirmez. Yerelde canlı veri kopyasıyla PGlite'ta denendi, 2026-12-06'da canlıda çalıştırıldı.
+- **İşlem:** Her dosyayı SQL Editör'de ayrı ayrı **RUN** edin. `30` sonucu `duzeltilmis = 7` göstermelidir.
+
 ---
 
 ## 🛡️ Çevrimdışı ve Offline-First Güvencesi

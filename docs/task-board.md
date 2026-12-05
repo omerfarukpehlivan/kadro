@@ -243,7 +243,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-199** | **E-KPSS Güncel Soruları (Doğru Şık Yığılması Düzeltmesi dahil)** | Standart kitapçıkta boş olan Güncel dersi doldurulur | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-200** | **E-KPSS Deneme, Puan ve Süre Uyumu** | Deneme, süre ve ek süreler 2026 kılavuzuyla uyuşur | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-201** | **E-KPSS Erişilebilirlik Kontrolü** | Görme engelli aday uygulamayı ekran okuyucuyla kullanabilir | 🔄 **Devam Ediyor** (kod hazır; cihazda ekran okuyucu denemesi bekliyor) | ❌ | ❌ |
-| **TASK-202** | **E-KPSS İçerik Kontrolü** | Yayına girecek sorular örneklemle okunur, hatalılar düzeltilir | ⏳ **Planlandı** | ❌ | ❌ |
+| **TASK-202** | **E-KPSS İçerik Kontrolü** | Yayına girecek sorular örneklemle okunur, hatalılar düzeltilir | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-203** | **E-KPSS Kilidinin Açılması (İlk Yayın)** | E-KPSS ilk yayında seçilebilir olur | ⏳ **Planlandı** | ❌ | ❌ |
 | **TASK-204** | **E-KPSS İşitme-1 ve Zihinsel İçeriğini Güçlendirme** | Bu iki kitapçık için Tarih, Güncel ve sınav düzeyi içerik artırılır | ⏳ **Planlandı** | ❌ | ❌ |
 | **TASK-205** | **Tarih, Coğrafya ve Vatandaşlık Doğru Şık Dağılımı** | B Grubu'nda doğru şık harfi yığılması giderilir | ✅ **Tamamlandı** | ✅ | ✅ |
@@ -5974,7 +5974,7 @@ ADIM 1: `tools/` içindeki soru doğrulama ve ayrıştırma betiklerini güncell
 - [x] İşitme-1 / Zihinsel için karar: B Grubu'ndan kurala dayalı karma paylaşım
 - [x] Kural tabanlı paylaşım SQL'i (`26_task141_ekpss_sharing_rules.sql`, yerelde denendi)
 - [x] `26` migration'ının canlıda çalıştırılması ve doğrulanması (2026-12-05: standart 1.569, İşitme-1 / Zihinsel 796)
-- [ ] Hatalı tombolo sorusunun (`3178033d`) B Grubu'nda düzeltilmesi
+- [x] Hatalı tombolo sorusunun (`3178033d`) B Grubu'nda düzeltilmesi
 - [x] 📱 Konu adlarının havuzla eşitlenmesi (`PLAN.md` §4 #1)
 - [x] 🌐 Konu adlarının havuzla eşitlenmesi (`PLAN.md` §4 #1)
 - [x] 🌐 `simplified` varyantının `zihinsel` için de istenmesi (§4 #2)
@@ -8111,7 +8111,7 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 ### 📦 TASK-202: E-KPSS İçerik Kontrolü
 
-- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Durum:** ✅ Tamamlandı (2026-12-06) · 🌐 Web ✅ · 📱 Mobil ✅
 - **Amaç:** Yayına girecek sorular örneklemle okunur, hatalılar düzeltilir.
 - **Bağımlılık:** —
 
@@ -8125,8 +8125,8 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 - Kod değişikliği yok.
 
 #### ✅ Kabul Kriterleri
-- [ ] Örneklem ve bulgular kayıt altında
-- [ ] Tombolo sorusu düzeltildi
+- [x] Örneklem ve bulgular kayıt altında (`docs/soru_havuzu/ekpss/OKUMA_TASK202.md`: 180 paylaşılan + 30 pasif sade; 7 düzeltme; alan uzmanı okuması değil)
+- [x] Tombolo sorusu düzeltildi (canlıda `30` ve `26` çalıştırıldı, salt okuma ile doğrulandı: 7 / 7 düzeltme; tombolo E-KPSS'ye paylaşıldı, paylaşılan toplam 1.806)
 
 ### 📦 TASK-203: E-KPSS Kilidinin Açılması (İlk Yayın)
 
