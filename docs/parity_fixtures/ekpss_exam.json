@@ -1,0 +1,103 @@
+{
+  "$comment": "Mobil (kadro) ve Web (kadro-web) için E-KPSS engel grupları, ek süreler ve resmî deneme dağılımı (TASK-200, 2026 kılavuzu bölüm 1.2 ve 3.1). booklet: questions.disability_variant karşılığı. Ek süre yalnız includeExtraTime açıkken eklenir.",
+  "durationMinutes": 60,
+  "groups": [
+    {
+      "key": "genel",
+      "booklet": "genel",
+      "extraMinutes": 0,
+      "durationWithExtraTime": 60,
+      "preferredSourceVariant": null
+    },
+    {
+      "key": "isitme2",
+      "booklet": "genel",
+      "extraMinutes": 20,
+      "durationWithExtraTime": 80,
+      "preferredSourceVariant": null
+    },
+    {
+      "key": "gorme",
+      "booklet": "gorme",
+      "extraMinutes": 40,
+      "durationWithExtraTime": 100,
+      "preferredSourceVariant": null
+    },
+    {
+      "key": "az_goren",
+      "booklet": "gorme",
+      "extraMinutes": 30,
+      "durationWithExtraTime": 90,
+      "preferredSourceVariant": null
+    },
+    {
+      "key": "isitme1",
+      "booklet": "isitme1",
+      "extraMinutes": 20,
+      "durationWithExtraTime": 80,
+      "preferredSourceVariant": "simplified"
+    },
+    {
+      "key": "zihinsel",
+      "booklet": "zihinsel",
+      "extraMinutes": 20,
+      "durationWithExtraTime": 80,
+      "preferredSourceVariant": "simplified"
+    },
+    {
+      "key": "zihinsel_okuyuculu",
+      "booklet": "zihinsel",
+      "extraMinutes": 40,
+      "durationWithExtraTime": 100,
+      "preferredSourceVariant": "simplified"
+    },
+    {
+      "key": "gelisimsel_ogrenme",
+      "booklet": "genel",
+      "extraMinutes": 20,
+      "durationWithExtraTime": 80,
+      "preferredSourceVariant": null
+    }
+  ],
+  "sections": [
+    {
+      "lesson": "Türkçe",
+      "questions": 15
+    },
+    {
+      "lesson": "Matematik & Geometri",
+      "questions": 15
+    },
+    {
+      "lesson": "Tarih",
+      "questions": 13,
+      "topicGroups": [
+        {
+          "topics": [
+            "Atatürk İlke ve İnkılapları",
+            "Kurtuluş Savaşı Hazırlık ve Cepheler"
+          ],
+          "questions": 10
+        },
+        {
+          "topics": [
+            "Türk Kültür ve Medeniyetleri"
+          ],
+          "questions": 3
+        }
+      ]
+    },
+    {
+      "lesson": "Coğrafya",
+      "questions": 5
+    },
+    {
+      "lesson": "Vatandaşlık",
+      "questions": 6
+    },
+    {
+      "lesson": "Güncel Bilgiler",
+      "questions": 6
+    }
+  ]
+}

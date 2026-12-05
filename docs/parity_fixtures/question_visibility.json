@@ -15,18 +15,21 @@
     "ekpss_gorme": { "family": "ekpss", "educationLevel": "lisans", "disabilityGroup": "gorme" },
     "ekpss_isitme1": { "family": "ekpss", "educationLevel": "lisans", "disabilityGroup": "isitme1" },
     "ekpss_zihinsel": { "family": "ekpss", "educationLevel": "lisans", "disabilityGroup": "zihinsel" },
-    "ekpss_onlisans": { "family": "ekpss", "educationLevel": "onlisans", "disabilityGroup": "genel" }
+    "ekpss_onlisans": { "family": "ekpss", "educationLevel": "onlisans", "disabilityGroup": "genel" },
+    "ekpss_isitme2": { "family": "ekpss", "educationLevel": "lisans", "disabilityGroup": "isitme2" },
+    "ekpss_az_goren": { "family": "ekpss", "educationLevel": "lisans", "disabilityGroup": "az_goren" },
+    "ekpss_zihinsel_okuyuculu": { "family": "ekpss", "educationLevel": "lisans", "disabilityGroup": "zihinsel_okuyuculu" }
   },
   "cases": [
     {
       "description": "Paylaşılan B sorusu, standard: İşitme-1 ve Zihinsel görmez",
       "question": { "examScopes": ["b_grubu_gk", "ekpss_common", "lisans_gk"], "sourceVariant": "standard" },
-      "visibleTo": ["b_lisans", "b_onlisans", "b_ortaogretim", "ekpss_genel", "ekpss_gorme", "ekpss_onlisans"]
+      "visibleTo": ["b_lisans", "b_onlisans", "b_ortaogretim", "ekpss_genel", "ekpss_gorme", "ekpss_onlisans", "ekpss_isitme2", "ekpss_az_goren"]
     },
     {
       "description": "Paylaşılan B sorusu, source_variant NULL: herkes görür (26_task141)",
       "question": { "examScopes": ["b_grubu_gygk", "ekpss_common", "lisans_gygk"], "sourceVariant": null },
-      "visibleTo": ["b_lisans", "b_onlisans", "b_ortaogretim", "ekpss_genel", "ekpss_gorme", "ekpss_isitme1", "ekpss_zihinsel", "ekpss_onlisans"]
+      "visibleTo": ["b_lisans", "b_onlisans", "b_ortaogretim", "ekpss_genel", "ekpss_gorme", "ekpss_isitme1", "ekpss_zihinsel", "ekpss_onlisans", "ekpss_isitme2", "ekpss_az_goren", "ekpss_zihinsel_okuyuculu"]
     },
     {
       "description": "Yalnız B sorusu (paylaşılmamış, NULL): E-KPSS görmez",
@@ -36,32 +39,32 @@
     {
       "description": "E-KPSS'ye özel standard soru: KPSS B görmez",
       "question": { "examScopes": ["ekpss_common"], "sourceVariant": "standard" },
-      "visibleTo": ["ekpss_genel", "ekpss_gorme", "ekpss_onlisans"]
+      "visibleTo": ["ekpss_genel", "ekpss_gorme", "ekpss_onlisans", "ekpss_isitme2", "ekpss_az_goren"]
     },
     {
       "description": "E-KPSS'ye özel sade soru: yalnız İşitme-1 ve Zihinsel",
       "question": { "examScopes": ["ekpss_common"], "sourceVariant": "simplified" },
-      "visibleTo": ["ekpss_isitme1", "ekpss_zihinsel"]
+      "visibleTo": ["ekpss_isitme1", "ekpss_zihinsel", "ekpss_zihinsel_okuyuculu"]
     },
     {
       "description": "E-KPSS'ye özel etiketsiz soru: tüm E-KPSS grupları, KPSS B görmez",
       "question": { "examScopes": ["ekpss_common"], "sourceVariant": null },
-      "visibleTo": ["ekpss_genel", "ekpss_gorme", "ekpss_isitme1", "ekpss_zihinsel", "ekpss_onlisans"]
+      "visibleTo": ["ekpss_genel", "ekpss_gorme", "ekpss_isitme1", "ekpss_zihinsel", "ekpss_onlisans", "ekpss_isitme2", "ekpss_az_goren", "ekpss_zihinsel_okuyuculu"]
     },
     {
       "description": "Yalnız lisans E-KPSS (zorluk 3) sorusu: ön lisans görmez",
       "question": { "examScopes": ["b_grubu_gk", "ekpss_lisans", "lisans_gk"], "sourceVariant": "standard" },
-      "visibleTo": ["b_lisans", "b_onlisans", "b_ortaogretim", "ekpss_genel", "ekpss_gorme"]
+      "visibleTo": ["b_lisans", "b_onlisans", "b_ortaogretim", "ekpss_genel", "ekpss_gorme", "ekpss_isitme2", "ekpss_az_goren"]
     },
     {
       "description": "B kapsamı da taşıyan hatalı sade kayıt: KPSS B yine görmez",
       "question": { "examScopes": ["b_grubu_gk", "ekpss_common", "lisans_gk"], "sourceVariant": "simplified" },
-      "visibleTo": ["ekpss_isitme1", "ekpss_zihinsel"]
+      "visibleTo": ["ekpss_isitme1", "ekpss_zihinsel", "ekpss_zihinsel_okuyuculu"]
     },
     {
       "description": "Engel grubu etiketli soru: yalnız o grup, KPSS B görmez",
       "question": { "examScopes": ["b_grubu_gk", "ekpss_common", "lisans_gk"], "sourceVariant": null, "disabilityVariant": "gorme" },
-      "visibleTo": ["ekpss_gorme"]
+      "visibleTo": ["ekpss_gorme", "ekpss_az_goren"]
     }
   ]
 }

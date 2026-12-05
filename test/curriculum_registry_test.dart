@@ -234,7 +234,7 @@ void main() {
       expect(curriculum.totalQuestions, 60);
       expect(activeQ, 60);
       expect(upcomingQ, 0);
-      expect(curriculum.standardDurationMinutes, 90);
+      expect(curriculum.standardDurationMinutes, 100);
     });
 
     test('DHBT öğrenim düzeyine göre farklı DHBT-2 müfredatı üretir', () {

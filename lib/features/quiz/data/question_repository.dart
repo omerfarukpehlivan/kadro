@@ -437,14 +437,25 @@ class QuestionRepository {
     final usedIds = <String>{};
 
     for (final section in blueprint.sections) {
-      var sectionPool = await fetchQuestions(
-        lesson: section.lesson,
-        topic: section.topicFilter,
-        strictTopicFilter: section.topicFilter != null,
-        selection: effectiveSelection,
-        preferredSourceVariant: resolvedVariant,
-        limit: math.max(section.questionCount * 3, 120),
-      );
+      // Konu gruplu bölümde her konu ayrı çekilir; sorgu sınırı bir konuyu
+      // havuzdan düşürmez.
+      final sectionTopics = <String?>[
+        if (section.topicGroups.isEmpty)
+          section.topicFilter
+        else
+          for (final group in section.topicGroups) ...group.topics,
+      ];
+      var sectionPool = <Question>[
+        for (final topic in sectionTopics)
+          ...await fetchQuestions(
+            lesson: section.lesson,
+            topic: topic,
+            strictTopicFilter: topic != null,
+            selection: effectiveSelection,
+            preferredSourceVariant: resolvedVariant,
+            limit: math.max(section.questionCount * 3, 120),
+          ),
+      ];
 
       if (section.subBranch != null && section.subBranch!.isNotEmpty) {
         sectionPool = sectionPool
@@ -462,13 +473,20 @@ class QuestionRepository {
               section.questionCount,
             )
           : null;
-      final picked = _pickSectionQuestions(
-        pool: sectionPool,
-        section: section,
-        mockNumber: effectiveMockNumber,
-        alreadyUsedIds: usedIds,
-        maxHardQuestions: maxHardQuestions,
-      );
+      final picked = section.topicGroups.isEmpty
+          ? _pickSectionQuestions(
+              pool: sectionPool,
+              section: section,
+              mockNumber: effectiveMockNumber,
+              alreadyUsedIds: usedIds,
+              maxHardQuestions: maxHardQuestions,
+            )
+          : _pickTopicGroupQuestions(
+              pool: sectionPool,
+              groups: section.topicGroups,
+              mockNumber: effectiveMockNumber,
+              alreadyUsedIds: usedIds,
+            );
 
       collected.addAll(picked);
       for (final q in picked) {
@@ -614,6 +632,44 @@ class QuestionRepository {
       if (ei < easy.length) result.add(easy[ei++]);
     }
     return result;
+  }
+
+  /// Resmî konu grubu kotalarıyla seçim (`TASK-200`): her grup kendi konularından
+  /// sırayla doldurulur; eksik kalan grup başka gruptan tamamlanmaz.
+  static List<Question> _pickTopicGroupQuestions({
+    required List<Question> pool,
+    required List<ExamTopicGroup> groups,
+    required int mockNumber,
+    required Set<String> alreadyUsedIds,
+  }) {
+    final picked = <Question>[];
+    for (final group in groups) {
+      final queues = <List<Question>>[];
+      for (final topic in group.topics) {
+        final items = _interleaveForMockExam(
+          pool
+              .where((q) => q.topic == topic && !alreadyUsedIds.contains(q.id))
+              .toList(),
+        );
+        if (items.isEmpty) continue;
+        final share = (group.count / group.topics.length).ceil();
+        final offset = ((mockNumber - 1) * share) % items.length;
+        queues.add([...items.skip(offset), ...items.take(offset)]);
+      }
+      var taken = 0;
+      for (var round = 0; taken < group.count; round++) {
+        final before = taken;
+        for (final queue in queues) {
+          if (taken >= group.count) break;
+          if (round < queue.length) {
+            picked.add(queue[round]);
+            taken++;
+          }
+        }
+        if (taken == before) break;
+      }
+    }
+    return picked;
   }
 
   List<Question> _pickSectionQuestions({
@@ -1188,7 +1244,7 @@ class QuestionRepository {
     return selection.family == KpssExamFamily.ekpss
         ? scoped.or(
             'disability_variant.is.null,'
-            'disability_variant.eq.${selection.disabilityGroup.key}',
+            'disability_variant.eq.${selection.disabilityGroup.bookletKey}',
           )
         : scoped.isFilter('disability_variant', null);
   }

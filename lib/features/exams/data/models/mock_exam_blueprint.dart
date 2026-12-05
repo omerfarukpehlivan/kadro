@@ -3,6 +3,15 @@ import 'package:kadro/features/exams/data/models/exam_selection.dart';
 import 'package:kadro/features/lessons/data/models/exam_curriculum.dart';
 import 'package:kadro/features/quiz/data/models/question.dart';
 
+/// Bir bölüm içinde resmî soru sayısı olan konu grubu (`TASK-200`).
+@immutable
+class ExamTopicGroup {
+  final List<String> topics;
+  final int count;
+
+  const ExamTopicGroup({required this.topics, required this.count});
+}
+
 /// Çoklu ders veya tek oturumluk deneme sınavının tek bir bölüm/ders dilimini tanımlar.
 ///
 /// Angular/Web Karşılığı: Dinamik deneme oluşturucusuna (`MockExamBuilderService`)
@@ -15,6 +24,7 @@ class ExamSectionSpec {
   final int questionCount;
   final String? topicFilter;
   final String? subBranch;
+  final List<ExamTopicGroup> topicGroups;
 
   const ExamSectionSpec({
     required this.id,
@@ -23,6 +33,7 @@ class ExamSectionSpec {
     required this.questionCount,
     this.topicFilter,
     this.subBranch,
+    this.topicGroups = const [],
   });
 }
 
@@ -161,7 +172,11 @@ class MockExamBlueprint {
     if (customExtraMinutes != null && customExtraMinutes >= 0) {
       return customExtraMinutes;
     }
-    if (selection.family == KpssExamFamily.ekpss || supportsExtraTime) {
+    // E-KPSS ek süresi yalnız kılavuzdaki gruba göredir (`TASK-200`).
+    if (selection.family == KpssExamFamily.ekpss) {
+      return selection.disabilityGroup.standardExtraMinutes;
+    }
+    if (supportsExtraTime) {
       final standard = selection.disabilityGroup.standardExtraMinutes;
       return standard > 0 ? standard : 20;
     }
@@ -281,7 +296,7 @@ class ExamBlueprintRegistry {
           ),
           ExamSectionSpec(
             id: 'matematik',
-            lesson: 'Matematik',
+            lesson: 'Matematik & Geometri',
             title: 'Matematik',
             questionCount: 15,
           ),
@@ -290,6 +305,19 @@ class ExamBlueprintRegistry {
             lesson: 'Tarih',
             title: 'Tarih',
             questionCount: 13,
+            topicGroups: [
+              ExamTopicGroup(
+                topics: [
+                  'Atatürk İlke ve İnkılapları',
+                  'Kurtuluş Savaşı Hazırlık ve Cepheler',
+                ],
+                count: 10,
+              ),
+              ExamTopicGroup(
+                topics: ['Türk Kültür ve Medeniyetleri'],
+                count: 3,
+              ),
+            ],
           ),
           ExamSectionSpec(
             id: 'cografya',

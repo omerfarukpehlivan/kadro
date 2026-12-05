@@ -161,40 +161,78 @@ enum BGroupProfile {
   static BGroupProfile fromKey(String? rawKey) => BGroupProfile.fullGyGk;
 }
 
-/// E-KPSS resmi kitapçık ve engel grubu uyarlama türleri.
+/// E-KPSS engel grupları ve 2026 kılavuzu (bölüm 3.1) ek süreleri (`TASK-200`).
+///
+/// [key] adayın seçimidir; [bookletKey] soru havuzunda karşılık gelen kitapçıktır
+/// (`questions.disability_variant`: `genel`, `gorme`, `isitme1`, `zihinsel`).
+/// Ortak beklenen çıktılar: `docs/parity_fixtures/ekpss_exam.json`.
 enum DisabilityGroup {
   genel(
     key: 'genel',
-    label: 'Genel Görme / İşitme-2 / Bedensel',
+    bookletKey: 'genel',
+    label: 'Bedensel ve Diğer',
     standardExtraMinutes: 0,
+  ),
+  isitme2(
+    key: 'isitme2',
+    bookletKey: 'genel',
+    label: 'İşitme-2',
+    standardExtraMinutes: 20,
   ),
   gorme(
     key: 'gorme',
-    label: 'Görme (Büyük Punto / Okuyucu)',
+    bookletKey: 'gorme',
+    label: 'Görme (Okuyucu ile)',
+    standardExtraMinutes: 40,
+  ),
+  azGoren(
+    key: 'az_goren',
+    bookletKey: 'gorme',
+    label: 'Az Gören (Büyük Punto)',
     standardExtraMinutes: 30,
   ),
   isitme1(
     key: 'isitme1',
-    label: 'İşitme-1 (İlköğretim Öncesi)',
+    bookletKey: 'isitme1',
+    label: 'İşitme-1',
     standardExtraMinutes: 20,
   ),
   zihinsel(
     key: 'zihinsel',
-    label: 'Zihinsel (Sadeleştirilmiş Kitapçık)',
+    bookletKey: 'zihinsel',
+    label: 'Zihinsel',
+    standardExtraMinutes: 20,
+  ),
+  zihinselOkuyuculu(
+    key: 'zihinsel_okuyuculu',
+    bookletKey: 'zihinsel',
+    label: 'Zihinsel (Okuyucu ile)',
+    standardExtraMinutes: 40,
+  ),
+  gelisimsel(
+    key: 'gelisimsel_ogrenme',
+    bookletKey: 'genel',
+    label: 'Yaygın Gelişimsel / Öğrenme Güçlüğü',
     standardExtraMinutes: 20,
   );
 
   final String key;
+  final String bookletKey;
   final String label;
 
-  /// ÖSYM ek süre uyarlamalarında sunulan standart ek dakika önerisi.
+  /// Kılavuzdaki ek süre (dakika); `0` ise ek süre yoktur.
   final int standardExtraMinutes;
 
   const DisabilityGroup({
     required this.key,
+    required this.bookletKey,
     required this.label,
     required this.standardExtraMinutes,
   });
+
+  /// Sade metinli kitapçığı (İşitme-1, Zihinsel) kullanan grup mu?
+  bool get usesSimplifiedBooklet =>
+      bookletKey == 'isitme1' || bookletKey == 'zihinsel';
 
   static DisabilityGroup fromKey(String? rawKey) => _enumFromKey(
     DisabilityGroup.values,
@@ -869,9 +907,7 @@ class ExamSelection {
   /// `null` döner (standart ve etiketsiz sorular görünür, sade sorular gizlenir).
   /// Ortak beklenen çıktılar: `docs/parity_fixtures/question_visibility.json`.
   String? get preferredSourceVariant =>
-      family == KpssExamFamily.ekpss &&
-          (disabilityGroup == DisabilityGroup.isitme1 ||
-              disabilityGroup == DisabilityGroup.zihinsel)
+      family == KpssExamFamily.ekpss && disabilityGroup.usesSimplifiedBooklet
       ? 'simplified'
       : null;
 

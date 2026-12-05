@@ -316,9 +316,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
     } else if (widget.examDuration != null) {
       final extraEnabled = widget.applyExtraTime ?? selection.includeExtraTime;
       final extra = extraEnabled && selection.family == KpssExamFamily.ekpss
-          ? (selection.disabilityGroup.standardExtraMinutes > 0
-                ? selection.disabilityGroup.standardExtraMinutes
-                : 20)
+          ? selection.disabilityGroup.standardExtraMinutes
           : 0;
       _extraTimeMinutes = extra;
       _effectiveExamDuration = extra > 0

@@ -327,6 +327,117 @@ void main() {
     },
   );
 
+  group(
+    'Eşleniklik: E-KPSS grupları ve denemesi (ekpss_exam.json, TASK-200)',
+    () {
+      final fixture = _loadFixture('ekpss_exam.json');
+      final groups = (fixture['groups'] as List).cast<Map<String, dynamic>>();
+
+      test('Engel grubu listesi ortak sözleşmeyle aynı', () {
+        expect(
+          DisabilityGroup.values.map((g) => g.key).toSet(),
+          groups.map((g) => g['key']).toSet(),
+        );
+      });
+
+      for (final g in groups) {
+        test('Grup ${g['key']}: kitapçık, varyant ve ek süre', () {
+          final selection = ExamSelection.ekpss(
+            disabilityGroup: DisabilityGroup.fromKey(g['key'] as String),
+          );
+          expect(selection.disabilityGroup.bookletKey, g['booklet']);
+          expect(selection.preferredSourceVariant, g['preferredSourceVariant']);
+
+          final exam = ExamBlueprintRegistry.primaryFullExamFor(selection);
+          expect(exam.standardDurationMinutes, fixture['durationMinutes']);
+          expect(
+            exam.extraMinutesFor(selection, applyExtraTime: true),
+            g['extraMinutes'],
+          );
+          expect(
+            exam.resolveDuration(selection, applyExtraTime: true).inMinutes,
+            g['durationWithExtraTime'],
+          );
+          expect(exam.extraMinutesFor(selection, applyExtraTime: false), 0);
+        });
+      }
+
+      test('Deneme bölümleri resmî ders dağılımıyla aynı', () {
+        final exam = ExamBlueprintRegistry.primaryFullExamFor(
+          const ExamSelection.ekpss(),
+        );
+        expect([
+          for (final s in exam.sections)
+            {
+              'lesson': s.lesson,
+              'questions': s.questionCount,
+              if (s.topicGroups.isNotEmpty)
+                'topicGroups': [
+                  for (final t in s.topicGroups)
+                    {'topics': t.topics, 'questions': t.count},
+                ],
+            },
+        ], fixture['sections']);
+      });
+
+      test('Deneme resmî dağılımla eksiksiz üretilir', () async {
+        final sections = (fixture['sections'] as List)
+            .cast<Map<String, dynamic>>();
+        final topics = <(String, String)>[
+          for (final s in sections)
+            if (s['topicGroups'] == null)
+              (s['lesson'] as String, 'Genel')
+            else
+              for (final t
+                  in (s['topicGroups'] as List).cast<Map<String, dynamic>>())
+                for (final topic in (t['topics'] as List).cast<String>())
+                  (s['lesson'] as String, topic),
+        ];
+        final pool = jsonEncode([
+          for (final (lesson, topic) in topics)
+            for (var i = 0; i < 30; i++)
+              {
+                'id': '$lesson-$topic-$i',
+                'lesson': lesson,
+                'topic': topic,
+                'text': 'Soru',
+                'options': ['A', 'B', 'C', 'D', 'E'],
+                'correctIndex': 0,
+                'explanation': '',
+                'exam_scopes': ['ekpss_common'],
+              },
+        ]);
+        QuestionRepository.clearCacheForTest();
+        final repository = QuestionRepository(assetLoader: (_) async => pool);
+        const selection = ExamSelection.ekpss();
+        final exam = await repository.generateMockExamFromBlueprint(
+          ExamBlueprintRegistry.primaryFullExamFor(selection),
+          selection: selection,
+        );
+
+        expect(exam.questions, hasLength(60));
+        expect(exam.partialSections, isEmpty);
+        expect(exam.missingSections, isEmpty);
+        for (final s in sections) {
+          expect(
+            exam.questions.where((q) => q.lesson == s['lesson']),
+            hasLength(s['questions'] as int),
+          );
+          for (final t
+              in (s['topicGroups'] as List? ?? const [])
+                  .cast<Map<String, dynamic>>()) {
+            expect(
+              exam.questions.where(
+                (q) => (t['topics'] as List).contains(q.topic),
+              ),
+              hasLength(t['questions'] as int),
+            );
+          }
+        }
+      });
+    },
+  );
+
   group('Eşleniklik: Sabit deneme (fixed_mock_exam.json, TASK-190)', () {
     final fixture = _loadFixture('fixed_mock_exam.json');
     final exam = fixture['bGroupFixedExam'] as Map<String, dynamic>;

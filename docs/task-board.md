@@ -241,7 +241,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-197** | **E-KPSS Boş Konu ve Boş Dersleri Doğru Gösterme** | Sorusu olmayan konu test varmış gibi görünüp boş açılmaz | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-198** | **Türk Kültür ve Medeniyetleri Sorularını Yayına Alma** | 40 standart ve 20 sade soru kontrol edilip aktif edilir | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-199** | **E-KPSS Güncel Soruları (Doğru Şık Yığılması Düzeltmesi dahil)** | Standart kitapçıkta boş olan Güncel dersi doldurulur | ✅ **Tamamlandı** | ✅ | ✅ |
-| **TASK-200** | **E-KPSS Deneme, Puan ve Süre Uyumu** | Deneme, süre ve ek süreler 2026 kılavuzuyla uyuşur | ⏳ **Planlandı** | ❌ | ❌ |
+| **TASK-200** | **E-KPSS Deneme, Puan ve Süre Uyumu** | Deneme, süre ve ek süreler 2026 kılavuzuyla uyuşur | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-201** | **E-KPSS Erişilebilirlik Kontrolü** | Görme engelli aday uygulamayı ekran okuyucuyla kullanabilir | ⏳ **Planlandı** | ❌ | ❌ |
 | **TASK-202** | **E-KPSS İçerik Kontrolü** | Yayına girecek sorular örneklemle okunur, hatalılar düzeltilir | ⏳ **Planlandı** | ❌ | ❌ |
 | **TASK-203** | **E-KPSS Kilidinin Açılması (İlk Yayın)** | E-KPSS ilk yayında seçilebilir olur | ⏳ **Planlandı** | ❌ | ❌ |
@@ -8061,7 +8061,7 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 ### 📦 TASK-200: E-KPSS Deneme, Puan ve Süre Uyumu
 
-- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Durum:** ✅ Tamamlandı (2026-12-06; commit edilmedi) · 🌐 Web ✅ · 📱 Mobil ✅
 - **Amaç:** Deneme, süre ve ek süreler 2026 kılavuzuyla uyuşur.
 - **Bağımlılık:** TASK-196
 
@@ -8074,9 +8074,16 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 #### 🌐 Web Kapsamı
 - Eşlenik tipler, blueprint ve puan motoru.
 
+#### 📝 Uygulama Notu (2026-12-06)
+- Engel grubu seçimi 8 seçeneğe çıktı; soru kitapçığı 4 olarak kaldı (`bookletKey`). Veritabanı değişmedi.
+- Düzeltilen hata: E-KPSS denemesinin Matematik bölümü yanlış ders adı yüzünden iki istemcide de boş geliyordu.
+- Ek süresi olmayan grupta (Bedensel ve Diğer) ek süre anahtarı kapalıdır; eski "+20 dk aday tercihi" kaldırıldı. Görme (okuyuculu) 30 dk yerine 40 dk.
+- Doğrulanacak varsayım: İşitme-2 ve yaygın gelişimsel bozukluk / öğrenme güçlüğü grupları Genel kitapçığa bağlandı; ikincisinin kitapçığı kılavuzdan teyit edilmeli.
+- Puan motoru: yalnız ders dağılımı etiketi güncellendi. 40–100 formülü yaklaşıktır, ÖSYM'nin standart puan yöntemiyle karşılaştırılmadı.
+
 #### ✅ Kabul Kriterleri
-- [ ] Deneme resmî ders dağılımıyla eksiksiz üretilir
-- [ ] Ek süre seçenekleri kılavuzla eşleşir (eşleniklik örneği)
+- [x] Deneme resmî ders dağılımıyla eksiksiz üretilir (canlı havuz dökümüyle iki istemcide 3 düzey × 8 grup × 2 deneme: 60 soru, İnkılap 10 + Kültür 3)
+- [x] Ek süre seçenekleri kılavuzla eşleşir (`docs/parity_fixtures/ekpss_exam.json`)
 
 ### 📦 TASK-201: E-KPSS Erişilebilirlik Kontrolü
 

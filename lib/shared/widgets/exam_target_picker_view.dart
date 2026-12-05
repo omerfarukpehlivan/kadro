@@ -361,9 +361,7 @@ class _ExamTargetPickerViewState extends State<ExamTargetPickerView> {
               onChanged: (group) => widget.onChanged(
                 selection.copyWith(
                   disabilityGroup: group,
-                  includeExtraTime: group.standardExtraMinutes > 0
-                      ? true
-                      : selection.includeExtraTime,
+                  includeExtraTime: group.standardExtraMinutes > 0,
                 ),
               ),
             ),
@@ -375,15 +373,19 @@ class _ExamTargetPickerViewState extends State<ExamTargetPickerView> {
               subtitle: Text(
                 selection.disabilityGroup.standardExtraMinutes > 0
                     ? '60 dk standart süreye +${selection.disabilityGroup.standardExtraMinutes} dk eklenir'
-                    : 'Aday tercihine göre +20 dk ek süre ekler',
+                    : 'Bu grup için kılavuzda ek süre yoktur',
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
               ),
-              value: selection.includeExtraTime,
-              onChanged: (enabled) => widget.onChanged(
-                selection.copyWith(includeExtraTime: enabled),
-              ),
+              value:
+                  selection.includeExtraTime &&
+                  selection.disabilityGroup.standardExtraMinutes > 0,
+              onChanged: selection.disabilityGroup.standardExtraMinutes > 0
+                  ? (enabled) => widget.onChanged(
+                      selection.copyWith(includeExtraTime: enabled),
+                    )
+                  : null,
             ),
           ],
         );

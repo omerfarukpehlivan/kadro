@@ -145,7 +145,7 @@ class Question {
       if (selection.family != KpssExamFamily.ekpss) {
         return false;
       }
-      if (normalizedDisability != selection.disabilityGroup.key.toLowerCase()) {
+      if (normalizedDisability != selection.disabilityGroup.bookletKey) {
         return false;
       }
     }

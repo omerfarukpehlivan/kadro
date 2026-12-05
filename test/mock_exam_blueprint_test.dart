@@ -100,7 +100,7 @@ void main() {
       expect(ekpssPrimary.standardDurationMinutes, equals(60));
       expect(
         ekpssPrimary.resolveDuration(ekpssSelection),
-        equals(const Duration(minutes: 90)),
+        equals(const Duration(minutes: 100)),
       );
 
       final dhbtPrimary = ExamBlueprintRegistry.primaryFullExamFor(
@@ -243,8 +243,8 @@ void main() {
           ),
         );
 
-        // E-KPSS görme ek süresi (+30 dk -> 90:00)
-        expect(find.text('+30 dk'), findsOneWidget);
+        // E-KPSS görme (okuyucu ile) ek süresi (+40 dk -> 100:00)
+        expect(find.text('+40 dk'), findsOneWidget);
 
         // Soru Gezinti Paletini aç ve bölüm quick-jump sekmelerini test et
         await tester.tap(find.byTooltip('Soru Gezinti Paleti'));

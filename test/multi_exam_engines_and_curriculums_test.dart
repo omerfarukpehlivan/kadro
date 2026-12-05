@@ -59,7 +59,7 @@ void main() {
           ),
         );
         expect(curriculum.totalQuestions, 60);
-        expect(curriculum.standardDurationMinutes, 90);
+        expect(curriculum.standardDurationMinutes, 100);
         final tarih = curriculum.activeLessons.firstWhere(
           (l) => l.name == 'Tarih',
         );

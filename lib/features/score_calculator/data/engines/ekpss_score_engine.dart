@@ -23,7 +23,7 @@ class EkpssScoreEngine implements ScoreFormulaEngine {
     ScoreInputField(
       key: 'gk',
       label: 'E-KPSS Genel Kültür',
-      subtitle: 'Tarih 13 + Coğrafya 5 + Vatandaşlık 6 + Güncel 6',
+      subtitle: 'İnkılap 10 + Kültür 3 + Coğrafya 5 + Yurttaşlık 6 + Güncel 6',
       maxQuestions: maxQuestionsPerSection,
     ),
     ScoreInputField(
