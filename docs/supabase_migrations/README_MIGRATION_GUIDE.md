@@ -75,6 +75,12 @@ Supabase projenizde (`https://supabase.com/dashboard/project/<project-id>/sql`):
 - **Not:** `17_task187_resume_and_quiz_rpc.sql` sonrasında **postgres** rolüyle çalıştırılmalıdır; idempotenttir. Yerelde PGlite ile iki kez art arda çalıştırılıp backfill, since davranışı, RLS, idempotent aktarım ve `guest_import.json` sunucu vakalarıyla test edildi.
 - **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın. Geri alma: dosyanın başındaki "Geri Alma" notu.
 
+### 10. Adım: Apple ile Giriş — Hesap Silmede Apple Yetkisinin İptali (`TASK-192`)
+- **Dosya:** `docs/supabase_migrations/20_apple_token_revocation.sql`
+- **İçerik:** `public.apple_oauth_tokens` (istemciye kapalı, RLS politikasız; yalnızca service role okur) ve `public.store_apple_refresh_token(text)` RPC'si. İptali `supabase/functions/revoke-apple-token` Edge Function'ı yapar; kurulumu `docs/apple_sign_in_setup.md` §4.
+- **Not:** Bağımsızdır, herhangi bir sırada çalıştırılabilir; idempotenttir.
+- **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın.
+
 ---
 
 ## 🛡️ Çevrimdışı ve Offline-First Güvencesi

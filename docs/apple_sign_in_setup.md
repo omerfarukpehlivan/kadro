@@ -25,4 +25,19 @@ Kod tarafı hazır: mobil (`AuthNotifier.signInWithApple`, giriş ekranındaki "
 - Web: `/giris` → "Apple ile Devam Et" → Apple sayfası → panel.
 - Mobil: giriş ekranı → "Apple ile Devam Et" → tarayıcı sayfası → uygulamaya dönüş.
 - İlk girişte Apple adı yalnızca bir kez gönderir; Supabase bunu `full_name` olarak saklar ve ana sayfa "Günaydın, <ad>" selamında kullanılır. Kullanıcı e-postasını gizlerse adres `@privaterelay.appleid.com` olur; bu normaldir.
-- Apple, hesap silme kuralı gereği kullanıcı uygulamadan hesabını sildiğinde Apple bağlantısının da iptal edilmesini bekler; ileride Apple REST API ile token iptali eklenecek (yayın öncesi kontrol listesine not).
+- Apple, hesap silme kuralı gereği kullanıcı uygulamadan hesabını sildiğinde Apple bağlantısının da iptal edilmesini bekler; bu TASK-192 ile kodlandı, kurulumu aşağıda.
+
+## 4. Hesap silmede Apple yetkisinin iptali (TASK-192)
+Kod hazır: girişte Apple refresh token'ı saklanır, hesap silinmeden önce `revoke-apple-token` fonksiyonu Apple'a iptal gönderir. Ayarlar yapılmadan da silme çalışır; yalnızca Apple tarafındaki iptal atlanır.
+1. **SQL:** `docs/supabase_migrations/20_apple_token_revocation.sql` dosyasını SQL Editor'de çalıştır.
+2. **Fonksiyonu yayınla:** depo kökünde (`kadro/`) Supabase CLI ile:
+   ```bash
+   supabase functions deploy revoke-apple-token --project-ref axfxciyuvcdbavhzsfwu
+   ```
+   (CLI yoksa: Dashboard → Edge Functions → *Deploy a new function* → ad `revoke-apple-token`, içerik `supabase/functions/revoke-apple-token/index.ts`.) "Verify JWT" açık kalmalı.
+3. **Gizli değişkenler** (Dashboard → Edge Functions → Secrets):
+   - `APPLE_TEAM_ID`: Team ID
+   - `APPLE_KEY_ID`: §1.3'teki anahtarın Key ID'si
+   - `APPLE_PRIVATE_KEY`: `.p8` dosyasının tam içeriği (BEGIN/END satırları dahil)
+   - `APPLE_CLIENT_ID`: Services ID (`com.omer.kadro.signin`), yani Supabase Apple sağlayıcısındaki ilk Client ID
+4. **Doğrulama:** Apple ile giriş yapılmış bir deneme hesabını sil → Edge Function günlüğünde hata olmamalı ve appleid.apple.com → *Apple ile Giriş Yap* listesinde Sınavist görünmemeli.

@@ -6,6 +6,7 @@ import 'package:kadro/core/config/supabase_config.dart';
 import 'package:kadro/core/legal/legal_documents.dart';
 import 'package:kadro/core/services/local_storage_service.dart';
 import 'package:kadro/core/utils/uuid_v4.dart';
+import 'package:kadro/features/auth/data/apple_token_revocation.dart';
 import 'package:kadro/features/flashcards/data/flashcard_review_repository.dart';
 import 'package:kadro/features/mistakes/data/mistake_repository.dart';
 import 'package:kadro/features/planner/data/study_planner_notifier.dart';
@@ -301,6 +302,11 @@ class AuthNotifier extends Notifier<AuthUserState> {
             isLoading: shouldHydrate ? state.isLoading : false,
             errorMessage: null,
           );
+          if (data.event == AuthChangeEvent.signedIn && data.session != null) {
+            unawaited(
+              AppleTokenRevocation.storeRefreshToken(client, data.session!),
+            );
+          }
           if (shouldHydrate) {
             unawaited(
               _hydrateAllFromCloud(
@@ -713,6 +719,8 @@ final accountDeletionRemoteProvider = Provider<Future<void> Function()?>((ref) {
   final client = SupabaseConfig.clientOrNull;
   if (client == null || client.auth.currentUser == null) return null;
   return () async {
+    // Apple ile giriş yapanlarda yetki, satır silinmeden (CASCADE) önce iptal edilir.
+    await AppleTokenRevocation.revokeBeforeDeletion(client);
     await client.rpc('delete_user_account');
   };
 });

@@ -233,6 +233,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-189** | **Senkron Faz 2: Açılış Paketi (Bootstrap RPC), Yanlış Defteri Tablosu & Misafir Verisinin Hesaba Aktarılması** | Açılıştaki 8–12 sıralı isteği tek `get_sync_bundle` RPC'sine indirmek; yanlış defterini `user_mistakes` tablosuna ayırmak; misafirken biriken oturum/yanlış/XP'yi girişte `import_guest_progress` ile hesaba aktarmak (web'de şu an yalnızca konu anlatımı, mobilde hiç). Mobil hidrasyon `auth_notifier.dart` içinde tek paketle; yanlış defteri Leitner'i soru kimliğiyle `user_mistakes`'te; web paneli 4 sorgu yerine paketten okur. Migration: `19_task189_sync_bundle_mistakes_guest_import.sql` (yerelde PGlite ile test edildi) | 🟢 **Tamamlandı (Eşlenik)** — migration SQL Editor'de çalıştırılmalı | ✅ | ✅ |
 | **TASK-190** | **Deneme 2.0: Sabit, Özgün 120 Soruluk KPSS GY-GK Denemesi & Eski Dinamik Denemelerin Kaldırılması** | Denemeler listesindeki, konu havuzundan anlık seçilen eski denemeler (Tam #1/#2, GK oturum, kamp, 15 dk, mini, çeldirici avı) kaldırıldı (Pratik Merkezi'ndeki Çeldirici Avı modu kalır); yerine ÖSYM sırasında, özel yazılmış 120 soru / 130 dk "Sınavist KPSS GY-GK Denemesi 1" geldi (tüm düzeyler, ücretsiz). Veri `mock_exams` + `mock_exam_items`, sorular `question_type = 'mock_exam'` (konu testlerine karışmaz). Kaynak `docs/denemeler/gygk_01/`, derleyici `tools/mock_exam/build_mock_exam.mjs`, migration `18_task190_mock_exams.sql`. Branş denemeleri korunur | 🟢 **Tamamlandı (Eşlenik)** — migration SQL Editor'de çalıştırılmalı | ✅ | ✅ |
 | **TASK-191** | **Web Ana Sayfa: "Her Cihazda" GSAP Cihaz Vitrini (Web · Telefon · Tablet)** | Landing sayfasında `#ozellikler` bölümünden sonra `#cihazlar`: masaüstünde pinli, kaydırmaya bağlı (scrub) 4 adımlı sahne — tarayıcı (`web-panel`), telefon (`mobile-deneme`), tablet (`tablet-home` → `tablet-deneme` geçişi) ve üçünün katmanlı "tek hesap, kaldığın yerden" kompozisyonu; <1024px veya hareket azaltmada statik kartlar. Yeni `TabletBezel`/`TabletFrame`, `tablet-*` ekran görüntüleri, üst menüye "Cihazlar" linki. Yalnızca web vitrini | 🟢 **Tamamlandı (Web)** | ✅ | 🚫 |
+| **TASK-192** | **Apple ile Giriş: Hesap Silmede Apple Yetkisinin İptali (App Store 5.1.1(v))** | Apple ile girişte `provider_refresh_token` istemciye kapalı `apple_oauth_tokens` tablosuna (`store_apple_refresh_token` RPC) yazılır; hesap silinmeden önce `revoke-apple-token` Edge Function'ı Apple `POST /auth/revoke` ile yetkiyi iptal eder (en iyi çaba, silmeyi engellemez) | 🟢 **Tamamlandı (Eşlenik · `20` SQL, Edge Function deploy ve Apple gizli değişkenleri kullanıcıda)** | ✅ | ✅ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
 ### 📊 Aktif Mobil & Web Eşleniklik Özeti
@@ -7773,3 +7774,21 @@ ADIM 2: `public-cache.ts` (`unstable_cache` / revalidate) isabet oranını, TTFB
 
 #### 📱 Mobil Kapsamı
 - 🚫 Gerekmez — web pazarlama sayfası.
+
+---
+
+### 📦 TASK-192: Apple ile Giriş — Hesap Silmede Apple Yetkisinin İptali
+
+- **Durum:** 🟢 Tamamlandı (Eşlenik) · 🌐 Web ✅ · 📱 Mobil ✅ — canlıda çalışması için kullanıcı adımları: `20_apple_token_revocation.sql`, Edge Function deploy, Apple gizli değişkenleri (`docs/apple_sign_in_setup.md` §4).
+- **Amaç:** App Store İnceleme Kuralı 5.1.1(v): Apple ile Giriş sunan uygulama, hesap silinince Apple REST API ile kullanıcının Apple yetkisini iptal etmelidir (TASK-188'in açık bıraktığı madde).
+
+#### 🔗 Ortak Sözleşme
+- **Supabase (`20_apple_token_revocation.sql`):** `public.apple_oauth_tokens(user_id pk → auth.users on delete cascade, refresh_token, updated_at)`, RLS açık ve politikasız (istemci okuyamaz/yazamaz). `public.store_apple_refresh_token(p_token text)` (SECURITY DEFINER, yalnızca Apple kimliği bağlı kullanıcı için upsert).
+- **Edge Function `revoke-apple-token`** (`kadro/supabase/functions/revoke-apple-token/index.ts`): çağıranın JWT'siyle kimlik doğrular, jetonu service role ile okur, ES256 client secret üretip Apple'a `token_type_hint=refresh_token` ile iptal gönderir, başarılıysa satırı siler. Yanıt `{ revoked, reason? }`; gizli değişkenler yoksa `not_configured` (200).
+- **Kural:** Apple kullanıcısı (kimliklerde veya `app_metadata.providers` içinde `apple`) giriş yaptığında jeton saklanır; hesap silmede iptal `delete_user_account()` ÇAĞRISINDAN ÖNCE yapılır (CASCADE satırı siler). İptal hatası silmeyi engellemez, yalnızca kaydedilir.
+
+#### 📱 Mobil Kapsamı (yapıldı)
+- `lib/features/auth/data/apple_token_revocation.dart`: `isAppleUser`, `storeRefreshToken` (`AuthChangeEvent.signedIn`'de), `revokeBeforeDeletion` (`accountDeletionRemoteProvider` içinde RPC'den önce). Test: `test/apple_token_revocation_test.dart`.
+
+#### 🌐 Web Kapsamı (yapıldı)
+- `src/lib/supabase/apple-token-revocation.ts`: aynı üç işlev; `auth/callback/route.ts` `exchangeCodeForSession` sonrası jetonu saklar, `deleteOwnAccountAction` RPC'den önce iptali çağırır. `database.types.ts`'e `store_apple_refresh_token` eklendi.
