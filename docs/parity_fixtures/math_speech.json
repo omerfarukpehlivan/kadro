@@ -1,0 +1,25 @@
+{
+  "$comment": "TASK-201 — Ekran okuyucu için Türkçe matematik okunuşu. Mobil lib/core/utils/math_speech.dart ve web src/domain/math-speech.ts bu dosyaya karşı test edilir.",
+  "cases": [
+    { "input": "Aşağıdakilerden hangisi doğrudur?", "expected": "Aşağıdakilerden hangisi doğrudur?" },
+    { "input": "$36$ yaşında", "expected": "36 yaşında" },
+    { "input": "$\\dfrac{3}{4}$", "expected": "3 bölü 4" },
+    { "input": "$\\dfrac{6}{\\sqrt{7} - 2}$", "expected": "kesir, pay 6, payda karekök 7 eksi 2, kesir sonu" },
+    { "input": "$4\\sqrt{7}$", "expected": "4 karekök 7" },
+    { "input": "$\\sqrt[3]{8}$", "expected": "3. dereceden kök 8" },
+    { "input": "$\\sqrt{x+1}$", "expected": "karekök içinde x artı 1, kök sonu" },
+    { "input": "$$(x - 4)^{x^2 - 1} = 1$$", "expected": "parantez aç x eksi 4 parantez kapa üssü x kare eksi 1, üs sonu eşittir 1" },
+    { "input": "$2^3 \\cdot 2^{10}$", "expected": "2 küp çarpı 2 üssü 10" },
+    { "input": "$90^\\circ$", "expected": "90 derece" },
+    { "input": "$\\binom{5}{2}$", "expected": "kombinasyon 5, 2" },
+    { "input": "$A \\cup B$ ve $x \\in A \\setminus B$", "expected": "A birleşim B ve x elemanıdır A fark B" },
+    { "input": "$|x - 2| \\le 5$", "expected": "mutlak değer x eksi 2 mutlak değer sonu küçük eşittir 5" },
+    { "input": "$\\%20$ ve $35\\%$", "expected": "yüzde 20 ve yüzde 35" },
+    { "input": "$5! \\neq 20$", "expected": "5 faktöriyel eşit değildir 20" },
+    { "input": "$\\overline{AB} = 10$", "expected": "üstü çizgili AB eşittir 10" },
+    { "input": "$x \\in \\mathbb{N}$", "expected": "x elemanıdır N kümesi" },
+    { "input": "$a_1 + \\cdots + a_n$", "expected": "a alt indis 1 artı ve devamı artı a alt indis n" },
+    { "input": "$\\{1, 2\\}$", "expected": "küme aç 1, 2 küme kapa" },
+    { "input": "$\\left( x \\right) \\Rightarrow x > 0$.", "expected": "parantez aç x parantez kapa ise x büyüktür 0." }
+  ]
+}

@@ -62,6 +62,11 @@
       "visibleTo": ["ekpss_isitme1", "ekpss_zihinsel", "ekpss_zihinsel_okuyuculu"]
     },
     {
+      "description": "Şekilli paylaşılan soru: görme kitapçığı görmez",
+      "question": { "examScopes": ["b_grubu_gk", "ekpss_common", "lisans_gk"], "sourceVariant": null, "figureSvg": "<svg></svg>" },
+      "visibleTo": ["b_lisans", "b_onlisans", "b_ortaogretim", "ekpss_genel", "ekpss_isitme1", "ekpss_zihinsel", "ekpss_onlisans", "ekpss_isitme2", "ekpss_zihinsel_okuyuculu"]
+    },
+    {
       "description": "Engel grubu etiketli soru: yalnız o grup, KPSS B görmez",
       "question": { "examScopes": ["b_grubu_gk", "ekpss_common", "lisans_gk"], "sourceVariant": null, "disabilityVariant": "gorme" },
       "visibleTo": ["ekpss_gorme", "ekpss_az_goren"]

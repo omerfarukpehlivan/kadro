@@ -1126,6 +1126,11 @@ class QuestionRepository {
         filterQuery = filterQuery.or(
           _sourceVariantCloudFilter(preferredSourceVariant),
         );
+        if (_excludesVisuals(selection)) {
+          filterQuery = filterQuery
+              .isFilter('figure_svg', null)
+              .isFilter('image_url', null);
+        }
 
         // Deterministik ve sabit sıralama: Önce order_index'e göre artan,
         // Anti-Scraping: Tek seferde en fazla [limit] (varsayılan: 60) soru çekilebilir.
@@ -1231,6 +1236,10 @@ class QuestionRepository {
       preferred != null && preferred.isNotEmpty
       ? 'source_variant.is.null,source_variant.eq.$preferred'
       : 'source_variant.is.null,source_variant.neq.simplified';
+
+  static bool _excludesVisuals(ExamSelection selection) =>
+      selection.family == KpssExamFamily.ekpss &&
+      selection.disabilityGroup.bookletKey == 'gorme';
 
   /// Etkileşimli içerik (doğru/yanlış, eşleştirme) sorgusuna seçimin kapsam,
   /// varyant ve engel grubu süzgecini ekler (`TASK-196`).
@@ -1549,13 +1558,21 @@ class QuestionRepository {
       const pageSize = 1000;
       final questions = <Question>[];
       for (var from = 0; ; from += pageSize) {
-        final List<dynamic> page = await _applyAudienceFilter(
+        var query = _applyAudienceFilter(
           client
               .from('questions')
               .select(poolCountColumns)
               .eq('question_type', 'multiple_choice'),
           selection,
-        ).order('id', ascending: true).range(from, from + pageSize - 1);
+        );
+        if (_excludesVisuals(selection)) {
+          query = query
+              .isFilter('figure_svg', null)
+              .isFilter('image_url', null);
+        }
+        final List<dynamic> page = await query
+            .order('id', ascending: true)
+            .range(from, from + pageSize - 1);
         questions.addAll(
           page.map((row) => Question.fromSupabase(row as Map<String, dynamic>)),
         );

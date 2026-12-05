@@ -242,7 +242,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-198** | **Türk Kültür ve Medeniyetleri Sorularını Yayına Alma** | 40 standart ve 20 sade soru kontrol edilip aktif edilir | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-199** | **E-KPSS Güncel Soruları (Doğru Şık Yığılması Düzeltmesi dahil)** | Standart kitapçıkta boş olan Güncel dersi doldurulur | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-200** | **E-KPSS Deneme, Puan ve Süre Uyumu** | Deneme, süre ve ek süreler 2026 kılavuzuyla uyuşur | ✅ **Tamamlandı** | ✅ | ✅ |
-| **TASK-201** | **E-KPSS Erişilebilirlik Kontrolü** | Görme engelli aday uygulamayı ekran okuyucuyla kullanabilir | ⏳ **Planlandı** | ❌ | ❌ |
+| **TASK-201** | **E-KPSS Erişilebilirlik Kontrolü** | Görme engelli aday uygulamayı ekran okuyucuyla kullanabilir | 🔄 **Devam Ediyor** (kod hazır; cihazda ekran okuyucu denemesi bekliyor) | ❌ | ❌ |
 | **TASK-202** | **E-KPSS İçerik Kontrolü** | Yayına girecek sorular örneklemle okunur, hatalılar düzeltilir | ⏳ **Planlandı** | ❌ | ❌ |
 | **TASK-203** | **E-KPSS Kilidinin Açılması (İlk Yayın)** | E-KPSS ilk yayında seçilebilir olur | ⏳ **Planlandı** | ❌ | ❌ |
 | **TASK-204** | **E-KPSS İşitme-1 ve Zihinsel İçeriğini Güçlendirme** | Bu iki kitapçık için Tarih, Güncel ve sınav düzeyi içerik artırılır | ⏳ **Planlandı** | ❌ | ❌ |
@@ -8087,7 +8087,7 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 ### 📦 TASK-201: E-KPSS Erişilebilirlik Kontrolü
 
-- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Durum:** 🔄 Devam Ediyor · 🌐 Web ❌ · 📱 Mobil ❌ (kod ve otomatik denetim bitti; cihazda ekran okuyucu denemesi bekliyor)
 - **Amaç:** Görme engelli aday uygulamayı ekran okuyucuyla kullanabilir.
 - **Bağımlılık:** TASK-197
 
@@ -8100,9 +8100,14 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 #### 🌐 Web Kapsamı
 - Ekran okuyucu, klavye ve büyütme ile aynı akış.
 
+#### 📝 Uygulama Notu (2026-12-06)
+- İki istemcide ortak Türkçe matematik okunuşu (`math_speech.dart` / `math-speech.ts`); mobil şık etiketleri ham LaTeX okumuyor. Görme kitapçığında şekilli / görselli soru gelmiyor.
+- Mobilde şık eleme düğmesine etiket bağlandı; %200 yazıda soru numarası ve konu testi kartı taşması giderildi.
+- Otomatik denetim kapsamı ve cihaz kontrol listesi: `docs/soru_havuzu/ekpss/ERISILEBILIRLIK.md`.
+
 #### ✅ Kabul Kriterleri
-- [ ] Ana akış ekran okuyucuyla baştan sona tamamlanır
-- [ ] LaTeX içeren soruların okunuşu doğrulanır
+- [ ] Ana akış ekran okuyucuyla baştan sona tamamlanır (cihaz denemesi gerekli)
+- [ ] LaTeX içeren soruların okunuşu doğrulanır (üretilen okunuş metni test edildi; sesli dinleme gerekli)
 
 ### 📦 TASK-202: E-KPSS İçerik Kontrolü
 

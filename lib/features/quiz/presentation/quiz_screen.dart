@@ -1645,14 +1645,16 @@ class _QuestionMetaBar extends StatelessWidget {
                             color: colorScheme.primary,
                           ),
                           const SizedBox(width: 5),
-                          Text(
-                            'Soru $questionNumber / $totalQuestions',
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: colorScheme.onSurface,
-                              fontWeight: FontWeight.bold,
-                              fontFeatures: const [
-                                FontFeature.tabularFigures(),
-                              ],
+                          Flexible(
+                            child: Text(
+                              'Soru $questionNumber / $totalQuestions',
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: colorScheme.onSurface,
+                                fontWeight: FontWeight.bold,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
                             ),
                           ),
                         ],

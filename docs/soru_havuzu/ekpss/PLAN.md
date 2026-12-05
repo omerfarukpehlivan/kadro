@@ -53,7 +53,7 @@ Dışarıda kalan 1.910: Güncel 480 (doğru şık yığılması, düzeltilince 
 
 - **Birebir kopyalar:** canlı B Grubu havuzunda 580 soru iki kez kayıtlı (Vatandaşlık 300, Güncel 240, Tarih 40). E-KPSS'ye her sorudan tek kopya gider. Temizlik migration'ı `25_task195_delete_duplicate_questions.sql` (2026-12-05'te çalıştırıldı) listedeki satırları korur; aşağıdaki sayılar temizlik öncesine aittir.
 - **Gözden geçirme kapsamı:** görsel, biçim, geometri ve numaralı yer işareti taşıyan 111 aday ile işaretsizlerden rastgele 60 aday okundu; görsele dayanan soru bulunmadı. **Listenin tamamı tek tek okunmadı.**
-- **Açık risk:** Matematik adaylarında LaTeX vardır; ekran okuyucuyla okunuşu doğrulanmadı.
+- **Açık risk:** Matematik adaylarında LaTeX vardır. `TASK-201` ile Türkçe okunuş metni üretiliyor ve test ediliyor; gerçek ekran okuyucuyla dinlenmedi (`ERISILEBILIRLIK.md`).
 - Geometri resmî tabloda ayrıca geçmediği için dışarıda. Uluslararası Kuruluşlar `konu_matrisi.md` §7 #9 gereği dışarıda.
 - Güncel paylaşılmadığı için Genel / Görme / İşitme-2 adayında şu an Güncel sorusu yoktur.
 

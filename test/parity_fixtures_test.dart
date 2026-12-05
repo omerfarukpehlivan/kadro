@@ -226,6 +226,7 @@ void main() {
             examScopes: (raw['examScopes'] as List).cast<String>(),
             sourceVariant: raw['sourceVariant'] as String?,
             disabilityVariant: raw['disabilityVariant'] as String?,
+            figureSvg: raw['figureSvg'] as String?,
           );
           final visible = [
             for (final entry in selections.entries)

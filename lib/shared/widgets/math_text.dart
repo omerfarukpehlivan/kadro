@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
+import 'package:kadro/core/utils/math_speech.dart';
 import 'package:kadro/core/utils/math_text.dart';
 
 /// Matematik içerebilen metni gösteren bileşen (TASK-172).
@@ -107,15 +108,23 @@ class MathText extends StatelessWidget {
     }
     flushInline();
 
-    if (blocks.length == 1) return blocks.single;
-    return Column(
-      crossAxisAlignment: switch (textAlign) {
-        TextAlign.center => CrossAxisAlignment.center,
-        TextAlign.right || TextAlign.end => CrossAxisAlignment.end,
-        _ => CrossAxisAlignment.start,
-      },
-      mainAxisSize: MainAxisSize.min,
-      children: blocks,
+    final content = blocks.length == 1
+        ? blocks.single
+        : Column(
+            crossAxisAlignment: switch (textAlign) {
+              TextAlign.center => CrossAxisAlignment.center,
+              TextAlign.right || TextAlign.end => CrossAxisAlignment.end,
+              _ => CrossAxisAlignment.start,
+            },
+            mainAxisSize: MainAxisSize.min,
+            children: blocks,
+          );
+    // Ekran okuyucu metni ve formülleri tek cümle olarak sözle okur
+    // (`TASK-201`).
+    return Semantics(
+      label: textToSpeech(text),
+      excludeSemantics: true,
+      child: content,
     );
   }
 
@@ -182,7 +191,7 @@ List<InlineSpan> _mathSpans(
         // Ekran okuyucu formülün tamamını ilk parçada bir kez okur.
         child: i == 0
             ? Semantics(
-                label: mathToPlainText('\$$tex\$'),
+                label: texToSpeech(tex),
                 child: ExcludeSemantics(child: parts[i]),
               )
             : ExcludeSemantics(child: parts[i]),
@@ -200,7 +209,7 @@ class _DisplayMath extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: mathToPlainText('\$$tex\$'),
+      label: texToSpeech(tex),
       child: ExcludeSemantics(
         child: Math.tex(
           tex,

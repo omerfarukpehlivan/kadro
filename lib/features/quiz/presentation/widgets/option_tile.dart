@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kadro/core/utils/math_speech.dart';
 import 'package:kadro/core/utils/responsive_layout.dart';
 import 'package:kadro/shared/widgets/math_text.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -172,16 +173,19 @@ class OptionTile extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: MathText(
-                      text,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: isEliminated
-                            ? colorScheme.onSurfaceVariant.withAlpha(185)
-                            : colorScheme.onSurface,
-                        fontWeight: textWeight,
-                        decoration: isEliminated
-                            ? TextDecoration.lineThrough
-                            : null,
+                    // Şık metni dıştaki etikette sözle okunur; iki kez okunmaz.
+                    child: ExcludeSemantics(
+                      child: MathText(
+                        text,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: isEliminated
+                              ? colorScheme.onSurfaceVariant.withAlpha(185)
+                              : colorScheme.onSurface,
+                          fontWeight: textWeight,
+                          decoration: isEliminated
+                              ? TextDecoration.lineThrough
+                              : null,
+                        ),
                       ),
                     ),
                   ),
@@ -195,27 +199,25 @@ class OptionTile extends StatelessWidget {
                             maxWidth: 48,
                             minHeight: 48,
                             maxHeight: 48,
-                            child: Tooltip(
-                              message: isEliminated
+                            child: IconButton(
+                              tooltip: isEliminated
                                   ? '$label şıkkının elemesini kaldır'
                                   : '$label şıkkını ele (üstü çiz)',
-                              child: IconButton(
-                                key: ValueKey('option_eliminate_$label'),
-                                onPressed: onToggleEliminate,
-                                padding: EdgeInsets.zero,
-                                constraints: const BoxConstraints(
-                                  minWidth: 48,
-                                  minHeight: 48,
-                                ),
-                                icon: PhosphorIcon(
-                                  isEliminated
-                                      ? PhosphorIconsFill.eyeSlash
-                                      : PhosphorIconsRegular.eyeSlash,
-                                  size: 16,
-                                  color: isEliminated
-                                      ? colorScheme.error
-                                      : colorScheme.onSurfaceVariant,
-                                ),
+                              key: ValueKey('option_eliminate_$label'),
+                              onPressed: onToggleEliminate,
+                              padding: EdgeInsets.zero,
+                              constraints: const BoxConstraints(
+                                minWidth: 48,
+                                minHeight: 48,
+                              ),
+                              icon: PhosphorIcon(
+                                isEliminated
+                                    ? PhosphorIconsFill.eyeSlash
+                                    : PhosphorIconsRegular.eyeSlash,
+                                size: 16,
+                                color: isEliminated
+                                    ? colorScheme.error
+                                    : colorScheme.onSurfaceVariant,
                               ),
                             ),
                           )
@@ -236,7 +238,7 @@ class OptionTile extends StatelessWidget {
     return Semantics(
       button: interactive,
       selected: status == OptionStatus.selected,
-      label: '$label şıkkı ($statusSummary): $text',
+      label: '$label şıkkı ($statusSummary): ${textToSpeech(text)}',
       child: tileBody,
     );
   }

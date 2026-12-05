@@ -101,6 +101,16 @@ class Question {
   /// Kullanıcının seçtiği şıkkın doğru olup olmadığını kontrol eden yardımcı metot.
   bool isCorrect(int? selectedIndex) => selectedIndex == correctIndex;
 
+  /// Soru bir şekle, görsele veya harita / grafik çizimine dayanıyor mu?
+  bool get hasVisual =>
+      (figureSvg?.trim().isNotEmpty ?? false) ||
+      (imageUrl?.trim().isNotEmpty ?? false) ||
+      mapConfig != null ||
+      climateConfig != null ||
+      geoConfig != null ||
+      pyramidConfig != null ||
+      sunConfig != null;
+
   /// Kullanıcının seçtiği [selection] sınav profiline bu sorunun kapsam,
   /// öğrenim düzeyi, alt branş, engel grubu ve metin varyantı açısından uyup
   /// uymadığını kontrol eden saf alan metodu.
@@ -151,6 +161,13 @@ class Question {
     }
 
     final normalizedSource = _normalizeOptionalTag(sourceVariant);
+    // Görme kitapçığında şekil ve görsel soru gelmez (`TASK-201`).
+    if (selection.family == KpssExamFamily.ekpss &&
+        selection.disabilityGroup.bookletKey == 'gorme' &&
+        hasVisual) {
+      return false;
+    }
+
     // Çağıran varyant vermese bile seçimin kendi varyantı uygulanır (`TASK-196`).
     final normalizedPreferred = _normalizeOptionalTag(
       preferredSourceVariant ?? selection.preferredSourceVariant,

@@ -298,33 +298,29 @@ class _TopicTestsScreenState extends ConsumerState<TopicTestsScreen> {
         lipColor: solvedSession != null
             ? colorScheme.secondary.withAlpha(170)
             : colorScheme.outlineVariant,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Expanded(
-              child: Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 8,
-                runSpacing: 6,
-                children: [
-                  KadroBadge(label: 'TEST ${index + 1}'),
-                  KadroBadge(
-                    label: tier.title,
-                    icon: tier.icon,
-                    backgroundColor: badgeBg,
-                    foregroundColor: badgeFg,
-                  ),
-                  if (solvedSession != null)
-                    KadroBadge(
-                      label:
-                          'Çözüldü · ${solvedSession.correctCount}D ${solvedSession.wrongCount}Y (${solvedSession.netScore.toStringAsFixed(1)} Net)',
-                      icon: PhosphorIconsFill.checkCircle,
-                      tone: KadroBadgeTone.secondary,
-                    ),
-                ],
+        child: _TestCardLayout(
+          badges: Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              KadroBadge(label: 'TEST ${index + 1}'),
+              KadroBadge(
+                label: tier.title,
+                icon: tier.icon,
+                backgroundColor: badgeBg,
+                foregroundColor: badgeFg,
               ),
-            ),
+              if (solvedSession != null)
+                KadroBadge(
+                  label:
+                      'Çözüldü · ${solvedSession.correctCount}D ${solvedSession.wrongCount}Y (${solvedSession.netScore.toStringAsFixed(1)} Net)',
+                  icon: PhosphorIconsFill.checkCircle,
+                  tone: KadroBadgeTone.secondary,
+                ),
+            ],
+          ),
+          actions: [
             const SizedBox(width: 8),
             IconButton(
               key: ValueKey('topic_test_pdf_${index + 1}'),
@@ -471,6 +467,39 @@ class _TopicTestsEmptyState extends StatelessWidget {
       description: 'Bu konuya ait henüz soru yüklenmemiş veya çevrimdışı paket indirilmemiş.',
       actionLabel: allowBackNavigation ? 'Geri Dön' : null,
       onAction: allowBackNavigation ? () => Navigator.of(context).pop() : null,
+    );
+  }
+}
+
+/// Test kartı yerleşimi: büyük yazı boyutunda düğmeler rozetlerin altına iner,
+/// yatayda taşma olmaz (`TASK-201`).
+class _TestCardLayout extends StatelessWidget {
+  final Widget badges;
+  final List<Widget> actions;
+
+  const _TestCardLayout({required this.badges, required this.actions});
+
+  @override
+  Widget build(BuildContext context) {
+    final largeText = MediaQuery.textScalerOf(context).scale(10) > 13;
+    if (largeText) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          badges,
+          Wrap(
+            alignment: WrapAlignment.end,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: actions,
+          ),
+        ],
+      );
+    }
+    return Row(
+      children: [
+        Expanded(child: badges),
+        ...actions,
+      ],
     );
   }
 }
