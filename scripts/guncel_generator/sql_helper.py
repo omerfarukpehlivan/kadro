@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 
@@ -7,6 +8,45 @@ def escape_sql_str(text: str) -> str:
         return ''
     # Replace single quote with two single quotes
     return text.replace("'", "''")
+
+LETTER_COUNT = 5
+
+
+def is_ordered_numeric(options: list) -> bool:
+    """Şıklar küçükten büyüğe sayı dizisiyse sıra anlamlıdır, değiştirilmez."""
+    numbers = [re.match(r"\s*(\d+)", option) for option in options]
+    if not all(numbers):
+        return False
+    values = [int(match.group(1)) for match in numbers]
+    return all(a < b for a, b in zip(values, values[1:]))
+
+
+def balance_correct_positions(questions: list) -> list:
+    """Doğru şıkkın A–E dağılımını dengeler (TASK-199).
+
+    Doğru şık hedef konuma taşınır, çeldiricilerin kendi arasındaki sırası
+    korunur. Sonuç yalnız soru metinlerine bağlıdır; her çalıştırmada aynıdır.
+    Girdi değiştirilmez, kopya liste döner.
+    """
+    balanced = [dict(q) for q in questions]
+    counts = [0] * LETTER_COUNT
+    movable = []
+    for q in balanced:
+        if is_ordered_numeric(q["options"]):
+            counts[q["correctIndex"]] += 1
+        else:
+            movable.append(q)
+    movable.sort(key=lambda q: hashlib.sha256(q["prompt_text"].encode("utf-8")).hexdigest())
+    for q in movable:
+        target = counts.index(min(counts))
+        counts[target] += 1
+        options = list(q["options"])
+        correct = options.pop(q["correctIndex"])
+        options.insert(target, correct)
+        q["options"] = options
+        q["correctIndex"] = target
+    return balanced
+
 
 def question_to_sql_insert(q: dict, order_index: int = None) -> str:
     """Converts a question dictionary to an INSERT statement for public.questions."""

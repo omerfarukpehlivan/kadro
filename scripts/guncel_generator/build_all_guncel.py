@@ -82,7 +82,16 @@ def map_difficulty_to_str(diff_int: int) -> str:
         return "hard"
     return "medium"
 
+def balanced_topics() -> list:
+    """Konu kaynaklarının şık sırası dengelenmiş kopyası (TASK-199)."""
+    return [
+        {**topic, "questions": sh.balance_correct_positions(topic["questions"])}
+        for topic in TOPICS
+    ]
+
+
 def build():
+    topics = balanced_topics()
     print("=" * 60)
     print("🌍 KPSS GÜNCEL BİLGİLER — MASTER BUILDER BAŞLATILIYOR")
     print("=" * 60)
@@ -95,7 +104,7 @@ def build():
     all_questions_list = []
     topic_sql_contents = {}
 
-    for t_idx, topic in enumerate(TOPICS, 1):
+    for t_idx, topic in enumerate(topics, 1):
         qs = topic["questions"]
         q_count = len(qs)
         total_questions += q_count
@@ -144,7 +153,7 @@ def build():
         "BEGIN;\n"
     ]
 
-    for topic in TOPICS:
+    for topic in topics:
         master_sql_lines.append(f"\n-- -------------------------------------------------------------")
         master_sql_lines.append(f"-- {topic['title'].upper()}")
         master_sql_lines.append(f"-- -------------------------------------------------------------\n")
@@ -229,7 +238,7 @@ Bu klasör, **Kadro: KPSS Lisans Genel Kültür** uygulaması için hazırlanan 
 
         new_guncel_json = []
         global_idx = 1
-        for topic in TOPICS:
+        for topic in topics:
             for idx, q in enumerate(topic["questions"], 1):
                 item = {
                     "id": f"gun_{global_idx:03d}",

@@ -7,14 +7,15 @@
 --
 -- 1) Genel / Görme / İşitme-2 kitapçığı
 --    Türkçe (Sözel Mantık hariç), Matematik (geometri hariç), Tarih (yalnız iki
---    İnkılap konusu), Coğrafya, Vatandaşlık (Uluslararası Kuruluşlar hariç);
---    şekilsiz, görsele atıfsız, kök en çok 350 karakter. Güncel dışarıda.
+--    İnkılap konusu), Coğrafya, Vatandaşlık (Uluslararası Kuruluşlar hariç), Güncel;
+--    şekilsiz, görsele atıfsız, kök en çok 350 karakter.
+--    Güncel için önce 28_task199_guncel_option_order.sql çalıştırılmış olmalı.
 --    exam_scopes: zorluk 1–2 → ekpss_common, zorluk 3 → ekpss_lisans.
 --
 -- 2) İşitme-1 ve Zihinsel de görsün (source_variant = NULL; diğerleri 'standard')
 --    Yukarıdakilerden zorluk 1–2 olup:
 --      Türkçe, Matematik: her şık en çok 12 sözcük
---      Tarih, Vatandaşlık, Coğrafya: kök en çok 200 karakter, her şık en çok
+--      Tarih, Vatandaşlık, Coğrafya, Güncel: kök en çok 200 karakter, her şık en çok
 --      6 sözcük, olumsuz ve öncüllü kök yok
 --    Bu ölçütler uzunluğu ölçer; sözcüklerin günlük dilde olup olmadığını ölçmez.
 --
@@ -46,7 +47,8 @@ standart as (
   select a.*,
     (
       not exists (select 1 from dislanan d where d.id = a.id)
-      and a.lesson in ('Türkçe', 'Matematik & Geometri', 'Tarih', 'Coğrafya', 'Vatandaşlık')
+      and a.lesson in ('Türkçe', 'Matematik & Geometri', 'Tarih', 'Coğrafya', 'Vatandaşlık',
+                       'Güncel Bilgiler')
       and (a.lesson <> 'Tarih'
            or a.topic in ('Atatürk İlke ve İnkılapları', 'Kurtuluş Savaşı Hazırlık ve Cepheler'))
       and a.topic not in (

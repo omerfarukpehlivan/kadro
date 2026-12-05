@@ -240,7 +240,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-196** | **E-KPSS Soru Sızıntısını Kapatma & Varyant Görünürlüğü** | Kapsam süzmeyen sorgu yolları kapatılır; sade/standart soru her engel grubunda doğru görünür | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-197** | **E-KPSS Boş Konu ve Boş Dersleri Doğru Gösterme** | Sorusu olmayan konu test varmış gibi görünüp boş açılmaz | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-198** | **Türk Kültür ve Medeniyetleri Sorularını Yayına Alma** | 40 standart ve 20 sade soru kontrol edilip aktif edilir | ✅ **Tamamlandı** | ✅ | ✅ |
-| **TASK-199** | **E-KPSS Güncel Soruları (Doğru Şık Yığılması Düzeltmesi dahil)** | Standart kitapçıkta boş olan Güncel dersi doldurulur | ⏳ **Planlandı** | ❌ | ❌ |
+| **TASK-199** | **E-KPSS Güncel Soruları (Doğru Şık Yığılması Düzeltmesi dahil)** | Standart kitapçıkta boş olan Güncel dersi doldurulur | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-200** | **E-KPSS Deneme, Puan ve Süre Uyumu** | Deneme, süre ve ek süreler 2026 kılavuzuyla uyuşur | ⏳ **Planlandı** | ❌ | ❌ |
 | **TASK-201** | **E-KPSS Erişilebilirlik Kontrolü** | Görme engelli aday uygulamayı ekran okuyucuyla kullanabilir | ⏳ **Planlandı** | ❌ | ❌ |
 | **TASK-202** | **E-KPSS İçerik Kontrolü** | Yayına girecek sorular örneklemle okunur, hatalılar düzeltilir | ⏳ **Planlandı** | ❌ | ❌ |
@@ -8036,7 +8036,7 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 ### 📦 TASK-199: E-KPSS Güncel Soruları (Doğru Şık Yığılması Düzeltmesi dahil)
 
-- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Durum:** ✅ Tamamlandı (2026-12-06) · 🌐 Web ✅ · 📱 Mobil ✅
 - **Amaç:** Standart kitapçıkta boş olan Güncel dersi doldurulur.
 - **Bağımlılık:** TASK-196
 
@@ -8049,9 +8049,14 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 #### 🌐 Web Kapsamı
 - Aynı denetim ve önbellek yenileme.
 
+#### 📝 Uygulama Notu (2026-12-05)
+- Üretici (`scripts/guncel_generator`) doğru şıkkı dengeler: her konuda her harf 8, toplam 48 (%20). 190 sorunun şık sırası değişti; soru ve şık metinleri aynı. Yedek `sample_questions.json` ve içerik SQL'leri aynı sırayla yeniden üretildi.
+- Canlı için `28_task199_guncel_option_order.sql`; ardından Güncel eklenmiş `26_task141_ekpss_sharing_rules.sql`. Canlı verinin kopyasıyla yerelde: 236 Güncel sorusu paylaşılıyor (140'ı İşitme-1 / Zihinsel'e de açık), diğer derslerin paylaşımı değişmiyor. Yeni soru gerekmedi.
+- Etki denetimi: yanlış defteri ve çözüm kayıtları şık metni tuttuğu (veya sorunun kopyasını sakladığı) için etkilenmez. Buluttaki yarım testlerin işaretli şıkları migration ile taşınır. Yalnız cihazda duran yarım test kayıtları eski sırada kalır (uygulama henüz yayında değil). Web soru önbelleği saatlik ömürle veya yeni yayınla yenilenir.
+
 #### ✅ Kabul Kriterleri
-- [ ] Güncel'de her doğru şık harfi %15–25
-- [ ] Standart kitapçıkta Güncel konu testleri açılır
+- [x] Güncel'de her doğru şık harfi %15–25 (canlıda her harf 48 / 240)
+- [x] Standart kitapçıkta Güncel konu testleri açılır (canlı salt okuma: lisans Genel / Görme her konuda 4, ön lisans ve ortaöğretim 3, İşitme-1 / Zihinsel 3 test; KPSS B sayıları değişmedi)
 
 ### 📦 TASK-200: E-KPSS Deneme, Puan ve Süre Uyumu
 

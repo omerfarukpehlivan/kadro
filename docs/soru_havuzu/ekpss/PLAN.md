@@ -113,6 +113,7 @@ E-KPSS şu an seçime kapalı (`TASK-179`), yani acil kullanıcı etkisi yok.
 
 ## 5. Mevcut havuzda bulunan kalite sorunu
 
+**Güncel (2026-12-05, `TASK-199`):** Güncel dağılımı üreticide düzeltildi ve `26` kuralına eklendi; 2026-12-06'da canlıda `28` ve `26` çalıştırıldı ve doğrulandı (paylaşılan Güncel 236, 140'ı İşitme-1 / Zihinsel'e de açık). 
 Doğru şık dağılımı bozuk ve iki istemcide de şık karıştırma bulunamadı:
 
 | Ders (paylaşım adayları) | A | B | C | D | E |

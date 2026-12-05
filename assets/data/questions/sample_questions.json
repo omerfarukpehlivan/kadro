@@ -27732,12 +27732,12 @@
     "prompt": "Kuzey Atlantik Antlaşması Örgütü'nün (NATO) 2024 yılı Mart ayında katılım sürecini tamamlayarak ittifakın 32. resmi üyesi olan ülke aşağıdakilerden hangisidir?",
     "options": [
       "Finlandiya",
-      "İsveç",
       "Ukrayna",
+      "İsveç",
       "Avusturya",
       "İsviçre"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "explanation": "NATO'ya 2023 yılında 31. üye olarak Finlandiya katılmış; 2024 yılı Mart ayında ise İSVEÇ tüm onay süreçlerini tamamlayarak ittifakın resmen 32. üyesi olmuştur.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -27778,12 +27778,12 @@
     "prompt": "2024 yılı başında genişleme kararı alarak Mısır, Etiyopya, İran ve Birleşik Arap Emirlikleri'ni bünyesine katan ve 2024 Liderler Zirvesi'ni Rusya'nın Kazan şehrinde düzenleyen uluslararası ekonomik blok aşağıdakilerden hangisidir?",
     "options": [
       "G7",
-      "BRICS",
       "D-8",
+      "BRICS",
       "OECD",
       "ASEAN"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "explanation": "Brezilya, Rusya, Hindistan, Çin ve Güney Afrika'nın kurduğu BRICS grubu, 2024 başında yeni üyelerle genişlemiş ve 16. Liderler Zirvesi'ni Ekim 2024'te Rusya'nın Kazan kentinde gerçekleştirmiştir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -27824,12 +27824,12 @@
     "prompt": "2024 yılı Temmuz ayında Kazakistan'ın başkenti Astana'da düzenlenen zirvede Şanghay İşbirliği Örgütü'ne (ŞİÖ) 10. tam üye olarak kabul edilen ülke hangisidir?",
     "options": [
       "İran",
-      "Belarus (Beyaz Rusya)",
       "Pakistan",
       "Moğolistan",
-      "Türkiye"
+      "Türkiye",
+      "Belarus (Beyaz Rusya)"
     ],
-    "correctIndex": 1,
+    "correctIndex": 4,
     "explanation": "Şanghay İşbirliği Örgütü'ne 2023'te İran (9. üye), Temmuz 2024 Astana Zirvesi'nde ise BELARUS tam üye olarak katılmış ve örgütün üye sayısı 10'a yükselmiştir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -27869,13 +27869,13 @@
     "prompt_text": "2024 yılında Avrupa Konseyi Parlamenter Meclisi (AKPM) tarafından Avrupa Konseyi Genel Sekreterliği görevine seçilen İsviçreli siyasetçi aşağıdakilerden hangisidir?",
     "prompt": "2024 yılında Avrupa Konseyi Parlamenter Meclisi (AKPM) tarafından Avrupa Konseyi Genel Sekreterliği görevine seçilen İsviçreli siyasetçi aşağıdakilerden hangisidir?",
     "options": [
-      "Alain Berset",
       "Marija Pejcinovic Buric",
       "Ursula von der Leyen",
       "Charles Michel",
-      "Roberta Metsola"
+      "Roberta Metsola",
+      "Alain Berset"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Eski İsviçre Konfederasyonu Başkanı ALAIN BERSET, Haziran 2024'te yapılan oylamada Avrupa Konseyi'nin yeni Genel Sekreteri olarak seçilmiş ve göreve başlamıştır.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -27892,13 +27892,13 @@
     "prompt_text": "Türkiye ile Somali arasında 2024 yılında imzalanan Savunma ve Ekonomik İşbirliği Çerçeve Anlaşması kapsamında, Somali açıklarında petrol ve doğalgaz sismik araştırmaları yapmak üzere Ekim 2024'te uğurlanan Türkiye'nin sismik araştırma gemisi hangisidir?",
     "prompt": "Türkiye ile Somali arasında 2024 yılında imzalanan Savunma ve Ekonomik İşbirliği Çerçeve Anlaşması kapsamında, Somali açıklarında petrol ve doğalgaz sismik araştırmaları yapmak üzere Ekim 2024'te uğurlanan Türkiye'nin sismik araştırma gemisi hangisidir?",
     "options": [
-      "Oruç Reis",
       "Barbaros Hayrettin Paşa",
       "Fatih",
+      "Oruç Reis",
       "Yavuz",
       "Kanuni"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Somali ile yapılan tarihi hidrokarbon anlaşması uyarınca Somali deniz yetki alanlarında üç boyutlu sismik araştırma yapmak üzere Ekim 2024'te İstanbul'dan uğurlanan gemimiz ORUÇ REİS'tir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -27938,13 +27938,13 @@
     "prompt_text": "2024 yılında Hollanda'nın Lahey kentindeki Uluslararası Ceza Mahkemesi'nin (UCM) başkanlığına seçilen Japon yargıç kimdir?",
     "prompt": "2024 yılında Hollanda'nın Lahey kentindeki Uluslararası Ceza Mahkemesi'nin (UCM) başkanlığına seçilen Japon yargıç kimdir?",
     "options": [
-      "Tomoko Akane",
       "Nawaf Salam",
+      "Tomoko Akane",
       "Piotr Hofmanski",
       "Tedros Ghebreyesus",
       "António Guterres"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Mart 2024'te Uluslararası Ceza Mahkemesi (UCM) yargıçları tarafından yeni mahkeme başkanı olarak Japon Yargıç TOMOKO AKANE seçilmiştir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -27984,13 +27984,13 @@
     "prompt_text": "2025 yılı G20 Liderler Zirvesi Dönem Başkanlığını üstlenerek zirveye ev sahipliği yapacak olan Afrika kıtası ülkesi aşağıdakilerden hangisidir?",
     "prompt": "2025 yılı G20 Liderler Zirvesi Dönem Başkanlığını üstlenerek zirveye ev sahipliği yapacak olan Afrika kıtası ülkesi aşağıdakilerden hangisidir?",
     "options": [
-      "Nijerya",
       "Güney Afrika Cumhuriyeti",
+      "Nijerya",
       "Mısır",
       "Kenya",
       "Fas"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "explanation": "2024 G20 Zirvesi Brezilya'da (Rio de Janeiro) yapılmıştır. 2025 yılında G20 dönem başkanlığını Afrika kıtasının tek tam üyesi olan GÜNEY AFRİKA CUMHURİYETİ üstlenmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28008,12 +28008,12 @@
     "prompt": "Birleşmiş Milletler İklim Değişikliği Çerçeve Sözleşmesi 29. Taraflar Konferansı (COP29), Kasım 2024 tarihinde hangi ülkede ve şehirde düzenlenmiştir?",
     "options": [
       "Birleşik Arap Emirlikleri / Dubai",
-      "Azerbaycan / Bakü",
       "Brezilya / Belém",
+      "Azerbaycan / Bakü",
       "Mısır / Şarm El-Şeyh",
       "Katar / Doha"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "explanation": "COP29 İklim Zirvesi 11-22 Kasım 2024 tarihlerinde kardeş ülke AZERBAYCAN'ın başkenti BAKÜ'de düzenlenmiştir. COP30 ise 2025 yılında Brezilya'da (Belém) yapılacaktır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28030,13 +28030,13 @@
     "prompt_text": "2024 yılı Kasım ayında Kırgızistan'ın başkenti Bişkek'te 'Türk Dünyasının Güçlendirilmesi: Ekonomik Entegrasyon ve Sürdürülebilir Kalkınma' temasıyla toplanan 11. Devlet Başkanları Zirvesi hangi teşkilata aittir?",
     "prompt": "2024 yılı Kasım ayında Kırgızistan'ın başkenti Bişkek'te 'Türk Dünyasının Güçlendirilmesi: Ekonomik Entegrasyon ve Sürdürülebilir Kalkınma' temasıyla toplanan 11. Devlet Başkanları Zirvesi hangi teşkilata aittir?",
     "options": [
-      "Türk Devletleri Teşkilatı (TDT)",
       "Ekonomik İşbirliği Teşkilatı (EİT)",
       "D-8 Teşkilatı",
       "İslam İşbirliği Teşkilatı (İİT)",
+      "Türk Devletleri Teşkilatı (TDT)",
       "Karadeniz Ekonomik İşbirliği (KEİ)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Türk Devletleri Teşkilatı (TDT) 11. Liderler Zirvesi, 6 Kasım 2024'te Kırgızistan'ın başkenti Bişkek'te gerçekleştirilmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28054,12 +28054,12 @@
     "prompt": "Avrupa Güvenlik ve İşbirliği Teşkilatı'nın (AGİT) daimi sekretaryası ve merkezi hangi Avrupa başkentinde bulunmaktadır?",
     "options": [
       "Cenevre",
-      "Viyana",
       "Brüksel",
       "Strazburg",
-      "Lahey"
+      "Lahey",
+      "Viyana"
     ],
-    "correctIndex": 1,
+    "correctIndex": 4,
     "explanation": "AGİT'in (OSCE) genel merkezi Avusturya'nın başkenti VİYANA'dadır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28076,13 +28076,13 @@
     "prompt_text": "2024 yılı Mayıs ayında Gambiya'nın başkenti Banjul'da 'Sürdürülebilir Kalkınma İçin Birlik ve Dayanışma Yoluyla Diyaloğun Güçlendirilmesi' temasıyla 15. Liderler Zirvesi'ni gerçekleştiren uluslararası kuruluş hangisidir?",
     "prompt": "2024 yılı Mayıs ayında Gambiya'nın başkenti Banjul'da 'Sürdürülebilir Kalkınma İçin Birlik ve Dayanışma Yoluyla Diyaloğun Güçlendirilmesi' temasıyla 15. Liderler Zirvesi'ni gerçekleştiren uluslararası kuruluş hangisidir?",
     "options": [
-      "İslam İşbirliği Teşkilatı (İİT)",
       "Arap Birliği",
       "Afrika Birliği",
       "D-8 Teşkilatı",
+      "İslam İşbirliği Teşkilatı (İİT)",
       "Bağlantısızlar Hareketi"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "57 üyesi bulunan İslam İşbirliği Teşkilatı'nın (İİT) 15. İslam Zirvesi, 4-5 Mayıs 2024 tarihlerinde Batı Afrika ülkesi Gambiya'nın başkenti Banjul'da düzenlenmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28099,13 +28099,13 @@
     "prompt_text": "Birleşmiş Milletler'in New York'taki Genel Kurulu'nda Eylül 2024'te başlayan 79. Genel Kurul Başkanlığı görevine seçilen Kamerunlu diplomat ve eski başbakan kimdir?",
     "prompt": "Birleşmiş Milletler'in New York'taki Genel Kurulu'nda Eylül 2024'te başlayan 79. Genel Kurul Başkanlığı görevine seçilen Kamerunlu diplomat ve eski başbakan kimdir?",
     "options": [
-      "Philemon Yang",
       "Dennis Francis",
       "Volkan Bozkır",
       "Abdulla Shahid",
+      "Philemon Yang",
       "Csaba Körösi"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "BM 79. Genel Kurul Başkanı olarak Kamerun eski Başbakanı PHILEMON YANG seçilmiştir. (75. Başkan Volkan Bozkır, 78. Başkan Dennis Francis idi).",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28122,13 +28122,13 @@
     "prompt_text": "Gelişmekte olan sekiz ülkenin ekonomik işbirliğini hedefleyen D-8 Teşkilatı'nın daimi sekretaryası hangi şehirde bulunmaktadır?",
     "prompt": "Gelişmekte olan sekiz ülkenin ekonomik işbirliğini hedefleyen D-8 Teşkilatı'nın daimi sekretaryası hangi şehirde bulunmaktadır?",
     "options": [
-      "İstanbul",
       "Cakarta",
       "Kahir e",
       "Tahran",
-      "İslamabad"
+      "İslamabad",
+      "İstanbul"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "1997 yılında Necmettin Erbakan öncülüğünde kurulan D-8 Teşkilatı'nın (Gelişen Sekiz Ülke) Genel Sekreterliği ve merkezi İSTANBUL'dadır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28168,13 +28168,13 @@
     "prompt_text": "Nisan 2025 - Ekim 2025 tarihleri arasında 'Geleceğin Toplumunu Tasarlamak, Hayatlarımızı Güçlendirmek' temasıyla düzenlenecek olan EXPO 2025 dünya sergisi hangi Asya şehrinde gerçekleşecektir?",
     "prompt": "Nisan 2025 - Ekim 2025 tarihleri arasında 'Geleceğin Toplumunu Tasarlamak, Hayatlarımızı Güçlendirmek' temasıyla düzenlenecek olan EXPO 2025 dünya sergisi hangi Asya şehrinde gerçekleşecektir?",
     "options": [
-      "Osaka (Japonya)",
       "Şanghay (Çin)",
+      "Osaka (Japonya)",
       "Busan (Güney Kore)",
       "Riyad (Suudi Arabistan)",
       "Doha (Katar)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "EXPO 2025 dünya sergisi Japonya'nın OSAKA şehrinde (Yumeshima yapay adasında) düzenlenecektir. EXPO 2030 ise Suudi Arabistan'ın Riyad kentinde yapılacaktır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28191,13 +28191,13 @@
     "prompt_text": "Azerbaycan'ın batı bölgeleri ile Nahçıvan Özerk Cumhuriyeti'ni Ermenistan toprakları üzerinden doğrudan birbirine ve dolayısıyla Türkiye'ye bağlaması planlanan stratejik ulaşım koridoru hangisidir?",
     "prompt": "Azerbaycan'ın batı bölgeleri ile Nahçıvan Özerk Cumhuriyeti'ni Ermenistan toprakları üzerinden doğrudan birbirine ve dolayısıyla Türkiye'ye bağlaması planlanan stratejik ulaşım koridoru hangisidir?",
     "options": [
-      "Zengezur Koridoru",
       "Laçin Koridoru",
+      "Zengezur Koridoru",
       "Kuzey-Güney Koridoru",
       "Vahan Koridoru",
       "Kalkınma Koridoru"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Ermenistan'ın Syunik (Zengezur) bölgesinden geçerek Azerbaycan anakarasını Nahçıvan ve Türkiye ile kara-demiryoluyla bağlayacak jeopolitik koridorun adı ZENGEZUR KORİDORU'dur.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28237,13 +28237,13 @@
     "prompt_text": "Türkiye'nin en uzun deniz altı ve kara doğalgaz boru hatlarından biri olan, Azerbaycan Şah Deniz 2 sahasından çıkan doğalgazı Türkiye üzerinden Avrupa'ya ulaştıran Güney Gaz Koridoru'nun Türkiye içindeki ana boru hattı hangisidir?",
     "prompt": "Türkiye'nin en uzun deniz altı ve kara doğalgaz boru hatlarından biri olan, Azerbaycan Şah Deniz 2 sahasından çıkan doğalgazı Türkiye üzerinden Avrupa'ya ulaştıran Güney Gaz Koridoru'nun Türkiye içindeki ana boru hattı hangisidir?",
     "options": [
-      "TANAP (Trans Anadolu Doğalgaz Boru Hattı)",
       "TAP (Trans Adriyatik Boru Hattı)",
       "TürkAkım",
       "Mavi Akım",
-      "Bakü-Tiflis-Ceyhan"
+      "Bakü-Tiflis-Ceyhan",
+      "TANAP (Trans Anadolu Doğalgaz Boru Hattı)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Gürcistan sınırından başlayıp Yunanistan sınırına kadar Türkiye'yi baştan başa kat eden ve Şah Deniz gazını taşıyan hat TANAP'tır. Yunanistan'dan İtalya'ya uzanan Avrupa ayağı ise TAP'tır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28260,13 +28260,13 @@
     "prompt_text": "Petrol İhraç Eden Ülkeler Örgütü'nün (OPEC) genel merkezi hangi şehirde yer almaktadır?",
     "prompt": "Petrol İhraç Eden Ülkeler Örgütü'nün (OPEC) genel merkezi hangi şehirde yer almaktadır?",
     "options": [
-      "Viyana",
       "Riyad",
+      "Viyana",
       "Kuveyt",
       "Abu Dabi",
       "Cenevre"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "OPEC üyeleri Orta Doğu, Afrika ve Güney Amerika ülkelerinden oluşmasına rağmen, örgütün genel merkezi Avusturya'nın başkenti VİYANA'dadır (Avusturya üye olmadığı halde ev sahibidir).",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28283,13 +28283,13 @@
     "prompt_text": "2024 yılında Avrupa Birliği'nin ortak para birimi Euro bölgesine (Eurozone) ve Şengen Alanı'na tam üye olan son Balkan ülkesi Hırvatistan'ın ardından, 2025 başında Euro'ya geçiş hazırlığı yapan komşu ülke hangisidir?",
     "prompt": "2024 yılında Avrupa Birliği'nin ortak para birimi Euro bölgesine (Eurozone) ve Şengen Alanı'na tam üye olan son Balkan ülkesi Hırvatistan'ın ardından, 2025 başında Euro'ya geçiş hazırlığı yapan komşu ülke hangisidir?",
     "options": [
-      "Bulgaristan",
       "Sırbistan",
       "Kuzey Makedonya",
       "Arnavutluk",
+      "Bulgaristan",
       "Bosna-Hersek"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Hırvatistan 1 Ocak 2023'te Euro ve Şengen'e girmişti. Şengen'e hava ve deniz yoluyla Mart 2024'te dahil edilen ve 2025 hedefiyle Euro bölgesine girmeyi planlayan komşumuz BULGARİSTAN'dır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28306,13 +28306,13 @@
     "prompt_text": "Asya-Pasifik Ekonomik İşbirliği (APEC) 2024 Liderler Zirvesi Latin Amerika'nın hangi ülkesinde (Lima) gerçekleştirilmiştir?",
     "prompt": "Asya-Pasifik Ekonomik İşbirliği (APEC) 2024 Liderler Zirvesi Latin Amerika'nın hangi ülkesinde (Lima) gerçekleştirilmiştir?",
     "options": [
-      "Peru",
       "Şili",
       "Meksika",
       "Brezilya",
-      "Kolombiya"
+      "Kolombiya",
+      "Peru"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "APEC 2024 Zirvesi Kasım 2024'te PERU'nun başkenti Lima'da yapılmıştır. 2025 APEC Zirvesi ise Güney Kore'de yapılacaktır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28329,13 +28329,13 @@
     "prompt_text": "Güneydoğu Asya Ülkeleri Birliği'nin (ASEAN) genel sekreterliği ve merkezi aşağıdaki şehirlerden hangisindedir?",
     "prompt": "Güneydoğu Asya Ülkeleri Birliği'nin (ASEAN) genel sekreterliği ve merkezi aşağıdaki şehirlerden hangisindedir?",
     "options": [
-      "Cakarta (Endonezya)",
       "Kuala Lumpur (Malezya)",
       "Bangkok (Tayland)",
       "Singapur",
-      "Manila (Filipinler)"
+      "Manila (Filipinler)",
+      "Cakarta (Endonezya)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "ASEAN'ın idari merkezi ve sekreteryası Endonezya'nın başkenti CAKARTA'da bulunmaktadır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28352,13 +28352,13 @@
     "prompt_text": "Birleşmiş Milletler Mülteciler Yüksek Komiserliği'nin (UNHCR) genel merkezi hangi şehirde bulunmaktadır?",
     "prompt": "Birleşmiş Milletler Mülteciler Yüksek Komiserliği'nin (UNHCR) genel merkezi hangi şehirde bulunmaktadır?",
     "options": [
-      "Cenevre",
       "New York",
       "Roma",
       "Paris",
-      "Londra"
+      "Londra",
+      "Cenevre"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "UNHCR'nin (BM Mülteciler Yüksek Komiserliği) genel merkezi İsviçre'nin CENEVRE kentindedir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28375,13 +28375,13 @@
     "prompt_text": "BM Gıda ve Tarım Örgütü (FAO) ve Dünya Gıda Programı'nın (WFP) genel merkezleri hangi Avrupa başkentindedir?",
     "prompt": "BM Gıda ve Tarım Örgütü (FAO) ve Dünya Gıda Programı'nın (WFP) genel merkezleri hangi Avrupa başkentindedir?",
     "options": [
-      "Roma (İtalya)",
       "Paris (Fransa)",
+      "Roma (İtalya)",
       "Cenevre (İsviçre)",
       "Viyana (Avusturya)",
       "Madrid (İspanya)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "BM bünyesindeki tarım ve gıda kuruluşları (FAO, WFP, IFAD) İtalya'nın başkenti ROMA'da toplanmıştır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28398,13 +28398,13 @@
     "prompt_text": "Uluslararası Atom Enerjisi Ajansı (UAEA) ve Birleşmiş Milletler Sınai Kalkınma Örgütü (UNIDO) hangi şehirde konuşlanmıştır?",
     "prompt": "Uluslararası Atom Enerjisi Ajansı (UAEA) ve Birleşmiş Milletler Sınai Kalkınma Örgütü (UNIDO) hangi şehirde konuşlanmıştır?",
     "options": [
-      "Viyana",
       "Cenevre",
+      "Viyana",
       "Brüksel",
       "Bern",
       "Helsinki"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Uluslararası Atom Enerjisi Ajansı (UAEA) ve UNIDO, Avusturya'nın başkenti VİYANA'daki BM merkezinde (Vienna International Centre) faaliyet gösterir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28445,12 +28445,12 @@
     "prompt": "Türkiye'nin 2024 yılında resmen üyelik başvurusunda bulunduğu, Güneydoğu Asya ve Asya-Pasifik'te geniş etki alanı olan ve merkezi Pekin'de bulunan çok taraflı kalkınma bankası hangisidir?",
     "options": [
       "Asya Altyapı Yatırım Bankası (AIIB) — Türkiye kurucu üyedir",
-      "Yeni Kalkınma Bankası (NDB - BRICS Bankası)",
       "İslam Kalkınma Bankası (İsKB)",
       "Avrupa İmar ve Kalkınma Bankası (EBRD)",
+      "Yeni Kalkınma Bankası (NDB - BRICS Bankası)",
       "Karadeniz Ticaret ve Kalkınma Bankası (BSTDB)"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "explanation": "Türkiye, Asya Altyapı Yatırım Bankası'nın (AIIB) zaten kurucu üyesidir. 2024 yılında Şanghay merkezli BRICS Yeni Kalkınma Bankası'na (NDB) katılım iradesi ve resmi başvurusu gündeme gelmiştir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -28467,13 +28467,13 @@
     "prompt_text": "2024 yılında düzenlenen 60. Münih Güvenlik Konferansı'nın (MSC) yayımladığı yıllık güvenlik raporunda dünya siyasetindeki gerilemeyi ve parçalanmayı ifade etmek için kullanılan ana kavram hangisidir?",
     "prompt": "2024 yılında düzenlenen 60. Münih Güvenlik Konferansı'nın (MSC) yayımladığı yıllık güvenlik raporunda dünya siyasetindeki gerilemeyi ve parçalanmayı ifade etmek için kullanılan ana kavram hangisidir?",
     "options": [
-      "Lose-Lose (Kaybet-Kaybet)",
       "Zero-Sum Game (Sıfır Toplamlı Oyun)",
       "De-risking (Riskten Arındırma)",
       "Decoupling (Bağları Koparma)",
+      "Lose-Lose (Kaybet-Kaybet)",
       "Multipolarity (Çok Kutupluluk)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "2024 Münih Güvenlik Raporu'nun başlığı ve ana teması 'Lose-Lose?' (Kaybet-Kaybet?) olmuştur. Raporda jeopolitik çatışmaların herkes için kayba yol açtığı vurgulanmıştır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -28513,13 +28513,13 @@
     "prompt_text": "Türkiye'nin diplomatik arabuluculuğunda Somali ile Etiyopya arasındaki deniz erişimi ve toprak bütünlüğü anlaşmazlığını çözmek üzere 2024 yılında Ankara'da başlatılan müzakere sürecine ne ad verilmiştir?",
     "prompt": "Türkiye'nin diplomatik arabuluculuğunda Somali ile Etiyopya arasındaki deniz erişimi ve toprak bütünlüğü anlaşmazlığını çözmek üzere 2024 yılında Ankara'da başlatılan müzakere sürecine ne ad verilmiştir?",
     "options": [
-      "Ankara Süreci",
       "İstanbul İstişareleri",
       "Mogadişu Paktı",
+      "Ankara Süreci",
       "Boynuz Barışı Girişimi",
       "Antalya Diyaloğu"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Etiyopya'nın Somaliland ile imzaladığı mutabakata karşı Somali ile yaşadığı krizde Türkiye devreye girmiş ve Dışişleri Bakanlığı ev sahipliğinde Temmuz ve Ağustos 2024'te 'ANKARA SÜRECİ' toplantıları gerçekleştirilmiştir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -28536,13 +28536,13 @@
     "prompt_text": "Avrupa İnsan Hakları Mahkemesi'nin (AİHM) yargıç sayısı neye göre belirlenir ve bir yargıcın görev süresi kaç yıldır?",
     "prompt": "Avrupa İnsan Hakları Mahkemesi'nin (AİHM) yargıç sayısı neye göre belirlenir ve bir yargıcın görev süresi kaç yıldır?",
     "options": [
-      "Avrupa Konseyi üye sayısı kadardır (46 yargıç) — Görev süresi 9 yıldır ve yeniden seçilemezler.",
       "AB üye sayısı kadardır (27 yargıç) — Görev süresi 6 yıldır.",
       "15 yargıçtan oluşur — Görev süresi 12 yıldır.",
       "21 yargıçtan oluşur — Görev süresi 5 yıldır.",
+      "Avrupa Konseyi üye sayısı kadardır (46 yargıç) — Görev süresi 9 yıldır ve yeniden seçilemezler.",
       "Sabit 40 yargıçtır — Görev süresi ömür boyudur."
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "AİHM'de Avrupa Konseyi'ne üye devlet sayısı kadar (Rusya'nın ihracından sonra 46 üye devlet = 46 yargıç) yargıç bulunur. Yargıçlar 9 YILLIK süre için seçilir ve tekrar seçilemezler (görev yaşı 70'te biter).",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -28559,13 +28559,13 @@
     "prompt_text": "Türkiye'nin ilk yerli ve milli haberleşme uydusu olan ve Temmuz 2024'te ABD Florida'daki Cape Canaveral üssünden SpaceX Falcon 9 roketiyle uzaya fırlatılan uydu hangisidir?",
     "prompt": "Türkiye'nin ilk yerli ve milli haberleşme uydusu olan ve Temmuz 2024'te ABD Florida'daki Cape Canaveral üssünden SpaceX Falcon 9 roketiyle uzaya fırlatılan uydu hangisidir?",
     "options": [
-      "Türksat 6A",
       "Türksat 5B",
       "İMECE",
+      "Türksat 6A",
       "Göktürk-1",
       "Rasat"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "8 Temmuz 2024'te fırlatılan TÜRKSAT 6A, Türkiye'nin yerli imkanlarla (TÜBİTAK UZAY, TUSAŞ, ASELSAN, C2TECH) ürettiği İLK MİLLİ HABERLEŞME UYDUSUDUR.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -28605,13 +28605,13 @@
     "prompt_text": "Uluslararası Para Fonu (IMF) ve Dünya Bankası'nın (World Bank) genel merkezleri hangi şehirde yer almaktadır?",
     "prompt": "Uluslararası Para Fonu (IMF) ve Dünya Bankası'nın (World Bank) genel merkezleri hangi şehirde yer almaktadır?",
     "options": [
-      "Washington D.C.",
       "New York",
       "Londra",
+      "Washington D.C.",
       "Basel",
       "Cenevre"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Bretton Woods ikizleri olarak bilinen IMF ve Dünya Bankası'nın genel merkezleri ABD'nin başkenti WASHINGTON D.C.'dedir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -28628,13 +28628,13 @@
     "prompt_text": "Türkiye'nin kurucu üyesi olduğu, merkezi İstanbul'da bulunan Karadeniz Ekonomik İşbirliği Teşkilatı'nın (KEİ) Karadeniz'e kıyısı OLMADIĞI halde kurucu üyesi olan ülkeler hangi seçenekte doğru verilmiştir?",
     "prompt": "Türkiye'nin kurucu üyesi olduğu, merkezi İstanbul'da bulunan Karadeniz Ekonomik İşbirliği Teşkilatı'nın (KEİ) Karadeniz'e kıyısı OLMADIĞI halde kurucu üyesi olan ülkeler hangi seçenekte doğru verilmiştir?",
     "options": [
-      "Yunanistan — Arnavutluk — Ermenistan — Azerbaycan — Sırbistan — Moldova",
       "İran — Irak — Suriye",
       "Macaristan — Polonya — Çekya",
       "Belarus — Kazakistan — Özbekistan",
+      "Yunanistan — Arnavutluk — Ermenistan — Azerbaycan — Sırbistan — Moldova",
       "Avusturya — İsviçre — İtalya"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "KEİ'nin 13 üyesi vardır. Karadeniz'e kıyısı olmamasına rağmen üye olan ülkeler: Azerbaycan, Ermenistan, Arnavutluk, Yunanistan, Moldova, Sırbistan ve Kuzey Makedonya'dır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -28651,13 +28651,13 @@
     "prompt_text": "2024 Nobel Edebiyat Ödülü'ne 'tarihsel travmalarla yüzleşen ve insan hayatının kırılganlığını ortaya koyan yoğun lirik düzyazısı' gerekçesiyle layık görülen, 'Vejetaryen' adlı romanıyla tanınan Güney Koreli yazar aşağıdakilerden hangisidir?",
     "prompt": "2024 Nobel Edebiyat Ödülü'ne 'tarihsel travmalarla yüzleşen ve insan hayatının kırılganlığını ortaya koyan yoğun lirik düzyazısı' gerekçesiyle layık görülen, 'Vejetaryen' adlı romanıyla tanınan Güney Koreli yazar aşağıdakilerden hangisidir?",
     "options": [
-      "Han Kang",
       "Haruki Murakami",
+      "Han Kang",
       "Jon Fosse",
       "Annie Ernaux",
       "Mo Yan"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "İsveç Akademisi 2024 Nobel Edebiyat Ödülü'nü Güney Koreli kadın yazar HAN KANG'a vermiştir. Han Kang, bu ödülü kazanan ilk Güney Koreli ve ilk Asyalı kadın yazar olmuştur.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -28674,13 +28674,13 @@
     "prompt_text": "Uluslararası Türk Kültürü Teşkilatı (TÜRKSOY) tarafından '2024 Türk Dünyası Kültür Başkenti' ilan edilen ve Mahtumkulu Firaki yılı kutlamalarına ev sahipliği yapan Anev kenti hangi Türk cumhuriyetindedir?",
     "prompt": "Uluslararası Türk Kültürü Teşkilatı (TÜRKSOY) tarafından '2024 Türk Dünyası Kültür Başkenti' ilan edilen ve Mahtumkulu Firaki yılı kutlamalarına ev sahipliği yapan Anev kenti hangi Türk cumhuriyetindedir?",
     "options": [
-      "Türkmenistan",
       "Azerbaycan",
       "Özbekistan",
       "Kazakistan",
+      "Türkmenistan",
       "Kırgızistan"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "TÜRKSOY Kültür Bakanları Daimi Konseyi, 2024 Türk Dünyası Kültür Başkenti olarak TÜRKMENİSTAN'ın tarihi ANEV şehrini seçmiştir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -28697,13 +28697,13 @@
     "prompt_text": "TÜRKSOY tarafından '2025 Türk Dünyası Kültür Başkenti' olarak ilan edilen Hazar Denizi kıyısındaki liman kenti Aktau hangi ülkededir?",
     "prompt": "TÜRKSOY tarafından '2025 Türk Dünyası Kültür Başkenti' olarak ilan edilen Hazar Denizi kıyısındaki liman kenti Aktau hangi ülkededir?",
     "options": [
-      "Kazakistan",
       "Özbekistan",
       "Azerbaycan",
+      "Kazakistan",
       "Türkmenistan",
       "Kırgızistan"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "TÜRKSOY 2025 yılı için Türk Dünyası Kültür Başkenti unvanını KAZAKİSTAN'ın Mangıstau eyaletinde yer alan AKTAU kentine vermiştir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -28743,13 +28743,13 @@
     "prompt_text": "2024 Nobel Barış Ödülü; 'nükleer silahlardan arındırılmış bir dünya için yürüttüğü çabalar ve nükleer silahların bir daha asla kullanılmaması gerektiğine dair tanıklıkları' nedeniyle hangi kuruluşa verilmiştir?",
     "prompt": "2024 Nobel Barış Ödülü; 'nükleer silahlardan arındırılmış bir dünya için yürüttüğü çabalar ve nükleer silahların bir daha asla kullanılmaması gerektiğine dair tanıklıkları' nedeniyle hangi kuruluşa verilmiştir?",
     "options": [
-      "Nihon Hidankyo (Japonya)",
       "Uluslararası Kızılhaç Komitesi",
+      "Nihon Hidankyo (Japonya)",
       "Dünya Gıda Programı (WFP)",
       "Nergis Muhammedi",
       "Uluslararası Af Örgütü"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Norveç Nobel Komitesi, 2024 Barış Ödülü'nü 1945 Hiroşima ve Nagazaki atom bombası mağdurlarının (Hibakuşa) kurduğu Japon taban hareketi NİHON HİDANKYO'ya vermiştir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -28766,13 +28766,13 @@
     "prompt_text": "Batı dünyasında 'Avicenna' adıyla bilinen, tıp dünyasının temel başvuru kaynağı olan 'El-Kanun fi't-Tıbb' (Tıbbın Kanunu) ve felsefe-bilim ansiklopedisi 'Kitabü'ş-Şifa' eserlerinin yazarı İslam bilgini kimdir?",
     "prompt": "Batı dünyasında 'Avicenna' adıyla bilinen, tıp dünyasının temel başvuru kaynağı olan 'El-Kanun fi't-Tıbb' (Tıbbın Kanunu) ve felsefe-bilim ansiklopedisi 'Kitabü'ş-Şifa' eserlerinin yazarı İslam bilgini kimdir?",
     "options": [
-      "İbn-i Sina",
       "Farabi",
       "İbn-i Rüşd",
       "Harezmi",
-      "Biruni"
+      "Biruni",
+      "İbn-i Sina"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Avrupa üniversitelerinde yüzyıllarca okutulan El-Kanun fi't-Tıbb'ın ve Kitabü'ş-Şifa'nın müellifi, Batı'da 'Avicenna' olarak anılan büyük hekim ve filozof İBN-İ SİNA'dır.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -28789,13 +28789,13 @@
     "prompt_text": "Felsefede Aristo'dan sonra 'Muallim-i Sani' (İkinci Öğretmen) unvanıyla tanınan ve ideal bir toplum düzenini anlattığı 'El-Medinetü'l-Fazıla' (Erdemli Şehir) eseriyle bilinen Türk-İslam düşünürü kimdir?",
     "prompt": "Felsefede Aristo'dan sonra 'Muallim-i Sani' (İkinci Öğretmen) unvanıyla tanınan ve ideal bir toplum düzenini anlattığı 'El-Medinetü'l-Fazıla' (Erdemli Şehir) eseriyle bilinen Türk-İslam düşünürü kimdir?",
     "options": [
-      "Farabi",
       "İbn-i Sina",
       "Gazali",
+      "Farabi",
       "İbn-i Haldun",
       "Nizamülmülk"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Aristo 'Muallim-i Evvel' (Birinci Öğretmen), FARABİ ise 'Muallim-i Sani' (İkinci Öğretmen) olarak anılır. En meşhur eseri 'El-Medinetü'l-Fazıla'dır (Erdemli Şehir).",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -28812,13 +28812,13 @@
     "prompt_text": "Tarih felsefesinin ve modern sosyolojinin kurucusu kabul edilen, 7 ciltlik 'Kitabü'l-İber' adlı dünya tarihinin giriş kısmı olarak kaleme aldığı meşhur eseri 'Mukaddime' olan düşünür kimdir?",
     "prompt": "Tarih felsefesinin ve modern sosyolojinin kurucusu kabul edilen, 7 ciltlik 'Kitabü'l-İber' adlı dünya tarihinin giriş kısmı olarak kaleme aldığı meşhur eseri 'Mukaddime' olan düşünür kimdir?",
     "options": [
-      "İbn-i Haldun",
       "İbn-i Sina",
       "Farabi",
+      "İbn-i Haldun",
       "Biruni",
       "Evliya Çelebi"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "'Coğrafya kaderdir' sözüyle özdeşleştirilen ve devletlerin insanlar gibi doğup, büyüyüp, yaşlanıp öleceğini savunduğu eseri 'Mukaddime' olan 14. yüzyıl Tunuslu düşünürü İBN-İ HALDUN'dur.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -28835,13 +28835,13 @@
     "prompt_text": "Fatih Sultan Mehmet döneminde İstanbul'a gelerek Ayasofya Medresesi'nin ilk müderrisi olan, matematik ve astronomi alanındaki 'Fethiye' adlı eseriyle bilinen Semerkantlı bilgin kimdir?",
     "prompt": "Fatih Sultan Mehmet döneminde İstanbul'a gelerek Ayasofya Medresesi'nin ilk müderrisi olan, matematik ve astronomi alanındaki 'Fethiye' adlı eseriyle bilinen Semerkantlı bilgin kimdir?",
     "options": [
-      "Ali Kuşçu",
       "Uluğ Bey",
+      "Ali Kuşçu",
       "Kadızade-i Rumi",
       "Takiyüddin",
       "Mirim Çelebi"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Uluğ Bey'in öğrencisi olan ALİ KUŞÇU, Fatih'in davetiyle İstanbul'a gelmiş, Ayasofya Başmüderrisi olmuş ve Otlukbeli Zaferi'ne ithafen 'Fethiye' adlı astronomi eserini Fatih'e sunmuştur.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -28881,13 +28881,13 @@
     "prompt_text": "2024 yılında 77. Cannes Film Festivali'nde jüri başkanlığını Greta Gerwig'in yaptığı yarışmada festivalin en büyük ödülü olan 'Altın Palmiye'yi (Palme d'Or) kazanan film hangisidir?",
     "prompt": "2024 yılında 77. Cannes Film Festivali'nde jüri başkanlığını Greta Gerwig'in yaptığı yarışmada festivalin en büyük ödülü olan 'Altın Palmiye'yi (Palme d'Or) kazanan film hangisidir?",
     "options": [
-      "Anora (Yönetmen: Sean Baker)",
       "All We Imagine as Light",
+      "Anora (Yönetmen: Sean Baker)",
       "The Seed of the Sacred Fig",
       "Emilia Perez",
       "Anatomy of a Fall"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "2024 Cannes Film Festivali'nde Altın Palmiye ödülü ABD'li yönetmen Sean Baker'ın yönettiği 'ANORA' filmine verilmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28904,13 +28904,13 @@
     "prompt_text": "Nuri Bilge Ceylan'ın 'Kuru Otlar Üstüne' filmindeki 'Nuray' rolüyle 2023 Cannes Film Festivali'nde 'En İyi Kadın Oyuncu' ödülünü alarak Türkiye sinema tarihinde bu ödülü kazanan ilk kadın oyuncu kimdir?",
     "prompt": "Nuri Bilge Ceylan'ın 'Kuru Otlar Üstüne' filmindeki 'Nuray' rolüyle 2023 Cannes Film Festivali'nde 'En İyi Kadın Oyuncu' ödülünü alarak Türkiye sinema tarihinde bu ödülü kazanan ilk kadın oyuncu kimdir?",
     "options": [
-      "Merve Dizdar",
       "Nur Sürer",
       "Bihter Dinçel",
       "Demet Evgar",
-      "Songül Öden"
+      "Songül Öden",
+      "Merve Dizdar"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "MERVE DİZDAR, 76. Cannes Film Festivali'nde En İyi Kadın Oyuncu ödülünü kazanarak Türk sinemasında bir ilki başarmıştır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28950,13 +28950,13 @@
     "prompt_text": "Edebiyatta 'İnce Memed', 'Yer Demir Gök Bakır' ve 'Yaşar Ne Yaşar Ne Yaşamaz' gibi başyapıtlarıyla tanınan, Türkiye'den Nobel Edebiyat Ödülü'ne ilk aday gösterilen büyük yazar kimdir?",
     "prompt": "Edebiyatta 'İnce Memed', 'Yer Demir Gök Bakır' ve 'Yaşar Ne Yaşar Ne Yaşamaz' gibi başyapıtlarıyla tanınan, Türkiye'den Nobel Edebiyat Ödülü'ne ilk aday gösterilen büyük yazar kimdir?",
     "options": [
-      "Yaşar Kemal",
       "Orhan Pamuk",
       "Ahmet Hamdi Tanpınar",
       "Sabahattin Ali",
-      "Kemal Tahir"
+      "Kemal Tahir",
+      "Yaşar Kemal"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Çukurova'yı ve Torosları destansı bir dille anlatan YAŞAR KEMAL, 1973'te Nobel Edebiyat Ödülü'ne Türkiye'den aday gösterilen ilk edebiyatçımızdır. (Nobel'i kazanan ilk ve tek yazarımız ise 2006'da Orhan Pamuk'tur).",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -28996,13 +28996,13 @@
     "prompt_text": "Selçuklu ve Osmanlı tıp tarihinde akıl ve ruh hastalıklarının su sesi ve Türk musikisi makamlarıyla tedavi edildiği, 2004 yılında Avrupa Konseyi Müze Ödülü'nü alan tarihi şifahane nerededir?",
     "prompt": "Selçuklu ve Osmanlı tıp tarihinde akıl ve ruh hastalıklarının su sesi ve Türk musikisi makamlarıyla tedavi edildiği, 2004 yılında Avrupa Konseyi Müze Ödülü'nü alan tarihi şifahane nerededir?",
     "options": [
-      "Edirne II. Bayezid Külliyesi Sağlık Müzesi",
       "Kayseri Gevher Nesibe Medresesi",
+      "Edirne II. Bayezid Külliyesi Sağlık Müzesi",
       "Sivas Divriği Şifahanesi",
       "Amasya Darüşşifası",
       "Bursa Yıldırım Darüşşifası"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Su sesi, musiki makamları ve güzel kokularla tedavi uygulayan ünlü şifahane EDİRNE II. BAYEZİD KÜLLİYESİ'dir (bugün Trakya Üniversitesi Sağlık Müzesi olarak hizmet vermektedir).",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29042,13 +29042,13 @@
     "prompt_text": "Gaziantep'te Fırat Nehri kıyısında yer alan antik kentten çıkarılan ve 'Çingene Kızı' mozaiğiyle dünyaca ün kazanan dünyanın en büyük mozaik müzesi hangisidir?",
     "prompt": "Gaziantep'te Fırat Nehri kıyısında yer alan antik kentten çıkarılan ve 'Çingene Kızı' mozaiğiyle dünyaca ün kazanan dünyanın en büyük mozaik müzesi hangisidir?",
     "options": [
-      "Zeugma Mozaik Müzesi",
       "Hatay Arkeoloji Müzesi",
       "Haleplibahçe Mozaik Müzesi (Şanlıurfa)",
+      "Zeugma Mozaik Müzesi",
       "Efes Müzesi",
       "Hierapolis Arkeoloji Müzesi"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Gaziantep'teki ZEUGMA MOZAİK MÜZESİ, kapalı alan ve mozaik büyüklüğü bakımından dünyanın en büyük mozaik müzeleri arasında yer alır ve simgesi 'Çingene Kızı' mozaiğidir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29065,13 +29065,13 @@
     "prompt_text": "Dünya mimarlık tarihinde merkezi ısıtma (kalorifer) sisteminin ve kanalizasyon altyapısının saray içinde kurulduğu ilk mimari yapı olarak bilinen Doğu Anadolu'daki şaheser hangisidir?",
     "prompt": "Dünya mimarlık tarihinde merkezi ısıtma (kalorifer) sisteminin ve kanalizasyon altyapısının saray içinde kurulduğu ilk mimari yapı olarak bilinen Doğu Anadolu'daki şaheser hangisidir?",
     "options": [
-      "Ağrı Doğubayazıt İshak Paşa Sarayı",
       "Kars Ani Kalesi",
+      "Ağrı Doğubayazıt İshak Paşa Sarayı",
       "Van Kalesi ve Sarayı",
       "Diyarbakır İçkale Sarayı",
       "Erzurum Paşa Sarayı"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Ağrı'nın Doğubayazıt ilçesinde bulunan İSHAK PAŞA SARAYI, duvarların içine döşenen sıcak su boruları ile ısıtılan dünyadaki İLK KALORİFERLİ SARAYDIR.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29088,13 +29088,13 @@
     "prompt_text": "Osmanlı Devleti'nde ilk modern Türk tiyatrosunu (Güllü Agop Tiyatrosu / Osmanlı Tiyatrosu) kuran ve ilk yerli tiyatro eseri olan Şinasi'nin 'Şair Evlenmesi'ni sahneleyen tiyatro öncüsü kimdir?",
     "prompt": "Osmanlı Devleti'nde ilk modern Türk tiyatrosunu (Güllü Agop Tiyatrosu / Osmanlı Tiyatrosu) kuran ve ilk yerli tiyatro eseri olan Şinasi'nin 'Şair Evlenmesi'ni sahneleyen tiyatro öncüsü kimdir?",
     "options": [
-      "Güllü Agop (Agop Vartovyan)",
       "Muhsin Ertuğrul",
       "İsmail Dümbüllü",
+      "Güllü Agop (Agop Vartovyan)",
       "Afife Jale",
       "Haldun Taner"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Gediktepe'de ilk düzenli Türkçe tiyatro oyunlarını sahneleyen ve Şinasi'nin Şair Evlenmesi piyesini oynayan tiyatro kurucusu GÜLLÜ AGOP'tur.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29111,13 +29111,13 @@
     "prompt_text": "Türk sinema ve tiyatrosunda sahneye çıkan İLK MÜSLÜMAN TÜRK KADIN OYUNCU kimdir?",
     "prompt": "Türk sinema ve tiyatrosunda sahneye çıkan İLK MÜSLÜMAN TÜRK KADIN OYUNCU kimdir?",
     "options": [
-      "Afife Jale",
       "Bedia Muvahhit",
       "Cahide Sonku",
+      "Afife Jale",
       "Neyyire Neyir",
       "Türkan Şoray"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "1920 yılında 'Tatlı Sır' oyununda Emel rolüyle sahneye çıkan AFİFE JALE, tiyatro sahnesine adım atan ilk Müslüman Türk kadınıdır. (Bedia Muvahhit ise ilk sinema oyuncularımızdandır).",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29134,13 +29134,13 @@
     "prompt_text": "Türk sinema tarihinin İLK KADIN FİLM YÖNETMENİ ve ilk kadın yapımcısı olan sinemacı kimdir?",
     "prompt": "Türk sinema tarihinin İLK KADIN FİLM YÖNETMENİ ve ilk kadın yapımcısı olan sinemacı kimdir?",
     "options": [
-      "Cahide Sonku",
       "Türkan Şoray",
       "Bilge Olgaç",
       "Fatma Girik",
-      "Lütfi Akad"
+      "Lütfi Akad",
+      "Cahide Sonku"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "'Fedakar Ana' (1949) filmiyle yönetmenlik koltuğuna oturan ve Sonku Film'i kuran CAHİDE SONKU, Türk sinemasının ilk kadın yönetmenidir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29157,13 +29157,13 @@
     "prompt_text": "Cumhuriyet tarihinin 50 TL banknotunun arka yüzünde portresi yer alan, ilk Türk kadın felsefeci ve romancısı kabul edilen edebiyatçımız kimdir?",
     "prompt": "Cumhuriyet tarihinin 50 TL banknotunun arka yüzünde portresi yer alan, ilk Türk kadın felsefeci ve romancısı kabul edilen edebiyatçımız kimdir?",
     "options": [
-      "Fatma Aliye Hanım",
       "Halide Edip Adıvar",
       "Afife Jale",
       "Sabiha Gökçen",
-      "Suat Derviş"
+      "Suat Derviş",
+      "Fatma Aliye Hanım"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Ahmet Cevdet Paşa'nın kızı olan FATMA ALİYE HANIM, 'Muhadarat' romanının yazarı, ilk Türk kadın romancısıdır ve 50 TL banknotu arkasında yer alır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29180,13 +29180,13 @@
     "prompt_text": "Türk Klasik Musikisi'nin kurucusu sayılan, 'Segâh Tekbiri' ve 'Salat-ı Ümmiye' besteleriyle bilinen ve 100 TL'lik banknotun arka yüzünde portresi bulunan bestekâr kimdir?",
     "prompt": "Türk Klasik Musikisi'nin kurucusu sayılan, 'Segâh Tekbiri' ve 'Salat-ı Ümmiye' besteleriyle bilinen ve 100 TL'lik banknotun arka yüzünde portresi bulunan bestekâr kimdir?",
     "options": [
-      "Buhurizade Mustafa Itri",
       "Dede Efendi",
       "Hacı Arif Bey",
+      "Buhurizade Mustafa Itri",
       "Tamburi Cemil Bey",
       "Sadettin Kaynak"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "100 TL'lik banknotun arka yüzünde portresi bulunan ve Segah Tekbiri bestekarı olan klasik musiki dehası BUHURİZADE MUSTAFA ITRİ'dir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29203,13 +29203,13 @@
     "prompt_text": "200 TL'lik banknotun arka yüzünde 'Sevelim sevilelim' dizesiyle portresi yer alan, 'Risaletü'n-Nushiyye' mesnevisiyle bilinen büyük mutasavvıf kimdir?",
     "prompt": "200 TL'lik banknotun arka yüzünde 'Sevelim sevilelim' dizesiyle portresi yer alan, 'Risaletü'n-Nushiyye' mesnevisiyle bilinen büyük mutasavvıf kimdir?",
     "options": [
-      "Yunus Emre",
       "Mevlana Celaleddin-i Rumi",
       "Hacı Bektaş-ı Veli",
       "Ahi Evran",
+      "Yunus Emre",
       "Şeyh Edebali"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "200 TL'lik en büyük banknotumuzun arkasında 'Sevelim sevilelim' felsefesiyle tasavvuf şairimiz YUNUS EMRE yer alır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29226,13 +29226,13 @@
     "prompt_text": "20 TL'lik banknotun arka yüzünde portresi yer alan, 'Birinci Ulusal Mimarlık Akımı'nın öncülerinden olan ve Gazi Eğitim Enstitüsü binasının mimarı kimdir?",
     "prompt": "20 TL'lik banknotun arka yüzünde portresi yer alan, 'Birinci Ulusal Mimarlık Akımı'nın öncülerinden olan ve Gazi Eğitim Enstitüsü binasının mimarı kimdir?",
     "options": [
-      "Mimar Kemaleddin",
       "Vedat Tek",
       "Mimar Sinan",
       "Sedad Hakkı Eldem",
-      "Seyfi Arkan"
+      "Seyfi Arkan",
+      "Mimar Kemaleddin"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "20 TL banknotunun arkasında Birinci Ulusal Mimarlık akımının lideri MİMAR KEMALEDDİN yer almaktadır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29249,13 +29249,13 @@
     "prompt_text": "UNESCO tarafından Somut Olmayan Kültürel Miras Temsili Listesi'ne Türkiye adına kaydedilen ve her yıl Edirne'de 650 yılı aşkın süredir düzenlenen ata sporu geleneği hangisidir?",
     "prompt": "UNESCO tarafından Somut Olmayan Kültürel Miras Temsili Listesi'ne Türkiye adına kaydedilen ve her yıl Edirne'de 650 yılı aşkın süredir düzenlenen ata sporu geleneği hangisidir?",
     "options": [
-      "Kırkpınar Yağlı Güreş Festivali",
       "Geleneksel Türk Okçuluğu",
       "Atlı Cirit Oyunu",
       "Aba Güreşi",
+      "Kırkpınar Yağlı Güreş Festivali",
       "Şalvar Güreşi"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Edirne Sarayiçi'nde her yaz düzenlenen TARİHİ KIRKPINAR YAĞLI GÜREŞLERİ, UNESCO Somut Olmayan Kültürel Miras Temsili Listesi'nde tescillidir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29272,13 +29272,13 @@
     "prompt_text": "Türkiye'nin ilk kadın heykeltıraşı unvanına sahip olan ve Atatürk heykelleriyle tanınan sanatçı kimdir?",
     "prompt": "Türkiye'nin ilk kadın heykeltıraşı unvanına sahip olan ve Atatürk heykelleriyle tanınan sanatçı kimdir?",
     "options": [
-      "Sabiha Bengütaş",
       "Füreya Koral",
+      "Sabiha Bengütaş",
       "Aliye Berger",
       "Mihri Müşfik Hanım",
       "Hale Asaf"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Sanayi-i Nefise Mektebi'nin heykel bölümünden mezun olan ve İtalya'da eğitim alan SABİHA BENGÜTAŞ, Türkiye'nin ilk kadın heykeltıraşıdır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29295,13 +29295,13 @@
     "prompt_text": "Türkiye'nin İLK KADIN SERAMİK SANATÇISI olan, Koret Seramik Atölyesi'ni kuran ve eserleri binaların duvar panolarında yer alan usta isim kimdir?",
     "prompt": "Türkiye'nin İLK KADIN SERAMİK SANATÇISI olan, Koret Seramik Atölyesi'ni kuran ve eserleri binaların duvar panolarında yer alan usta isim kimdir?",
     "options": [
-      "Füreya Koral",
       "Sabiha Bengütaş",
       "Aliye Berger",
       "Fahrelnissa Zeid",
+      "Füreya Koral",
       "Tomris Uyar"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Şakir Paşa ailesine mensup olan ve modern Türk seramik sanatının öncüsü kabul edilen sanatçı FÜREYA KORAL'dır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29341,13 +29341,13 @@
     "prompt_text": "2024 yılında Venedik Uluslararası Film Festivali'nde en büyük ödül olan 'Altın Aslan'ı kazanan 'The Room Next Door' (Yandaki Oda) filminin ünlü İspanyol yönetmeni kimdir?",
     "prompt": "2024 yılında Venedik Uluslararası Film Festivali'nde en büyük ödül olan 'Altın Aslan'ı kazanan 'The Room Next Door' (Yandaki Oda) filminin ünlü İspanyol yönetmeni kimdir?",
     "options": [
-      "Pedro Almodóvar",
       "Alejandro Gonzalez Inarritu",
       "Guillermo del Toro",
+      "Pedro Almodóvar",
       "Alfonso Cuaron",
       "Paolo Sorrentino"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "81. Venedik Film Festivali'nde büyük ödül Altın Aslan'ı ilk kez İngilizce bir film çeken usta İspanyol yönetmen PEDRO ALMODÓVAR kazanmıştır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -29364,13 +29364,13 @@
     "prompt_text": "UNESCO tarafından 2023 yılı için vefatının 50. yıl dönümünde anma ve kutlama programına alınan büyük halk ozanımız kimdir?",
     "prompt": "UNESCO tarafından 2023 yılı için vefatının 50. yıl dönümünde anma ve kutlama programına alınan büyük halk ozanımız kimdir?",
     "options": [
-      "Aşık Veysel",
       "Neşet Ertaş",
       "Aşık Mahzuni Şerif",
       "Karacaoğlan",
+      "Aşık Veysel",
       "Dadaloğlu"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "UNESCO, vefatının 50. yıl dönümü münasebetiyle 2023 yılını 'AŞIK VEYSEL YILI' olarak ilan etmiş ve tüm dünyada anma etkinlikleri düzenlenmiştir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -29387,13 +29387,13 @@
     "prompt_text": "11. yüzyılda Kaşgarlı Mahmud tarafından Abbasi Halifesi El-Muktedi Billah'a sunulan, Araplara Türkçe öğretmeyi amaçlayan ilk Türkçe sözlük ve ilk Türk dünyası haritasını içeren eser hangisidir?",
     "prompt": "11. yüzyılda Kaşgarlı Mahmud tarafından Abbasi Halifesi El-Muktedi Billah'a sunulan, Araplara Türkçe öğretmeyi amaçlayan ilk Türkçe sözlük ve ilk Türk dünyası haritasını içeren eser hangisidir?",
     "options": [
-      "Divanu Lugati't-Türk",
       "Kutadgu Bilig",
       "Atabetü'l-Hakayık",
       "Divan-ı Hikmet",
-      "Muhakemetü'l-Lugateyn"
+      "Muhakemetü'l-Lugateyn",
+      "Divanu Lugati't-Türk"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "İlk Türkçe sözlük, ansiklopedi ve harita içeren eser KAŞGARLI MAHMUD'un kaleme aldığı DİVANU LUGATİ'T-TÜRK'tür.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -29410,13 +29410,13 @@
     "prompt_text": "Yusuf Has Hacib tarafından Karahanlı Hükümdarı Tabgaç Buğra Han'a sunulan, Türk-İslam edebiyatının İLK SİYASETNAMESİ ve ilk mesnevisi kabul edilen başyapıt hangisidir?",
     "prompt": "Yusuf Has Hacib tarafından Karahanlı Hükümdarı Tabgaç Buğra Han'a sunulan, Türk-İslam edebiyatının İLK SİYASETNAMESİ ve ilk mesnevisi kabul edilen başyapıt hangisidir?",
     "options": [
-      "Kutadgu Bilig (Mutluluk Veren Bilgi)",
       "Divanu Lugati't-Türk",
       "Siyasetname (Nizamülmülk)",
       "Risaletü'n-Nushiyye",
-      "Kabusname"
+      "Kabusname",
+      "Kutadgu Bilig (Mutluluk Veren Bilgi)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "YUSUF HAS HACİB'in 1069'da yazdığı KUTADGU BİLİG (Mutluluk Veren Bilgi); ilk Türkçe siyasetname, ilk aruz ölçüsü ve ilk mesnevi örneğimizdir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -29456,13 +29456,13 @@
     "prompt_text": "Osmanlı döneminde saray ressamı olan, 'Kaplumbağa Terbiyecisi' ve 'Silah Tacirleri' tablolarıyla tanınan, aynı zamanda Sanayi-i Nefise Mektebi'nin ve İstanbul Arkeoloji Müzesi'nin kurucusu olan sanatçı kimdir?",
     "prompt": "Osmanlı döneminde saray ressamı olan, 'Kaplumbağa Terbiyecisi' ve 'Silah Tacirleri' tablolarıyla tanınan, aynı zamanda Sanayi-i Nefise Mektebi'nin ve İstanbul Arkeoloji Müzesi'nin kurucusu olan sanatçı kimdir?",
     "options": [
-      "Osman Hamdi Bey",
       "Şeker Ahmet Paşa",
       "İbrahim Çallı",
       "Hoca Ali Rıza",
+      "Osman Hamdi Bey",
       "Hüseyin Avni Lifij"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Sayda kazılarında İskender Lahdi'ni bulan, Arkeoloji Müzesi'ni kuran ve Kaplumbağa Terbiyecisi'ni yapan deha OSMAN HAMDİ BEY'dir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -29479,13 +29479,13 @@
     "prompt_text": "Türkiye'de çekilen İLK RENKLİ TÜRK FİLMİ olma özelliğine sahip olan ve Muhsin Ertuğrul tarafından 1953 yılında yönetilen film hangisidir?",
     "prompt": "Türkiye'de çekilen İLK RENKLİ TÜRK FİLMİ olma özelliğine sahip olan ve Muhsin Ertuğrul tarafından 1953 yılında yönetilen film hangisidir?",
     "options": [
-      "Halıcı Kız",
       "Susuz Yaz",
       "Ateşten Gömlek",
       "Bir Millet Uyanıyor",
+      "Halıcı Kız",
       "Beyaz Geceler"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Muhsin Ertuğrul'un yönettiği 1953 yapımı 'HALICI KIZ' filmi, Türk sinemasının ilk uzun metrajlı renkli filmidir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -29502,13 +29502,13 @@
     "prompt_text": "Metin Erksan'ın yönettiği, 1964 Berlin Uluslararası Film Festivali'nde büyük ödül olan 'Altın Ayı'yı (Golden Bear) kazanarak Türk sinemasına ilk uluslararası büyük ödülü getiren film hangisidir?",
     "prompt": "Metin Erksan'ın yönettiği, 1964 Berlin Uluslararası Film Festivali'nde büyük ödül olan 'Altın Ayı'yı (Golden Bear) kazanarak Türk sinemasına ilk uluslararası büyük ödülü getiren film hangisidir?",
     "options": [
-      "Susuz Yaz",
       "Yol",
       "Umut",
       "Halıcı Kız",
+      "Susuz Yaz",
       "Kuru Otlar Üstüne"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Necati Cumalı'nın eserinden uyarlanan ve başrolünde Erol Taş ile Hülya Koçyiğit'in yer aldığı 'SUSUZ YAZ' filmi, Berlin'de Altın Ayı kazanan ilk filmimizdir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -29525,13 +29525,13 @@
     "prompt_text": "Cumhurbaşkanlığı Kültür ve Sanat Büyük Ödülleri'nde 'Edebiyat' alanında ödüllendirilen, 'Bozkırın Tezenesi' lakaplı büyük halk ozanı Neşet Ertaş'ın babası ve ustası olan halk ozanı kimdir?",
     "prompt": "Cumhurbaşkanlığı Kültür ve Sanat Büyük Ödülleri'nde 'Edebiyat' alanında ödüllendirilen, 'Bozkırın Tezenesi' lakaplı büyük halk ozanı Neşet Ertaş'ın babası ve ustası olan halk ozanı kimdir?",
     "options": [
-      "Muharrem Ertaş",
       "Aşık Veysel",
+      "Muharrem Ertaş",
       "Davut Sulari",
       "Aşık Daimi",
       "Ali Ekber Çiçek"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Neşet Ertaş'ın 'Benim babam bu dünyada sazıyla sözüyle bir ekoldü' dediği ustası ve Abdallık geleneğinin piri MUHARREM ERTAŞ'tır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -29594,13 +29594,13 @@
     "prompt_text": "Haziran 2024'te ABD New Mexico'daki Spaceport tesislerinden Virgin Galactic VSS Unity aracıyla 'yörünge altı araştırma uçuşu' yaparak Türkiye'nin ikinci astronotu unvanını alan bilim insanı kimdir?",
     "prompt": "Haziran 2024'te ABD New Mexico'daki Spaceport tesislerinden Virgin Galactic VSS Unity aracıyla 'yörünge altı araştırma uçuşu' yaparak Türkiye'nin ikinci astronotu unvanını alan bilim insanı kimdir?",
     "options": [
-      "Tuva Cihangir Atasever",
       "Alper Gezeravcı",
       "Canan Dağdeviren",
+      "Tuva Cihangir Atasever",
       "Feryal Özel",
       "Aziz Sancar"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Türkiye'nin ikinci astronotu olarak mikro yerçekimi ortamında 7 farklı deney gerçekleştiren isim TUVA CİHANGİR ATASEVER'dir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -29617,13 +29617,13 @@
     "prompt_text": "Türk Havacılık ve Uzay Sanayii (TUSAŞ) tarafından geliştirilen ve 21 Şubat 2024 tarihinde ilk test uçuşunu başarıyla gerçekleştiren Türkiye'nin 5. nesil Milli Muharip Uçağı'nın adı nedir?",
     "prompt": "Türk Havacılık ve Uzay Sanayii (TUSAŞ) tarafından geliştirilen ve 21 Şubat 2024 tarihinde ilk test uçuşunu başarıyla gerçekleştiren Türkiye'nin 5. nesil Milli Muharip Uçağı'nın adı nedir?",
     "options": [
-      "KAAN",
       "KIZILELMA",
       "HÜRJET",
+      "KAAN",
       "ANKA-3",
       "HÜRKUŞ"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Türkiye'nin 5. nesil savaş uçağı KAAN (Milli Muharip Uçak - MMU), 21 Şubat 2024'te ilk uçuşunu yaparak gökyüzüyle buluşmuştur.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -29640,13 +29640,13 @@
     "prompt_text": "Baykar tarafından milli ve özgün olarak geliştirilen, teker kesme ve otomatik iniş testlerini tamamlayarak Türk havacılık tarihine geçen Türkiye'nin İLK İNSANSIZ SAVAŞ UÇAĞI hangisidir?",
     "prompt": "Baykar tarafından milli ve özgün olarak geliştirilen, teker kesme ve otomatik iniş testlerini tamamlayarak Türk havacılık tarihine geçen Türkiye'nin İLK İNSANSIZ SAVAŞ UÇAĞI hangisidir?",
     "options": [
-      "Bayraktar KIZILELMA",
       "Bayraktar TB2",
       "Bayraktar AKINCI",
       "ANKA-3",
+      "Bayraktar KIZILELMA",
       "AKSUNGUR"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Türkiye'nin ilk insansız savaş uçağı (MİUS) Bayraktar KIZILELMA'dır. Jet motoru ve düşük radar iziyle hava-hava muharebesi yapabilmektedir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -29663,13 +29663,13 @@
     "prompt_text": "Dünyada üzerine SİHA ve insansız hava araçlarının iniş-kalkış yapabildiği ilk çok maksatlı amfibi hücum gemisi olan Türk Deniz Kuvvetleri'nin en büyük amiral gemisi hangisidir?",
     "prompt": "Dünyada üzerine SİHA ve insansız hava araçlarının iniş-kalkış yapabildiği ilk çok maksatlı amfibi hücum gemisi olan Türk Deniz Kuvvetleri'nin en büyük amiral gemisi hangisidir?",
     "options": [
-      "TCG Anadolu",
       "TCG Derya",
       "TCG İstanbul",
       "TCG Kınalıada",
+      "TCG Anadolu",
       "TCG Heybeliada"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "2023 yılında Türk Donanması'na katılan TCG ANADOLU (L400), Türkiye'nin en büyük askeri gemisi ve dünyanın İLK SİHA GEMİSİ unvanına sahiptir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -29686,13 +29686,13 @@
     "prompt_text": "Temmuz 2024'te uzaya fırlatılan, Türkiye'yi dünyada kendi haberleşme uydusunu üretebilen ilk 11 ülke arasına sokan İLK YERLİ VE MİLLİ HABERLEŞME UYDUMUZ hangisidir?",
     "prompt": "Temmuz 2024'te uzaya fırlatılan, Türkiye'yi dünyada kendi haberleşme uydusunu üretebilen ilk 11 ülke arasına sokan İLK YERLİ VE MİLLİ HABERLEŞME UYDUMUZ hangisidir?",
     "options": [
-      "Türksat 6A",
       "Türksat 5B",
       "İMECE",
       "Göktürk-2",
-      "Bilsat"
+      "Bilsat",
+      "Türksat 6A"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "TÜBİTAK UZAY, ASELSAN, TUSAŞ ve C2TECH ortaklığıyla üretilen TÜRKSAT 6A, 8 Temmuz 2024'te fırlatılan ilk milli haberleşme uydumuzdur.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -29709,13 +29709,13 @@
     "prompt_text": "Hücrelerin hasar gören DNA'larını nasıl onardığını ve genetik bilgisini nasıl koruduğunu haritalandıran araştırmalarıyla 2015 yılında NOBEL KİMYA ÖDÜLÜ'nü kazanan Türk bilim insanı kimdir?",
     "prompt": "Hücrelerin hasar gören DNA'larını nasıl onardığını ve genetik bilgisini nasıl koruduğunu haritalandıran araştırmalarıyla 2015 yılında NOBEL KİMYA ÖDÜLÜ'nü kazanan Türk bilim insanı kimdir?",
     "options": [
-      "Prof. Dr. Aziz Sancar",
       "Prof. Dr. Oktay Sinanoğlu",
+      "Prof. Dr. Aziz Sancar",
       "Prof. Dr. Gazi Yaşargil",
       "Prof. Dr. Cahit Arf",
       "Prof. Dr. Celal Şengör"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Mardin Savur doğumlu olan PROF. DR. AZİZ SANCAR, DNA onarım mekanizması keşfiyle 2015 Nobel Kimya Ödülü'nü Tomas Lindahl ve Paul Modrich ile paylaşmıştır.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -29732,13 +29732,13 @@
     "prompt_text": "Matematikte kendi adıyla anılan 'Arf Değişmezi', 'Arf Halkaları' ve 'Hasse-Arf Teoremi'ni dünya bilim literatürüne kazandıran, portresi 10 TL'lik banknotun arkasında yer alan matematikçi kimdir?",
     "prompt": "Matematikte kendi adıyla anılan 'Arf Değişmezi', 'Arf Halkaları' ve 'Hasse-Arf Teoremi'ni dünya bilim literatürüne kazandıran, portresi 10 TL'lik banknotun arkasında yer alan matematikçi kimdir?",
     "options": [
-      "Cahit Arf",
       "Aydın Sayılı",
+      "Cahit Arf",
       "Salih Zeki",
       "Ali Kuşçu",
       "Kerim Erim"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "'Matematik de resim ve müzik gibi bir sanattır' diyen ve 10 TL banknotumuzun arka yüzünde formülleriyle yer alan dahi CAHİT ARF'tır.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -29755,13 +29755,13 @@
     "prompt_text": "Harvard Üniversitesi'nde Bilim Tarihi kürsüsünde dünyada ilk doktora derecesini alan ve 5 TL'lik banknotun arka yüzünde portresi bulunan bilim insanımız kimdir?",
     "prompt": "Harvard Üniversitesi'nde Bilim Tarihi kürsüsünde dünyada ilk doktora derecesini alan ve 5 TL'lik banknotun arka yüzünde portresi bulunan bilim insanımız kimdir?",
     "options": [
-      "Aydın Sayılı",
       "Cahit Arf",
+      "Aydın Sayılı",
       "Fuat Sezgin",
       "Halil İnalcık",
       "Ekmeleddin İhsanoğlu"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Ord. Prof. Dr. AYDIN SAYILI, Atatürk'ün desteğiyle yurt dışına gönderilmiş, Harvard'da George Sarton'ın yanında bilim tarihi doktorası yapan dünyadaki ilk kişi olmuştur ve 5 TL banknotundadır.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -29778,13 +29778,13 @@
     "prompt_text": "Amerikan Beyin Cerrahları Birliği tarafından 'Yüzyılın Beyin Cerrahı' seçilen, mikronöroşirürjinin (mikro beyin cerrahisi) kurucusu kabul edilen dünyaca ünlü Türk tıp doktoru kimdir?",
     "prompt": "Amerikan Beyin Cerrahları Birliği tarafından 'Yüzyılın Beyin Cerrahı' seçilen, mikronöroşirürjinin (mikro beyin cerrahisi) kurucusu kabul edilen dünyaca ünlü Türk tıp doktoru kimdir?",
     "options": [
-      "Prof. Dr. Gazi Yaşargil",
       "Prof. Dr. Mehmet Öz",
       "Prof. Dr. Münci Kalayoğlu",
+      "Prof. Dr. Gazi Yaşargil",
       "Dr. Hulusi Behçet",
       "Prof. Dr. İhsan Doğramacı"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Kendi geliştirdiği mikroskop ve cerrahi aletlerle beyin tümörlerinin ameliyatında çığır açan ve 'Yüzyılın Nöroşirürjisyeni' seçilen deha PROF. DR. GAZİ YAŞARGİL'dir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -29801,13 +29801,13 @@
     "prompt_text": "2024 Nobel Fizik Ödülü; 'yapay sinir ağları ile makine öğrenimini mümkün kılan temel keşif ve icatları' nedeniyle yapay zekanın öncülerinden olan hangi iki bilim insanına verilmiştir?",
     "prompt": "2024 Nobel Fizik Ödülü; 'yapay sinir ağları ile makine öğrenimini mümkün kılan temel keşif ve icatları' nedeniyle yapay zekanın öncülerinden olan hangi iki bilim insanına verilmiştir?",
     "options": [
-      "John Hopfield ve Geoffrey Hinton",
       "Demis Hassabis ve John Jumper",
       "David Baker ve Katalin Kariko",
+      "John Hopfield ve Geoffrey Hinton",
       "Pierre Agostini ve Ferenc Krausz",
       "Alain Aspect ve Anton Zeilinger"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "2024 Nobel Fizik Ödülü, modern yapay zekanın ve derin öğrenmenin temelini atan Amerikalı John Hopfield ile İngiliz-Kanadalı Geoffrey Hinton'a verilmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29824,13 +29824,13 @@
     "prompt_text": "2024 Nobel Kimya Ödülü; hesaplamalı protein tasarımı ve yapay zeka (AlphaFold) kullanarak protein yapılarının 3 boyutlu tahmin edilmesini sağlayan hangi araştırmacılara verilmiştir?",
     "prompt": "2024 Nobel Kimya Ödülü; hesaplamalı protein tasarımı ve yapay zeka (AlphaFold) kullanarak protein yapılarının 3 boyutlu tahmin edilmesini sağlayan hangi araştırmacılara verilmiştir?",
     "options": [
-      "David Baker, Demis Hassabis ve John Jumper",
       "John Hopfield ve Geoffrey Hinton",
       "Victor Ambros ve Gary Ruvkun",
       "Moungi Bawendi ve Louis Brus",
-      "Carolyn Bertozzi ve Morten Meldal"
+      "Carolyn Bertozzi ve Morten Meldal",
+      "David Baker, Demis Hassabis ve John Jumper"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "2024 Nobel Kimya Ödülü'nün yarısı hesaplamalı protein tasarımı için David Baker'a, diğer yarısı ise AlphaFold yapay zeka modeliyle protein yapısını çözen Google DeepMind yöneticileri Demis Hassabis ve John Jumper'a verilmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29847,13 +29847,13 @@
     "prompt_text": "2024 Nobel Fizyoloji veya Tıp Ödülü; genlerin çalışmasını kontrol eden 'mikroRNA' molekülünü keşfeden hangi iki bilim insanına verilmiştir?",
     "prompt": "2024 Nobel Fizyoloji veya Tıp Ödülü; genlerin çalışmasını kontrol eden 'mikroRNA' molekülünü keşfeden hangi iki bilim insanına verilmiştir?",
     "options": [
-      "Victor Ambros ve Gary Ruvkun",
       "Katalin Kariko ve Drew Weissman",
       "Svante Pääbo",
+      "Victor Ambros ve Gary Ruvkun",
       "David Julius ve Ardem Patapoutian",
       "Harvey Alter ve Michael Houghton"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "2024 Nobel Tıp Ödülü, hücrelerin gen aktivitesini nasıl kontrol ettiğini gösteren 'mikroRNA' keşifleri sebebiyle Victor Ambros ve Gary Ruvkun'a verilmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29893,13 +29893,13 @@
     "prompt_text": "TUSAŞ tarafından geliştirilen, kuyruksuz ve uçan kanat (flying wing) tasarımı sayesinde düşük radar görünürlüğüne sahip Türkiye'nin İLK UÇAN KANAT SİHA'sı hangisidir?",
     "prompt": "TUSAŞ tarafından geliştirilen, kuyruksuz ve uçan kanat (flying wing) tasarımı sayesinde düşük radar görünürlüğüne sahip Türkiye'nin İLK UÇAN KANAT SİHA'sı hangisidir?",
     "options": [
-      "ANKA-3",
       "Bayraktar TB3",
       "AKSUNGUR",
       "ŞİMŞEK",
+      "ANKA-3",
       "KARGI"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "ANKA-3, kuyruksuz 'uçan kanat' gövde mimarisi ve iç silah istasyonlarıyla Türkiye'nin ilk hayalet (stealth) insansız savaş uçağı prototipidir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29916,13 +29916,13 @@
     "prompt_text": "TUSAŞ Motor Sanayii (TEİ) tarafından geliştirilen ve yerli genel maksat helikopterimiz GÖKBEY'de başarıyla uçuş testleri yapılan Türkiye'nin İLK MİLLİ HELİKOPTER MOTORU hangisidir?",
     "prompt": "TUSAŞ Motor Sanayii (TEİ) tarafından geliştirilen ve yerli genel maksat helikopterimiz GÖKBEY'de başarıyla uçuş testleri yapılan Türkiye'nin İLK MİLLİ HELİKOPTER MOTORU hangisidir?",
     "options": [
-      "TEİ-TS1400",
       "TEİ-TF6000",
       "TEİ-PD170",
       "TEİ-TJ90",
+      "TEİ-TS1400",
       "KTJ-3200"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Türkiye'nin ilk yerli turboşaft helikopter motoru TEİ-TS1400'dür (1400 beygir gücündedir ve Gökbey helikopterine güç vermektedir).",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29962,13 +29962,13 @@
     "prompt_text": "Tıpta kan damarlarının iltihaplanmasıyla seyreden ve kendi adıyla dünya tıp literatürüne giren 'Hastalık'ı (Trisemptom kompleksi) tanımlayan ilk Türk hekim kimdir?",
     "prompt": "Tıpta kan damarlarının iltihaplanmasıyla seyreden ve kendi adıyla dünya tıp literatürüne giren 'Hastalık'ı (Trisemptom kompleksi) tanımlayan ilk Türk hekim kimdir?",
     "options": [
-      "Hulusi Behçet",
       "Mazhar Osman",
+      "Hulusi Behçet",
       "Akil Muhtar Özden",
       "Tevfik Sağlam",
       "Besim Ömer Akalın"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Ağızda ve genital bölgede aftlar ile göz iltihabıyla karakterize 'Behçet Hastalığı'nı 1937'de tanımlayan ünlü dermatoloğumuz ORD. PROF. DR. HULUSİ BEHÇET'tir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -29985,13 +29985,13 @@
     "prompt_text": "Yale Üniversitesi'nde 26 yaşında profesör olarak 'dünyanın en genç profesörü' unvanını alan, moleküler biyoloji ve kimya alanındaki çalışmaları ile Türkçe üzerine yazdığı 'Bye Bye Türkçe' kitabıyla tanınan Türk bilgini kimdir?",
     "prompt": "Yale Üniversitesi'nde 26 yaşında profesör olarak 'dünyanın en genç profesörü' unvanını alan, moleküler biyoloji ve kimya alanındaki çalışmaları ile Türkçe üzerine yazdığı 'Bye Bye Türkçe' kitabıyla tanınan Türk bilgini kimdir?",
     "options": [
-      "Oktay Sinanoğlu",
       "Aziz Sancar",
       "Cahit Arf",
+      "Oktay Sinanoğlu",
       "Gazi Yaşargil",
       "Behram Kurşunoğlu"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "'Türk Aynştaynı' olarak anılan ve Yale Üniversitesi'nde 26 yaşında tam profesörlüğe yükselen deha PROF. DR. OKTAY SİNANOĞLU'dur.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30008,13 +30008,13 @@
     "prompt_text": "NASA'nın James Webb Uzay Teleskobu ve Hubble verilerini kullanarak ilk karadeliklerin oluşumu ve gökadaların evrimi üzerine dünya çapında çığır açıcı çalışmalara imza atan Türk astrofizikçi kadın bilim insanı kimdir?",
     "prompt": "NASA'nın James Webb Uzay Teleskobu ve Hubble verilerini kullanarak ilk karadeliklerin oluşumu ve gökadaların evrimi üzerine dünya çapında çığır açıcı çalışmalara imza atan Türk astrofizikçi kadın bilim insanı kimdir?",
     "options": [
-      "Prof. Dr. Feryal Özel",
       "Doç. Dr. Canan Dağdeviren",
       "Prof. Dr. Neva Çiftçioğlu",
       "Dr. Dilhan Eryurt",
+      "Prof. Dr. Feryal Özel",
       "Prof. Dr. Betül Kacar"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "NASA Hubble doktora sonrası bursunu kazanan, Olay Ufku Teleskobu (EHT) Bilim Konseyi üyesi olan ve karadeliklerin ilk fotoğrafının çekilmesinde kilit rol oynayan astrofizikçimiz PROF. DR. FERYAL ÖZEL'dir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30077,13 +30077,13 @@
     "prompt_text": "İslam Bilim Tarihi Araştırmaları Vakfı'nı kuran, İstanbul Gülhane Parkı'nda İslam Bilim ve Teknoloji Tarihi Müzesi'nin açılmasına öncülük eden ve Cumhurbaşkanlığı tarafından 2019 yılı kendi adına ilan edilen büyük bilim tarihçimiz kimdir?",
     "prompt": "İslam Bilim Tarihi Araştırmaları Vakfı'nı kuran, İstanbul Gülhane Parkı'nda İslam Bilim ve Teknoloji Tarihi Müzesi'nin açılmasına öncülük eden ve Cumhurbaşkanlığı tarafından 2019 yılı kendi adına ilan edilen büyük bilim tarihçimiz kimdir?",
     "options": [
-      "Prof. Dr. Fuat Sezgin",
       "Prof. Dr. Halil İnalcık",
+      "Prof. Dr. Fuat Sezgin",
       "Prof. Dr. Aydın Sayılı",
       "Prof. Dr. Ekmeleddin İhsanoğlu",
       "Prof. Dr. İlber Ortaylı"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Arap-İslam bilimleri tarihini 17 ciltlik dev eserinde toplayan ve Gülhane'deki müzeyi kuran deha PROF. DR. FUAT SEZGİN'dir (2019 Fuat Sezgin Yılı ilan edilmişti).",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30100,13 +30100,13 @@
     "prompt_text": "İlk Türk kadın astronomu unvanına sahip olan, Apollo projesinde görev alarak Güneş'in evrimini ve Ay atmosferini araştıran ve NASA'dan 'Apollo Başarı Ödülü' alan bilim insanımız kimdir?",
     "prompt": "İlk Türk kadın astronomu unvanına sahip olan, Apollo projesinde görev alarak Güneş'in evrimini ve Ay atmosferini araştıran ve NASA'dan 'Apollo Başarı Ödülü' alan bilim insanımız kimdir?",
     "options": [
-      "Prof. Dr. Dilhan Eryurt",
       "Prof. Dr. Nüzhet Gökdoğan",
       "Prof. Dr. Paris Pişmiş",
       "Prof. Dr. Feryal Özel",
+      "Prof. Dr. Dilhan Eryurt",
       "Prof. Dr. Remziye Hisar"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "ODTÜ Astrofizik Anabilim Dalı kurucusu olan ve Apollo 11 Ay'a iniş misyonunda güneş modelleri geliştiren PROF. DR. DİLHAN ERYURT, NASA'dan ödül alan ilk Türk bilim insanıdır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30123,13 +30123,13 @@
     "prompt_text": "Sorbonne Üniversitesi'nden doktora derecesi alan İLK TÜRK KADIN KİMYAGER ve Madame Curie'nin öğrencisi olan bilim insanımız kimdir?",
     "prompt": "Sorbonne Üniversitesi'nden doktora derecesi alan İLK TÜRK KADIN KİMYAGER ve Madame Curie'nin öğrencisi olan bilim insanımız kimdir?",
     "options": [
-      "Prof. Dr. Remziye Hisar",
       "Prof. Dr. Nüzhet Gökdoğan",
       "Sabiha Bengütaş",
       "Muazzez İlmiye Çığ",
-      "Halet Çambel"
+      "Halet Çambel",
+      "Prof. Dr. Remziye Hisar"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Fransa'da kimya doktorası yapan ilk Türk kadını olan ve dünyaca ünlü fizikçi Feza Gürsey'in annesi olan bilim insanı REMZİYE HİSAR'dır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30146,13 +30146,13 @@
     "prompt_text": "2024 yılında hayatını kaybeden, Sümer, Hitit ve Akad uygarlıkları üzerine yazdığı sayısız eser ve çivi yazısı çözümleriyle 'Son Sümer Kraliçesi' olarak anılan 110 yaşındaki dünyaca ünlü Türk Sümerolog kimdir?",
     "prompt": "2024 yılında hayatını kaybeden, Sümer, Hitit ve Akad uygarlıkları üzerine yazdığı sayısız eser ve çivi yazısı çözümleriyle 'Son Sümer Kraliçesi' olarak anılan 110 yaşındaki dünyaca ünlü Türk Sümerolog kimdir?",
     "options": [
-      "Muazzez İlmiye Çığ",
       "Halet Çambel",
       "Afet İnan",
       "Jale İnan",
-      "Remziye Hisar"
+      "Remziye Hisar",
+      "Muazzez İlmiye Çığ"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "İstanbul Arkeoloji Müzeleri'nde binlerce çivi yazılı tableti kataloglayan ve Kasım 2024'te 110 yaşında aramızdan ayrılan usta Sümerolog MUAZZEZ İLMİYE ÇIĞ'dır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30169,13 +30169,13 @@
     "prompt_text": "Osmanlı döneminde Takiyüddin tarafından 1575 yılında Tophane sırtlarında kurulan ve kuyruklu yıldız gözlemleri yapılan İLK OSMANLI RASATHANESİ hangisidir?",
     "prompt": "Osmanlı döneminde Takiyüddin tarafından 1575 yılında Tophane sırtlarında kurulan ve kuyruklu yıldız gözlemleri yapılan İLK OSMANLI RASATHANESİ hangisidir?",
     "options": [
-      "İstanbul Rasathanesi (Darü'r-Rasad)",
       "Kandilli Rasathanesi",
       "Semerkant Rasathanesi",
+      "İstanbul Rasathanesi (Darü'r-Rasad)",
       "Maraga Rasathanesi",
       "Bağdat Rasathanesi"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "III. Murad döneminde Takiyüddin er-Rasıd öncülüğünde Tophane'de kurulan rasathane İSTANBUL RASATHANESİ'dir (1580'de şeyhülislam fetvasıyla yıktırılmıştır).",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30192,13 +30192,13 @@
     "prompt_text": "Matematik dünyasında 'Sıfır' (0) rakamını ilk kez sistemli biçimde kullanan ve 'Cebir' ilminin kurucusu kabul edilen 'El-Kitabü'l-Muhtasar fi Hisabi'l-Cebr ve'l-Mukabele' eserinin müellifi kimdir?",
     "prompt": "Matematik dünyasında 'Sıfır' (0) rakamını ilk kez sistemli biçimde kullanan ve 'Cebir' ilminin kurucusu kabul edilen 'El-Kitabü'l-Muhtasar fi Hisabi'l-Cebr ve'l-Mukabele' eserinin müellifi kimdir?",
     "options": [
-      "Harezmi",
       "Biruni",
       "Ömer Hayyam",
       "Ali Kuşçu",
-      "Sabit bin Kurra"
+      "Sabit bin Kurra",
+      "Harezmi"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Batı dillerindeki 'Algoritma' ve 'Algebra' (Cebir) kelimelerinin isim babası olan ve sıfır rakamını matematiğe kazandıran deha HAREZMİ'dir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30215,13 +30215,13 @@
     "prompt_text": "Gazneli Mahmud'un 'Sarayımın en değerli hazinesi' dediği, dünyanın yarıçapını ve çevresini gerçeğe en yakın değerde hesaplayan 'El-Asarü'l-Bakiye' adlı eserin yazarı Harezmli dahi kimdir?",
     "prompt": "Gazneli Mahmud'un 'Sarayımın en değerli hazinesi' dediği, dünyanın yarıçapını ve çevresini gerçeğe en yakın değerde hesaplayan 'El-Asarü'l-Bakiye' adlı eserin yazarı Harezmli dahi kimdir?",
     "options": [
-      "Biruni",
       "Harezmi",
+      "Biruni",
       "İbn-i Sina",
       "Farabi",
       "İdrisi"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Gazneli Mahmud'un 'sarayımın hazinesi' dediği, trigonometrinin kurucularından olan ve yerküre ölçümleri yapan bilgin BİRUNİ'dir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30238,13 +30238,13 @@
     "prompt_text": "1928 yılında küf mantarından 'Penisilin' antibiyotiğini tesadüfen bularak modern tıpta antibiyotik çağını başlatan İskoç biyolog kimdir?",
     "prompt": "1928 yılında küf mantarından 'Penisilin' antibiyotiğini tesadüfen bularak modern tıpta antibiyotik çağını başlatan İskoç biyolog kimdir?",
     "options": [
-      "Alexander Fleming",
       "Louis Pasteur",
+      "Alexander Fleming",
       "Robert Koch",
       "Edward Jenner",
       "Joseph Lister"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Penicillium notatum küfünden penisilini izole eden bilim insanı ALEXANDER FLEMING'dir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30284,13 +30284,13 @@
     "prompt_text": "Manastır bahçesinde bezelyeler üzerinde yaptığı çaprazlama deneyleriyle genetik biliminin ve modern kalıtım kurallarının kurucusu sayılan Avusturyalı biyolog kimdir?",
     "prompt": "Manastır bahçesinde bezelyeler üzerinde yaptığı çaprazlama deneyleriyle genetik biliminin ve modern kalıtım kurallarının kurucusu sayılan Avusturyalı biyolog kimdir?",
     "options": [
-      "Gregor Mendel",
       "Charles Darwin",
       "Jean-Baptiste Lamarck",
       "Thomas Hunt Morgan",
-      "Ernst Haeckel"
+      "Ernst Haeckel",
+      "Gregor Mendel"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Bezelye tohumlarının şekli, rengi ve boyunu inceleyerek genlerin nesilden nesile aktarılma kanunlarını bulan deha GREGOR MENDEL'dir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -30307,13 +30307,13 @@
     "prompt_text": "Antik Çağ'da İskenderiye'de yaşayan, 'Elementler' (Stoikheia) adlı 13 ciltlik eseriyle iki bin yıl boyunca düzlem geometrisinin tek temel kaynağını oluşturan 'Geometrinin Babası' kimdir?",
     "prompt": "Antik Çağ'da İskenderiye'de yaşayan, 'Elementler' (Stoikheia) adlı 13 ciltlik eseriyle iki bin yıl boyunca düzlem geometrisinin tek temel kaynağını oluşturan 'Geometrinin Babası' kimdir?",
     "options": [
-      "Öklid (Eukleides)",
       "Pisagor (Pythagoras)",
       "Tales (Thales)",
+      "Öklid (Eukleides)",
       "Arşimet (Arkhimedes)",
       "Apollonios"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Aksiyom ve postulatlara dayalı klasik düzlem geometrisinin kurucusu ve 'Elementler' kitabının yazarı ÖKLİD'dir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -30376,13 +30376,13 @@
     "prompt_text": "Tarihte ilk mekanik bilgisayar kabul edilen 'Fark Motoru' ve programlanabilir 'Analitik Motor' tasarımlarıyla 'BİLGİSAYARIN BABASI' kabul edilen İngiliz mucit ve matematikçi kimdir?",
     "prompt": "Tarihte ilk mekanik bilgisayar kabul edilen 'Fark Motoru' ve programlanabilir 'Analitik Motor' tasarımlarıyla 'BİLGİSAYARIN BABASI' kabul edilen İngiliz mucit ve matematikçi kimdir?",
     "options": [
-      "Charles Babbage",
       "Alan Turing",
       "John von Neumann",
       "Blaise Pascal",
-      "Ada Lovelace"
+      "Ada Lovelace",
+      "Charles Babbage"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Analitik Motor tasarımıyla modern bilgisayarların işlemci ve bellek mantığını ilk tasarlayan dahi CHARLES BABBAGE'dir. (İlk programcı ise Ada Lovelace'tır).",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -30399,13 +30399,13 @@
     "prompt_text": "1628 yılında 'Kalp ve Kanın Hareketi Üzerine Anatomik Çalışma' adlı eseriyle tıpta kanın damarlar içinde kapalı bir sistemde dolaştığını (büyük kan dolaşımı) ilk kez deneysel olarak kanıtlayan İngiliz hekim kimdir?",
     "prompt": "1628 yılında 'Kalp ve Kanın Hareketi Üzerine Anatomik Çalışma' adlı eseriyle tıpta kanın damarlar içinde kapalı bir sistemde dolaştığını (büyük kan dolaşımı) ilk kez deneysel olarak kanıtlayan İngiliz hekim kimdir?",
     "options": [
-      "William Harvey",
       "Andreas Vesalius",
       "İbnü'n-Nefis",
       "Edward Jenner",
+      "William Harvey",
       "Antonie van Leeuwenhoek"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "İbnü'n-Nefis küçük kan dolaşımını teorik olarak tanımlamıştı; büyük ve küçük kan dolaşımını modern anlamda deneylerle kanıtlayan ise WİLLİAM HARVEY'dir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -30422,13 +30422,13 @@
     "prompt_text": "Elektrik ve manyetizmanın tek bir kuvvet (elektromanyetizma) olduğunu gösteren ve ışığın elektromanyetik bir dalga olduğunu kanıtlayan dört ünlü denklemin sahibi İskoç teorik fizikçi kimdir?",
     "prompt": "Elektrik ve manyetizmanın tek bir kuvvet (elektromanyetizma) olduğunu gösteren ve ışığın elektromanyetik bir dalga olduğunu kanıtlayan dört ünlü denklemin sahibi İskoç teorik fizikçi kimdir?",
     "options": [
-      "James Clerk Maxwell",
       "Michael Faraday",
+      "James Clerk Maxwell",
       "Heinrich Hertz",
       "Nikola Tesla",
       "Andre-Marie Ampere"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Maxwell Denklemleri ile klasik elektromanyetizma teorisini kuran fizikçi JAMES CLERK MAXWELL'dir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -30445,13 +30445,13 @@
     "prompt_text": "Türkiye'nin ilk yerli üretim otomobili olan ve 1961 yılında Cumhurbaşkanı Cemal Gürsel'in talimatıyla Eskişehir Cer Atölyeleri'nde Türk mühendisler tarafından üretilen ilk yerli otomobil hangisidir?",
     "prompt": "Türkiye'nin ilk yerli üretim otomobili olan ve 1961 yılında Cumhurbaşkanı Cemal Gürsel'in talimatıyla Eskişehir Cer Atölyeleri'nde Türk mühendisler tarafından üretilen ilk yerli otomobil hangisidir?",
     "options": [
-      "Devrim",
       "Anadol",
       "TOGG",
       "Zafer",
+      "Devrim",
       "Murat 124"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "1961'de 129 günde Eskişehir Demiryolu Fabrikalarında üretilen ilk yerli otomobilimiz DEVRİM'dir. (İlk seri üretim otomobilimiz ise 1966'da Anadol olmuştur).",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -30468,13 +30468,13 @@
     "prompt_text": "Cumhuriyet tarihinin ilk uçak fabrikasını (TOMTAŞ) Kayseri'de kuran, ilk yerli Türk yolcu ve eğitim uçağını (Nu.D-36 ve Nu.D-38) üreten ve ilk yerli paraşütü yapan cumhuriyet dönemi havacılık ve demiryolu öncüsü kimdir?",
     "prompt": "Cumhuriyet tarihinin ilk uçak fabrikasını (TOMTAŞ) Kayseri'de kuran, ilk yerli Türk yolcu ve eğitim uçağını (Nu.D-36 ve Nu.D-38) üreten ve ilk yerli paraşütü yapan cumhuriyet dönemi havacılık ve demiryolu öncüsü kimdir?",
     "options": [
-      "Nuri Demirağ",
       "Vecihi Hürkuş",
       "Şakir Zümre",
       "Nuri Killigil",
-      "Sabiha Gökçen"
+      "Sabiha Gökçen",
+      "Nuri Demirağ"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Demiryolu müteahhidi ve Nu.D uçaklarının üreticisi olan, Divriği'de Büyük Gök Okulu'nu açan havacılık öncümüz NURİ DEMİRAĞ'dır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -30514,13 +30514,13 @@
     "prompt_text": "Almanya'da düzenlenen 2024 Avrupa Futbol Şampiyonası'nda (EURO 2024) finalde İngiltere'yi mağlup ederek şampiyonluğa ulaşan ve kupayı 4. kez müzesine götüren ülke hangisidir?",
     "prompt": "Almanya'da düzenlenen 2024 Avrupa Futbol Şampiyonası'nda (EURO 2024) finalde İngiltere'yi mağlup ederek şampiyonluğa ulaşan ve kupayı 4. kez müzesine götüren ülke hangisidir?",
     "options": [
-      "İspanya",
       "Almanya",
       "Fransa",
+      "İspanya",
       "İtalya",
       "Portekiz"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "EURO 2024 finalinde İngiltere'yi 2-1 yenen İSPANYA, turnuvayı namağlup tamamlayarak 4. Avrupa şampiyonluğunu kazanmış ve turnuva tarihinin en çok kazanan takımı olmuştur.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -30537,13 +30537,13 @@
     "prompt_text": "UEFA tarafından resmi olarak açıklanan karara göre, 2032 Avrupa Futbol Şampiyonası (EURO 2032) hangi iki ülkenin ortak ev sahipliğinde düzenlenecektir?",
     "prompt": "UEFA tarafından resmi olarak açıklanan karara göre, 2032 Avrupa Futbol Şampiyonası (EURO 2032) hangi iki ülkenin ortak ev sahipliğinde düzenlenecektir?",
     "options": [
-      "Türkiye ve İtalya",
       "İspanya ve Portekiz",
       "İngiltere ve İrlanda",
+      "Türkiye ve İtalya",
       "Almanya ve Avusturya",
       "Fransa ve Belçika"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "UEFA İcra Komitesi, EURO 2032'nin TÜRKİYE ve İTALYA ortaklığıyla düzenleneceğini resmen duyurmuştur. (EURO 2028 ise Birleşik Krallık ve İrlanda'da yapılacaktır).",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -30560,13 +30560,13 @@
     "prompt_text": "2023 yılında FIVB Milletler Ligi (VNL) ve CEV Avrupa Voleybol Şampiyonası'nda altın madalya kazanarak dünya 1 numarası olan 'Filenin Sultanları' Türkiye Kadın Voleybol Milli Takımı'nın başantrenörü kimdir?",
     "prompt": "2023 yılında FIVB Milletler Ligi (VNL) ve CEV Avrupa Voleybol Şampiyonası'nda altın madalya kazanarak dünya 1 numarası olan 'Filenin Sultanları' Türkiye Kadın Voleybol Milli Takımı'nın başantrenörü kimdir?",
     "options": [
-      "Daniele Santarelli",
       "Giovanni Guidetti",
       "Ferhat Akbaş",
       "Massimo Barbolini",
+      "Daniele Santarelli",
       "Vital Heynen"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "2023 yılında göreve gelerek Türk kadın voleybol tarihine altın çağını yaşatan İtalyan başantrenör DANIELE SANTARELLI'dir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -30583,13 +30583,13 @@
     "prompt_text": "2020 Tokyo Olimpiyatları'nda bireysel klasik yayda altın madalya alarak Türk okçuluk tarihinin ilk olimpiyat şampiyonu olan ve 2024 Paris'te erkek takımında bronz madalya kazanan okçumuz kimdir?",
     "prompt": "2020 Tokyo Olimpiyatları'nda bireysel klasik yayda altın madalya alarak Türk okçuluk tarihinin ilk olimpiyat şampiyonu olan ve 2024 Paris'te erkek takımında bronz madalya kazanan okçumuz kimdir?",
     "options": [
-      "Mete Gazoz",
       "Ulaş Berkim Tümer",
       "Abdullah Yıldırmış",
       "Göksel Taşçı",
-      "Demir Elmaağaçlı"
+      "Demir Elmaağaçlı",
+      "Mete Gazoz"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Tokyo 2020 Olimpiyat Şampiyonu ve 2023 Berlin Dünya Şampiyonu olan milli okçumuz METE GAZOZ'dur.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -30606,13 +30606,13 @@
     "prompt_text": "Güreş kariyerinde 1 kez Olimpiyat Şampiyonluğu, 3 kez Dünya Şampiyonluğu ve 11 kez Avrupa Şampiyonluğu elde eden ve 2024 Paris Olimpiyatları'nda bronz madalya kazanarak aktif sporculuk hayatını noktalayan serbest stil efsane güreşçimiz kimdir?",
     "prompt": "Güreş kariyerinde 1 kez Olimpiyat Şampiyonluğu, 3 kez Dünya Şampiyonluğu ve 11 kez Avrupa Şampiyonluğu elde eden ve 2024 Paris Olimpiyatları'nda bronz madalya kazanarak aktif sporculuk hayatını noktalayan serbest stil efsane güreşçimiz kimdir?",
     "options": [
-      "Taha Akgül",
       "Rıza Kayaalp",
+      "Taha Akgül",
       "Hamza Yerlikaya",
       "Yaşar Doğu",
       "Ali Cengiz"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "125 kg serbest stilde dünyanın en başarılı güreşçilerinden biri olan TAHA AKGÜL, 2024 Paris Olimpiyatları'nda kürsüye çıkarak mindere veda etmiştir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -30629,13 +30629,13 @@
     "prompt_text": "Grekoromen güreşte 12. kez Avrupa Şampiyonu olarak efsanevi Rus güreşçi Aleksandr Karelin'in rekorunu egale eden Türk güreşçi kimdir?",
     "prompt": "Grekoromen güreşte 12. kez Avrupa Şampiyonu olarak efsanevi Rus güreşçi Aleksandr Karelin'in rekorunu egale eden Türk güreşçi kimdir?",
     "options": [
-      "Rıza Kayaalp",
       "Taha Akgül",
       "Burhan Akbudak",
+      "Rıza Kayaalp",
       "Cebi Selçuk",
       "Kerem Kamal"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Grekoromen 130 kiloda 12 Avrupa ve 5 Dünya şampiyonluğu bulunan milli güreşçimiz RIZA KAYAALP'tir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -30652,13 +30652,13 @@
     "prompt_text": "2024 Paris Paralimpik Oyunları'nda yüzmede hem 50 metre serbest hem de 200 metre serbestte 2 ALTIN MADALYA birden kazanarak aynı olimpiyatta iki altın kazanan ilk Türk sporcu unvanını alan paralimpik yüzücümüz kimdir?",
     "prompt": "2024 Paris Paralimpik Oyunları'nda yüzmede hem 50 metre serbest hem de 200 metre serbestte 2 ALTIN MADALYA birden kazanarak aynı olimpiyatta iki altın kazanan ilk Türk sporcu unvanını alan paralimpik yüzücümüz kimdir?",
     "options": [
-      "Umut Ünlü",
       "Koral Berkin Kutlu",
       "Sevilay Öztürk",
       "Sümeyye Boyacı",
-      "Turgut Aslanyar"
+      "Turgut Aslanyar",
+      "Umut Ünlü"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Paris 2024'te S3 kategorisinde iki altın madalya birden alarak tarihe geçen yüzücümüz UMUT ÜNLÜ'dür.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -30675,13 +30675,13 @@
     "prompt_text": "Paralimpik Oyunları tarihinde Rio 2016, Tokyo 2020 ve Paris 2024'te üst üste ÜÇ KEZ PARALİMPİK ŞAMPİYONU olarak kırılması güç bir rekora imza atan milli takımımız hangisidir?",
     "prompt": "Paralimpik Oyunları tarihinde Rio 2016, Tokyo 2020 ve Paris 2024'te üst üste ÜÇ KEZ PARALİMPİK ŞAMPİYONU olarak kırılması güç bir rekora imza atan milli takımımız hangisidir?",
     "options": [
-      "Kadın Golbol (Goalball) Milli Takımı",
       "Tekerlekli Sandalye Basketbol Takımı",
       "Ampute Futbol Milli Takımı",
       "Kadın Voleybol Takımı",
-      "Para Masa Tenisi Takımı"
+      "Para Masa Tenisi Takımı",
+      "Kadın Golbol (Goalball) Milli Takımı"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Sevda Altunoluk liderliğindeki KADIN GOLBOL MİLLİ TAKIMIMIZ, üst üste 3 olimpiyatta (2016, 2020, 2024) altın madalya kazanarak dünya tarihine geçmiştir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -30698,13 +30698,13 @@
     "prompt_text": "Halter sporunda kendi vücut ağırlığının üç katından fazlasını kaldırabilen dünyadaki tek sporculardan olan, 1988 Seul, 1992 Barselona ve 1996 Atlanta'da üst üste 3 kez Olimpiyat Şampiyonu olan 'Cep Herkülü' lakaplı efsane kimdir?",
     "prompt": "Halter sporunda kendi vücut ağırlığının üç katından fazlasını kaldırabilen dünyadaki tek sporculardan olan, 1988 Seul, 1992 Barselona ve 1996 Atlanta'da üst üste 3 kez Olimpiyat Şampiyonu olan 'Cep Herkülü' lakaplı efsane kimdir?",
     "options": [
-      "Naim Süleymanoğlu",
       "Halil Mutlu",
       "Taner Sağır",
       "Sedat Artuç",
-      "Daniyar İsmayilov"
+      "Daniyar İsmayilov",
+      "Naim Süleymanoğlu"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Kırdığı 46 dünya rekoru ve Time dergisine kapak olan başarılarıyla 'Cep Herkülü' NAİM SÜLEYMANOĞLU'dur.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -30721,13 +30721,13 @@
     "prompt_text": "2024 Paris Yaz Olimpiyat Oyunları'nda Türkiye'ye kadınlar boksta gümüş madalya kazandıran iki milli boksörümüz hangi seçenekte doğru verilmiştir?",
     "prompt": "2024 Paris Yaz Olimpiyat Oyunları'nda Türkiye'ye kadınlar boksta gümüş madalya kazandıran iki milli boksörümüz hangi seçenekte doğru verilmiştir?",
     "options": [
-      "Buse Naz Çakıroğlu ve Hatice Akbaş",
       "Busenaz Sürmeneli ve Esra Yıldız",
       "Hatice Akbaş ve Şennur Demir",
+      "Buse Naz Çakıroğlu ve Hatice Akbaş",
       "Buse Naz Çakıroğlu ve Gizem Özer",
       "Elif Güneri ve Sema Çalışkan"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Paris 2024'te kadınlar boksta 50 kg'da BUSE NAZ ÇAKIROĞLU ve 54 kg'da HATİCE AKBAŞ gümüş madalya kazanarak kürsüye çıkmışlardır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30767,13 +30767,13 @@
     "prompt_text": "2028 Yaz Olimpiyat Oyunları hangi şehir ve ülkede düzenlenecektir?",
     "prompt": "2028 Yaz Olimpiyat Oyunları hangi şehir ve ülkede düzenlenecektir?",
     "options": [
-      "Los Angeles (ABD)",
       "Brisbane (Avustralya)",
+      "Los Angeles (ABD)",
       "Madrid (İspanya)",
       "Roma (İtalya)",
       "Tokyo (Japonya)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "2024 Paris'in ardından 2028 Yaz Olimpiyatları ABD'nin LOS ANGELES şehrinde düzenlenecektir. 2032 ise Avustralya'nın Brisbane kentindedir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30813,13 +30813,13 @@
     "prompt_text": "Türk spor tarihinde hem A Milli Futbol Takımı'nda hem de A Milli Basketbol Takımı'nda forma giyen, Fenerbahçe ve Fiorentina efsanesi olan 'Sinyor' lakaplı sporcu kimdir?",
     "prompt": "Türk spor tarihinde hem A Milli Futbol Takımı'nda hem de A Milli Basketbol Takımı'nda forma giyen, Fenerbahçe ve Fiorentina efsanesi olan 'Sinyor' lakaplı sporcu kimdir?",
     "options": [
-      "Can Bartu",
       "Lefter Küçükandonyadis",
+      "Can Bartu",
       "Metin Oktay",
       "Hakkı Yeten",
       "Süleyman Seba"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Hem futbolda hem basketbolda milli formayı giyen, İtalya'da Fiorentina ile Avrupa Kupa Galipleri Kupası finalinde oynayan tek sporcumuz CAN BARTU'dur.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30836,13 +30836,13 @@
     "prompt_text": "Avrupa kupalarında (UEFA Kupası ve UEFA Süper Kupa) şampiyonluk kazanan İLK VE TEK TÜRK FUTBOL TAKIMI hangisidir?",
     "prompt": "Avrupa kupalarında (UEFA Kupası ve UEFA Süper Kupa) şampiyonluk kazanan İLK VE TEK TÜRK FUTBOL TAKIMI hangisidir?",
     "options": [
-      "Galatasaray",
       "Fenerbahçe",
       "Beşiktaş",
+      "Galatasaray",
       "Trabzonspor",
       "Başakşehir"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "17 Mayıs 2000'de Arsenal'i yenerek UEFA Kupası'nı, ardından Real Madrid'i yenerek UEFA Süper Kupa'yı kazanan takım GALATASARAY'dır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30859,13 +30859,13 @@
     "prompt_text": "Türkiye'de 1905 yılında kurulan İLK TÜRK FUTBOL KULÜBÜ hangisidir?",
     "prompt": "Türkiye'de 1905 yılında kurulan İLK TÜRK FUTBOL KULÜBÜ hangisidir?",
     "options": [
-      "Galatasaray",
       "Beşiktaş Jimnastik Kulübü",
       "Fenerbahçe",
       "Altay",
-      "Karşıyaka"
+      "Karşıyaka",
+      "Galatasaray"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Ali Sami Yen ve arkadaşları tarafından Mekteb-i Sultani'de 1905'te kurulan GALATASARAY ilk Türk futbol kulübüdür. (1903'te kurulan Beşiktaş ilk spor/jimnastik kulübüdür; futbol şubesi daha sonra açılmıştır).",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30882,13 +30882,13 @@
     "prompt_text": "2024 Paris Paralimpik Oyunları'nda Para Okçuluk Makaralı Yay Karma Takım kategorisinde Sadık Savaş ile birlikte altın madalya kazanan dünya rekortmeni kadın okçumuz kimdir?",
     "prompt": "2024 Paris Paralimpik Oyunları'nda Para Okçuluk Makaralı Yay Karma Takım kategorisinde Sadık Savaş ile birlikte altın madalya kazanan dünya rekortmeni kadın okçumuz kimdir?",
     "options": [
-      "Öznur Cüre Girdi",
       "Gizem Girişmen",
       "Yağmur Şengül",
       "Merve Nur Eroğlu",
-      "Büşra Ün"
+      "Büşra Ün",
+      "Öznur Cüre Girdi"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Paris 2024'te dünya rekoru kırarak altın madalyaya uzanan para okçumuz ÖZNUR CÜRE GİRDİ'dir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30905,13 +30905,13 @@
     "prompt_text": "Tekvando branşında 2012 Londra Olimpiyatları'nda altın madalya kazanarak Türk tekvando tarihinin ilk erkek olimpiyat şampiyonu olan sporcumuz kimdir?",
     "prompt": "Tekvando branşında 2012 Londra Olimpiyatları'nda altın madalya kazanarak Türk tekvando tarihinin ilk erkek olimpiyat şampiyonu olan sporcumuz kimdir?",
     "options": [
-      "Servet Tazegül",
       "Bahri Tanrıkulu",
+      "Servet Tazegül",
       "Hakan Reçber",
       "Rıza Doğangün",
       "Emre Kutalmış Ateşli"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "2012 Londra'da fırtına gibi eserek altın madalya kazanan ve adına tekvando salonları açılan sporcumuz SERVET TAZEGÜL'dür.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30928,13 +30928,13 @@
     "prompt_text": "Kadın güreşinde Türkiye'ye TARİHİN İLK DÜNYA ŞAMPİYONLUĞUNU ve ilk olimpiyat madalyasını (Tokyo 2020 bronz) kazandıran, 7 kez Avrupa Şampiyonu olan efsane kadın güreşçimiz kimdir?",
     "prompt": "Kadın güreşinde Türkiye'ye TARİHİN İLK DÜNYA ŞAMPİYONLUĞUNU ve ilk olimpiyat madalyasını (Tokyo 2020 bronz) kazandıran, 7 kez Avrupa Şampiyonu olan efsane kadın güreşçimiz kimdir?",
     "options": [
-      "Yasemin Adar Yiğit",
       "Buse Tosun Çavuşoğlu",
+      "Yasemin Adar Yiğit",
       "Evin Demirhan",
       "Zeynep Yetgil",
       "Elif Jale Yeşilırmak"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Türk kadın güreşinin öncüsü olan ve 2017'de Paris'te ilk dünya şampiyonluğunu kazanan sporcumuz YASEMİN ADAR YİĞİT'tir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30951,13 +30951,13 @@
     "prompt_text": "2024 Paris Olimpiyatları'nda kadınlar güreş 68 kiloda mindere çıkarak bronz madalya kazanan ve 2023 Dünya Şampiyonu olan milli güreşçimiz kimdir?",
     "prompt": "2024 Paris Olimpiyatları'nda kadınlar güreş 68 kiloda mindere çıkarak bronz madalya kazanan ve 2023 Dünya Şampiyonu olan milli güreşçimiz kimdir?",
     "options": [
-      "Buse Tosun Çavuşoğlu",
       "Yasemin Adar Yiğit",
       "Evin Demirhan",
       "Nesrin Baş",
+      "Buse Tosun Çavuşoğlu",
       "Zeynep Yetgil"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Kadınlar 68 kg'da Paris 2024'te bronz madalya kazanan güreşçimiz BUSE TOSUN ÇAVUŞOĞLU'dur.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -30974,13 +30974,13 @@
     "prompt_text": "2024 Paris Olimpiyatları'nda erkekler klasik yay takımında bronz madalya alarak Türkiye'ye takım okçuluk tarihindeki ilk olimpiyat madalyasını kazandıran üçlü milli kadro hangi seçenektir?",
     "prompt": "2024 Paris Olimpiyatları'nda erkekler klasik yay takımında bronz madalya alarak Türkiye'ye takım okçuluk tarihindeki ilk olimpiyat madalyasını kazandıran üçlü milli kadro hangi seçenektir?",
     "options": [
-      "Mete Gazoz — Ulaş Berkim Tümer — Abdullah Yıldırmış",
       "Mete Gazoz — Samet Ak — Efe Çırış",
+      "Mete Gazoz — Ulaş Berkim Tümer — Abdullah Yıldırmış",
       "Mete Gazoz — Bilal Gürkaynak — Ali Aydın",
       "Ulaş Berkim Tümer — Göksel Taşçı — Demir Elmaağaçlı",
       "Mete Gazoz — Muhammed Abdullah — Kerem Özmen"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Tarihi bronz madalyayı kazanan Klasik Yay Erkek Takımımız METE GAZOZ, ULAŞ BERKİM TÜMER ve ABDULLAH YILDIRMIŞ'tan oluşmuştur.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -31043,13 +31043,13 @@
     "prompt_text": "Basketbolda 2024-2025 sezonu itibarıyla NBA'de Houston Rockets formasıyla gösterdiği 'Triple-Double' performanslarıyla adından söz ettiren ve All-Star seçilme başarısı gösteren Türk pivot kimdir?",
     "prompt": "Basketbolda 2024-2025 sezonu itibarıyla NBA'de Houston Rockets formasıyla gösterdiği 'Triple-Double' performanslarıyla adından söz ettiren ve All-Star seçilme başarısı gösteren Türk pivot kimdir?",
     "options": [
-      "Alperen Şengün",
       "Cedi Osman",
       "Furkan Korkmaz",
       "Ömer Faruk Yurtseven",
-      "Ersan İlyasova"
+      "Ersan İlyasova",
+      "Alperen Şengün"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Houston Rockets formasıyla olağanüstü pas yeteneği ve pota altı dominasyonuyla NBA'in en parlak genç yıldızları arasına giren ALPEREN ŞENGÜN'dür.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -31066,13 +31066,13 @@
     "prompt_text": "Dünya serbest dalış rekortmeni olan, tek nefeste paletsiz ve değişken ağırlıklı kategorilerde kırdığı rekorlarla tanınan 'Sualtı Perisi' lakaplı kadın milli sporcumuz kimdir?",
     "prompt": "Dünya serbest dalış rekortmeni olan, tek nefeste paletsiz ve değişken ağırlıklı kategorilerde kırdığı rekorlarla tanınan 'Sualtı Perisi' lakaplı kadın milli sporcumuz kimdir?",
     "options": [
-      "Şahika Ercümen",
       "Derya Can",
       "Fatma Uruk",
       "Merve Çoban",
+      "Şahika Ercümen",
       "İlke Özyüksel"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Antarktika'da dalış yapan ilk Türk kadın sporcu olan ve 100 metreyi aşan dalış rekorlarına imza atan sporcumuz ŞAHİKA ERCÜMEN'dir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -31089,13 +31089,13 @@
     "prompt_text": "2024 Paris Olimpiyat Oyunları'nın açılış töreni olimpiyatlar tarihinde bir ilk olarak bir stadyumda değil, şehrin hangi ünlü nehrinde tekneler üzerinde yapılmıştır?",
     "prompt": "2024 Paris Olimpiyat Oyunları'nın açılış töreni olimpiyatlar tarihinde bir ilk olarak bir stadyumda değil, şehrin hangi ünlü nehrinde tekneler üzerinde yapılmıştır?",
     "options": [
-      "Sen (Seine) Nehri",
       "Ren Nehri",
+      "Sen (Seine) Nehri",
       "Tuna Nehri",
       "Thames Nehri",
       "Tiber Nehri"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Paris 2024 Olimpiyatları'nın açılış töreni stadyum dışında, SEN NEHRİ üzerinde 85 teknelik geçit töreniyle açık havada yapılmıştır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -31112,13 +31112,13 @@
     "prompt_text": "Türkiye Milli Olimpiyat Komitesi'nin (TMOK) kurucusu olan ve Türkiye'nin ilk spor dergisini (İdman) çıkaran, 'Beden Terbiyesi' dersinin okullara girmesini sağlayan spor adamı kimdir?",
     "prompt": "Türkiye Milli Olimpiyat Komitesi'nin (TMOK) kurucusu olan ve Türkiye'nin ilk spor dergisini (İdman) çıkaran, 'Beden Terbiyesi' dersinin okullara girmesini sağlayan spor adamı kimdir?",
     "options": [
-      "Selim Sırrı Tarcan",
       "Ali Sami Yen",
       "Şeref Bey",
+      "Selim Sırrı Tarcan",
       "Burhan Felek",
       "Sinan Erdem"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Türkiye Milli Olimpiyat Komitesi'nin kurucusu ve Türk sporunun babası SELİM SIRRI TARCAN'dır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -31135,13 +31135,13 @@
     "prompt_text": "Modern Pentatlon branşında Türkiye'yi olimpiyatlarda temsil eden İLK TÜRK SPORCU olan ve Tokyo 2020'de olimpiyat 5.si olan kadın sporcumuz kimdir?",
     "prompt": "Modern Pentatlon branşında Türkiye'yi olimpiyatlarda temsil eden İLK TÜRK SPORCU olan ve Tokyo 2020'de olimpiyat 5.si olan kadın sporcumuz kimdir?",
     "options": [
-      "İlke Özyüksel",
       "Büşra Ün",
       "Busenaz Sürmeneli",
+      "İlke Özyüksel",
       "Yasemin Can",
       "Meryem Akdağ"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Yüzme, eskrim, binicilik, koşu ve atıcılıktan oluşan modern pentatlonda dünya rekorları kıran öncü sporcumuz İLKE ÖZYÜKSEL'dir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -31181,13 +31181,13 @@
     "prompt_text": "Türkiye'nin olimpiyat tarihindeki İLK MADALYASINI (Bronz) 1936 Berlin Olimpiyatları'nda kazanan güreşçimiz kimdir?",
     "prompt": "Türkiye'nin olimpiyat tarihindeki İLK MADALYASINI (Bronz) 1936 Berlin Olimpiyatları'nda kazanan güreşçimiz kimdir?",
     "options": [
-      "Ahmet Kireççi (Mersinli Ahmet)",
       "Yaşar Erkan",
       "Gazanfer Bilge",
       "Celal Atik",
+      "Ahmet Kireççi (Mersinli Ahmet)",
       "Nasuh Akar"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Türkiye'nin olimpiyatlardaki İLK MADALYASINI (Bronz) Mersinli AHMET KİREÇÇİ kazanmıştır. (Aynı olimpiyatta birkaç gün sonra Yaşar Erkan İLK ALTIN madalyayı kazanmıştır).",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -31250,13 +31250,13 @@
     "prompt_text": "Avrupa Voleybol Konfederasyonu (CEV) Şampiyonlar Ligi'ni kadınlarda EN ÇOK KAZANAN (6 kez) ve aynı zamanda FIVB Kadınlar Kulüpler Dünya Şampiyonası'nı en çok kazanan Türk voleybol kulübü hangisidir?",
     "prompt": "Avrupa Voleybol Konfederasyonu (CEV) Şampiyonlar Ligi'ni kadınlarda EN ÇOK KAZANAN (6 kez) ve aynı zamanda FIVB Kadınlar Kulüpler Dünya Şampiyonası'nı en çok kazanan Türk voleybol kulübü hangisidir?",
     "options": [
-      "VakıfBank",
       "Eczacıbaşı",
+      "VakıfBank",
       "Fenerbahçe",
       "Galatasaray",
       "Türk Hava Yolları"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Guinness Rekorlar Kitabı'na giren üst üste galibiyet serisi ve 6 CEV Şampiyonlar Ligi zaferiyle kadın voleybolunun zirvesi VAKIFBANK'tır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -31273,13 +31273,13 @@
     "prompt_text": "2024 Paris Olimpiyatları'nda 57 kg boks kategorisinde mücadele ederek bronz madalya kazanan kadın milli boksörümüz kimdir?",
     "prompt": "2024 Paris Olimpiyatları'nda 57 kg boks kategorisinde mücadele ederek bronz madalya kazanan kadın milli boksörümüz kimdir?",
     "options": [
-      "Esra Yıldız Kahraman",
       "Buse Naz Çakıroğlu",
       "Hatice Akbaş",
       "Busenaz Sürmeneli",
+      "Esra Yıldız Kahraman",
       "Gizem Özer"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Paris 2024'te kadınlar 57 kiloda yarı finale yükselerek bronz madalya kazanan boksörümüz ESRA YILDIZ KAHRAMAN'dır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -31296,13 +31296,13 @@
     "prompt_text": "Türkiye Futbol Federasyonu (TFF) resmi olarak kaç yılında kurulmuş ve FIFA'ya hangi yıl üye olmuştur?",
     "prompt": "Türkiye Futbol Federasyonu (TFF) resmi olarak kaç yılında kurulmuş ve FIFA'ya hangi yıl üye olmuştur?",
     "options": [
-      "1923 yılında kuruldu — 1923 yılında FIFA'ya üye oldu",
       "1905 yılında kuruldu — 1920'de üye oldu",
       "1938 yılında kuruldu — 1954'te üye oldu",
       "1924 yılında kuruldu — 1928'de üye oldu",
+      "1923 yılında kuruldu — 1923 yılında FIFA'ya üye oldu",
       "1914 yılında kuruldu — 1930'da üye oldu"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "TFF, 1923 yılında 'Futbol Heyet-i Müttehidesi' adıyla kurulmuş ve aynı yıl 21 Mayıs 1923'te FIFA'nın 26. üyesi olmuştur.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -31319,13 +31319,13 @@
     "prompt_text": "Türkiye A Milli Futbol Takımı, tarihinde İLK RESMİ MAÇINI 26 Ekim 1923'te İstanbul Taksim Stadı'nda hangi ülkeye karşı oynamış ve 2-2 berabere kalmıştır?",
     "prompt": "Türkiye A Milli Futbol Takımı, tarihinde İLK RESMİ MAÇINI 26 Ekim 1923'te İstanbul Taksim Stadı'nda hangi ülkeye karşı oynamış ve 2-2 berabere kalmıştır?",
     "options": [
-      "Romanya",
       "Yunanistan",
       "Bulgaristan",
       "Macaristan",
-      "Rusya"
+      "Rusya",
+      "Romanya"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Türkiye milli futbol takımı ilk resmi karşılaşmasını 26 Ekim 1923'te ROMANYA ile oynamış ve milli takımın tarihteki ilk golünü Zeki Rıza Sporel atmıştır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -31342,13 +31342,13 @@
     "prompt_text": "Olimpiyat Oyunları bayrağında yer alan 5 iç içe geçmiş halkanın renkleri ve temsil ettiği 5 kıta değerlendirildiğinde aşağıdakilerden hangisi bu renklerden biri DEĞİLDİR?",
     "prompt": "Olimpiyat Oyunları bayrağında yer alan 5 iç içe geçmiş halkanın renkleri ve temsil ettiği 5 kıta değerlendirildiğinde aşağıdakilerden hangisi bu renklerden biri DEĞİLDİR?",
     "options": [
-      "Turuncu",
       "Mavi",
       "Sarı",
+      "Turuncu",
       "Siyah",
       "Yeşil"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Olimpiyat halkalarının 5 rengi vardır: Mavi (Avrupa), Sarı (Asya), Siyah (Afrika), Yeşil (Okyanusya) ve Kırmızı (Amerika). Turuncu renk olimpiyat halkalarında YOKTUR.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -31365,13 +31365,13 @@
     "prompt_text": "2024 Paris Olimpiyatları'nda madalya sıralamasında 40 altın madalyayla zirveyi paylaşan iki süper güç ülke hangileridir?",
     "prompt": "2024 Paris Olimpiyatları'nda madalya sıralamasında 40 altın madalyayla zirveyi paylaşan iki süper güç ülke hangileridir?",
     "options": [
-      "Amerika Birleşik Devletleri (ABD) ve Çin",
       "ABD ve Fransa",
       "Çin ve Japonya",
       "Büyük Britanya ve Avustralya",
+      "Amerika Birleşik Devletleri (ABD) ve Çin",
       "ABD ve Almanya"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Paris 2024'te hem ABD hem Çin 40'ar altın madalya kazanmış; toplam madalya sayısı daha fazla olan ABD (126 madalya) olimpiyat lideri olmuştur.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -31388,13 +31388,13 @@
     "prompt_text": "Dünya güreş tarihinde 'Yenilmeyen Türk' olarak tanınan, Amerika ve Avrupa turnelerinde tüm rakiplerini tuş eden ve 1898'de La Bourgogne gemisinin batması sonucu Atlas Okyanusu'nda boğularak vefat eden efsanevi Türk pehlivanı kimdir?",
     "prompt": "Dünya güreş tarihinde 'Yenilmeyen Türk' olarak tanınan, Amerika ve Avrupa turnelerinde tüm rakiplerini tuş eden ve 1898'de La Bourgogne gemisinin batması sonucu Atlas Okyanusu'nda boğularak vefat eden efsanevi Türk pehlivanı kimdir?",
     "options": [
-      "Koca Yusuf",
       "Adalı Halil",
       "Kel Aliço",
       "Filiz Nurullah",
+      "Koca Yusuf",
       "Kurtdereli Mehmet Pehlivan"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Dünyada 'Terrible Turk' (Korkunç Türk) lakabıyla tanınan ve mindere çıkan en güçlü pehlivan sayılan KOCA YUSUF, Amerika dönüşü batan gemide hayatını kaybetmiştir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -31411,13 +31411,13 @@
     "prompt_text": "UNESCO Dünya Miras Komitesi'nin 2023 yılı Eylül ayında Riyad'da düzenlenen 45. Genişletilmiş Oturumu'nda Türkiye'nin 20. DÜNYA MİRASI olarak listeye kabul edilen, Frigya Krallığı'nın başkenti ve Kral Midas'ın mezarının yer aldığı antik kent hangisidir?",
     "prompt": "UNESCO Dünya Miras Komitesi'nin 2023 yılı Eylül ayında Riyad'da düzenlenen 45. Genişletilmiş Oturumu'nda Türkiye'nin 20. DÜNYA MİRASI olarak listeye kabul edilen, Frigya Krallığı'nın başkenti ve Kral Midas'ın mezarının yer aldığı antik kent hangisidir?",
     "options": [
-      "Gordion (Ankara - Polatlı)",
       "Arslantepe (Malatya)",
       "Göbeklitepe (Şanlıurfa)",
+      "Gordion (Ankara - Polatlı)",
       "Afrodisias (Aydın)",
       "Aizanoi (Kütahya)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Ankara'nın Polatlı ilçesinde yer alan Frig başkenti GORDİON, 2023 yılında Türkiye'nin 20. UNESCO Dünya Miras Alanı olarak tescil edilmiştir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -31434,13 +31434,13 @@
     "prompt_text": "2023 yılında UNESCO Dünya Miras Listesi'ne Türkiye'nin 21. VARLIĞI olarak seri adaylık şeklinde kaydedilen 'Anadolu'nun Ortaçağ Dönemi Ahşap Hipostil Camileri' arasında aşağıdakilerden hangisi yer almaz?",
     "prompt": "2023 yılında UNESCO Dünya Miras Listesi'ne Türkiye'nin 21. VARLIĞI olarak seri adaylık şeklinde kaydedilen 'Anadolu'nun Ortaçağ Dönemi Ahşap Hipostil Camileri' arasında aşağıdakilerden hangisi yer almaz?",
     "options": [
-      "Edirne Selimiye Camii",
       "Beyşehir Eşrefoğlu Camii (Konya)",
       "Afyonkarahisar Ulu Camii",
       "Sivrihisar Ulu Camii (Eskişehir)",
+      "Edirne Selimiye Camii",
       "Kasaba Köyü Mahmut Bey Camii (Kastamonu)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Ahşap Hipostil camileri seri mirasında 5 cami vardır: Konya Eşrefoğlu, Afyon Ulu Cami, Eskişehir Sivrihisar Ulu Cami, Kastamonu Mahmut Bey Cami ve Ankara Ahi Şerafettin (Arslanhane) Cami. Selimiye Camii ise Edirne'de Mimar Sinan eseridir ve 2011'de bağımsız olarak listeye girmiştir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -31457,13 +31457,13 @@
     "prompt_text": "Türkiye'nin UNESCO Dünya Miras Listesi'nde yer alan varlıkları arasında hem 'DOĞAL' hem de 'KÜLTÜREL' kriterleri bir arada taşıyan 'KARMA MİRAS' statüsündeki iki yer hangileridir?",
     "prompt": "Türkiye'nin UNESCO Dünya Miras Listesi'nde yer alan varlıkları arasında hem 'DOĞAL' hem de 'KÜLTÜREL' kriterleri bir arada taşıyan 'KARMA MİRAS' statüsündeki iki yer hangileridir?",
     "options": [
-      "Göreme Milli Parkı ve Kapadokya — Pamukkale-Hierapolis",
       "Nemrut Dağı — Truva",
+      "Göreme Milli Parkı ve Kapadokya — Pamukkale-Hierapolis",
       "Efes — Bergama",
       "Ani Arkeolojik Alanı — Safranbolu",
       "Çatalhöyük — Göbeklitepe"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Türkiye'nin 21 dünya mirasından 19'u kültürel mirastır; yalnızca 2 tanesi hem doğal güzelliği hem tarihi uygarlığı barındıran 'KARMA MİRAS'tır: 1) Göreme Milli Parkı ve Kapadokya (Nevşehir), 2) Pamukkale ve Hierapolis (Denizli).",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -31503,13 +31503,13 @@
     "prompt_text": "Tarihte bilinen ilk tapınak kompleksi kabul edilen, 'T' biçimli dikilitaşları ve yabani hayvan kabartmalarıyla 'Tarihin Sıfır Noktası' olarak anılan ve 2018'de UNESCO Dünya Miras Listesi'ne giren arkeolojik alan hangisidir?",
     "prompt": "Tarihte bilinen ilk tapınak kompleksi kabul edilen, 'T' biçimli dikilitaşları ve yabani hayvan kabartmalarıyla 'Tarihin Sıfır Noktası' olarak anılan ve 2018'de UNESCO Dünya Miras Listesi'ne giren arkeolojik alan hangisidir?",
     "options": [
-      "Göbeklitepe (Şanlıurfa)",
       "Çatalhöyük (Konya)",
       "Çayönü (Diyarbakır)",
       "Hacılar (Burdur)",
-      "Alacahöyük (Çorum)"
+      "Alacahöyük (Çorum)",
+      "Göbeklitepe (Şanlıurfa)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Şanlıurfa'da Neolitik döneme ait 12 bin yıllık anıtsal tapınakları barındıran ve Alman arkeolog Klaus Schmidt'in gün yüzüne çıkardığı alan GÖBEKLİTEPE'dir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -31526,13 +31526,13 @@
     "prompt_text": "2021 yılında UNESCO Dünya Miras Listesi'ne Türkiye'nin 19. varlığı olarak kaydedilen, kerpiç saray kompleksi ve dünyanın en eski kılıçlarının bulunduğu Malatya'daki höyük hangisidir?",
     "prompt": "2021 yılında UNESCO Dünya Miras Listesi'ne Türkiye'nin 19. varlığı olarak kaydedilen, kerpiç saray kompleksi ve dünyanın en eski kılıçlarının bulunduğu Malatya'daki höyük hangisidir?",
     "options": [
-      "Arslantepe Höyüğü",
       "Gordion",
+      "Arslantepe Höyüğü",
       "Kültepe Kaniş",
       "Yassıhöyük",
       "Karahantepe"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Malatya Battalgazi'deki ARSLANTEPE HÖYÜĞÜ, ilk devlet bürokrasisinin ve mühür baskılarının çıktığı kerpiç sarayıyla 2021'de 19. mirasımız olmuştur.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -31549,13 +31549,13 @@
     "prompt_text": "Mimar Sinan'ın 'Ustalık Eserim' dediği, 2011 yılında tekil anıt eser olarak UNESCO Dünya Miras Listesi'ne kabul edilen mimarlık şaheseri nerededir?",
     "prompt": "Mimar Sinan'ın 'Ustalık Eserim' dediği, 2011 yılında tekil anıt eser olarak UNESCO Dünya Miras Listesi'ne kabul edilen mimarlık şaheseri nerededir?",
     "options": [
-      "Edirne (Selimiye Camii ve Külliyesi)",
       "İstanbul (Süleymaniye Camii)",
       "İstanbul (Şehzade Camii)",
       "Bursa (Ulu Cami)",
+      "Edirne (Selimiye Camii ve Külliyesi)",
       "Manisa (Muradiye Camii)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Mimar Sinan'ın 'çıraklık' eseri Şehzade Camii, 'kalfalık' eseri Süleymaniye Camii, 'ustalık' eseri ise EDİRNE SELİMİYE CAMİİ'dir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -31572,13 +31572,13 @@
     "prompt_text": "Güneşin doğuşu ve batışının devasa kral ve tanrı heykelleri arasında izlendiği, I. Antiochos'un tümülüsünün bulunduğu Kommagene Krallığı'na ait UNESCO Dünya Mirası alanı nerededir?",
     "prompt": "Güneşin doğuşu ve batışının devasa kral ve tanrı heykelleri arasında izlendiği, I. Antiochos'un tümülüsünün bulunduğu Kommagene Krallığı'na ait UNESCO Dünya Mirası alanı nerededir?",
     "options": [
-      "Adıyaman (Nemrut Dağı)",
       "Bitlis (Nemrut Krater Gölü)",
       "Malatya",
       "Gaziantep",
+      "Adıyaman (Nemrut Dağı)",
       "Şanlıurfa"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Dev heykelleriyle ünlü UNESCO Dünya Mirası olan Nemrut Dağı ADIYAMAN il sınırları içerisindedir. (Bitlis'teki Nemrut ise volkanik krater gölüdür).",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -31595,13 +31595,13 @@
     "prompt_text": "Anadolu'da kurulan ilk büyük imparatorluk olan Hititlerin başkenti olan, Yazılıkaya açık hava mabedi ve Boğazkale kalıntılarını barındıran UNESCO Dünya Miras Alanı hangi ilimizdedir?",
     "prompt": "Anadolu'da kurulan ilk büyük imparatorluk olan Hititlerin başkenti olan, Yazılıkaya açık hava mabedi ve Boğazkale kalıntılarını barındıran UNESCO Dünya Miras Alanı hangi ilimizdedir?",
     "options": [
-      "Çorum (Hattuşa)",
       "Yozgat",
       "Amasya",
       "Kayseri",
-      "Kırşehir"
+      "Kırşehir",
+      "Çorum (Hattuşa)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Hitit İmparatorluğu'nun başkenti HATTUŞA (Boğazköy), ÇORUM ili sınırlarında yer alır ve 1986'da listeye girmiştir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -31618,13 +31618,13 @@
     "prompt_text": "UNESCO Yaratıcı Şehirler Ağı'na (UCCN) 'GASTRONOMİ' (Mutfak Kültürü) alanında Türkiye'den İLK KABUL EDİLEN şehir hangisidir?",
     "prompt": "UNESCO Yaratıcı Şehirler Ağı'na (UCCN) 'GASTRONOMİ' (Mutfak Kültürü) alanında Türkiye'den İLK KABUL EDİLEN şehir hangisidir?",
     "options": [
-      "Gaziantep",
       "Hatay",
       "Afyonkarahisar",
+      "Gaziantep",
       "Adana",
       "Şanlıurfa"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "2015 yılında Gastronomi dalında Yaratıcı Şehirler Ağı'na Türkiye'den giren İLK şehir GAZİANTEP olmuştur. Ardından 2017'de Hatay, 2019'da Afyonkarahisar girmiştir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -31641,13 +31641,13 @@
     "prompt_text": "UNESCO Yaratıcı Şehirler Ağı'na (UCCN) 'MÜZİK' alanında Türkiye'den kabul edilen İLK ŞEHİR aşağıdakilerden hangisidir?",
     "prompt": "UNESCO Yaratıcı Şehirler Ağı'na (UCCN) 'MÜZİK' alanında Türkiye'den kabul edilen İLK ŞEHİR aşağıdakilerden hangisidir?",
     "options": [
-      "Kırşehir",
       "Şanlıurfa",
+      "Kırşehir",
       "Diyarbakır",
       "Sivas",
       "Trabzon"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Bozkırın tezenesi Neşet Ertaş ve Abdallık geleneğinin beşiği olan KIRŞEHİR, 2019 yılında Türkiye'nin Müzik alanındaki İLK Yaratıcı Şehri olmuştur. (Şanlıurfa 2023'te müzik dalında ikinci şehir olmuştur).",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -31664,13 +31664,13 @@
     "prompt_text": "2023 yılında UNESCO Yaratıcı Şehirler Ağı'na 'EDEBİYAT' alanında Türkiye'den dahil edilen ilk kentimiz hangisidir?",
     "prompt": "2023 yılında UNESCO Yaratıcı Şehirler Ağı'na 'EDEBİYAT' alanında Türkiye'den dahil edilen ilk kentimiz hangisidir?",
     "options": [
-      "Kahramanmaraş",
       "İstanbul",
       "Diyarbakır",
       "Erzurum",
-      "Kastamonu"
+      "Kastamonu",
+      "Kahramanmaraş"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "'Yedi Güzel Adam'ın şehri, şiir ve edebiyatın başkenti olarak anılan KAHRAMANMARAŞ, 2023'te Edebiyat alanında UNESCO Yaratıcı Şehir unvanını almıştır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -31687,13 +31687,13 @@
     "prompt_text": "UNESCO Yaratıcı Şehirler Ağı'na 'ZANAAT VE HALK SANATLARI' alanında Türkiye'den giren ilk şehir hangisidir?",
     "prompt": "UNESCO Yaratıcı Şehirler Ağı'na 'ZANAAT VE HALK SANATLARI' alanında Türkiye'den giren ilk şehir hangisidir?",
     "options": [
-      "Kütahya",
       "Bursa",
       "İznik",
       "Mardin",
-      "Nevşehir"
+      "Nevşehir",
+      "Kütahya"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Çinisi ve porseleniyle ünlü KÜTAHYA, 2017 yılında Zanaat ve Halk Sanatları dalında ağa katılan ilk Türk şehri olmuştur. (Bursa ise 2021'de ipek ve çinisiyle bu ağa girmiştir).",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -31733,13 +31733,13 @@
     "prompt_text": "2023 yılı Aralık ayında Botsvana'nın Kasane kentinde toplanan UNESCO Somut Olmayan Kültürel Miras Komitesi toplantısında Türkiye adına listeye kaydedilen unsurlar arasında aşağıdakilerden hangisi YER ALMAZ?",
     "prompt": "2023 yılı Aralık ayında Botsvana'nın Kasane kentinde toplanan UNESCO Somut Olmayan Kültürel Miras Komitesi toplantısında Türkiye adına listeye kaydedilen unsurlar arasında aşağıdakilerden hangisi YER ALMAZ?",
     "options": [
-      "Kırkpınar Yağlı Güreşleri (2010)",
       "İftar ve İlgili Sosyo-Kültürel Gelenekler (2023)",
       "Tezhip Sanatı (2023)",
+      "Kırkpınar Yağlı Güreşleri (2010)",
       "Sedef Kakma Sanatı (2023)",
       "Balaban / Mey Zanaatı ve İcrası (2023)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "2023 Kasane toplantısında İftar gelenekleri, Tezhip, Sedef Kakma ve Balaban/Mey icrası tescil edilmiştir. Kırkpınar Yağlı Güreşleri ise çok daha önce, 2010 yılında listeye alınmıştı.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -31756,13 +31756,13 @@
     "prompt_text": "Anadolu'nun fethinde Alparslan'ın fethettiği ilk şehirlerden olan, '1001 Kiliseli Şehir' olarak anılan ve 2016'da UNESCO Dünya Mirası ilan edilen Ani Arkeolojik Alanı hangi ilimizdedir?",
     "prompt": "Anadolu'nun fethinde Alparslan'ın fethettiği ilk şehirlerden olan, '1001 Kiliseli Şehir' olarak anılan ve 2016'da UNESCO Dünya Mirası ilan edilen Ani Arkeolojik Alanı hangi ilimizdedir?",
     "options": [
-      "Kars",
       "Ardahan",
       "Erzurum",
       "Ağrı",
+      "Kars",
       "Iğdır"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Türkiye-Ermenistan sınırında Arpaçay boyunda yer alan tarihi ANİ HARABELERİ ve Arkeolojik Alanı KARS ilindedir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -31779,13 +31779,13 @@
     "prompt_text": "Dicle Nehri kıyısında 8 bin yıldır kesintisiz tarım yapılan ve 2015 yılında UNESCO Dünya Mirası olarak tescillenen Diyarbakır Kalesi ile birlikte korunan tarımsal peyzaj alanı hangisidir?",
     "prompt": "Dicle Nehri kıyısında 8 bin yıldır kesintisiz tarım yapılan ve 2015 yılında UNESCO Dünya Mirası olarak tescillenen Diyarbakır Kalesi ile birlikte korunan tarımsal peyzaj alanı hangisidir?",
     "options": [
-      "Hevsel Bahçeleri",
       "Botan Vadisi",
       "Zerzevan Kalesi",
+      "Hevsel Bahçeleri",
       "Hasankeyf",
       "Malabadi Köprüsü"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "'Diyarbakır Kalesi ve Hevsel Bahçeleri Kültürel Peyzajı' adıyla 2015 yılında UNESCO Dünya Miras Listesi'ne girmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -31802,13 +31802,13 @@
     "prompt_text": "Aşk ve güzellik tanrıçası Afrodit'e adanmış, Roma döneminin en ünlü heykelcilik okulu ve stadyumunu barındıran ve 2017'de UNESCO Miras Listesi'ne giren Afrodisias Antik Kenti nerededir?",
     "prompt": "Aşk ve güzellik tanrıçası Afrodit'e adanmış, Roma döneminin en ünlü heykelcilik okulu ve stadyumunu barındıran ve 2017'de UNESCO Miras Listesi'ne giren Afrodisias Antik Kenti nerededir?",
     "options": [
-      "Aydın (Karacasu)",
       "Muğla",
       "Denizli",
       "İzmir",
-      "Antalya"
+      "Antalya",
+      "Aydın (Karacasu)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Ara Güler'in köyde yolunu kaybedip tesadüfen fotoğraflamasıyla dünyaya duyurulan ve Prof. Kenan Erim'in kazdığı AFRODİSİAS, AYDIN'ın Karacasu ilçesindedir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -31825,13 +31825,13 @@
     "prompt_text": "Homeros'un İlyada Destanı'nda anlatılan ve Schliemann tarafından kazılan, 9 ayrı yerleşim katmanına sahip olan ve 1998'de UNESCO Miras Listesi'ne giren Troya (Truva) Antik Kenti nerededir?",
     "prompt": "Homeros'un İlyada Destanı'nda anlatılan ve Schliemann tarafından kazılan, 9 ayrı yerleşim katmanına sahip olan ve 1998'de UNESCO Miras Listesi'ne giren Troya (Truva) Antik Kenti nerededir?",
     "options": [
-      "Çanakkale",
       "Balıkesir",
       "İzmir",
       "Manisa",
+      "Çanakkale",
       "Bursa"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Çanakkale Tevfikiye köyü yakınlarında bulunan TROYA Arkeolojik Alanı, ÇANAKKALE ilindedir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -31848,13 +31848,13 @@
     "prompt_text": "Geleneksel ahşap konak mimarisini günümüze kadar bozulmadan koruyan, 'Korumanın Başkenti' unvanıyla 1994 yılında UNESCO Dünya Miras Listesi'ne alınan ilçe hangisidir?",
     "prompt": "Geleneksel ahşap konak mimarisini günümüze kadar bozulmadan koruyan, 'Korumanın Başkenti' unvanıyla 1994 yılında UNESCO Dünya Miras Listesi'ne alınan ilçe hangisidir?",
     "options": [
-      "Safranbolu (Karabük)",
       "Beypazarı (Ankara)",
+      "Safranbolu (Karabük)",
       "Göynük (Bolu)",
       "Taraklı (Sakarya)",
       "Mudurnu (Bolu)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Geleneksel Osmanlı sivil mimarisinin en güzel korunmuş örneği olan SAFRANBOLU, KARABÜK ilindedir ve 1994'te listeye girmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -31940,13 +31940,13 @@
     "prompt_text": "Likya Birliği'nin idari başkenti olan Xanthos ile dini merkezi olan Letoon tapınak alanı hangi iki ilimizin sınır bölgesinde yer alır?",
     "prompt": "Likya Birliği'nin idari başkenti olan Xanthos ile dini merkezi olan Letoon tapınak alanı hangi iki ilimizin sınır bölgesinde yer alır?",
     "options": [
-      "Antalya — Muğla",
       "İzmir — Aydın",
       "Muğla — Denizli",
       "Burdur — Isparta",
-      "Mersin — Antalya"
+      "Mersin — Antalya",
+      "Antalya — Muğla"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Xanthos (Kaş/Antalya) ve Letoon (Seydikemer/Muğla), Likya uygarlığının en önemli merkezleri olarak 1988'de UNESCO Miras Listesi'ne ortak tescil edilmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -31963,13 +31963,13 @@
     "prompt_text": "UNESCO Dünya Belleği Kütüğü'nde (Memory of the World) Türkiye'den tescil edilen belgeler arasında aşağıdakilerden hangisi YER ALMAZ?",
     "prompt": "UNESCO Dünya Belleği Kütüğü'nde (Memory of the World) Türkiye'den tescil edilen belgeler arasında aşağıdakilerden hangisi YER ALMAZ?",
     "options": [
-      "Orhun Kitabeleri (Moğolistan tescili)",
       "Boğazköy Hitit Çivi Yazılı Tabletleri (2001)",
+      "Orhun Kitabeleri (Moğolistan tescili)",
       "Kandilli Rasathanesi El Yazmaları (2001)",
       "Evliya Çelebi Seyahatnamesi (2013)",
       "Divanu Lugati't-Türk El Yazması (2017)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Orhun Abideleri Moğolistan'da yer alır. Türkiye'nin Dünya Belleği Kütüğü'nde Boğazköy Hitit tabletleri, Kandilli astronomi yazmaları, Evliya Çelebi Seyahatnamesi, Divanu Lugati't-Türk ve Karatepe Aslantaş yazıtları kayıtlıdır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -31986,13 +31986,13 @@
     "prompt_text": "Mengücekliler döneminde Ahmet Şah ve eşi Turan Melek tarafından yaptırılan, 'Taşın Nakış Gibi İşlendiği Eser' olarak bilinen ve 1985'te Türkiye'den listeye giren ilk cami hangisidir?",
     "prompt": "Mengücekliler döneminde Ahmet Şah ve eşi Turan Melek tarafından yaptırılan, 'Taşın Nakış Gibi İşlendiği Eser' olarak bilinen ve 1985'te Türkiye'den listeye giren ilk cami hangisidir?",
     "options": [
-      "Divriği Ulu Camii ve Darüşşifası (Sivas)",
       "Eşrefoğlu Camii (Konya)",
       "Selimiye Camii (Edirne)",
+      "Divriği Ulu Camii ve Darüşşifası (Sivas)",
       "Bursa Ulu Cami",
       "Diyarbakır Ulu Cami"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Kapılarındaki gölge ve motif oyunlarıyla 'Anadolu'nun El Hamrası' sayılan DİVRİĞİ ULU CAMİİ VE DARÜŞŞİFASI, Sivas'tadır ve UNESCO listesindeki ilk mimari şaheserimizdir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -32009,13 +32009,13 @@
     "prompt_text": "Osmanlı Devleti'nin ilk başkenti olan ve erken dönem Osmanlı mimarisinin doğuşunu simgeleyen Hanlar Bölgesi, Sultan Külliyeleri ve Cumalıkızık köyü hangi ilimizdedir?",
     "prompt": "Osmanlı Devleti'nin ilk başkenti olan ve erken dönem Osmanlı mimarisinin doğuşunu simgeleyen Hanlar Bölgesi, Sultan Külliyeleri ve Cumalıkızık köyü hangi ilimizdedir?",
     "options": [
-      "Bursa",
       "Bilecik",
       "Edirne",
       "İznik",
+      "Bursa",
       "Kütahya"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "'Bursa ve Cumalıkızık: Osmanlı İmparatorluğunun Doğuşu' adıyla 2014 yılında UNESCO Dünya Miras Listesi'ne kaydedilmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -32032,13 +32032,13 @@
     "prompt_text": "UNESCO Somut Olmayan Kültürel Miras Temsili Listesi'ne 2021 yılında tescil edilen ve geleneksel Türk yazı sanatının zirvesi kabul edilen sanat dalı hangisidir?",
     "prompt": "UNESCO Somut Olmayan Kültürel Miras Temsili Listesi'ne 2021 yılında tescil edilen ve geleneksel Türk yazı sanatının zirvesi kabul edilen sanat dalı hangisidir?",
     "options": [
-      "Hüsn-i Hat (Geleneksel Türk İslam Yazı Sanatı)",
       "Ebru (Geleneksel Türk Süsleme Sanatı)",
       "Minyatür Sanatı",
       "Çini Sanatı",
+      "Hüsn-i Hat (Geleneksel Türk İslam Yazı Sanatı)",
       "Tezhip Sanatı"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Kamış kalem ve is mürekkebiyle icra edilen HÜSN-İ HAT sanatı, 2021 yılında Türkiye'nin müstakil dosyası olarak UNESCO Somut Olmayan Miras Listesi'ne girmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -32101,13 +32101,13 @@
     "prompt_text": "UNESCO tarafından 2024 yılı Anma ve Kutlama Yıl Dönümleri Programı'na Türkiye'nin teklifiyle dahil edilen iki tarihi değerimiz hangi seçenekte doğru verilmiştir?",
     "prompt": "UNESCO tarafından 2024 yılı Anma ve Kutlama Yıl Dönümleri Programı'na Türkiye'nin teklifiyle dahil edilen iki tarihi değerimiz hangi seçenekte doğru verilmiştir?",
     "options": [
-      "Ali Kuşçu'nun Vefatının 550. Yılı — Divanu Lugati't-Türk'ün Yazılışının 950. Yılı",
       "Aşık Veysel'in Vefatının 50. Yılı — Mevlana'nın 750. Vuslat Yılı",
       "Fuat Sezgin Yılı — Göbeklitepe Yılı",
+      "Ali Kuşçu'nun Vefatının 550. Yılı — Divanu Lugati't-Türk'ün Yazılışının 950. Yılı",
       "Yunus Emre Yılı — Hacı Bektaş Veli Yılı",
       "Evliya Çelebi Yılı — Piri Reis Haritası Yılı"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "UNESCO 42. Genel Konferansı'nda 2024 yılı için: 1) Ali Kuşçu'nun vefatının 550. yıl dönümü, 2) Kaşgarlı Mahmud'un Divanu Lugati't-Türk eserinin yazılışının 950. yıl dönümü anma programına alınmıştır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -32147,13 +32147,13 @@
     "prompt_text": "Türkiye'nin UNESCO Geçici Miras Listesi'nde yer alan, Roma İmparatorluğu'nun doğu sınırındaki en iyi korunmuş askeri garnizonu ve Mithras Tapınağı'na ev sahipliği yapan kale hangisidir?",
     "prompt": "Türkiye'nin UNESCO Geçici Miras Listesi'nde yer alan, Roma İmparatorluğu'nun doğu sınırındaki en iyi korunmuş askeri garnizonu ve Mithras Tapınağı'na ev sahipliği yapan kale hangisidir?",
     "options": [
-      "Zerzevan Kalesi (Diyarbakır - Çınar)",
       "Hoşap Kalesi (Van)",
       "Mamure Kalesi (Mersin)",
+      "Zerzevan Kalesi (Diyarbakır - Çınar)",
       "Zilkale (Rize)",
       "Harput Kalesi (Elazığ)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Diyarbakır Çınar ilçesindeki ZERZEVAN KALESİ, yer altındaki gizemli Mithras Tapınağı ile dünya arkeolojisinin gözdesi olup UNESCO kalıcı listesine en güçlü adaylardandır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -32170,13 +32170,13 @@
     "prompt_text": "UNESCO Dünya Miras Listesi'nde yer alan 'Gordion' antik kentinde Gordios'un oğlu efsanevi kral Midas'ın mezarı olarak bilinen yapı mimari açıdan ne tür bir mezardır?",
     "prompt": "UNESCO Dünya Miras Listesi'nde yer alan 'Gordion' antik kentinde Gordios'un oğlu efsanevi kral Midas'ın mezarı olarak bilinen yapı mimari açıdan ne tür bir mezardır?",
     "options": [
-      "Tümülüs (Yığma tepe mezar)",
       "Kaya mezarı",
       "Lahit",
       "Kurgan",
-      "Kubbe kümbet"
+      "Kubbe kümbet",
+      "Tümülüs (Yığma tepe mezar)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Gordion'daki Midas Mezarı, dünyanın en büyük ikinci ahşap mezar odasına sahip devasa bir TÜMÜLÜS'tür (yığma toprak tepe mezar).",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -32193,13 +32193,13 @@
     "prompt_text": "Anadolu'nun Ortaçağ Dönemi Ahşap Hipostil Camileri seri tescili kapsamında Ankara'nın Samanpazarı semtinde yer alan, devşirme sütunları ve ahşap direkleriyle ünlü Selçuklu camisi hangisidir?",
     "prompt": "Anadolu'nun Ortaçağ Dönemi Ahşap Hipostil Camileri seri tescili kapsamında Ankara'nın Samanpazarı semtinde yer alan, devşirme sütunları ve ahşap direkleriyle ünlü Selçuklu camisi hangisidir?",
     "options": [
-      "Ahi Şerafettin Camii (Arslanhane Camii)",
       "Hacı Bayram-ı Veli Camii",
       "Kocatepe Camii",
       "Melike Hatun Camii",
-      "Cenabi Ahmet Paşa Camii"
+      "Cenabi Ahmet Paşa Camii",
+      "Ahi Şerafettin Camii (Arslanhane Camii)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Ahşap hipostil seri mirasında yer alan Ankara camisi, ceviz ağacından minberi ve ahşap sütunlarıyla ünlü AHİ ŞERAFETTİN (ARSLANHANE) CAMİİ'dir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -32216,13 +32216,13 @@
     "prompt_text": "Beyşehir Gölü kıyısında yer alan, ahşap direkleri, çinili mihrabı ve ortasındaki karlık (ahşapların nemini dengeleyen kar kuyusu) havuzu ile UNESCO listesindeki Ahşap Hipostil camilerinin en büyüğü ve görkemlisi hangisidir?",
     "prompt": "Beyşehir Gölü kıyısında yer alan, ahşap direkleri, çinili mihrabı ve ortasındaki karlık (ahşapların nemini dengeleyen kar kuyusu) havuzu ile UNESCO listesindeki Ahşap Hipostil camilerinin en büyüğü ve görkemlisi hangisidir?",
     "options": [
-      "Eşrefoğlu Camii (Konya - Beyşehir)",
       "Afyonkarahisar Ulu Camii",
       "Mahmut Bey Camii",
+      "Eşrefoğlu Camii (Konya - Beyşehir)",
       "Sivrihisar Ulu Camii",
       "Divriği Ulu Camii"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Eşrefoğulları Beyliği döneminden kalan EŞREFOĞLU CAMİİ (1296), tavanındaki karlık kuyusu ve çinili ahşap direkleriyle bu serinin şaheseridir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -32239,13 +32239,13 @@
     "prompt_text": "Kastamonu'nun Kasaba köyünde bulunan, tek bir metal çivi dahi kullanılmadan 'KÜNDEKARİ' (geçme tekniği) ile inşa edilen ahşap hipostil cami hangisidir?",
     "prompt": "Kastamonu'nun Kasaba köyünde bulunan, tek bir metal çivi dahi kullanılmadan 'KÜNDEKARİ' (geçme tekniği) ile inşa edilen ahşap hipostil cami hangisidir?",
     "options": [
-      "Mahmut Bey Camii",
       "İsmail Bey Camii",
+      "Mahmut Bey Camii",
       "Nasrullah Camii",
       "Atabeygazi Camii",
       "Yakup Ağa Camii"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Çivisiz cami olarak ünlenen ve ahşap oyma kapısı şaheser kabul edilen cami Kastamonu'daki MAHMUT BEY CAMİİ'dir (Candarogulları dönemi).",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -32262,13 +32262,13 @@
     "prompt_text": "UNESCO Dünya Biyosfer Rezervi Ağı'na Türkiye'den kabul edilen İLK VE TEK BİYOSFER REZERV ALANI neresidir?",
     "prompt": "UNESCO Dünya Biyosfer Rezervi Ağı'na Türkiye'den kabul edilen İLK VE TEK BİYOSFER REZERV ALANI neresidir?",
     "options": [
-      "Artvin Camili (Macahel) Havzası",
       "Rize Kaçkar Dağları",
+      "Artvin Camili (Macahel) Havzası",
       "Muğla Köyceğiz-Dalyan",
       "Antalya Köprülü Kanyon",
       "Bolu Yedigöller"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Kafkas arı ırkının bozulmadan yaşadığı ve zengin bitki çeşitliliğine sahip ARTVİN BORÇKA CAMİLİ (MACAHEL) BÖLGESİ, Türkiye'nin ilk biyosfer rezerv alanıdır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -32285,13 +32285,13 @@
     "prompt_text": "UNESCO tarafından Jeopark Ağı'na (Global Geoparks Network) Türkiye'den dahil edilen İLK VE TEK AVRUPA VE UNESCO JEOPARKI hangisidir?",
     "prompt": "UNESCO tarafından Jeopark Ağı'na (Global Geoparks Network) Türkiye'den dahil edilen İLK VE TEK AVRUPA VE UNESCO JEOPARKI hangisidir?",
     "options": [
-      "Kula-Salihli Jeoparkı (Manisa)",
       "Kızılcahamam Jeoparkı (Ankara)",
       "Nemrut Jeoparkı (Bitlis)",
       "Kapadokya Jeoparkı",
+      "Kula-Salihli Jeoparkı (Manisa)",
       "Pamukkale Traverten Jeoparkı"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Volkanik konileri ve lav akıntılarıyla Strabon'un 'Katakekaumene' (Yanık Ülke) dediği MANİSA KULA-SALİHLİ JEOPARKI, Türkiye'nin ilk ve tek UNESCO Jeoparkıdır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -32308,13 +32308,13 @@
     "prompt_text": "UNESCO Genel Merkezi hangi dünya başkentinde yer almaktadır?",
     "prompt": "UNESCO Genel Merkezi hangi dünya başkentinde yer almaktadır?",
     "options": [
-      "Paris (Fransa)",
       "Cenevre (İsviçre)",
+      "Paris (Fransa)",
       "New York (ABD)",
       "Roma (İtalya)",
       "Viyana (Avusturya)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Birleşmiş Milletler Eğitim, Bilim ve Kültür Örgütü'nün (UNESCO) ana karargahı ve genel merkezi Fransa'nın başkenti PARİS'tedir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -32354,13 +32354,13 @@
     "prompt_text": "2025 yılı G20 Liderler Zirvesi Dönem Başkanlığı hangi ülkededir?",
     "prompt": "2025 yılı G20 Liderler Zirvesi Dönem Başkanlığı hangi ülkededir?",
     "options": [
-      "Güney Afrika Cumhuriyeti",
       "Brezilya",
       "Hindistan",
       "Endonezya",
-      "ABD"
+      "ABD",
+      "Güney Afrika Cumhuriyeti"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "G20 Liderler Zirvesi 2023'te Hindistan'da, 2024'te Brezilya'da (Rio) toplanmış; 2025 dönem başkanlığını ise GÜNEY AFRİKA CUMHURİYETİ devralmıştır.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -32377,13 +32377,13 @@
     "prompt_text": "Kasım 2024'te Birleşmiş Milletler İklim Değişikliği Konferansı'na (COP29) ev sahipliği yapan kardeş ülke hangisidir?",
     "prompt": "Kasım 2024'te Birleşmiş Milletler İklim Değişikliği Konferansı'na (COP29) ev sahipliği yapan kardeş ülke hangisidir?",
     "options": [
-      "Azerbaycan (Bakü)",
       "Birleşik Arap Emirlikleri (Dubai)",
       "Brezilya (Belém)",
+      "Azerbaycan (Bakü)",
       "Mısır (Şarm El-Şeyh)",
       "Kazakistan (Astana)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "COP29 İklim Zirvesi 11-22 Kasım 2024'te AZERBAYCAN'ın başkenti BAKÜ'de düzenlenmiştir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -32400,13 +32400,13 @@
     "prompt_text": "2025 yılında düzenlenecek olan Birleşmiş Milletler İklim Değişikliği 30. Taraflar Konferansı (COP30) Amazon ormanlarının kapısı sayılan hangi şehirde yapılacaktır?",
     "prompt": "2025 yılında düzenlenecek olan Birleşmiş Milletler İklim Değişikliği 30. Taraflar Konferansı (COP30) Amazon ormanlarının kapısı sayılan hangi şehirde yapılacaktır?",
     "options": [
-      "Belém (Brezilya)",
       "Rio de Janeiro (Brezilya)",
       "Bakü (Azerbaycan)",
       "Doha (Katar)",
-      "Sidney (Avustralya)"
+      "Sidney (Avustralya)",
+      "Belém (Brezilya)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "2025 COP30 İklim Zirvesi, yağmur ormanlarının korunmasına dikkat çekmek amacıyla Brezilya'nın BELÉM kentinde düzenlenecektir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -32423,13 +32423,13 @@
     "prompt_text": "Türkiye'de Cumhurbaşkanlığı genelgesiyle '2024 Yılı' ne yılı olarak ilan edilmiştir?",
     "prompt": "Türkiye'de Cumhurbaşkanlığı genelgesiyle '2024 Yılı' ne yılı olarak ilan edilmiştir?",
     "options": [
-      "Emekliler Yılı",
       "Aşık Veysel Yılı",
       "Yunus Emre Yılı",
+      "Emekliler Yılı",
       "Gönüllülük Yılı",
       "İstiklal Marşı Yılı"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Cumhurbaşkanı Recep Tayyip Erdoğan tarafından 2024 yılı 'EMEKLİLER YILI' olarak ilan edilmiştir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -32446,13 +32446,13 @@
     "prompt_text": "Uluslararası Türk Kültürü Teşkilatı (TÜRKSOY) tarafından 2024 yılı, 300. doğum yılı münasebetiyle hangi büyük Türkmen şair ve düşünürünün yılı ilan edilmiştir?",
     "prompt": "Uluslararası Türk Kültürü Teşkilatı (TÜRKSOY) tarafından 2024 yılı, 300. doğum yılı münasebetiyle hangi büyük Türkmen şair ve düşünürünün yılı ilan edilmiştir?",
     "options": [
-      "Mahtumkulu Firaki Yılı",
       "Abay Kunanbayev Yılı",
+      "Mahtumkulu Firaki Yılı",
       "Nizami Gencevi Yılı",
       "Cengiz Aytmatov Yılı",
       "Ali Şir Nevai Yılı"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "TÜRKSOY, Türkmen edebiyatının kurucusu MAHTUMKULU FİRAKİ'nin 300. doğum yılı vesilesiyle 2024 yılını 'Mahtumkulu Firaki Yılı' ilan etmiştir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -32469,13 +32469,13 @@
     "prompt_text": "Birleşmiş Milletler Genel Kurulu tarafından kabul edilen İnsan Hakları Evrensel Beyannamesi'nin kabul tarihi olan 10 Aralık günü her yıl dünyada ne olarak kutlanır?",
     "prompt": "Birleşmiş Milletler Genel Kurulu tarafından kabul edilen İnsan Hakları Evrensel Beyannamesi'nin kabul tarihi olan 10 Aralık günü her yıl dünyada ne olarak kutlanır?",
     "options": [
-      "Dünya İnsan Hakları Günü",
       "Dünya Barış Günü",
       "Dünya Mülteciler Günü",
       "Uluslararası Hoşgörü Günü",
-      "Dünya Demokrasi Günü"
+      "Dünya Demokrasi Günü",
+      "Dünya İnsan Hakları Günü"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "10 Aralık 1948'de kabul edilen İnsan Hakları Evrensel Beyannamesi anısına her yıl 10 Aralık 'DÜNYA İNSAN HAKLARI GÜNÜ' olarak kutlanır.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -32492,13 +32492,13 @@
     "prompt_text": "Türkiye'de 5 Aralık 1934 tarihinde Anayasa değişikliği ile Türk kadınlarına milletvekili seçme ve seçilme hakkı tanınması dolayısıyla her yıl 5 Aralık günü ne olarak kutlanmaktadır?",
     "prompt": "Türkiye'de 5 Aralık 1934 tarihinde Anayasa değişikliği ile Türk kadınlarına milletvekili seçme ve seçilme hakkı tanınması dolayısıyla her yıl 5 Aralık günü ne olarak kutlanmaktadır?",
     "options": [
-      "Dünya Kadın Hakları Günü",
       "Dünya Emekçi Kadınlar Günü",
       "Kadına Yönelik Şiddete Karşı Uluslararası Mücadele Günü",
+      "Dünya Kadın Hakları Günü",
       "Anneler Günü",
       "Uluslararası Kız Çocukları Günü"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "5 Aralık, Türkiye'de kadınlara genel seçimlerde seçme ve seçilme hakkının verildiği gün olup DÜNYA KADIN HAKLARI GÜNÜ olarak anılır.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -32515,13 +32515,13 @@
     "prompt_text": "2024 yılında 50. G7 Liderler Zirvesi, Katolik dünyasının ruhani lideri Papa Franciscus'un da yapay zeka oturumuna ilk kez katıldığı hangi Akdeniz ülkesinde (Puglia) düzenlenmiştir?",
     "prompt": "2024 yılında 50. G7 Liderler Zirvesi, Katolik dünyasının ruhani lideri Papa Franciscus'un da yapay zeka oturumuna ilk kez katıldığı hangi Akdeniz ülkesinde (Puglia) düzenlenmiştir?",
     "options": [
-      "İtalya",
       "Fransa",
       "Almanya",
       "Japonya",
-      "Kanada"
+      "Kanada",
+      "İtalya"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "50. G7 Zirvesi İtalya Başbakanı Giorgia Meloni ev sahipliğinde İTALYA'nın Puglia bölgesindeki Borgo Egnazia tesislerinde toplanmıştır.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -32538,13 +32538,13 @@
     "prompt_text": "2024 yılı Ekim ayında Rusya'nın Tataristan Özerk Cumhuriyeti'nin başkenti Kazan'da düzenlenen 16. Liderler Zirvesi hangi uluslararası topluluğa aittir?",
     "prompt": "2024 yılı Ekim ayında Rusya'nın Tataristan Özerk Cumhuriyeti'nin başkenti Kazan'da düzenlenen 16. Liderler Zirvesi hangi uluslararası topluluğa aittir?",
     "options": [
-      "BRICS",
       "G20",
+      "BRICS",
       "ŞİÖ",
       "BDT (Bağımsız Devletler Topluluğu)",
       "Avrasya Ekonomik Birliği"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Kazan'da toplanan ve yeni üyelerin ilk kez tam katılım gösterdiği 16. Liderler Zirvesi BRICS Zirvesi'dir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
@@ -32561,13 +32561,13 @@
     "prompt_text": "Birleşmiş Milletler (BM) tarafından '2024 Yılı' tüm dünyada hangi hayvan türünün ekosistem ve gıda güvenliğindeki önemine dikkat çekmek için tematik yıl ilan edilmiştir?",
     "prompt": "Birleşmiş Milletler (BM) tarafından '2024 Yılı' tüm dünyada hangi hayvan türünün ekosistem ve gıda güvenliğindeki önemine dikkat çekmek için tematik yıl ilan edilmiştir?",
     "options": [
-      "Uluslararası Devegiller (Camelids) Yılı",
       "Uluslararası Arıcılık Yılı",
       "Uluslararası Deniz Kaplumbağaları Yılı",
       "Uluslararası Balıkçılık Yılı",
+      "Uluslararası Devegiller (Camelids) Yılı",
       "Uluslararası Kuş Göçleri Yılı"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "BM Genel Kurulu, deve, lama ve alpakaların kurak bölgelerdeki rolü nedeniyle 2024 yılını 'ULUSLARARASI DEVEGİLLER YILI' ilan etmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -32584,13 +32584,13 @@
     "prompt_text": "Birleşmiş Milletler tarafından '2025 Yılı' küresel düzeyde hangi iki alana dikkat çekmek için tematik yıl olarak kabul edilmiştir?",
     "prompt": "Birleşmiş Milletler tarafından '2025 Yılı' küresel düzeyde hangi iki alana dikkat çekmek için tematik yıl olarak kabul edilmiştir?",
     "options": [
-      "Uluslararası Kooperatifler Yılı ve Uluslararası Buzulların Korunması Yılı",
       "Uluslararası Ormanlar ve Su Yılı",
+      "Uluslararası Kooperatifler Yılı ve Uluslararası Buzulların Korunması Yılı",
       "Uluslararası Yapay Zeka ve Çip Yılı",
       "Uluslararası Yenilenebilir Enerji Yılı",
       "Uluslararası Göçmenler Yılı"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "BM Genel Kurulu, 2025 yılını hem 'Uluslararası Kooperatifler Yılı' hem de Tacikistan'ın önerisiyle 'Uluslararası Buzulların Korunması Yılı' ilan etmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -32607,13 +32607,13 @@
     "prompt_text": "Türk Devletleri Teşkilatı'nın (TDT) 2024 yılı Temmuz ayında Azerbaycan'ın kültür başkentinde gerçekleştirdiği ve 'Karabağ Bildirisi'nin imzalandığı Gayriresmi Zirve nerede toplanmıştır?",
     "prompt": "Türk Devletleri Teşkilatı'nın (TDT) 2024 yılı Temmuz ayında Azerbaycan'ın kültür başkentinde gerçekleştirdiği ve 'Karabağ Bildirisi'nin imzalandığı Gayriresmi Zirve nerede toplanmıştır?",
     "options": [
-      "Şuşa (Azerbaycan)",
       "Bakü",
       "Hankendi",
       "Gence",
+      "Şuşa (Azerbaycan)",
       "Nahçıvan"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "TDT Gayriresmi Devlet Başkanları Zirvesi, 5-6 Temmuz 2024'te işgalden kurtarılan tarihi ŞUŞA kentinde toplanmıştır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -32630,13 +32630,13 @@
     "prompt_text": "Türk Devletleri Teşkilatı (TDT) tarihinde İLK KEZ bir gözlemci üyenin ev sahipliğinde düzenlenecek olan 2025 Gayriresmi Liderler Zirvesi hangi ülkede yapılacaktır?",
     "prompt": "Türk Devletleri Teşkilatı (TDT) tarihinde İLK KEZ bir gözlemci üyenin ev sahipliğinde düzenlenecek olan 2025 Gayriresmi Liderler Zirvesi hangi ülkede yapılacaktır?",
     "options": [
-      "Macaristan (Budapeşte)",
       "Türkmenistan (Aşkabat)",
       "KKTC (Lefkoşa)",
       "Moğolistan (Ulanbator)",
+      "Macaristan (Budapeşte)",
       "Özbekistan (Taşkent)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "TDT liderleri, 2025 yılı gayriresmi zirvesinin gözlemci üye olan MACARİSTAN'ın başkenti Budapeşte'de toplanmasını kararlaştırmıştır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -32699,13 +32699,13 @@
     "prompt_text": "1972 Stockholm Birleşmiş Milletler İnsan Çevresi Konferansı'nın açılış günü anısına her yıl uluslararası düzeyde kutlanan 'Dünya Çevre Günü' hangi tarihtir?",
     "prompt": "1972 Stockholm Birleşmiş Milletler İnsan Çevresi Konferansı'nın açılış günü anısına her yıl uluslararası düzeyde kutlanan 'Dünya Çevre Günü' hangi tarihtir?",
     "options": [
-      "5 Haziran",
       "22 Mart",
       "22 Nisan",
       "16 Eylül",
-      "4 Ekim"
+      "4 Ekim",
+      "5 Haziran"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Her yıl 5 HAZİRAN, Birleşmiş Milletler Çevre Programı (UNEP) öncülüğünde DÜNYA ÇEVRE GÜNÜ olarak kutlanır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -32722,13 +32722,13 @@
     "prompt_text": "Temiz su kaynaklarının korunması ve su krizine dikkat çekmek amacıyla Birleşmiş Milletler tarafından ilan edilen 'Dünya Su Günü' hangi tarihte idrak edilir?",
     "prompt": "Temiz su kaynaklarının korunması ve su krizine dikkat çekmek amacıyla Birleşmiş Milletler tarafından ilan edilen 'Dünya Su Günü' hangi tarihte idrak edilir?",
     "options": [
-      "22 Mart",
       "5 Haziran",
       "22 Nisan",
       "21 Mart",
-      "16 Ekim"
+      "16 Ekim",
+      "22 Mart"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Dünya Su Günü her yıl 22 MART tarihinde kutlanmaktadır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -32745,13 +32745,13 @@
     "prompt_text": "Birleşmiş Milletler Gıda ve Tarım Örgütü'nün (FAO) 1945 yılındaki kuruluş günü vesilesiyle her yıl açlıkla mücadeleye dikkat çekmek için kutlanan 'Dünya Gıda Günü' hangi gündür?",
     "prompt": "Birleşmiş Milletler Gıda ve Tarım Örgütü'nün (FAO) 1945 yılındaki kuruluş günü vesilesiyle her yıl açlıkla mücadeleye dikkat çekmek için kutlanan 'Dünya Gıda Günü' hangi gündür?",
     "options": [
-      "16 Ekim",
       "5 Haziran",
       "10 Aralık",
       "20 Kasım",
+      "16 Ekim",
       "24 Ekim"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "FAO'nun kuruluş yıldönümü olan 16 EKİM günü, her yıl DÜNYA GIDA GÜNÜ olarak kutlanır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -32768,13 +32768,13 @@
     "prompt_text": "24 Ekim 1945'te Birleşmiş Milletler Şartı'nın yürürlüğe girmesi anısına tüm üye ülkelerde her yıl kutlanan gün hangisidir?",
     "prompt": "24 Ekim 1945'te Birleşmiş Milletler Şartı'nın yürürlüğe girmesi anısına tüm üye ülkelerde her yıl kutlanan gün hangisidir?",
     "options": [
-      "Birleşmiş Milletler Günü",
       "Dünya Barış Günü",
       "Dünya İnsan Hakları Günü",
+      "Birleşmiş Milletler Günü",
       "Uluslararası Adalet Günü",
       "Dünya Demokrasi Günü"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "BM Şartı 24 Ekim 1945'te yürürlüğe girmiş olup her yıl 24 EKİM 'BİRLEŞMİŞ MİLLETLER GÜNÜ' olarak kutlanır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -32791,13 +32791,13 @@
     "prompt_text": "UNESCO tarafından 1995 yılında alınan kararla Cervantes, Shakespeare ve Garcilaso de la Vega'nın vefat günü olan 23 Nisan günü tüm dünyada ne olarak kutlanır?",
     "prompt": "UNESCO tarafından 1995 yılında alınan kararla Cervantes, Shakespeare ve Garcilaso de la Vega'nın vefat günü olan 23 Nisan günü tüm dünyada ne olarak kutlanır?",
     "options": [
-      "Dünya Kitap ve Telif Hakkı Günü",
       "Dünya Şiir Günü",
       "Dünya Tiyatro Günü",
+      "Dünya Kitap ve Telif Hakkı Günü",
       "Dünya Felsefe Günü",
       "Dünya Sanat Günü"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "23 Nisan, Türkiye'de Çocuk Bayramı iken, UNESCO tarafından tüm dünyada DÜNYA KİTAP VE TELİF HAKKI GÜNÜ olarak kutlanır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -32814,13 +32814,13 @@
     "prompt_text": "Leonardo da Vinci'nin doğum günü olan 15 Nisan günü, Uluslararası Sanat Derneği ve UNESCO tarafından ne olarak kutlanmaktadır?",
     "prompt": "Leonardo da Vinci'nin doğum günü olan 15 Nisan günü, Uluslararası Sanat Derneği ve UNESCO tarafından ne olarak kutlanmaktadır?",
     "options": [
-      "Dünya Sanat Günü",
       "Dünya Tasarım Günü",
       "Dünya Müzeler Günü",
       "Dünya Kültür Günü",
+      "Dünya Sanat Günü",
       "Dünya Mimarlık Günü"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Türk heykeltıraş Bedri Baykam'ın önerisiyle kabul edilen 15 NİSAN, Leonardo da Vinci'nin doğum günü vesilesiyle DÜNYA SANAT GÜNÜ olarak kutlanır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -32837,13 +32837,13 @@
     "prompt_text": "Her yıl 18-24 Mayıs tarihleri arasında müzelerin toplumdaki rolünü vurgulamak amacıyla ICOM (Müzeler Konseyi) öncülüğünde kutlanan hafta hangisidir?",
     "prompt": "Her yıl 18-24 Mayıs tarihleri arasında müzelerin toplumdaki rolünü vurgulamak amacıyla ICOM (Müzeler Konseyi) öncülüğünde kutlanan hafta hangisidir?",
     "options": [
-      "Müzeler Haftası",
       "Kütüphaneler Haftası",
+      "Müzeler Haftası",
       "Kültür Varlıkları Haftası",
       "Turizm Haftası",
       "Vakıflar Haftası"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "18 Mayıs Uluslararası Müzeler Günü ve devam eden hafta MÜZELER HAFTASI olarak kutlanır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -32860,13 +32860,13 @@
     "prompt_text": "Kütüphanecilik mesleğini ve kitap okuma alışkanlığını teşvik etmek için Türkiye'de her yıl MART AYININ SON PAZARTESİ günü başlayan hafta hangisidir?",
     "prompt": "Kütüphanecilik mesleğini ve kitap okuma alışkanlığını teşvik etmek için Türkiye'de her yıl MART AYININ SON PAZARTESİ günü başlayan hafta hangisidir?",
     "options": [
-      "Kütüphane Haftası",
       "Kitap Haftası",
       "Yazarlar Haftası",
+      "Kütüphane Haftası",
       "Okuma Haftası",
       "Edebiyat Haftası"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "1964'ten beri Mart ayının son pazartesi günüyle başlayan hafta KÜTÜPHANE HAFTASI olarak kutlanır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -32906,13 +32906,13 @@
     "prompt_text": "2024 yılında Avrupa Birliği Dönem Başkanlıklarını üstlenen iki ülke hangi seçenekte sırasıyla doğru verilmiştir?",
     "prompt": "2024 yılında Avrupa Birliği Dönem Başkanlıklarını üstlenen iki ülke hangi seçenekte sırasıyla doğru verilmiştir?",
     "options": [
-      "Belçika — Macaristan",
       "İspanya — Belçika",
       "Polonya — Danimarka",
+      "Belçika — Macaristan",
       "Kıbrıs Rum Kesimi — İrlanda",
       "Fransa — Çekya"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "2024 yılının ilk 6 ayında BELÇİKA, ikinci 6 ayında ise MACARİSTAN AB Dönem Başkanlığı yapmıştır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -32975,13 +32975,13 @@
     "prompt_text": "Dünya genelinde Down Sendromlu bireylerin haklarına ve 21. kromozomun 3 tane olmasına atıfla her yıl 21. günün 3. ayında kutlanan farkındalık günü hangisidir?",
     "prompt": "Dünya genelinde Down Sendromlu bireylerin haklarına ve 21. kromozomun 3 tane olmasına atıfla her yıl 21. günün 3. ayında kutlanan farkındalık günü hangisidir?",
     "options": [
-      "21 Mart Dünya Down Sendromu Farkındalık Günü",
       "2 Nisan Otizm Farkındalık Günü",
+      "21 Mart Dünya Down Sendromu Farkındalık Günü",
       "3 Aralık Dünya Engelliler Günü",
       "10 Ekim Dünya Ruh Sağlığı Günü",
       "1 Aralık AIDS Günü"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "21. kromozomun 3 adet olmasını simgelemek üzere 21 MART (21/3) günü Dünya Down Sendromu Günü ilan edilmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -32998,13 +32998,13 @@
     "prompt_text": "Birleşmiş Milletler tarafından otizm spektrumundaki bireylerin yaşam kalitesini artırmak için ilan edilen 'Dünya Otizm Farkındalık Günü' hangi tarihtir?",
     "prompt": "Birleşmiş Milletler tarafından otizm spektrumundaki bireylerin yaşam kalitesini artırmak için ilan edilen 'Dünya Otizm Farkındalık Günü' hangi tarihtir?",
     "options": [
-      "2 Nisan",
       "21 Mart",
       "3 Aralık",
       "10 Ekim",
-      "15 Mayıs"
+      "15 Mayıs",
+      "2 Nisan"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "Her yıl 2 NİSAN günü 'Mavi Işık Yak' kampanyasıyla bilinen DÜNYA OTİZM FARKINDALIK GÜNÜ olarak kutlanır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
@@ -33067,13 +33067,13 @@
     "prompt_text": "1948 yılında Dünya Sağlık Örgütü'nün (DSÖ) anayasasının yürürlüğe girdiği tarih olan 7 Nisan günü her yıl dünyada ne olarak kutlanır?",
     "prompt": "1948 yılında Dünya Sağlık Örgütü'nün (DSÖ) anayasasının yürürlüğe girdiği tarih olan 7 Nisan günü her yıl dünyada ne olarak kutlanır?",
     "options": [
-      "Dünya Sağlık Günü",
       "Dünya Tıp Bayramı",
       "Dünya Kanser Günü",
+      "Dünya Sağlık Günü",
       "Dünya Kalp Günü",
       "Dünya Hemşireler Günü"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "7 Nisan, Dünya Sağlık Örgütü'nün kuruluş günü olup her yıl DÜNYA SAĞLIK GÜNÜ olarak kutlanır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -33090,13 +33090,13 @@
     "prompt_text": "Türkiye'de II. Mahmut döneminde 14 Mart 1827 tarihinde ilk modern tıp okulu olan 'Tıphane-i Amire ve Cerrahhane-i Amire'nin kurulması vesilesiyle her yıl 14 Mart ne olarak kutlanır?",
     "prompt": "Türkiye'de II. Mahmut döneminde 14 Mart 1827 tarihinde ilk modern tıp okulu olan 'Tıphane-i Amire ve Cerrahhane-i Amire'nin kurulması vesilesiyle her yıl 14 Mart ne olarak kutlanır?",
     "options": [
-      "Tıp Bayramı",
       "Dünya Sağlık Günü",
       "Eczacılık Günü",
       "Hekimler Günü",
+      "Tıp Bayramı",
       "Darüşşifa Günü"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "14 Mart 1827'de Tıphane-i Amire'nin açılışı ve 1919'da İstanbul'un işgaline karşı tıbbiyelilerin direnişi anısına her yıl 14 MART 'TIP BAYRAMI' olarak kutlanır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -33113,13 +33113,13 @@
     "prompt_text": "2024 yılında 29 Ekim Cumhuriyet Bayramı'nda Türkiye Cumhuriyeti kaçıncı kuruluş yıl dönümünü kutlamıştır?",
     "prompt": "2024 yılında 29 Ekim Cumhuriyet Bayramı'nda Türkiye Cumhuriyeti kaçıncı kuruluş yıl dönümünü kutlamıştır?",
     "options": [
-      "101. Yıl",
       "100. Yıl",
       "102. Yıl",
       "99. Yıl",
-      "105. Yıl"
+      "105. Yıl",
+      "101. Yıl"
     ],
-    "correctIndex": 0,
+    "correctIndex": 4,
     "explanation": "29 Ekim 1923'te kurulan Cumhuriyetimiz, 2023 yılında 100. yılını kutlamış; 2024 yılında ise 101. KURULUŞ YILDÖNÜMÜNÜ kutlamıştır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -33136,13 +33136,13 @@
     "prompt_text": "1994 yılından bu yana UNESCO ve ILO tavsiyesiyle kutlanan, Türkiye'de ise Atatürk'ün Millet Mektepleri Başöğretmenliğini kabul ettiği gün olan 24 Kasım ne olarak kutlanır?",
     "prompt": "1994 yılından bu yana UNESCO ve ILO tavsiyesiyle kutlanan, Türkiye'de ise Atatürk'ün Millet Mektepleri Başöğretmenliğini kabul ettiği gün olan 24 Kasım ne olarak kutlanır?",
     "options": [
-      "Öğretmenler Günü",
       "Maarif Günü",
       "Eğitim Günü",
       "Mektep Bayramı",
+      "Öğretmenler Günü",
       "Harf İnkılabı Günü"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "24 Kasım 1928'de Atatürk Millet Mektepleri Başöğretmenliğini kabul etmiştir. Bu vesileyle 1981'den bu yana 24 KASIM 'ÖĞRETMENLER GÜNÜ' olarak kutlanmaktadır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -33159,13 +33159,13 @@
     "prompt_text": "Basın özgürlüğünün temel ilkelerini savunmak ve görevi başında hayatını kaybeden gazetecileri anmak amacıyla UNESCO öncülüğünde her yıl 3 Mayıs günü ne olarak kutlanır?",
     "prompt": "Basın özgürlüğünün temel ilkelerini savunmak ve görevi başında hayatını kaybeden gazetecileri anmak amacıyla UNESCO öncülüğünde her yıl 3 Mayıs günü ne olarak kutlanır?",
     "options": [
-      "Dünya Basın Özgürlüğü Günü",
       "Çalışan Gazeteciler Günü",
+      "Dünya Basın Özgürlüğü Günü",
       "Radyo Günü",
       "Dünya Medya Günü",
       "Sansürle Mücadele Günü"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Windhoek Deklarasyonu anısına 3 MAYIS, tüm dünyada DÜNYA BASIN ÖZGÜRLÜĞÜ GÜNÜ olarak kutlanır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -33182,13 +33182,13 @@
     "prompt_text": "Türkiye'de gazetecilere özlük hakları sağlayan 212 sayılı Kanun'un 1961'de yürürlüğe girmesi vesilesiyle her yıl 10 Ocak günü ne olarak kutlanmaktadır?",
     "prompt": "Türkiye'de gazetecilere özlük hakları sağlayan 212 sayılı Kanun'un 1961'de yürürlüğe girmesi vesilesiyle her yıl 10 Ocak günü ne olarak kutlanmaktadır?",
     "options": [
-      "Çalışan Gazeteciler Günü",
       "Dünya Basın Özgürlüğü Günü",
       "Sansürün Kaldırılışı Günü",
       "Türk Basın Günü",
+      "Çalışan Gazeteciler Günü",
       "Haberleşme Günü"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Türkiye'de 10 OCAK günü 'ÇALIŞAN GAZETECİLER GÜNÜ' olarak kutlanır.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -33205,13 +33205,13 @@
     "prompt_text": "2024 yılında düzenlenen 3. Antalya Diplomasi Forumu'nun (ADF 2024) ana teması aşağıdakilerden hangisi olmuştur?",
     "prompt": "2024 yılında düzenlenen 3. Antalya Diplomasi Forumu'nun (ADF 2024) ana teması aşağıdakilerden hangisi olmuştur?",
     "options": [
-      "Krizler Döneminde Diplomasiyi Öne Çıkarmak",
       "Birlikte Düşünmek, Birlikte Hareket Etmek",
+      "Krizler Döneminde Diplomasiyi Öne Çıkarmak",
       "Diplomasiyi Yeniden Kurgulamak",
       "Daha Adil Bir Dünya Mümkün",
       "Küresel Barış İçin Çok Taraflılık"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "1-3 Mart 2024'te düzenlenen 3. Antalya Diplomasi Forumu'nun ana teması 'KRİZLER DÖNEMİNDE DİPLOMASİYİ ÖNE ÇIKARMAK' olmuştur.",
     "difficulty": "hard",
     "difficultyLevel": 3,
@@ -33228,13 +33228,13 @@
     "prompt_text": "2024 yılında G20 Liderler Zirvesi 'Adil Bir Dünya ve Sürdürülebilir Bir Gezegen İnşa Etmek' ana temasıyla hangi Güney Amerika şehrinde düzenlenmiştir?",
     "prompt": "2024 yılında G20 Liderler Zirvesi 'Adil Bir Dünya ve Sürdürülebilir Bir Gezegen İnşa Etmek' ana temasıyla hangi Güney Amerika şehrinde düzenlenmiştir?",
     "options": [
-      "Rio de Janeiro (Brezilya)",
       "Brasilia (Brezilya)",
+      "Rio de Janeiro (Brezilya)",
       "Buenos Aires (Arjantin)",
       "Santiago (Şili)",
       "Sao Paulo (Brezilya)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "18-19 Kasım 2024 tarihlerinde G20 Liderler Zirvesi Brezilya Devlet Başkanı Lula da Silva ev sahipliğinde RİO DE JANEİRO'daki Modern Sanat Müzesi'nde toplanmıştır.",
     "difficulty": "hard",
     "difficultyLevel": 3,

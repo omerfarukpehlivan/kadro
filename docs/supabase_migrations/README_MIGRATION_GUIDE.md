@@ -106,7 +106,11 @@ Supabase projenizde (`https://supabase.com/dashboard/project/<project-id>/sql`):
 - **Not:** 60 satırın tamamı beklenen haliyle yoksa hata verir ve hiçbir şey değiştirmez; idempotenttir. Yerelde PGlite ile denendi, 2026-12-05'te canlıda çalıştırıldı.
 - **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın; sonuç tablosu `standard 40/40`, `simplified 20/20` göstermelidir.
 
----
+### 15. Adım: Güncel Bilgiler Şık Sırası ve E-KPSS Paylaşımı (`TASK-199`)
+- **Dosyalar (sırayla):** `docs/supabase_migrations/28_task199_guncel_option_order.sql`, ardından `26_task141_ekpss_sharing_rules.sql`
+- **İçerik:** `28` Güncel sorularında doğru şık dağılımını A–E %20'ye getirir (üretici `scripts/guncel_generator/build_option_order_migration.py`); `26` Güncel'i E-KPSS'ye de paylaşır.
+- **Not:** İkisi de idempotenttir; yerelde canlı veri kopyasıyla PGlite'ta denendi, 2026-12-06'da canlıda çalıştırıldı. Güncel içerik SQL'leri düz `insert` olduğu için yeniden çalıştırılmaz.
+- **İşlem:** Her dosyayı SQL Editör'de ayrı ayrı **RUN** edin. `28` sonucu her harf için 48 soru (%20) göstermelidir.
 
 ## 🛡️ Çevrimdışı ve Offline-First Güvencesi
 Uygulama, **Offline-First** mimarisi sayesinde internet bağlantısı olmadığında veya Supabase'e erişilemediğinde otomatik olarak yerel `sample_questions.json`, `sample_flashcards.dart`, `true_false_item.dart`, `concept_match_set.dart` ve `map_practice_data.dart` kaynaklarını kullanır. Kullanıcı hiçbir zaman beyaz ekran veya bağlantı hatasıyla karşılaşmaz.
