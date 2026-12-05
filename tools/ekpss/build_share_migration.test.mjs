@@ -46,6 +46,9 @@ test("SQL yalnız E-KPSS kapsamı ve standard varyant yazar", () => {
   assert.match(sql, /when q\.difficulty = 3 then 'ekpss_lisans' else 'ekpss_common'/);
   assert.match(sql, /set source_variant = 'standard'/);
   assert.doesNotMatch(sql, /set[^;]*disability_variant =/);
+  // SQL Editor sona "enable row level security" eklerse geçici tablo hâlâ durmalı.
+  assert.doesNotMatch(sql, /on commit drop;/);
+  assert.match(sql, /drop table if exists pg_temp\.ekpss_share_ids;/);
 });
 
 test("depodaki migration listesi tekrarsızdır ve sayısı denetimlerle uyumludur", () => {

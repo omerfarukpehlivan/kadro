@@ -18,6 +18,8 @@
 -- BU LİSTEDEKİ satırlar korunmalıdır.
 -- İçerik SQL'leri (ör. Matematik) yeniden yüklenirse exam_scopes ezilir; bu dosyayı
 -- ardından tekrar çalıştırın. Idempotenttir. Supabase SQL Editor'da tek seferde çalıştırın.
+-- Editör "RLS" uyarısı gösterirse "Run without RLS" seçin. Geçici tablo commit
+-- sonrasında da durur; editör sona RLS satırı eklese bile hata vermez.
 --
 -- Geri alma (aynı kimlik listesiyle):
 --   update public.questions q set
@@ -28,7 +30,8 @@
 
 begin;
 
-create temp table ekpss_share_ids (id uuid primary key) on commit drop;
+drop table if exists pg_temp.ekpss_share_ids;
+create temp table ekpss_share_ids (id uuid primary key) on commit preserve rows;
 
 insert into ekpss_share_ids (id) values
   -- Coğrafya · Madenler ve Enerji Kaynakları

@@ -236,7 +236,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-192** | **Apple ile Giriş: Hesap Silmede Apple Yetkisinin İptali (App Store 5.1.1(v))** | Apple ile girişte `provider_refresh_token` istemciye kapalı `apple_oauth_tokens` tablosuna (`store_apple_refresh_token` RPC) yazılır; hesap silinmeden önce `revoke-apple-token` Edge Function'ı Apple `POST /auth/revoke` ile yetkiyi iptal eder (en iyi çaba, silmeyi engellemez) | 🟢 **Tamamlandı (Eşlenik · `20` SQL, Edge Function deploy ve Apple gizli değişkenleri kullanıcıda)** | ✅ | ✅ |
 | **TASK-193** | **Kademeli Reklam Politikası: Yeni Kullanıcı Balayı, Faz Geçişleri & Sunucu Taraflı Reklam Ödülü** | Kurallar [`docs/ad_policy.md`](ad_policy.md): ilk 3 aktif gün hiç reklam yok, kota bitince reklamsız "Hoş geldin hediyesi" +20 (günde 1); 4.–10. aktif gün yalnızca isteğe bağlı ödüllü reklam (+20, günde en çok 5); 11. aktif gün + 14. takvim günü sonrası günde en çok 2, 25. aktif gün + 30. takvim günü sonrası en çok 4 geçiş reklamı (yalnızca test sonucundan çıkışta; yayında kapalı başlar, deneyle açılır). İki platform aynı saf karar fonksiyonunu (`ad_policy.dart` / `ad-policy.ts`) ve `ad_policy.json` parity fixture'ını kullanır; sayaçlar `user_ad_state` tablosunda, ayarlar `app_config.ad_policy`'de, ek soru hakkı yalnızca `claim_welcome_gift` / `claim_ad_reward` RPC'leriyle verilir. Migration: `21_task193_ad_policy.sql`. İstemler: [`docs/gorev_istemleri/TASK-193_gemini.md`](gorev_istemleri/TASK-193_gemini.md) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-194** | **Karalama Kâğıdı: Matematik Sorularında Kalemle Çözüm Alanı (Tablet · Telefon · Web)** | Uygun sorularda (Matematik & Geometri vb. veya şekilli soru) "Karala" ile açılan çizim kâğıdı: ekran boyutuna göre 3 düzen (yatay tablet/masaüstü: soru solda dar panel + kâğıt; dikey tablet: soru üstte daraltılabilir; telefon: soru şeridi kâğıdın üstüne açılır), kalem (3 kalınlık × 4 renk), fosforlu, kısmi/tüm çizgi silgisi, geri al/yinele, 5 sayfa, kareli/çizgili/düz kâğıt, avuç içi reddi (ilk kalem dokunuşunda), cevap şeridi (A–E + Onayla/Sonraki). Karalamalar yalnızca bellekte, Supabase değişikliği yok; ortak kurallar `docs/parity_fixtures/scratchpad.json`. Spesifikasyon ve istemler: [`docs/gorev_istemleri/TASK-194_karalama_kagidi.md`](gorev_istemleri/TASK-194_karalama_kagidi.md) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
-| **TASK-195** | **B Grubu Birebir Kopya Soruların Silinmesi (580 Kayıt) & Test Sayısı Hizalaması** | `25_task195_delete_duplicate_questions.sql` ile iki kez yüklenmiş 580 soru silinir (3.480 → 2.900; yedek tablolu), atıflar kalan kimliğe taşınır; test sayıları 348 → 290. Migration SQL Editor'de çalıştırılmadı | 🟡 **Kısmi (Web bekliyor)** — migration SQL Editor'de çalıştırılmalı | ✅ | ❌ |
+| **TASK-195** | **B Grubu Birebir Kopya Soruların Silinmesi (580 Kayıt) & Test Sayısı Hizalaması** | `25_task195_delete_duplicate_questions.sql` ile iki kez yüklenmiş 580 soru silinir (3.480 → 2.900; yedek tablolu), atıflar kalan kimliğe taşınır; test sayıları 348 → 290. Migration canlıda çalıştırıldı ve doğrulandı (2026-12-05) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
 ### 📊 Aktif Mobil & Web Eşleniklik Özeti
@@ -7904,7 +7904,7 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 ### 📦 TASK-195: B Grubu Birebir Kopya Soruların Silinmesi & Test Sayısı Hizalaması
 
-- **Durum:** 🟡 Kısmi (Web bekliyor) · 📱 Mobil ✅ · 🌐 Web ❌ · Supabase migration'ı henüz çalıştırılmadı
+- **Durum:** 🟢 Tamamlandı (Eşlenik) · 📱 Mobil ✅ · 🌐 Web ✅ · Migration canlıda çalıştırıldı (2026-12-05)
 - **Neden (2026-12-05):** `id` / `on conflict` içermeyen yükleme SQL'leri iki kez çalıştığı için 580 soru çift kayıtlıydı (Vatandaşlık 300, Güncel Bilgiler 240, Tarih 40).
 
 #### 🔗 Ortak Sözleşme
@@ -7920,6 +7920,6 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 #### ✅ Kabul Kriterleri
 - [x] Migration yerel PostgreSQL'de (PGlite) silme, atıf taşıma, tekrar çalıştırma ve yedekten geri ekleme senaryolarıyla denendi
-- [ ] Migration canlı Supabase'de çalıştırıldı
-- [ ] Web test sayıları ve vitrin metinleri güncellendi
+- [x] Migration canlı Supabase'de çalıştırıldı; salt okuma ile doğrulandı (2.900 soru, 290 test, birebir kopya yok, 189 konu bölümünde kırık kontrol sorusu yok, yedek tablosu istemcilere kapalı)
+- [x] Web test sayıları güncellendi (eski toplamları yazan vitrin metni bulunmadı)
 

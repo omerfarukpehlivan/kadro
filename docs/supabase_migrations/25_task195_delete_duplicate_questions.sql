@@ -16,6 +16,8 @@
 -- 24_task141_ekpss_shared_pool.sql listesindeki kimliklerin tümü kalır; iki dosya
 -- hangi sırayla çalıştırılırsa çalıştırılsın sonuç aynıdır.
 -- Idempotenttir. Supabase SQL Editor'da postgres rolüyle tek seferde çalıştırın.
+-- Editör "RLS" uyarısı gösterirse "Run without RLS" seçin. Geçici tablolar commit
+-- sonrasında da durur; editör sona RLS satırı eklese bile hata vermez.
 -- Bir denetim tutmazsa hiçbir şey değişmez.
 --
 -- Silinen soruları geri eklemek (taşınan atıflar geri alınmaz):
@@ -27,7 +29,8 @@
 
 begin;
 
-create temp table dedupe_pairs (keep_id uuid not null, drop_id uuid primary key) on commit drop;
+drop table if exists pg_temp.dedupe_pairs;
+create temp table dedupe_pairs (keep_id uuid not null, drop_id uuid primary key) on commit preserve rows;
 
 insert into dedupe_pairs (keep_id, drop_id) values
   -- Güncel Bilgiler · Bilim ve Teknoloji Gelişmeleri
@@ -625,7 +628,8 @@ insert into dedupe_pairs (keep_id, drop_id) values
   ('cc286885-a1a4-49c0-a314-4195123039f5', 'de5022c8-226c-4f8f-94f6-2eef17e5b0b3');
 
 -- Konu anlatımında iki kopyayı birden kontrol sorusu yapan bölümler için yedek soru.
-create temp table dedupe_unit_fixes (unit_id text, drop_id uuid, new_id uuid) on commit drop;
+drop table if exists pg_temp.dedupe_unit_fixes;
+create temp table dedupe_unit_fixes (unit_id text, drop_id uuid, new_id uuid) on commit preserve rows;
 
 insert into dedupe_unit_fixes (unit_id, drop_id, new_id) values
   ('vatandaslik.idare_hukuku.05', '21649eb6-18ef-4869-9e48-5ac5a68bf8cb', '263b100a-bf16-4e7d-9fa8-f1ebb7df457e'),
