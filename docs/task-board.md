@@ -232,6 +232,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-188** | **Apple ile Giriş (Sign in with Apple) — Mobil & Web** | App Store kuralı 4.8 gereği Google ile birlikte "Apple ile Devam Et": mobil `AuthNotifier.signInWithApple` + giriş ekranı düğmesi, web `auth-form.tsx`; üç platform aynı Supabase OAuth akışı; Apple/Supabase panel ayarları `docs/apple_sign_in_setup.md` | 🟢 **Tamamlandı (Eşlenik · panel ayarları kullanıcıda)** | ✅ | ✅ |
 | **TASK-189** | **Senkron Faz 2: Açılış Paketi (Bootstrap RPC), Yanlış Defteri Tablosu & Misafir Verisinin Hesaba Aktarılması** | Açılıştaki 8–12 sıralı isteği tek `get_sync_bundle` RPC'sine indirmek; yanlış defterini `user_mistakes` tablosuna ayırmak; misafirken biriken oturum/yanlış/XP'yi girişte `import_guest_progress` ile hesaba aktarmak (web'de şu an yalnızca konu anlatımı, mobilde hiç). Mobil hidrasyon `auth_notifier.dart` içinde tek paketle; yanlış defteri Leitner'i soru kimliğiyle `user_mistakes`'te; web paneli 4 sorgu yerine paketten okur. Migration: `19_task189_sync_bundle_mistakes_guest_import.sql` (yerelde PGlite ile test edildi) | 🟢 **Tamamlandı (Eşlenik)** — migration SQL Editor'de çalıştırılmalı | ✅ | ✅ |
 | **TASK-190** | **Deneme 2.0: Sabit, Özgün 120 Soruluk KPSS GY-GK Denemesi & Eski Dinamik Denemelerin Kaldırılması** | Denemeler listesindeki, konu havuzundan anlık seçilen eski denemeler (Tam #1/#2, GK oturum, kamp, 15 dk, mini, çeldirici avı) kaldırıldı (Pratik Merkezi'ndeki Çeldirici Avı modu kalır); yerine ÖSYM sırasında, özel yazılmış 120 soru / 130 dk "Sınavist KPSS GY-GK Denemesi 1" geldi (tüm düzeyler, ücretsiz). Veri `mock_exams` + `mock_exam_items`, sorular `question_type = 'mock_exam'` (konu testlerine karışmaz). Kaynak `docs/denemeler/gygk_01/`, derleyici `tools/mock_exam/build_mock_exam.mjs`, migration `18_task190_mock_exams.sql`. Branş denemeleri korunur | 🟢 **Tamamlandı (Eşlenik)** — migration SQL Editor'de çalıştırılmalı | ✅ | ✅ |
+| **TASK-191** | **Web Ana Sayfa: "Her Cihazda" GSAP Cihaz Vitrini (Web · Telefon · Tablet)** | Landing sayfasında `#ozellikler` bölümünden sonra `#cihazlar`: masaüstünde pinli, kaydırmaya bağlı (scrub) 4 adımlı sahne — tarayıcı (`web-panel`), telefon (`mobile-deneme`), tablet (`tablet-home` → `tablet-deneme` geçişi) ve üçünün katmanlı "tek hesap, kaldığın yerden" kompozisyonu; <1024px veya hareket azaltmada statik kartlar. Yeni `TabletBezel`/`TabletFrame`, `tablet-*` ekran görüntüleri, üst menüye "Cihazlar" linki. Yalnızca web vitrini | 🟢 **Tamamlandı (Web)** | ✅ | 🚫 |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
 ### 📊 Aktif Mobil & Web Eşleniklik Özeti
@@ -7754,4 +7755,21 @@ ADIM 2: `public-cache.ts` (`unstable_cache` / revalidate) isabet oranını, TTFB
 - Planlayıcı görev başlıkları hâlâ "60 Soruluk Genel Kültür Deneme Simülasyonu" diyor (görev 120 soruluk denemeyi açar).
 - Soru havuzu kalite sorunları (Güncel'de cevap A yığılması, Tarih'te A ağırlığı, tarihsiz Güncel soruları) konu testlerini etkilemeye devam ediyor; ayrı görev.
 
+---
 
+### 📦 TASK-191: Web Ana Sayfa — "Her Cihazda" GSAP Cihaz Vitrini
+
+- **Durum:** 🟢 Tamamlandı (Web) · 🌐 Web ✅ · 📱 Mobil 🚫 (yalnızca web vitrini; mobil uygulamada karşılığı yok)
+- **Amaç:** Tek uygulamanın web, telefon (App Store + Google Play) ve tablette (iPad + Android tablet) aynı hesapla, kaldığın yerden çalıştığını ana sayfada anlatmak.
+
+#### 🔗 Ortak Sözleşme
+- Yok (şema, veri formatı veya iş kuralı değişmedi).
+
+#### 🌐 Web Kapsamı (yapıldı)
+- `src/features/landing/device-showcase.tsx` (yeni, istemci): `gsap.matchMedia` ile yalnızca `(min-width: 1024px) and (prefers-reduced-motion: no-preference)` durumunda pin + scrub zaman çizelgesi; solda `role="tablist"` adımlar (Web · Telefon · Tablet · Tek hesap) ve ilerleme çubuğu, sağda cihaz sahnesi + adıma göre `StoreBadges` / `sinavist.app`. Sekmeye tıklayınca ilgili kaydırma noktasına akıcı gidilir. Daha dar ekranda veya hareket azaltmada statik kartlar.
+- `device-frames.tsx`: `TabletBezel`, `TabletFrame`, `TABLET_IMAGE_CLASS` (iPadOS köşe boyutlandırma çizgisini gizlemek için `scale-[1.04] origin-top-left`), `ScreenLayer.imageClassName`.
+- `screenshots.ts`: `tablet-home`, `tablet-deneme`. `src/app/(public)/page.tsx`: `#cihazlar` bölümü. `public-navbar-client.tsx`: "Cihazlar" linki.
+- Ek düzeltmeler: ekran görüntüsü URL'leri içerik hash'iyle sürümlenir (`?v=<sha1>`, modül yüklenirken hesaplanır; `next.config.ts` `images.localPatterns`) — aynı adla güncellenen görselin Next görsel önbelleğinde eski kalması giderildi. 360px'te üst menünün 7px yatay taşması dar ekran aralıkları sıkılaştırılarak giderildi (`public-navbar-client.tsx`, `auth-nav-actions.tsx`).
+
+#### 📱 Mobil Kapsamı
+- 🚫 Gerekmez — web pazarlama sayfası.
