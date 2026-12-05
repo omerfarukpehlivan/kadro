@@ -124,6 +124,12 @@ Supabase projenizde (`https://supabase.com/dashboard/project/<project-id>/sql`):
 - **Not:** İkisi de idempotenttir; beklenmeyen satır varsa `30` hiçbir şey değiştirmez. Yerelde canlı veri kopyasıyla PGlite'ta denendi, 2026-12-06'da canlıda çalıştırıldı.
 - **İşlem:** Her dosyayı SQL Editör'de ayrı ayrı **RUN** edin. `30` sonucu `duzeltilmis = 7` göstermelidir.
 
+### 18. Adım: Tarih Düzeltmeleri (`TASK-206`)
+- **Dosyalar (sırayla):** `docs/supabase_migrations/31_task206_tarih_content_fixes.sql`, ardından `26_task141_ekpss_sharing_rules.sql`
+- **İçerik:** 27 Tarih sorusunda olgu / ifade hatalarını ve çeldirici açıklamalarındaki kişi eseri atfını düzeltir; `26` sadeleşen iki soruyu sade kitapçıklara da açar.
+- **Not:** İkisi de idempotenttir; beklenmeyen satır varsa `31` hiçbir şey değiştirmez. Yerelde canlı veri kopyasıyla PGlite'ta denendi, 2026-12-06'da canlıda çalıştırıldı.
+- **İşlem:** Her dosyayı SQL Editör'de ayrı ayrı **RUN** edin. `31` sonucu `duzeltilmis = 27` göstermelidir.
+
 ---
 
 ## 🛡️ Çevrimdışı ve Offline-First Güvencesi
