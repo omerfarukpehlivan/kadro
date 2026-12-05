@@ -53,8 +53,10 @@ class FakeQuestionRepository extends QuestionRepository {
   }) async => testQuestions;
 
   @override
-  Future<List<Question>> getQuestionsByLesson(String lessonName) async =>
-      testQuestions;
+  Future<List<Question>> getQuestionsByLesson(
+    String lessonName, {
+    ExamSelection selection = ExamSelection.initial,
+  }) async => testQuestions;
 
   @override
   Future<GeneratedBlueprintExam> fetchFixedMockExam(

@@ -94,15 +94,17 @@ Kılavuz (2026, bölüm 1.2 ve 3.1) ders ve soru sayılarını tüm kitapçıkla
 
 E-KPSS şu an seçime kapalı (`TASK-179`), yani acil kullanıcı etkisi yok.
 
-| # | Yer | Sorun |
-|---|---|---|
-| 1 | Mobil `_resolveEkpss` (✅ 2026-12-05) + web `curriculum.ts` (✅ 2026-12-05) | Konu adları havuzdakilerle eşleşmiyor; paylaşılan sorular konu testlerinde görünmez. Kapsam dışı Osmanlı ve Çağdaş konuları listede. GY "Yakında". İki istemcide düzeltildi: geometri, sözel mantık ve Uluslararası Kuruluşlar listede yok; `Engelli Hakları` konusu kaldırıldı (soru yok). |
-| 2 | Web `studio-queries.ts` | `simplified` yalnız `isitme1` için isteniyor; mobil `zihinsel` için de istiyor. Web'de zihinsel adayı standart soru görür. |
-| 3 | Web `studio-queries.ts` | Süzgeç boş dönerse süzülmemiş havuza düşüyor; kapsam dışı soru sızabilir. |
-| 4 | Web `question.ts` `matchesExamSelection` | `preferred` verilmeyen yollarda `zihinsel` sade soruyu göremiyor (mobilde de aynı dal yalnız `isitme1`). |
-| 5 | `docs/parity_fixtures` | `standard` / `simplified` görünürlük vakaları eklenmeli. |
-| 6 | İçerik SQL'leri | Matematik SQL'i yeniden yüklenirse `exam_scopes` ezilir; paylaşım migration'ı sonrasında tekrar çalıştırılmalı. |
-| 7 | Mobil `fetchDistractorHuntQuestions` ve web'de seçim süzmeyen havuz yolları (`public-cache.ts` konu sayıları ve deneme havuzu, `studio-queries.ts` yedeği) | Aktif E-KPSS satırları B Grubu kullanıcılarına görünebilir. Bu yüzden E-KPSS soruları `is_active = false` yüklenir; yayına alma bu iş bittikten sonra. |
+| # | Yer | Sorun | Durum |
+|---|---|---|---|
+| 1 | Mobil `_resolveEkpss` + web `curriculum.ts` | Konu adları havuzdakilerle eşleşmiyordu; paylaşılan sorular konu testlerinde görünmüyordu. Kapsam dışı Osmanlı ve Çağdaş konuları listedeydi; GY "Yakında" idi. | ✅ 2026-12-05. Geometri, sözel mantık ve Uluslararası Kuruluşlar listede yok; `Engelli Hakları` konusu kaldırıldı (soru yok). |
+| 2 | Web `studio-queries.ts` | `simplified` yalnız `isitme1` için isteniyordu. | ✅ `TASK-196`: varyant seçimden türetilir (`preferredSourceVariantFor`). |
+| 3 | Web `studio-queries.ts` | Süzgeç boş dönerse süzülmemiş havuza düşülüyordu. | ✅ `TASK-196`: yedekler kaldırıldı. |
+| 4 | Web `question.ts` `matchesExamSelection` + mobil `Question.matchesSelection` | `preferred` verilmeyen yollarda `zihinsel` sade soruyu göremiyordu. | ✅ `TASK-196`: iki istemcide `İşitme-1` ve `Zihinsel` sade + `NULL` görür, `standard` görmez. |
+| 5 | `docs/parity_fixtures` | `standard` / `simplified` görünürlük vakaları yoktu. | ✅ `TASK-196`: `question_visibility.json`. |
+| 6 | İçerik SQL'leri | Matematik SQL'i yeniden yüklenirse `exam_scopes` ezilir; paylaşım migration'ı sonrasında tekrar çalıştırılmalı. | ⚠️ Açık (işletim kuralı). |
+| 7 | Mobil çeldirici avı ve web'de seçim süzmeyen havuz yolları | Aktif E-KPSS satırları B Grubu kullanıcılarına görünebilirdi. | ✅ `TASK-196`: kod tarafı kapandı. E-KPSS soruları yine de `is_active = false` kalır; yayına alma `TASK-198` / `TASK-204`. |
+
+`TASK-196` öncesi yayımlanmış istemci sürümleri bu süzgeçleri içermez; E-KPSS satırları aktifleştirilmeden önce güncel sürümler yayında olmalıdır.
 
 Önerilen konu adları (mobil + web aynı):
 

@@ -184,6 +184,57 @@ void main() {
     }
   });
 
+  group(
+    'Eşleniklik: Soru görünürlüğü (question_visibility.json, TASK-196)',
+    () {
+      final fixture = _loadFixture('question_visibility.json');
+      final selections = (fixture['selections'] as Map<String, dynamic>).map(
+        (key, value) => MapEntry(
+          key,
+          ExamSelection.fromJson(value as Map<String, dynamic>),
+        ),
+      );
+
+      for (final c
+          in (fixture['preferredVariantCases'] as List)
+              .cast<Map<String, dynamic>>()) {
+        final input = c['selection'] as Map<String, dynamic>;
+        test('Varyant tercihi: ${input.values.join(' / ')}', () {
+          expect(
+            ExamSelection.fromJson(input).preferredSourceVariant,
+            c['expected'],
+          );
+        });
+      }
+
+      for (final c in (fixture['cases'] as List).cast<Map<String, dynamic>>()) {
+        test(c['description'] as String, () {
+          final raw = c['question'] as Map<String, dynamic>;
+          final question = Question(
+            id: 'q',
+            lesson: 'Tarih',
+            topic: 'Konu',
+            text: 'Soru',
+            options: const ['A', 'B'],
+            correctIndex: 0,
+            explanation: '',
+            examScopes: (raw['examScopes'] as List).cast<String>(),
+            sourceVariant: raw['sourceVariant'] as String?,
+            disabilityVariant: raw['disabilityVariant'] as String?,
+          );
+          final visible = [
+            for (final entry in selections.entries)
+              if (question.matchesSelection(entry.value)) entry.key,
+          ]..sort();
+          expect(
+            visible,
+            (c['visibleTo'] as List).cast<String>().toList()..sort(),
+          );
+        });
+      }
+    },
+  );
+
   group('Eşleniklik: Sabit deneme (fixed_mock_exam.json, TASK-190)', () {
     final fixture = _loadFixture('fixed_mock_exam.json');
     final exam = fixture['bGroupFixedExam'] as Map<String, dynamic>;

@@ -84,13 +84,12 @@ class _LessonTopicsScreenState extends ConsumerState<LessonTopicsScreen> {
           selection: selection,
           limit: 500,
         );
-        final finalQuestions = questions.isNotEmpty
-            ? questions
-            : await questionRepo.getQuestionsByLesson(lesson.name);
+        // Süzgeç boş dönen konu için paket açılmaz (`TASK-196`).
+        if (questions.isEmpty) continue;
 
         await downloadedNotifier.downloadPackage(
           packageId: packageId,
-          questions: finalQuestions,
+          questions: questions,
           isPro: isPro,
         );
         count++;

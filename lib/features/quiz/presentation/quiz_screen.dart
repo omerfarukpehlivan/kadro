@@ -1,3 +1,4 @@
+import 'package:kadro/shared/widgets/empty_state_view.dart';
 import 'package:kadro/shared/widgets/kadro_badge.dart';
 import 'package:kadro/features/reports/presentation/report_question_bottom_sheet.dart';
 
@@ -169,6 +170,10 @@ class QuizScreen extends ConsumerStatefulWidget {
 class _QuizScreenState extends ConsumerState<QuizScreen> {
   late List<Question> _questions;
   bool _isLoading = false;
+
+  /// Seçili kapsamda soru bulunamadı; başka ailenin örnek soruları gösterilmez
+  /// (`TASK-196`).
+  bool _isPoolEmpty = false;
   int _currentIndex = 0;
   int? _selectedOptionIndex;
   bool _isAnswered = false;
@@ -397,9 +402,19 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
         _sectionRanges = generated.sectionRanges.isNotEmpty
             ? generated.sectionRanges
             : _deriveLessonRanges(_questions);
+      } else {
+        _markPoolEmptyIfScoped();
       }
       _isLoading = false;
     });
+  }
+
+  /// B Grubu dışındaki seçimlerde ekrandaki yedek örnek sorular kapsam dışıdır;
+  /// sorgu boş döndüyse test yerine boş durum gösterilir. `setState` içinde çağrılır.
+  void _markPoolEmptyIfScoped() {
+    if (_activeExamSelection().family == KpssExamFamily.bGrubu) return;
+    _isPoolEmpty = true;
+    _timer?.cancel();
   }
 
   Future<void> _fetchFilteredQuestions() async {
@@ -408,6 +423,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
     final fetched = widget.onlyDistractorTraps
         ? await widget.questionRepository.fetchDistractorHuntQuestions(
             lesson: widget.lessonFilter,
+            selection: selection,
             limit: widget.limit ?? 10,
           )
         : await widget.questionRepository.fetchQuestions(
@@ -435,6 +451,8 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
               : fetched;
         }
         _sectionRanges = _deriveLessonRanges(_questions);
+      } else {
+        _markPoolEmptyIfScoped();
       }
       _isLoading = false;
     });
@@ -1099,6 +1117,30 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
           ),
         ),
         body: const SafeArea(child: KadroSkeletonList(itemCount: 4)),
+      );
+    }
+
+    if (_isPoolEmpty) {
+      return Scaffold(
+        appBar: AppBar(
+          titleSpacing: 0,
+          title: Text(
+            widget.customTitle ?? 'Test',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+        ),
+        body: SafeArea(
+          child: EmptyStateView(
+            title: 'Soru Havuzu Hazırlanıyor',
+            description:
+                'Seçtiğin sınav için bu testte henüz soru yok. '
+                'Başka bir konuyla devam edebilirsin.',
+            actionLabel: 'Geri Dön',
+            onAction: () => Navigator.of(context).maybePop(),
+          ),
+        ),
       );
     }
 

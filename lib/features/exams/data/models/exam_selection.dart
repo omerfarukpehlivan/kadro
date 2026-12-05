@@ -862,6 +862,19 @@ class ExamSelection {
         _stringListsEqual(other.selectedFieldLessons, selectedFieldLessons);
   }
 
+  /// Bu seçimin istediği soru metin varyantı (`TASK-196`).
+  ///
+  /// E-KPSS `İşitme-1` ve `Zihinsel` adayları sadeleştirilmiş (`'simplified'`)
+  /// ve etiketsiz (`source_variant = NULL`) soruları görür; diğer seçimlerde
+  /// `null` döner (standart ve etiketsiz sorular görünür, sade sorular gizlenir).
+  /// Ortak beklenen çıktılar: `docs/parity_fixtures/question_visibility.json`.
+  String? get preferredSourceVariant =>
+      family == KpssExamFamily.ekpss &&
+          (disabilityGroup == DisabilityGroup.isitme1 ||
+              disabilityGroup == DisabilityGroup.zihinsel)
+      ? 'simplified'
+      : null;
+
   /// Bu sınav seçimi için veritabanı veya yerel soru havuzunda kabul edilen
   /// `exam_scopes` kapsam etiketleri kümesi (`TASK-165` & `TASK-166`).
   ///

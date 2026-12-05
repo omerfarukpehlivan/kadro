@@ -151,22 +151,32 @@ class Question {
     }
 
     final normalizedSource = _normalizeOptionalTag(sourceVariant);
-    final normalizedPreferred = _normalizeOptionalTag(preferredSourceVariant);
+    // Çağıran varyant vermese bile seçimin kendi varyantı uygulanır (`TASK-196`).
+    final normalizedPreferred = _normalizeOptionalTag(
+      preferredSourceVariant ?? selection.preferredSourceVariant,
+    );
     if (normalizedPreferred != null) {
       if (normalizedSource != null && normalizedSource != normalizedPreferred) {
         return false;
       }
     } else if (normalizedSource == 'simplified') {
-      final isHearingAdapted =
-          selection.family == KpssExamFamily.ekpss &&
-          selection.disabilityGroup == DisabilityGroup.isitme1;
-      if (!isHearingAdapted) {
-        return false;
-      }
+      return false;
     }
 
     return true;
   }
+
+  /// Cihaza indirilmiş paketi okurken uygulanan süzgeç (`TASK-196`).
+  ///
+  /// Paket kimliği E-KPSS engel grubunu içermediği için başka grupla indirilmiş
+  /// sorular burada elenir. Diğer aileler kendi kapsamlarıyla indirdiği paketi
+  /// olduğu gibi okur.
+  static List<Question> visibleInDownload(
+    List<Question> questions,
+    ExamSelection selection,
+  ) => selection.family == KpssExamFamily.ekpss
+      ? questions.where((q) => q.matchesSelection(selection)).toList()
+      : questions;
 
   static bool _matchesSubBranch(
     String normalizedSubBranch,

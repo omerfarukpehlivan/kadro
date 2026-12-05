@@ -12,6 +12,8 @@ import 'package:kadro/features/games/data/models/concept_match_set.dart';
 import 'package:kadro/features/games/data/models/true_false_item.dart';
 import 'package:kadro/features/lessons/data/curriculum_registry.dart';
 import 'package:kadro/features/quiz/data/models/question.dart';
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show PostgrestFilterBuilder, PostgrestList;
 
 /// Kapasite sınırlı (Bounded LRU) ve süre sınırlı (TTL) bellek içi önbellek.
 ///
@@ -118,10 +120,11 @@ class QuestionRepository {
       'source_variant';
   @visibleForTesting
   static const String trueFalseColumns =
-      'id, lesson, topic, prompt_text, interaction_data, explanation';
+      'id, lesson, topic, prompt_text, interaction_data, explanation, '
+      'exam_scopes';
   @visibleForTesting
   static const String matchingColumns =
-      'id, lesson, topic, prompt_text, interaction_data';
+      'id, lesson, topic, prompt_text, interaction_data, exam_scopes';
 
   static final _LruTtlCache<String, List<Question>> _cachedQuestions =
       _LruTtlCache<String, List<Question>>(
@@ -134,7 +137,8 @@ class QuestionRepository {
       _LruTtlCache<String, List<Question>>(maxEntries: 6, ttl: cacheTtl);
   static final Map<String, (DateTime, List<TrueFalseItem>)> _cachedTrueFalse =
       {};
-  static (DateTime, List<ConceptMatchSet>)? _cachedConceptMatchSets;
+  static final Map<String, (DateTime, List<ConceptMatchSet>)>
+  _cachedConceptMatchSets = {};
 
   const QuestionRepository({
     this.assetPath = 'assets/data/questions/sample_questions.json',
@@ -219,9 +223,10 @@ class QuestionRepository {
   /// filtrelenmiş akış döndüren `getDistractorHuntQuestions()` servis metodudur.
   Future<List<Question>> fetchDistractorHuntQuestions({
     String? lesson,
+    ExamSelection selection = ExamSelection.initial,
     int limit = 10,
   }) async {
-    final pool = await fetchQuestions(lesson: lesson);
+    final pool = await fetchQuestions(lesson: lesson, selection: selection);
     final trapQuestions = pool
         .where(
           (q) =>
@@ -378,14 +383,8 @@ class QuestionRepository {
   };
 
   /// E-KPSS İşitme-1 ve Zihinsel kitapçıklarında sadeleştirilmiş metin varyantını döndürür.
-  static String? preferredSourceVariantFor(ExamSelection selection) {
-    if (selection.family == KpssExamFamily.ekpss &&
-        (selection.disabilityGroup == DisabilityGroup.isitme1 ||
-            selection.disabilityGroup == DisabilityGroup.zihinsel)) {
-      return 'simplified';
-    }
-    return null;
-  }
+  static String? preferredSourceVariantFor(ExamSelection selection) =>
+      selection.preferredSourceVariant;
 
   ExamSelection _selectionForBlueprint(
     ExamSelection base,
@@ -883,11 +882,19 @@ class QuestionRepository {
     return picked;
   }
 
-  /// Belirli bir derse (`lessonName`) ait soruları yerel dosyadan filtreleyerek döner.
-  Future<List<Question>> getQuestionsByLesson(String lessonName) async {
+  /// Belirli bir derse (`lessonName`) ait, [selection] kapsamında görünen
+  /// soruları yerel dosyadan döner (`TASK-196`).
+  Future<List<Question>> getQuestionsByLesson(
+    String lessonName, {
+    ExamSelection selection = ExamSelection.initial,
+  }) async {
     final allQuestions = await loadAllQuestions();
     return allQuestions
-        .where((question) => question.lesson == lessonName)
+        .where(
+          (question) =>
+              question.lesson == lessonName &&
+              question.matchesSelection(selection),
+        )
         .toList();
   }
 
@@ -903,21 +910,19 @@ class QuestionRepository {
   }
 
   static String _buildFetchCacheKey({
-    ExamSelection? selection,
+    required ExamSelection selection,
     String? lesson,
     String? topic,
     String? difficulty,
     String? preferredSourceVariant,
     required int limit,
   }) {
-    final scopeKey = selection?.scopeKey ?? 'all';
-    final subBranch = selection == null
-        ? 'none'
-        : (_resolveSubBranchForSelection(selection) ??
-              selection.curriculumNamespace);
-    final disabilityKey = selection?.disabilityGroup.key ?? 'none';
+    final subBranch =
+        _resolveSubBranchForSelection(selection) ??
+        selection.curriculumNamespace;
+    final disabilityKey = selection.disabilityGroup.key;
     return [
-      scopeKey,
+      selection.scopeKey,
       subBranch,
       disabilityKey,
       lesson ?? 'all',
@@ -929,20 +934,18 @@ class QuestionRepository {
   }
 
   Future<({List<Question> questions, bool isDedicatedScopeAsset})>
-  _loadLocalPoolForSelection(ExamSelection? selection) async {
-    if (selection != null) {
-      final candidatePaths = <String>[
-        scopedAssetPathFor(selection),
-        if (selection.family == KpssExamFamily.bGrubu)
-          'assets/data/scopes/${selection.educationLevel.key}_gk.json',
-      ];
-      for (final path in candidatePaths) {
-        try {
-          final scoped = await _loadAndParseAssetFile(path);
-          return (questions: scoped, isDedicatedScopeAsset: true);
-        } catch (_) {
-          // İlgili kapsam dosyası bulunamadıysa sıradaki adaya veya çekirdek JSON'a geç.
-        }
+  _loadLocalPoolForSelection(ExamSelection selection) async {
+    final candidatePaths = <String>[
+      scopedAssetPathFor(selection),
+      if (selection.family == KpssExamFamily.bGrubu)
+        'assets/data/scopes/${selection.educationLevel.key}_gk.json',
+    ];
+    for (final path in candidatePaths) {
+      try {
+        final scoped = await _loadAndParseAssetFile(path);
+        return (questions: scoped, isDedicatedScopeAsset: true);
+      } catch (_) {
+        // İlgili kapsam dosyası bulunamadıysa sıradaki adaya veya çekirdek JSON'a geç.
       }
     }
     final pool = await loadSampleQuestions();
@@ -952,6 +955,10 @@ class QuestionRepository {
   /// Supabase `public.questions` tablosundan ders, konu ve sınav kapsamı bazında soruları çeker.
   /// Bulut bağlantısı yoksa veya hata alınırsa önce `assets/data/scopes/<ns>.json`,
   /// yoksa `sample_questions.json` yedeğine düşer (Offline Fallback).
+  ///
+  /// Her yol `exam_scopes` ve `source_variant` süzer (`TASK-196`): [selection]
+  /// verilmezse [ExamSelection.initial] (KPSS Lisans) uygulanır, süzgeç boş
+  /// dönerse süzülmemiş havuza düşülmez.
   ///
   /// Performans & Maliyet: Bounded LRU + [cacheTtl] önbelleğinden 0ms gecikmeyle döner.
   Future<List<Question>> fetchQuestions({
@@ -964,13 +971,16 @@ class QuestionRepository {
     bool forceRefresh = false,
     int limit = 60,
   }) async {
+    final effectiveSelection = selection ?? ExamSelection.initial;
+    final effectiveVariant =
+        preferredSourceVariant ?? effectiveSelection.preferredSourceVariant;
     final useCache = assetLoader == null;
     final cacheKey = _buildFetchCacheKey(
-      selection: selection,
+      selection: effectiveSelection,
       lesson: lesson,
       topic: topic,
       difficulty: difficulty,
-      preferredSourceVariant: preferredSourceVariant,
+      preferredSourceVariant: effectiveVariant,
       limit: limit,
     );
     final client = assetLoader == null ? SupabaseConfig.clientOrNull : null;
@@ -990,9 +1000,9 @@ class QuestionRepository {
     final future = _fetchQuestionsInternal(
       lesson: lesson,
       topic: topic,
-      selection: selection,
+      selection: effectiveSelection,
       difficulty: difficulty,
-      preferredSourceVariant: preferredSourceVariant,
+      preferredSourceVariant: effectiveVariant,
       strictTopicFilter: strictTopicFilter,
       limit: limit,
       useCache: useCache,
@@ -1013,7 +1023,7 @@ class QuestionRepository {
   Future<List<Question>> _fetchQuestionsInternal({
     required String? lesson,
     required String? topic,
-    required ExamSelection? selection,
+    required ExamSelection selection,
     required String? difficulty,
     required String? preferredSourceVariant,
     required bool strictTopicFilter,
@@ -1039,30 +1049,22 @@ class QuestionRepository {
         if (difficulty != null && difficulty.isNotEmpty) {
           filterQuery = filterQuery.eq('difficulty', difficulty);
         }
-        if (selection != null) {
-          final cloudScopes = <String>{
-            ...selection.acceptedQuestionScopes,
-            if (selection.family == KpssExamFamily.mebAgs &&
-                selection.oabtBranch != OabtBranch.none)
-              'meb_ags',
-          };
-          filterQuery = filterQuery.overlaps(
-            'exam_scopes',
-            cloudScopes.toList(),
-          );
-          final subBranch = _resolveSubBranchForSelection(selection);
-          if (subBranch != null) {
-            filterQuery = filterQuery.or(
-              'sub_branch.is.null,sub_branch.eq.$subBranch',
-            );
-          }
-        }
-        if (preferredSourceVariant != null &&
-            preferredSourceVariant.isNotEmpty) {
+        final cloudScopes = <String>{
+          ...selection.acceptedQuestionScopes,
+          if (selection.family == KpssExamFamily.mebAgs &&
+              selection.oabtBranch != OabtBranch.none)
+            'meb_ags',
+        };
+        filterQuery = filterQuery.overlaps('exam_scopes', cloudScopes.toList());
+        final subBranch = _resolveSubBranchForSelection(selection);
+        if (subBranch != null) {
           filterQuery = filterQuery.or(
-            'source_variant.is.null,source_variant.eq.$preferredSourceVariant',
+            'sub_branch.is.null,sub_branch.eq.$subBranch',
           );
         }
+        filterQuery = filterQuery.or(
+          _sourceVariantCloudFilter(preferredSourceVariant),
+        );
 
         // Deterministik ve sabit sıralama: Önce order_index'e göre artan,
         // Anti-Scraping: Tek seferde en fazla [limit] (varsayılan: 60) soru çekilebilir.
@@ -1075,11 +1077,10 @@ class QuestionRepository {
               .where(
                 (q) =>
                     q.options.isNotEmpty &&
-                    (selection == null ||
-                        q.matchesSelection(
-                          selection,
-                          preferredSourceVariant: preferredSourceVariant,
-                        )),
+                    q.matchesSelection(
+                      selection,
+                      preferredSourceVariant: preferredSourceVariant,
+                    ),
               )
               .toList();
 
@@ -1104,32 +1105,32 @@ class QuestionRepository {
               .toList();
         }
 
-        if (selection != null) {
-          final matchedScope = scopedPool
+        final matchedScope = scopedPool
+            .where(
+              (q) => q.matchesSelection(
+                selection,
+                preferredSourceVariant: preferredSourceVariant,
+              ),
+            )
+            .toList();
+
+        if (matchedScope.isNotEmpty) {
+          scopedPool = matchedScope;
+        } else if (!localResult.isDedicatedScopeAsset &&
+            selection.family == KpssExamFamily.bGrubu &&
+            (lesson == null || _sharedBGroupGkLessonNames.contains(lesson))) {
+          // Ön Lisans / Ortaöğretim B Grubu GK için ortak GK çekirdek havuzu yedeği
+          scopedPool = scopedPool
               .where(
-                (q) => q.matchesSelection(
-                  selection,
-                  preferredSourceVariant: preferredSourceVariant,
-                ),
+                (q) =>
+                    _sharedBGroupGkLessonNames.contains(q.lesson) &&
+                    q.examScopes.contains('lisans_gk') &&
+                    q.disabilityVariant == null &&
+                    q.sourceVariant != 'simplified',
               )
               .toList();
-
-          if (matchedScope.isNotEmpty) {
-            scopedPool = matchedScope;
-          } else if (!localResult.isDedicatedScopeAsset &&
-              selection.family == KpssExamFamily.bGrubu &&
-              (lesson == null || _sharedBGroupGkLessonNames.contains(lesson))) {
-            // Ön Lisans / Ortaöğretim B Grubu GK için ortak GK çekirdek havuzu yedeği
-            scopedPool = scopedPool
-                .where(
-                  (q) =>
-                      _sharedBGroupGkLessonNames.contains(q.lesson) &&
-                      q.examScopes.contains('lisans_gk'),
-                )
-                .toList();
-          } else {
-            scopedPool = const <Question>[];
-          }
+        } else {
+          scopedPool = const <Question>[];
         }
 
         if (lesson != null && lesson.isNotEmpty) {
@@ -1146,20 +1147,14 @@ class QuestionRepository {
             }
           }
 
-          if (resolved == null) {
-            if (lessonQuestions.isNotEmpty) {
-              resolved = lessonQuestions;
-            } else {
-              resolved = selection == null ? scopedPool : const <Question>[];
-            }
-          }
+          resolved ??= lessonQuestions;
         } else {
           resolved = scopedPool;
         }
       } catch (_) {
-        resolved = selection == null
-            ? defaultSampleQuestions
-            : const <Question>[];
+        resolved = defaultSampleQuestions
+            .where((q) => q.matchesSelection(selection))
+            .toList();
       }
     }
 
@@ -1169,13 +1164,40 @@ class QuestionRepository {
     return resolved;
   }
 
+  /// PostgREST `source_variant` süzgeci: istenen varyant + etiketsiz satırlar;
+  /// varyant istenmiyorsa sade (`simplified`) olmayan her satır.
+  static String _sourceVariantCloudFilter(String? preferred) =>
+      preferred != null && preferred.isNotEmpty
+      ? 'source_variant.is.null,source_variant.eq.$preferred'
+      : 'source_variant.is.null,source_variant.neq.simplified';
+
+  /// Etkileşimli içerik (doğru/yanlış, eşleştirme) sorgusuna seçimin kapsam,
+  /// varyant ve engel grubu süzgecini ekler (`TASK-196`).
+  static PostgrestFilterBuilder<PostgrestList> _applyAudienceFilter(
+    PostgrestFilterBuilder<PostgrestList> query,
+    ExamSelection selection,
+  ) {
+    final scoped = query
+        .overlaps('exam_scopes', selection.acceptedQuestionScopes.toList())
+        .or(_sourceVariantCloudFilter(selection.preferredSourceVariant));
+    return selection.family == KpssExamFamily.ekpss
+        ? scoped.or(
+            'disability_variant.is.null,'
+            'disability_variant.eq.${selection.disabilityGroup.key}',
+          )
+        : scoped.isFilter('disability_variant', null);
+  }
+
   /// Supabase `public.questions` tablosundan doğru/yanlış önermelerini çeker.
   /// Çevrimdışı veya hata durumunda yerel `sampleTrueFalseItems` havuzuna düşer.
   Future<List<TrueFalseItem>> fetchTrueFalseItems({
     String? lesson,
+    ExamSelection selection = ExamSelection.initial,
     bool forceRefresh = false,
   }) async {
-    final cacheKey = lesson ?? 'all';
+    final cacheKey =
+        '${selection.scopeKey}|${selection.disabilityGroup.key}|'
+        '${lesson ?? 'all'}';
     if (!forceRefresh && _cachedTrueFalse.containsKey(cacheKey)) {
       final cached = _cachedTrueFalse[cacheKey]!;
       if (DateTime.now().difference(cached.$1) < cacheTtl &&
@@ -1188,10 +1210,13 @@ class QuestionRepository {
     final client = SupabaseConfig.clientOrNull;
     if (client != null) {
       try {
-        var query = client
-            .from('questions')
-            .select(trueFalseColumns)
-            .eq('question_type', 'true_false');
+        var query = _applyAudienceFilter(
+          client
+              .from('questions')
+              .select(trueFalseColumns)
+              .eq('question_type', 'true_false'),
+          selection,
+        );
 
         if (lesson != null && lesson.isNotEmpty) {
           query = query.eq('lesson', lesson);
@@ -1213,6 +1238,7 @@ class QuestionRepository {
                       .toString(),
                   isTrue: (interaction['isTrue'] as bool?) ?? true,
                   explanation: (row['explanation'] ?? '').toString(),
+                  examScopes: ExamSelection.parseExamScopes(row['exam_scopes']),
                 );
               })
               .where((item) => item.statement.isNotEmpty)
@@ -1252,10 +1278,12 @@ class QuestionRepository {
   /// Supabase `public.questions` tablosundan kavram eşleştirme setlerini çeker.
   /// Çevrimdışı veya hata durumunda yerel `sampleConceptMatchSets` havuzuna düşer.
   Future<List<ConceptMatchSet>> fetchConceptMatchSets({
+    ExamSelection selection = ExamSelection.initial,
     bool forceRefresh = false,
   }) async {
-    if (!forceRefresh && _cachedConceptMatchSets != null) {
-      final cached = _cachedConceptMatchSets!;
+    final cacheKey = '${selection.scopeKey}|${selection.disabilityGroup.key}';
+    final cached = _cachedConceptMatchSets[cacheKey];
+    if (!forceRefresh && cached != null) {
       if (DateTime.now().difference(cached.$1) < cacheTtl &&
           cached.$2.isNotEmpty) {
         return cached.$2;
@@ -1266,10 +1294,13 @@ class QuestionRepository {
     final client = SupabaseConfig.clientOrNull;
     if (client != null) {
       try {
-        final List<dynamic> response = await client
-            .from('questions')
-            .select(matchingColumns)
-            .eq('question_type', 'matching');
+        final List<dynamic> response = await _applyAudienceFilter(
+          client
+              .from('questions')
+              .select(matchingColumns)
+              .eq('question_type', 'matching'),
+          selection,
+        );
 
         if (response.isNotEmpty) {
           final cloudSets = <ConceptMatchSet>[];
@@ -1298,6 +1329,7 @@ class QuestionRepository {
                           .toString(),
                   lesson: (row['lesson'] ?? 'Genel Kültür').toString(),
                   pairs: pairs,
+                  examScopes: ExamSelection.parseExamScopes(row['exam_scopes']),
                 ),
               );
             }
@@ -1319,7 +1351,7 @@ class QuestionRepository {
     }
 
     result ??= sampleConceptMatchSets;
-    _cachedConceptMatchSets = (DateTime.now(), result);
+    _cachedConceptMatchSets[cacheKey] = (DateTime.now(), result);
     return result;
   }
 
@@ -1329,7 +1361,7 @@ class QuestionRepository {
     _inFlightQuestionFetches.clear();
     _cachedAssetPools.clear();
     _cachedTrueFalse.clear();
-    _cachedConceptMatchSets = null;
+    _cachedConceptMatchSets.clear();
   }
 
   /// Testlerde bounded LRU önbellek doluluk sınırını doğrulamak için kullanılır.

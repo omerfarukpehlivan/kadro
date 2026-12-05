@@ -6,6 +6,7 @@ import 'package:kadro/features/exams/data/models/exam_selection.dart';
 import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
 import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
 import 'package:kadro/features/profile/presentation/paywall_screen.dart';
+import 'package:kadro/features/quiz/data/models/question.dart';
 import 'package:kadro/features/quiz/data/models/quiz_mode.dart';
 import 'package:kadro/features/quiz/data/question_repository.dart';
 import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
@@ -74,7 +75,10 @@ Future<void> launchBlueprintExamWithGuard({
       Navigator.of(context, rootNavigator: true).push(
         MaterialPageRoute(
           builder: (_) => QuizScreen(
-            questions: questions ?? const [],
+            questions: Question.visibleInDownload(
+              questions ?? const [],
+              selection,
+            ),
             blueprint: blueprint,
             examSelection: selection,
             applyExtraTime: applyExtraTime,
@@ -206,7 +210,7 @@ Future<void> exportBlueprintPdfWithGuard({
     if (!context.mounted) return;
     await TestPdfExportSheet.show(
       context: context,
-      questions: questions ?? const [],
+      questions: Question.visibleInDownload(questions ?? const [], selection),
       title: effectiveTitle,
       examScopeLabel: selection.displayTitle,
     );

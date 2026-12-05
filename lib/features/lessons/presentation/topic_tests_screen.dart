@@ -95,7 +95,7 @@ class _TopicTestsScreenState extends ConsumerState<TopicTestsScreen> {
       final local = await ref
           .read(offlineDownloadServiceProvider)
           .getDownloadedQuestions(packageId);
-      fetched = local ?? [];
+      fetched = Question.visibleInDownload(local ?? [], selection);
     } else {
       try {
         final repo = ref.read(questionRepositoryProvider);

@@ -237,6 +237,15 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-193** | **Kademeli Reklam Politikası: Yeni Kullanıcı Balayı, Faz Geçişleri & Sunucu Taraflı Reklam Ödülü** | Kurallar [`docs/ad_policy.md`](ad_policy.md): ilk 3 aktif gün hiç reklam yok, kota bitince reklamsız "Hoş geldin hediyesi" +20 (günde 1); 4.–10. aktif gün yalnızca isteğe bağlı ödüllü reklam (+20, günde en çok 5); 11. aktif gün + 14. takvim günü sonrası günde en çok 2, 25. aktif gün + 30. takvim günü sonrası en çok 4 geçiş reklamı (yalnızca test sonucundan çıkışta; yayında kapalı başlar, deneyle açılır). İki platform aynı saf karar fonksiyonunu (`ad_policy.dart` / `ad-policy.ts`) ve `ad_policy.json` parity fixture'ını kullanır; sayaçlar `user_ad_state` tablosunda, ayarlar `app_config.ad_policy`'de, ek soru hakkı yalnızca `claim_welcome_gift` / `claim_ad_reward` RPC'leriyle verilir. Migration: `21_task193_ad_policy.sql`. İstemler: [`docs/gorev_istemleri/TASK-193_gemini.md`](gorev_istemleri/TASK-193_gemini.md) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-194** | **Karalama Kâğıdı: Matematik Sorularında Kalemle Çözüm Alanı (Tablet · Telefon · Web)** | Uygun sorularda (Matematik & Geometri vb. veya şekilli soru) "Karala" ile açılan çizim kâğıdı: ekran boyutuna göre 3 düzen (yatay tablet/masaüstü: soru solda dar panel + kâğıt; dikey tablet: soru üstte daraltılabilir; telefon: soru şeridi kâğıdın üstüne açılır), kalem (3 kalınlık × 4 renk), fosforlu, kısmi/tüm çizgi silgisi, geri al/yinele, 5 sayfa, kareli/çizgili/düz kâğıt, avuç içi reddi (ilk kalem dokunuşunda), cevap şeridi (A–E + Onayla/Sonraki). Karalamalar yalnızca bellekte, Supabase değişikliği yok; ortak kurallar `docs/parity_fixtures/scratchpad.json`. Spesifikasyon ve istemler: [`docs/gorev_istemleri/TASK-194_karalama_kagidi.md`](gorev_istemleri/TASK-194_karalama_kagidi.md) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-195** | **B Grubu Birebir Kopya Soruların Silinmesi (580 Kayıt) & Test Sayısı Hizalaması** | `25_task195_delete_duplicate_questions.sql` ile iki kez yüklenmiş 580 soru silinir (3.480 → 2.900; yedek tablolu), atıflar kalan kimliğe taşınır; test sayıları 348 → 290. Migration canlıda çalıştırıldı ve doğrulandı (2026-12-05) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
+| **TASK-196** | **E-KPSS Soru Sızıntısını Kapatma & Varyant Görünürlüğü** | Kapsam süzmeyen sorgu yolları kapatılır; sade/standart soru her engel grubunda doğru görünür | ✅ **Tamamlandı** | ✅ | ✅ |
+| **TASK-197** | **E-KPSS Boş Konu ve Boş Dersleri Doğru Gösterme** | Sorusu olmayan konu test varmış gibi görünüp boş açılmaz | ⏳ **Planlandı** | ❌ | ❌ |
+| **TASK-198** | **Türk Kültür ve Medeniyetleri Sorularını Yayına Alma** | 40 standart ve 20 sade soru kontrol edilip aktif edilir | ⏳ **Planlandı** | ❌ | ❌ |
+| **TASK-199** | **E-KPSS Güncel Soruları (Doğru Şık Yığılması Düzeltmesi dahil)** | Standart kitapçıkta boş olan Güncel dersi doldurulur | ⏳ **Planlandı** | ❌ | ❌ |
+| **TASK-200** | **E-KPSS Deneme, Puan ve Süre Uyumu** | Deneme, süre ve ek süreler 2026 kılavuzuyla uyuşur | ⏳ **Planlandı** | ❌ | ❌ |
+| **TASK-201** | **E-KPSS Erişilebilirlik Kontrolü** | Görme engelli aday uygulamayı ekran okuyucuyla kullanabilir | ⏳ **Planlandı** | ❌ | ❌ |
+| **TASK-202** | **E-KPSS İçerik Kontrolü** | Yayına girecek sorular örneklemle okunur, hatalılar düzeltilir | ⏳ **Planlandı** | ❌ | ❌ |
+| **TASK-203** | **E-KPSS Kilidinin Açılması (İlk Yayın)** | E-KPSS ilk yayında seçilebilir olur | ⏳ **Planlandı** | ❌ | ❌ |
+| **TASK-204** | **E-KPSS İşitme-1 ve Zihinsel İçeriğini Güçlendirme** | Bu iki kitapçık için Tarih, Güncel ve sınav düzeyi içerik artırılır | ⏳ **Planlandı** | ❌ | ❌ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
 ### 📊 Aktif Mobil & Web Eşleniklik Özeti
@@ -5967,17 +5976,19 @@ ADIM 1: `tools/` içindeki soru doğrulama ve ayrıştırma betiklerini güncell
 - [ ] Hatalı tombolo sorusunun (`3178033d`) B Grubu'nda düzeltilmesi
 - [x] 📱 Konu adlarının havuzla eşitlenmesi (`PLAN.md` §4 #1)
 - [x] 🌐 Konu adlarının havuzla eşitlenmesi (`PLAN.md` §4 #1)
-- [ ] 🌐 `simplified` varyantının `zihinsel` için de istenmesi (§4 #2)
-- [ ] 🌐 Boş süzgeçte süzülmemiş havuza düşmenin kaldırılması (§4 #3)
-- [ ] 📱🌐 `preferred` verilmeyen yollarda `zihinsel` görünürlüğü (§4 #4)
-- [ ] 📱🌐 `standard` / `simplified` eşleniklik örnekleri (§4 #5)
-- [ ] 📱🌐 Seçim süzmeyen havuz yollarının kapatılması (§4 #7)
+- [x] 🌐 `simplified` varyantının `zihinsel` için de istenmesi (§4 #2)
+- [x] 🌐 Boş süzgeçte süzülmemiş havuza düşmenin kaldırılması (§4 #3)
+- [x] 📱🌐 `preferred` verilmeyen yollarda `zihinsel` görünürlüğü (§4 #4)
+- [x] 📱🌐 `standard` / `simplified` eşleniklik örnekleri (§4 #5)
+- [x] 📱🌐 Seçim süzmeyen havuz yollarının kapatılması (§4 #7)
 - [ ] 📱🌐 Sorusu olmayan konuların boş test göstermemesi
 - [ ] Soruların uzman içerik kontrolü
 - [ ] Güncel sorularının paylaşımı (doğru şık yığılması düzeltildikten sonra)
 - [ ] Engelli Hakları içeriği (sınavda çıktığı teyit edilirse)
 - [ ] E-KPSS konu anlatımı, deneme ve etkileşimli içerik
 - [ ] Soruların yayına alınması (`is_active = true`) ve aile kilidinin açılması
+
+> Açık maddeler `TASK-196`–`TASK-204` olarak ayrıldı (E-KPSS İlk Yayın Paketi).
 
 ### 📦 TASK-142 [Ertelendi · İleri Faz]: KPSS DHBT (DHBT-1 Ortak + DHBT-2 3 Öğrenim Düzeyi) Soru, Bilgi Kartı & Eşleştirme Havuzu
 
@@ -7947,3 +7958,181 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 - [x] Migration canlı Supabase'de çalıştırıldı; salt okuma ile doğrulandı (2.900 soru, 290 test, birebir kopya yok, 189 konu bölümünde kırık kontrol sorusu yok, yedek tablosu istemcilere kapalı)
 - [x] Web test sayıları güncellendi (eski toplamları yazan vitrin metni bulunmadı)
 
+### 🚀 E-KPSS İlk Yayın Paketi (`TASK-196`–`TASK-204`)
+
+> **Kullanıcı kararı (2026-12-05):** E-KPSS de ilk yayında olacak (`TASK-179` kilidinin E-KPSS kısmı `TASK-203` ile kaldırılır). Görevler sırayla tek tek yapılır; her iş bittiğinde ilgili kutu aynı turda işaretlenir.
+
+### 📦 TASK-196: E-KPSS Soru Sızıntısını Kapatma & Varyant Görünürlüğü
+
+- **Durum:** ✅ Tamamlandı (2026-12-05; commit edilmedi) · 🌐 Web ✅ · 📱 Mobil ✅
+- **Amaç:** Kapsam süzmeyen sorgu yolları kapatılır; sade/standart soru her engel grubunda doğru görünür.
+- **Bağımlılık:** —
+
+#### 🔗 Ortak Sözleşme
+- Soru seçen her yol `exam_scopes` ve `source_variant` süzer; süzgeç boş dönerse süzülmemiş havuza düşülmez; `zihinsel` de `isitme1` gibi `simplified` görür. `docs/parity_fixtures` altına `standard` / `simplified` görünürlük örnekleri eklenir.
+
+#### 📱 Mobil Kapsamı
+- `fetchDistractorHuntQuestions` ve diğer süzmeyen yollar; `question.dart` `preferred` verilmeyen dalda `zihinsel` (PLAN.md §4 #4, #7).
+
+#### 🌐 Web Kapsamı
+- `public-cache.ts` konu sayıları ve deneme havuzu, `studio-queries.ts` yedeği ve `zihinsel`, `question.ts` `matchesExamSelection` (§4 #2–#4, #7).
+
+#### 📝 Uygulama Notu (2026-12-05)
+- Varyant artık seçimden türetilir: `İşitme-1` / `Zihinsel` sade ve `NULL`, diğer seçimler `standard` ve `NULL` görür. KPSS B görünürlüğü değişmedi (canlı salt okuma: üç düzeyde 2.900 çoktan seçmeli, 101 D/Y, 20 eşleştirme).
+- 📱 `fetchQuestions` seçim verilmezse KPSS Lisans süzer; çeldirici avı, ders indirme yedeği, D/Y ve eşleştirme sorguları, indirilen E-KPSS paketleri ve boş sonuçta örnek soru gösterimi (B dışı seçim) kapatıldı.
+- 🌐 Konu sayıları, konu testi, deneme, bölüm sonu kontrol soruları ve hız oyunları süzülür; süzülmemiş havuza düşen yedekler ve kullanılmayan `fetchCachedBlueprintQuestions` kaldırıldı. Kurallar `src/domain/question-pool.ts` içinde.
+- Bilinçli olarak süzülmeyen: kimlikle yükleme (yarım test, yanlış defteri, PDF `question_ids`, Leitner `ids`) — kullanıcının kendi kayıtlı sorularını geri getirir; sabit B denemesi (`mock_exam_items`).
+
+#### ✅ Kabul Kriterleri
+- [x] E-KPSS sorusu aktif olsa bile KPSS B kullanıcısının hiçbir ekranında görünmez (test: `test/ekpss_question_leak_test.dart`, web `tests/parity/question-pool.test.ts`)
+- [x] İki platform aynı eşleniklik örneklerini geçer (`docs/parity_fixtures/question_visibility.json`)
+
+### 📦 TASK-197: E-KPSS Boş Konu ve Boş Dersleri Doğru Gösterme
+
+- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Amaç:** Sorusu olmayan konu test varmış gibi görünüp boş açılmaz.
+- **Bağımlılık:** TASK-196
+
+#### 🔗 Ortak Sözleşme
+- Test sayısı yalnız gerçek havuzdan gelir; sorusu olmayan konu gizlenir veya "Yakında" gösterilir. Engel grubuna göre havuz farklıdır.
+
+#### 📱 Mobil Kapsamı
+- Ders / konu ekranları, planlayıcı ve yedek test sayısı.
+
+#### 🌐 Web Kapsamı
+- Aynı davranış (`curriculum.ts`, ders stüdyosu, planlayıcı).
+
+#### ✅ Kabul Kriterleri
+- [ ] Dört engel grubu ve üç düzeyde boş açılan konu testi yoktur
+
+### 📦 TASK-198: Türk Kültür ve Medeniyetleri Sorularını Yayına Alma
+
+- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Amaç:** 40 standart ve 20 sade soru kontrol edilip aktif edilir.
+- **Bağımlılık:** TASK-196
+
+#### 🔗 Ortak Sözleşme
+- `is_active = true` yalnız onaylanan sorulara, migration dosyasıyla. Diğer pasif 300 sade soru TASK-204 kapsamındadır.
+
+#### 📱 Mobil Kapsamı
+- Yayın sonrası konu testleri doğrulanır.
+
+#### 🌐 Web Kapsamı
+- Yayın sonrası konu testleri doğrulanır.
+
+#### ✅ Kabul Kriterleri
+- [ ] Örnek okuma bitti
+- [ ] Migration canlıda çalıştırıldı ve doğrulandı
+
+### 📦 TASK-199: E-KPSS Güncel Soruları (Doğru Şık Yığılması Düzeltmesi dahil)
+
+- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Amaç:** Standart kitapçıkta boş olan Güncel dersi doldurulur.
+- **Bağımlılık:** TASK-196
+
+#### 🔗 Ortak Sözleşme
+- B Güncel havuzunda doğru şık dağılımı düzeltilir (şık sırası ve `correctIndex` birlikte), sonra `26` kuralına Güncel eklenir. Yetersiz kalırsa yeni soru yazılır.
+
+#### 📱 Mobil Kapsamı
+- Şık sırası değişikliğinin yanlış defteri ve yarım testlere etkisi denetlenir.
+
+#### 🌐 Web Kapsamı
+- Aynı denetim ve önbellek yenileme.
+
+#### ✅ Kabul Kriterleri
+- [ ] Güncel'de her doğru şık harfi %15–25
+- [ ] Standart kitapçıkta Güncel konu testleri açılır
+
+### 📦 TASK-200: E-KPSS Deneme, Puan ve Süre Uyumu
+
+- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Amaç:** Deneme, süre ve ek süreler 2026 kılavuzuyla uyuşur.
+- **Bağımlılık:** TASK-196
+
+#### 🔗 Ortak Sözleşme
+- 60 soru / 60 dk; ders sayıları Türkçe 15, Matematik 15, İnkılap 10, Yurttaşlık 6, Kültür 3, Coğrafya 5, Güncel 6. Ek süre (kılavuz 3.1): işitme 20 dk, görme okuyuculu 40 dk, az gören 30 dk, zihinsel 20 dk (okuyuculu 40), yaygın gelişimsel bozukluk / öğrenme güçlüğü 20 dk. Koddaki gruplar bunu karşılamıyor (ör. İşitme-2 `genel` içinde ve ek süresiz).
+
+#### 📱 Mobil Kapsamı
+- `DisabilityGroup`, deneme blueprint'i, `EkpssScoreEngine`, deneme akışı.
+
+#### 🌐 Web Kapsamı
+- Eşlenik tipler, blueprint ve puan motoru.
+
+#### ✅ Kabul Kriterleri
+- [ ] Deneme resmî ders dağılımıyla eksiksiz üretilir
+- [ ] Ek süre seçenekleri kılavuzla eşleşir (eşleniklik örneği)
+
+### 📦 TASK-201: E-KPSS Erişilebilirlik Kontrolü
+
+- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Amaç:** Görme engelli aday uygulamayı ekran okuyucuyla kullanabilir.
+- **Bağımlılık:** TASK-197
+
+#### 🔗 Ortak Sözleşme
+- Görme seçiminde şekilli soru gelmez; matematik ifadeleri anlamlı okunur; büyük punto taşma yapmaz.
+
+#### 📱 Mobil Kapsamı
+- TalkBack / VoiceOver ile ders, test ve deneme akışı.
+
+#### 🌐 Web Kapsamı
+- Ekran okuyucu, klavye ve büyütme ile aynı akış.
+
+#### ✅ Kabul Kriterleri
+- [ ] Ana akış ekran okuyucuyla baştan sona tamamlanır
+- [ ] LaTeX içeren soruların okunuşu doğrulanır
+
+### 📦 TASK-202: E-KPSS İçerik Kontrolü
+
+- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Amaç:** Yayına girecek sorular örneklemle okunur, hatalılar düzeltilir.
+- **Bağımlılık:** —
+
+#### 🔗 Ortak Sözleşme
+- Paylaşılan ve yeni sorulardan ders bazlı örneklem; bulunan hatalar düzeltilir veya `26` dışlama listesine eklenir. Bilinen: tombolo sorusunun kökü hatalı (`3178033d`).
+
+#### 📱 Mobil Kapsamı
+- Kod değişikliği yok.
+
+#### 🌐 Web Kapsamı
+- Kod değişikliği yok.
+
+#### ✅ Kabul Kriterleri
+- [ ] Örneklem ve bulgular kayıt altında
+- [ ] Tombolo sorusu düzeltildi
+
+### 📦 TASK-203: E-KPSS Kilidinin Açılması (İlk Yayın)
+
+- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Amaç:** E-KPSS ilk yayında seçilebilir olur.
+- **Bağımlılık:** TASK-196–202
+
+#### 🔗 Ortak Sözleşme
+- Genel / Görme / İşitme-2 açılır. İşitme-1 ve Zihinsel'in ilk yayında açılıp açılmayacağı TASK-204 sonucuna göre ayrıca kararlaştırılır. `GEMINI.md`, mağaza ve vitrin metinleri güncellenir.
+
+#### 📱 Mobil Kapsamı
+- `KpssExamFamily.isActiveForStudy`, hedef seçici, ilgili testler.
+
+#### 🌐 Web Kapsamı
+- `isExamFamilyActive`, seçici, SEO / vitrin metinleri.
+
+#### ✅ Kabul Kriterleri
+- [ ] E-KPSS seçilip ders, test, deneme ve puan akışı iki platformda uçtan uca denenmiştir
+
+### 📦 TASK-204: E-KPSS İşitme-1 ve Zihinsel İçeriğini Güçlendirme
+
+- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Amaç:** Bu iki kitapçık için Tarih, Güncel ve sınav düzeyi içerik artırılır.
+- **Bağımlılık:** TASK-196
+
+#### 🔗 Ortak Sözleşme
+- Tarih (paylaşılan 19) ve Güncel öncelikli; gerçek kitapçık düzeyine yakın yeni sorular. Pasif 300 sade soru kontrol edilip yayına alınır.
+
+#### 📱 Mobil Kapsamı
+- Yayın sonrası doğrulama.
+
+#### 🌐 Web Kapsamı
+- Yayın sonrası doğrulama.
+
+#### ✅ Kabul Kriterleri
+- [ ] Her derste en az 10 tekrarsız denemelik soru
+- [ ] Açılıp açılmayacağı kararı verildi
