@@ -99,6 +99,13 @@ Supabase projenizde (`https://supabase.com/dashboard/project/<project-id>/sql`):
 - **Not:** Idempotenttir. B sorusu ekleyip düzelttikten sonra yeniden çalıştırın. Yerelde PGlite ile denendi.
 - **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın. Geri alma: dosyanın başındaki not.
 
+### 14. Adım: E-KPSS Türk Kültür ve Medeniyetleri Yayını (`TASK-198`)
+- **Dosya:** `docs/supabase_migrations/27_task198_activate_turk_kultur.sql`
+- **İçerik:** 40 standart ve 20 sade soruyu `is_active = true` yapar.
+- **Ön koşul:** `TASK-196` kodunu içeren web sürümü yayında olmalı.
+- **Not:** 60 satırın tamamı beklenen haliyle yoksa hata verir ve hiçbir şey değiştirmez; idempotenttir. Yerelde PGlite ile denendi, 2026-12-05'te canlıda çalıştırıldı.
+- **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın; sonuç tablosu `standard 40/40`, `simplified 20/20` göstermelidir.
+
 ---
 
 ## 🛡️ Çevrimdışı ve Offline-First Güvencesi

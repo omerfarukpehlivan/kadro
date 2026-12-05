@@ -1,6 +1,6 @@
 # E-KPSS Soru Havuzu Planı (TASK-141)
 
-> **Durum:** Plan onaylandı (2026-12-05). Parti 1–5 üretildi: §3'teki 360 sorunun tamamı (40 standart + 320 sade). 360 soru 2026-12-05'te Supabase'e **pasif** yüklendi (`00_tum_ekpss_yukleme.sql`; kullanıcı sayımı 360). Biçim: [FORMAT.md](FORMAT.md).
+> **Durum:** Plan onaylandı (2026-12-05). Parti 1–5 üretildi: §3'teki 360 sorunun tamamı (40 standart + 320 sade). 360 soru 2026-12-05'te Supabase'e **pasif** yüklendi (`00_tum_ekpss_yukleme.sql`; kullanıcı sayımı 360). Aynı gün `Türk Kültür ve Medeniyetleri` soruları (40 standart + 20 sade) `27_task198_activate_turk_kultur.sql` ile aktif edildi (`TASK-198`); kalan 300 sade soru pasif. Biçim: [FORMAT.md](FORMAT.md).
 > **Veri:** 2026-12-05'te canlı `public.questions` salt okuma ile incelendi (3.480 aktif `multiple_choice`).
 
 ## 1. Hedef yapı (resmî)

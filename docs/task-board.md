@@ -239,7 +239,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-195** | **B Grubu Birebir Kopya Soruların Silinmesi (580 Kayıt) & Test Sayısı Hizalaması** | `25_task195_delete_duplicate_questions.sql` ile iki kez yüklenmiş 580 soru silinir (3.480 → 2.900; yedek tablolu), atıflar kalan kimliğe taşınır; test sayıları 348 → 290. Migration canlıda çalıştırıldı ve doğrulandı (2026-12-05) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-196** | **E-KPSS Soru Sızıntısını Kapatma & Varyant Görünürlüğü** | Kapsam süzmeyen sorgu yolları kapatılır; sade/standart soru her engel grubunda doğru görünür | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-197** | **E-KPSS Boş Konu ve Boş Dersleri Doğru Gösterme** | Sorusu olmayan konu test varmış gibi görünüp boş açılmaz | ✅ **Tamamlandı** | ✅ | ✅ |
-| **TASK-198** | **Türk Kültür ve Medeniyetleri Sorularını Yayına Alma** | 40 standart ve 20 sade soru kontrol edilip aktif edilir | ⏳ **Planlandı** | ❌ | ❌ |
+| **TASK-198** | **Türk Kültür ve Medeniyetleri Sorularını Yayına Alma** | 40 standart ve 20 sade soru kontrol edilip aktif edilir | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-199** | **E-KPSS Güncel Soruları (Doğru Şık Yığılması Düzeltmesi dahil)** | Standart kitapçıkta boş olan Güncel dersi doldurulur | ⏳ **Planlandı** | ❌ | ❌ |
 | **TASK-200** | **E-KPSS Deneme, Puan ve Süre Uyumu** | Deneme, süre ve ek süreler 2026 kılavuzuyla uyuşur | ⏳ **Planlandı** | ❌ | ❌ |
 | **TASK-201** | **E-KPSS Erişilebilirlik Kontrolü** | Görme engelli aday uygulamayı ekran okuyucuyla kullanabilir | ⏳ **Planlandı** | ❌ | ❌ |
@@ -8014,7 +8014,7 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 ### 📦 TASK-198: Türk Kültür ve Medeniyetleri Sorularını Yayına Alma
 
-- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Durum:** ✅ Tamamlandı (2026-12-05) · 🌐 Web ✅ · 📱 Mobil ✅
 - **Amaç:** 40 standart ve 20 sade soru kontrol edilip aktif edilir.
 - **Bağımlılık:** TASK-196
 
@@ -8028,8 +8028,11 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 - Yayın sonrası konu testleri doğrulanır.
 
 #### ✅ Kabul Kriterleri
-- [ ] Örnek okuma bitti
-- [ ] Migration canlıda çalıştırıldı ve doğrulandı
+- [x] Örnek okuma bitti (60 sorunun tamamı; `docs/soru_havuzu/ekpss/OKUMA_TASK198.md`, alan uzmanı okuması değil)
+- [x] Migration yazıldı ve yerelde denendi (`27_task198_activate_turk_kultur.sql`)
+- [x] `TASK-196` / `TASK-197` kodu push edildi (2026-12-05; `kadro` `7b96a8d`, `kadro-web` `c9d95d9`)
+- [x] Süzgeçsiz eski sürüm yayında değil (kullanıcı teyidi: uygulama henüz canlıya çıkmadı)
+- [x] Migration canlıda çalıştırıldı ve doğrulandı (salt okuma: 40 standard + 20 simplified aktif; iki istemcinin kuralıyla üç düzeyde Genel / Görme 4, İşitme-1 / Zihinsel 2 konu testi, KPSS B 0; B soru sayıları değişmedi). E-KPSS kilitli olduğu için ekran üzerinden deneme `TASK-203`'te.
 
 ### 📦 TASK-199: E-KPSS Güncel Soruları (Doğru Şık Yığılması Düzeltmesi dahil)
 
