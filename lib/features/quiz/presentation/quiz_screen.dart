@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kadro/core/config/supabase_config.dart';
 import 'package:kadro/core/theme/app_spacing.dart';
+import 'package:kadro/core/utils/math_text.dart';
 import 'package:kadro/core/utils/responsive_layout.dart';
 import 'package:kadro/features/exams/data/models/exam_selection.dart';
 import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
@@ -22,8 +23,12 @@ import 'package:kadro/features/quiz/data/models/question.dart';
 import 'package:kadro/features/quiz/data/models/quiz_mode.dart';
 import 'package:kadro/features/quiz/data/models/quiz_result.dart';
 import 'package:kadro/features/quiz/data/question_repository.dart';
+import 'package:kadro/features/quiz/data/scratchpad_rules.dart';
 import 'package:kadro/features/quiz/presentation/quiz_result_screen.dart';
 import 'package:kadro/features/quiz/presentation/widgets/option_tile.dart';
+import 'package:kadro/features/quiz/presentation/widgets/scratchpad/scratchpad_answer_strip.dart';
+import 'package:kadro/features/quiz/presentation/widgets/scratchpad/scratchpad_controller.dart';
+import 'package:kadro/features/quiz/presentation/widgets/scratchpad/scratchpad_workspace.dart';
 import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:kadro/features/stats/data/xp_calculator.dart';
@@ -190,6 +195,11 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
   int _baseElapsedSeconds = 0;
   DateTime _startedAt = DateTime.now().toUtc();
   bool _isFinishing = false;
+
+  /// TASK-194: Karalama kâğıdı (yalnızca bellekte; test bitince yok olur).
+  final ScratchpadController _scratchpad = ScratchpadController();
+  ScratchpadIntent _scratchpadIntent = ScratchpadIntent.none;
+  final GlobalKey _scratchExplanationKey = GlobalKey();
 
   ExamSelection _activeExamSelection() {
     if (widget.examSelection != null) return widget.examSelection!;
@@ -358,6 +368,9 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
         }
       });
     }
+    _scratchpad.loadPrefs().then((_) {
+      if (mounted) setState(() {});
+    });
   }
 
   Future<void> _fetchBlueprintMockExam() async {
@@ -435,6 +448,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       );
     }
     _stopwatch.stop();
+    _scratchpad.dispose();
     super.dispose();
   }
 
@@ -630,6 +644,15 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       }
     });
     _persistProgress();
+  }
+
+  void _openScratchpad() {
+    setState(() => _scratchpadIntent = ScratchpadIntent.opened);
+    _scratchpad.markIntroSeen();
+  }
+
+  void _closeScratchpad() {
+    setState(() => _scratchpadIntent = ScratchpadIntent.closed);
   }
 
   void _submitAnswer() {
@@ -1188,6 +1211,126 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
 
     final hasSideVisualAid = isLargeTablet && visualAidCard != null;
 
+    final scratchEligible = ScratchpadRules.isEligible(
+      lesson: question.lesson,
+      hasFigure: question.figureSvg?.isNotEmpty ?? false,
+    );
+
+    final scratchQuestionContent = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _QuestionMetaBar(
+          topic: question.topic,
+          questionNumber: _currentIndex + 1,
+          totalQuestions: _questions.length,
+          isFlagged: isFlagged,
+          onToggleFlag: _toggleFlagQuestion,
+          onOpenPalette: _showQuestionPaletteBottomSheet,
+        ),
+        AppSpacing.gapSm,
+        if (visualAidCard != null) ...[visualAidCard, AppSpacing.gapMd],
+        questionAndOptionsColumn,
+        if (!_isExamMode && _isAnswered) ...[
+          AppSpacing.gapMd,
+          KeyedSubtree(
+            key: _scratchExplanationKey,
+            child: _ExplanationCard(
+              explanation: question.explanation,
+              distractorTrap: question.distractorTrap,
+            ),
+          ),
+        ],
+      ],
+    );
+
+    final Widget normalBody = ResponsiveContentWrapper(
+      maxWidth: hasSideVisualAid ? 1140 : (isWideViewport ? 920 : 720),
+      padding: EdgeInsets.zero,
+      child: Scrollbar(
+        child: ListView(
+          padding: EdgeInsets.symmetric(
+            horizontal: isWideViewport
+                ? 24
+                : ResponsiveBreakpoints.horizontalPadding(context),
+            vertical: isWideViewport ? 10 : 12,
+          ),
+          children: [
+            // Konu Başlığı ve Soru Sayacı (Meta Bar)
+            _QuestionMetaBar(
+              topic: question.topic,
+              questionNumber: _currentIndex + 1,
+              totalQuestions: _questions.length,
+              isFlagged: isFlagged,
+              onToggleFlag: _toggleFlagQuestion,
+              onOpenPalette: _showQuestionPaletteBottomSheet,
+              onOpenScratchpad: scratchEligible ? _openScratchpad : null,
+              showScratchpadIntroDot: !_scratchpad.prefs.introSeen,
+            ),
+            AppSpacing.gapXs,
+
+            // İlerleme Çubuğu (Progress Indicator)
+            LinearProgressIndicator(
+              value: (_currentIndex + 1) / _questions.length,
+            ),
+            if (isWideViewport) AppSpacing.gapSm else AppSpacing.gapMd,
+
+            if (hasSideVisualAid)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(flex: 42, child: visualAidCard),
+                  const SizedBox(width: 20),
+                  Expanded(
+                    flex: 58,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        questionAndOptionsColumn,
+                        AppSpacing.gapSm,
+                        actionButtons,
+                      ],
+                    ),
+                  ),
+                ],
+              )
+            else ...[
+              if (visualAidCard != null) ...[visualAidCard, AppSpacing.gapMd],
+
+              // Soru Metni Kartı + Şıklar (Yüksek Okunabilirlik aktifse ~1.2x ölçek + 2px çerçeve)
+              questionAndOptionsColumn,
+              if (isWideViewport) AppSpacing.gapSm else AppSpacing.gapMd,
+
+              // Aksiyon Butonları (Önceki Soru + Birincil Buton)
+              actionButtons,
+            ],
+
+            if (!_isExamMode && _isAnswered) ...[
+              AppSpacing.gapMd,
+              _ExplanationCard(
+                explanation: question.explanation,
+                distractorTrap: question.distractorTrap,
+              ),
+            ],
+
+            // Zarif Yanlış Defteri Bilgilendirme Kartı (Tek seferlik / kapatılabilir, yalnızca Öğrenme modunda)
+            if (!_isExamMode &&
+                _showMistakeNotice &&
+                !_hasDismissedMistakeNotice) ...[
+              AppSpacing.gapMd,
+              _MistakeNoticeCard(
+                onDismiss: () {
+                  setState(() {
+                    _showMistakeNotice = false;
+                    _hasDismissedMistakeNotice = true;
+                  });
+                },
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 0,
@@ -1236,90 +1379,56 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
           ),
         ],
       ),
-      body: ResponsiveContentWrapper(
-        maxWidth: hasSideVisualAid ? 1140 : (isWideViewport ? 920 : 720),
-        padding: EdgeInsets.zero,
-        child: Scrollbar(
-          child: ListView(
-            padding: EdgeInsets.symmetric(
-              horizontal: isWideViewport
-                  ? 24
-                  : ResponsiveBreakpoints.horizontalPadding(context),
-              vertical: isWideViewport ? 10 : 12,
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final layout = ScratchpadRules.resolveLayout(
+            constraints.maxWidth,
+            constraints.maxHeight,
+          );
+          final showScratchpad = ScratchpadRules.shouldShow(
+            intent: _scratchpadIntent,
+            autoOpen: _scratchpad.prefs.autoOpen,
+            eligible: scratchEligible,
+            layout: layout,
+          );
+          if (!showScratchpad) return normalBody;
+          // PopScope: Android geri / iOS kenardan kaydırma önce kâğıdı kapatır (Angular CanDeactivate benzeri).
+          return PopScope(
+            canPop: false,
+            onPopInvokedWithResult: (didPop, _) {
+              if (!didPop) _closeScratchpad();
+            },
+            child: ScratchpadWorkspace(
+              controller: _scratchpad,
+              layout: layout,
+              questionId: question.id,
+              questionNumberLabel:
+                  'Soru ${_currentIndex + 1} / ${_questions.length}',
+              previewText: mathToPlainText(question.text)
+                  .replaceAll(RegExp(r'\s+'), ' ')
+                  .trim(),
+              questionContent: scratchQuestionContent,
+              answerStrip: ScratchpadAnswerStrip(
+                statuses: [
+                  for (var i = 0; i < question.options.length; i++)
+                    _getOptionStatus(i),
+                ],
+                eliminated: eliminatedSet,
+                selectionEnabled: _isExamMode || !_isAnswered,
+                onSelect: _onOptionTap,
+                onToggleEliminate: _toggleEliminateOption,
+                onPrevious: _currentIndex > 0 ? _previousQuestion : null,
+                primaryAction: buttonAction,
+                primaryIcon: buttonIcon,
+                primaryLabel: buttonLabel,
+                compact: layout == ScratchpadLayout.phone,
+              ),
+              answerRevealed: !_isExamMode && _isAnswered,
+              explanationKey: _scratchExplanationKey,
+              onClose: _closeScratchpad,
             ),
-            children: [
-              // Konu Başlığı ve Soru Sayacı (Meta Bar)
-              _QuestionMetaBar(
-                topic: question.topic,
-                questionNumber: _currentIndex + 1,
-                totalQuestions: _questions.length,
-                isFlagged: isFlagged,
-                onToggleFlag: _toggleFlagQuestion,
-                onOpenPalette: _showQuestionPaletteBottomSheet,
-              ),
-              AppSpacing.gapXs,
-
-              // İlerleme Çubuğu (Progress Indicator)
-              LinearProgressIndicator(
-                value: (_currentIndex + 1) / _questions.length,
-              ),
-              if (isWideViewport) AppSpacing.gapSm else AppSpacing.gapMd,
-
-              if (hasSideVisualAid)
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(flex: 42, child: visualAidCard),
-                    const SizedBox(width: 20),
-                    Expanded(
-                      flex: 58,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          questionAndOptionsColumn,
-                          AppSpacing.gapSm,
-                          actionButtons,
-                        ],
-                      ),
-                    ),
-                  ],
-                )
-              else ...[
-                if (visualAidCard != null) ...[visualAidCard, AppSpacing.gapMd],
-
-                // Soru Metni Kartı + Şıklar (Yüksek Okunabilirlik aktifse ~1.2x ölçek + 2px çerçeve)
-                questionAndOptionsColumn,
-                if (isWideViewport) AppSpacing.gapSm else AppSpacing.gapMd,
-
-                // Aksiyon Butonları (Önceki Soru + Birincil Buton)
-                actionButtons,
-              ],
-
-              if (!_isExamMode && _isAnswered) ...[
-                AppSpacing.gapMd,
-                _ExplanationCard(
-                  explanation: question.explanation,
-                  distractorTrap: question.distractorTrap,
-                ),
-              ],
-
-              // Zarif Yanlış Defteri Bilgilendirme Kartı (Tek seferlik / kapatılabilir, yalnızca Öğrenme modunda)
-              if (!_isExamMode &&
-                  _showMistakeNotice &&
-                  !_hasDismissedMistakeNotice) ...[
-                AppSpacing.gapMd,
-                _MistakeNoticeCard(
-                  onDismiss: () {
-                    setState(() {
-                      _showMistakeNotice = false;
-                      _hasDismissedMistakeNotice = true;
-                    });
-                  },
-                ),
-              ],
-            ],
-          ),
-        ),
+          );
+        },
       ),
     );
   }
@@ -1333,6 +1442,8 @@ class _QuestionMetaBar extends StatelessWidget {
   final bool isFlagged;
   final VoidCallback? onToggleFlag;
   final VoidCallback? onOpenPalette;
+  final VoidCallback? onOpenScratchpad;
+  final bool showScratchpadIntroDot;
 
   const _QuestionMetaBar({
     required this.topic,
@@ -1341,6 +1452,8 @@ class _QuestionMetaBar extends StatelessWidget {
     this.isFlagged = false,
     this.onToggleFlag,
     this.onOpenPalette,
+    this.onOpenScratchpad,
+    this.showScratchpadIntroDot = false,
   });
 
   @override
@@ -1348,67 +1461,119 @@ class _QuestionMetaBar extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Flexible(
-          child: KadroBadge(label: topic, tone: KadroBadgeTone.secondary),
-        ),
-        const SizedBox(width: 8),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (onToggleFlag != null)
+    return SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 8,
+        runSpacing: 6,
+        children: [
+          KadroBadge(label: topic, tone: KadroBadgeTone.secondary),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (onOpenScratchpad != null)
+                _ScratchpadEntryButton(
+                  onTap: onOpenScratchpad!,
+                  showIntroDot: showScratchpadIntroDot,
+                ),
+              if (onToggleFlag != null)
+                Semantics(
+                  button: true,
+                  toggled: isFlagged,
+                  label: isFlagged
+                      ? 'Sorunun işaretini kaldır'
+                      : 'Soruyu tekrar için işaretle',
+                  child: Tooltip(
+                    message: isFlagged
+                        ? 'İşareti Kaldır'
+                        : 'Tekrar İçin İşaretle',
+                    child: InkWell(
+                      onTap: onToggleFlag,
+                      borderRadius: BorderRadius.circular(8),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isFlagged
+                              ? colorScheme.tertiaryContainer
+                              : colorScheme.surfaceContainerLow,
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                            color: isFlagged
+                                ? colorScheme.tertiary
+                                : colorScheme.outlineVariant,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            PhosphorIcon(
+                              isFlagged
+                                  ? PhosphorIconsFill.bookmarkSimple
+                                  : PhosphorIconsRegular.bookmarkSimple,
+                              size: 14,
+                              color: isFlagged
+                                  ? colorScheme.onTertiaryContainer
+                                  : colorScheme.onSurfaceVariant,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              isFlagged ? 'İşaretli' : 'İşaretle',
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: isFlagged
+                                    ? colorScheme.onTertiaryContainer
+                                    : colorScheme.onSurfaceVariant,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               Semantics(
-                button: true,
-                toggled: isFlagged,
-                label: isFlagged
-                    ? 'Sorunun işaretini kaldır'
-                    : 'Soruyu tekrar için işaretle',
+                button: onOpenPalette != null,
+                label:
+                    'Soru $questionNumber / $totalQuestions. Soru gezinti paletini açmak için dokunun.',
                 child: Tooltip(
-                  message: isFlagged
-                      ? 'İşareti Kaldır'
-                      : 'Tekrar İçin İşaretle',
+                  message: 'Soru Gezinti Paletini Aç',
                   child: InkWell(
-                    onTap: onToggleFlag,
+                    onTap: onOpenPalette,
                     borderRadius: BorderRadius.circular(8),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 8,
                         vertical: 4,
                       ),
-                      margin: const EdgeInsets.only(right: 8),
                       decoration: BoxDecoration(
-                        color: isFlagged
-                            ? colorScheme.tertiaryContainer
-                            : colorScheme.surfaceContainerLow,
+                        color: colorScheme.surfaceContainerLow,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(
-                          color: isFlagged
-                              ? colorScheme.tertiary
-                              : colorScheme.outlineVariant,
-                        ),
+                        border: Border.all(color: colorScheme.outlineVariant),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           PhosphorIcon(
-                            isFlagged
-                                ? PhosphorIconsFill.bookmarkSimple
-                                : PhosphorIconsRegular.bookmarkSimple,
+                            PhosphorIconsBold.squaresFour,
                             size: 14,
-                            color: isFlagged
-                                ? colorScheme.onTertiaryContainer
-                                : colorScheme.onSurfaceVariant,
+                            color: colorScheme.primary,
                           ),
-                          const SizedBox(width: 4),
+                          const SizedBox(width: 5),
                           Text(
-                            isFlagged ? 'İşaretli' : 'İşaretle',
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              color: isFlagged
-                                  ? colorScheme.onTertiaryContainer
-                                  : colorScheme.onSurfaceVariant,
-                              fontWeight: FontWeight.w600,
+                            'Soru $questionNumber / $totalQuestions',
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: colorScheme.onSurface,
+                              fontWeight: FontWeight.bold,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
                             ),
                           ),
                         ],
@@ -1417,51 +1582,77 @@ class _QuestionMetaBar extends StatelessWidget {
                   ),
                 ),
               ),
-            Semantics(
-              button: onOpenPalette != null,
-              label:
-                  'Soru $questionNumber / $totalQuestions. Soru gezinti paletini açmak için dokunun.',
-              child: Tooltip(
-                message: 'Soru Gezinti Paletini Aç',
-                child: InkWell(
-                  onTap: onOpenPalette,
-                  borderRadius: BorderRadius.circular(8),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colorScheme.surfaceContainerLow,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: colorScheme.outlineVariant),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        PhosphorIcon(
-                          PhosphorIconsBold.squaresFour,
-                          size: 14,
-                          color: colorScheme.primary,
-                        ),
-                        const SizedBox(width: 5),
-                        Text(
-                          'Soru $questionNumber / $totalQuestions',
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: colorScheme.onSurface,
-                            fontWeight: FontWeight.bold,
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                          ),
-                        ),
-                      ],
-                    ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Soru meta çubuğunda yer alan "Karala" giriş hapı (`TASK-194`, §4.10).
+///
+/// İlk kullanımda sağ üstte 8 px Anadolu Altını keşif noktası gösterir;
+/// dar ekranda (`< 380 px`) yalnızca kalem ikonu çizer.
+class _ScratchpadEntryButton extends StatelessWidget {
+  const _ScratchpadEntryButton({
+    required this.onTap,
+    required this.showIntroDot,
+  });
+
+  final VoidCallback onTap;
+  final bool showIntroDot;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final showLabel = MediaQuery.sizeOf(context).width >= 380;
+
+    return Badge(
+      smallSize: 8,
+      backgroundColor: cs.tertiary,
+      isLabelVisible: showIntroDot,
+      child: Semantics(
+        button: true,
+        label: 'Karalama kâğıdını aç',
+        child: Tooltip(
+          message: 'Karalama kâğıdı (kalemle çöz)',
+          child: InkWell(
+            key: ScratchpadKeys.entryButton,
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(8),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: cs.primaryContainer,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: cs.primary),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  PhosphorIcon(
+                    PhosphorIconsBold.pencilSimpleLine,
+                    size: 14,
+                    color: cs.onPrimaryContainer,
                   ),
-                ),
+                  if (showLabel) ...[
+                    const SizedBox(width: 4),
+                    Text(
+                      'Karala',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: cs.onPrimaryContainer,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ),
-          ],
+          ),
         ),
-      ],
+      ),
     );
   }
 }

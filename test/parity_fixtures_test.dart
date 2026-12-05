@@ -12,6 +12,9 @@ import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
 import 'package:kadro/features/quiz/data/question_repository.dart';
 import 'package:kadro/features/quiz/data/models/active_attempt.dart';
 import 'package:kadro/features/quiz/data/models/question.dart';
+import 'package:kadro/features/quiz/data/models/scratchpad_document.dart';
+import 'package:kadro/features/quiz/data/models/scratchpad_prefs.dart';
+import 'package:kadro/features/quiz/data/scratchpad_rules.dart';
 import 'package:kadro/features/score_calculator/data/kpss_score_calculator.dart';
 import 'package:kadro/features/stats/data/league_tiers.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
@@ -521,6 +524,254 @@ void main() {
             expected['oldestKeptSessionAt'],
           );
         }
+      });
+    }
+  });
+
+  group('Eşleniklik: Karalama kâğıdı (scratchpad.json)', () {
+    final fixture = _loadFixture('scratchpad.json');
+
+    test('Sabitler (ScratchpadSpec)', () {
+      final c = fixture['constants'] as Map<String, dynamic>;
+      expect(
+        ScratchpadSpec.phoneMaxWidth,
+        (c['phoneMaxWidth'] as num).toDouble(),
+      );
+      expect(
+        ScratchpadSpec.sideBySidePanelRatio,
+        (c['sideBySidePanelRatio'] as num).toDouble(),
+      );
+      expect(
+        ScratchpadSpec.sideBySidePanelMin,
+        (c['sideBySidePanelMin'] as num).toDouble(),
+      );
+      expect(
+        ScratchpadSpec.sideBySidePanelMax,
+        (c['sideBySidePanelMax'] as num).toDouble(),
+      );
+      expect(
+        ScratchpadSpec.stackedPanelRatio,
+        (c['stackedPanelRatio'] as num).toDouble(),
+      );
+      expect(
+        ScratchpadSpec.stackedPanelMin,
+        (c['stackedPanelMin'] as num).toDouble(),
+      );
+      expect(
+        ScratchpadSpec.stackedPanelMax,
+        (c['stackedPanelMax'] as num).toDouble(),
+      );
+      expect(
+        ScratchpadSpec.phoneOverlayRatio,
+        (c['phoneOverlayRatio'] as num).toDouble(),
+      );
+      final penWidths = c['penWidths'] as Map<String, dynamic>;
+      expect(ScratchpadSpec.penThin, (penWidths['thin'] as num).toDouble());
+      expect(ScratchpadSpec.penMedium, (penWidths['medium'] as num).toDouble());
+      expect(ScratchpadSpec.penThick, (penWidths['thick'] as num).toDouble());
+      expect(
+        ScratchpadSpec.highlighterWidth,
+        (c['highlighterWidth'] as num).toDouble(),
+      );
+      expect(
+        ScratchpadSpec.highlighterOpacity,
+        (c['highlighterOpacity'] as num).toDouble(),
+      );
+      final eraserSizes = c['eraserSizes'] as Map<String, dynamic>;
+      expect(
+        ScratchpadSpec.eraserSmall,
+        (eraserSizes['small'] as num).toDouble(),
+      );
+      expect(
+        ScratchpadSpec.eraserLarge,
+        (eraserSizes['large'] as num).toDouble(),
+      );
+      expect(
+        ScratchpadSpec.strokeEraserRadius,
+        (c['strokeEraserRadius'] as num).toDouble(),
+      );
+      expect(ScratchpadSpec.maxPagesPerQuestion, c['maxPagesPerQuestion']);
+      expect(ScratchpadSpec.maxUndoPerPage, c['maxUndoPerPage']);
+      expect(
+        ScratchpadSpec.minPointDistance,
+        (c['minPointDistance'] as num).toDouble(),
+      );
+      expect(ScratchpadSpec.gridSpacing, (c['gridSpacing'] as num).toDouble());
+      expect(
+        ScratchpadSpec.ruledSpacing,
+        (c['ruledSpacing'] as num).toDouble(),
+      );
+      expect(
+        ScratchpadSpec.eligibleLessons,
+        (c['eligibleLessons'] as List).cast<String>(),
+      );
+    });
+
+    for (final c in (fixture['layout'] as List).cast<Map<String, dynamic>>()) {
+      test('Düzen · ${c['width']}x${c['height']} → ${c['expected']}', () {
+        final actual = ScratchpadRules.resolveLayout(
+          (c['width'] as num).toDouble(),
+          (c['height'] as num).toDouble(),
+        );
+        expect(actual.name, c['expected']);
+      });
+    }
+
+    for (final c
+        in (fixture['panelSizes'] as List).cast<Map<String, dynamic>>()) {
+      test('Panel ölçüsü · ${c['fn']}(${c['input']})', () {
+        final input = (c['input'] as num).toDouble();
+        final actual = switch (c['fn'] as String) {
+          'sideBySidePanelWidth' => ScratchpadRules.sideBySidePanelWidth(input),
+          'stackedPanelHeight' => ScratchpadRules.stackedPanelHeight(input),
+          'phoneOverlayMaxHeight' => ScratchpadRules.phoneOverlayMaxHeight(
+            input,
+          ),
+          final other => throw ArgumentError(
+            'Bilinmeyen panelSizes fn: $other',
+          ),
+        };
+        expect(actual, (c['expected'] as num).toDouble());
+      });
+    }
+
+    for (final c
+        in (fixture['eligibility'] as List).cast<Map<String, dynamic>>()) {
+      test(
+        'Uygunluk · "${c['lesson']}" (figure=${c['hasFigure']}) → ${c['expected']}',
+        () {
+          final actual = ScratchpadRules.isEligible(
+            lesson: c['lesson'] as String,
+            hasFigure: c['hasFigure'] as bool,
+          );
+          expect(actual, c['expected']);
+        },
+      );
+    }
+
+    for (final c
+        in (fixture['visibility'] as List).cast<Map<String, dynamic>>()) {
+      test(
+        'Görünürlük · intent=${c['intent']}, auto=${c['autoOpen']}, eligible=${c['eligible']}, layout=${c['layout']}',
+        () {
+          final actual = ScratchpadRules.shouldShow(
+            intent: ScratchpadIntent.values.byName(c['intent'] as String),
+            autoOpen: c['autoOpen'] as bool,
+            eligible: c['eligible'] as bool,
+            layout: ScratchpadLayout.values.byName(c['layout'] as String),
+          );
+          expect(actual, c['expected']);
+        },
+      );
+    }
+
+    for (final c
+        in (fixture['eraserHit'] as List).cast<Map<String, dynamic>>()) {
+      test('Silgi isabet · ${c['name']}', () {
+        final points = [
+          for (final p in (c['points'] as List))
+            Offset(
+              ((p as List)[0] as num).toDouble(),
+              (p[1] as num).toDouble(),
+            ),
+        ];
+        final centerList = c['center'] as List;
+        final center = Offset(
+          (centerList[0] as num).toDouble(),
+          (centerList[1] as num).toDouble(),
+        );
+        final actual = ScratchpadRules.strokeHitByEraser(
+          points: points,
+          strokeWidth: (c['strokeWidth'] as num).toDouble(),
+          center: center,
+          radius: (c['radius'] as num).toDouble(),
+        );
+        expect(actual, c['expected']);
+      });
+    }
+
+    for (final c
+        in (fixture['appendPoint'] as List).cast<Map<String, dynamic>>()) {
+      test('Nokta filtresi · ${c['last']} → ${c['next']}', () {
+        final lastList = c['last'] as List;
+        final nextList = c['next'] as List;
+        final actual = ScratchpadRules.shouldAppendPoint(
+          Offset(
+            (lastList[0] as num).toDouble(),
+            (lastList[1] as num).toDouble(),
+          ),
+          Offset(
+            (nextList[0] as num).toDouble(),
+            (nextList[1] as num).toDouble(),
+          ),
+        );
+        expect(actual, c['expected']);
+      });
+    }
+
+    for (final c in (fixture['prefs'] as List).cast<Map<String, dynamic>>()) {
+      test('Tercih · ${c['name']}', () {
+        final parsed = ScratchpadPrefs.parse(c['raw'] as String?);
+        expect(parsed.toJson(), c['expected']);
+      });
+    }
+
+    for (final c
+        in (fixture['documentSequences'] as List)
+            .cast<Map<String, dynamic>>()) {
+      test('Belge dizisi · ${c['name']}', () {
+        final doc = ScratchpadDocument('q');
+        ScratchStroke makeStroke(String id) => ScratchStroke(
+          id: id,
+          tool: ScratchTool.pen,
+          ink: ScratchInk.ink,
+          width: ScratchpadSpec.penMedium,
+          points: const [Offset.zero, Offset(10, 10)],
+        );
+
+        for (final op in (c['ops'] as List).cast<Map<String, dynamic>>()) {
+          switch (op['op'] as String) {
+            case 'add':
+              doc.currentPage.addStroke(makeStroke(op['id'] as String));
+            case 'addMany':
+              final prefix = op['prefix'] as String;
+              final count = op['count'] as int;
+              for (var i = 1; i <= count; i++) {
+                doc.currentPage.addStroke(makeStroke('$prefix$i'));
+              }
+            case 'undo':
+              doc.currentPage.undo();
+            case 'undoMany':
+              final count = op['count'] as int;
+              for (var i = 0; i < count; i++) {
+                doc.currentPage.undo();
+              }
+            case 'redo':
+              doc.currentPage.redo();
+            case 'clear':
+              doc.currentPage.clear();
+            case 'erase':
+              doc.currentPage.removeStrokes(
+                (op['ids'] as List).cast<String>().toSet(),
+              );
+            case 'addPage':
+              doc.addPage();
+            case 'goToPage':
+              doc.goToPage(op['index'] as int);
+            default:
+              throw ArgumentError('Bilinmeyen op: ${op['op']}');
+          }
+        }
+
+        final expected = c['expected'] as Map<String, dynamic>;
+        expect([
+          for (final s in doc.currentPage.strokes) s.id,
+        ], expected['strokeIds']);
+        expect(doc.currentPage.canUndo, expected['canUndo']);
+        expect(doc.currentPage.canRedo, expected['canRedo']);
+        expect(doc.pages.length, expected['pageCount']);
+        expect(doc.currentPageIndex, expected['currentPageIndex']);
+        expect(doc.canAddPage, expected['canAddPage']);
       });
     }
   });

@@ -1,0 +1,202 @@
+{
+  "$comment": "TASK-194 Karalama Kâğıdı — mobil (Flutter) ve web (Next.js) ortak beklenen çıktıları. Sabitler, düzen seçimi, panel ölçüleri, uygunluk, görünürlük, silgi isabet testi, nokta filtresi, tercih ayrıştırma ve geri al/yinele/sayfa dizileri iki platformda birebir aynı sonucu vermelidir. Karalamalar Supabase'e yazılmaz. Dizi testlerinde 'add' ile eklenen çizgi: tool pen, ink ink, width 3.5, points [[0,0],[10,10]]. addMany: id = prefix + 1..count.",
+  "constants": {
+    "phoneMaxWidth": 600,
+    "sideBySidePanelRatio": 0.36,
+    "sideBySidePanelMin": 300,
+    "sideBySidePanelMax": 440,
+    "stackedPanelRatio": 0.38,
+    "stackedPanelMin": 200,
+    "stackedPanelMax": 420,
+    "phoneOverlayRatio": 0.65,
+    "penWidths": { "thin": 2, "medium": 3.5, "thick": 6 },
+    "highlighterWidth": 18,
+    "highlighterOpacity": 0.35,
+    "eraserSizes": { "small": 16, "large": 40 },
+    "strokeEraserRadius": 10,
+    "maxPagesPerQuestion": 5,
+    "maxUndoPerPage": 100,
+    "minPointDistance": 1,
+    "gridSpacing": 24,
+    "ruledSpacing": 32,
+    "eligibleLessons": [
+      "Matematik & Geometri",
+      "Matematik",
+      "Geometri",
+      "Sayısal Yetenek",
+      "Sayısal Mantık",
+      "İstatistik",
+      "Muhasebe",
+      "İktisat",
+      "Fizik",
+      "Kimya"
+    ]
+  },
+  "layout": [
+    { "width": 360, "height": 560, "expected": "phone" },
+    { "width": 390, "height": 700, "expected": "phone" },
+    { "width": 599, "height": 900, "expected": "phone" },
+    { "width": 599, "height": 300, "expected": "phone" },
+    { "width": 600, "height": 900, "expected": "stacked" },
+    { "width": 768, "height": 950, "expected": "stacked" },
+    { "width": 834, "height": 1100, "expected": "stacked" },
+    { "width": 900, "height": 900, "expected": "stacked" },
+    { "width": 1024, "height": 700, "expected": "sideBySide" },
+    { "width": 1366, "height": 960, "expected": "sideBySide" },
+    { "width": 1440, "height": 812, "expected": "sideBySide" },
+    { "width": 844, "height": 330, "expected": "sideBySide" },
+    { "width": 640, "height": 320, "expected": "sideBySide" }
+  ],
+  "panelSizes": [
+    { "fn": "sideBySidePanelWidth", "input": 640, "expected": 300 },
+    { "fn": "sideBySidePanelWidth", "input": 844, "expected": 304 },
+    { "fn": "sideBySidePanelWidth", "input": 1024, "expected": 369 },
+    { "fn": "sideBySidePanelWidth", "input": 1194, "expected": 430 },
+    { "fn": "sideBySidePanelWidth", "input": 1366, "expected": 440 },
+    { "fn": "stackedPanelHeight", "input": 500, "expected": 200 },
+    { "fn": "stackedPanelHeight", "input": 860, "expected": 327 },
+    { "fn": "stackedPanelHeight", "input": 950, "expected": 361 },
+    { "fn": "stackedPanelHeight", "input": 1100, "expected": 418 },
+    { "fn": "stackedPanelHeight", "input": 1200, "expected": 420 },
+    { "fn": "phoneOverlayMaxHeight", "input": 560, "expected": 364 },
+    { "fn": "phoneOverlayMaxHeight", "input": 700, "expected": 455 }
+  ],
+  "eligibility": [
+    { "lesson": "Matematik & Geometri", "hasFigure": false, "expected": true },
+    { "lesson": "Matematik", "hasFigure": false, "expected": true },
+    { "lesson": "Sayısal Yetenek", "hasFigure": false, "expected": true },
+    { "lesson": " Matematik & Geometri ", "hasFigure": false, "expected": true },
+    { "lesson": "matematik & geometri", "hasFigure": false, "expected": false },
+    { "lesson": "Tarih", "hasFigure": false, "expected": false },
+    { "lesson": "Türkçe", "hasFigure": false, "expected": false },
+    { "lesson": "Tarih", "hasFigure": true, "expected": true },
+    { "lesson": "", "hasFigure": false, "expected": false }
+  ],
+  "visibility": [
+    { "intent": "none", "autoOpen": false, "eligible": true, "layout": "sideBySide", "expected": false },
+    { "intent": "opened", "autoOpen": false, "eligible": true, "layout": "phone", "expected": true },
+    { "intent": "opened", "autoOpen": false, "eligible": false, "layout": "sideBySide", "expected": false },
+    { "intent": "none", "autoOpen": true, "eligible": true, "layout": "sideBySide", "expected": true },
+    { "intent": "none", "autoOpen": true, "eligible": true, "layout": "stacked", "expected": true },
+    { "intent": "none", "autoOpen": true, "eligible": true, "layout": "phone", "expected": false },
+    { "intent": "closed", "autoOpen": true, "eligible": true, "layout": "sideBySide", "expected": false },
+    { "intent": "opened", "autoOpen": true, "eligible": false, "layout": "stacked", "expected": false }
+  ],
+  "eraserHit": [
+    { "name": "yatay çizgiye eşik içinde", "points": [[0, 0], [100, 0]], "strokeWidth": 4, "center": [50, 11], "radius": 10, "expected": true },
+    { "name": "yatay çizgiye eşik dışında", "points": [[0, 0], [100, 0]], "strokeWidth": 4, "center": [50, 13], "radius": 10, "expected": false },
+    { "name": "uç noktaya yakın", "points": [[0, 0], [100, 0]], "strokeWidth": 4, "center": [105, 0], "radius": 10, "expected": true },
+    { "name": "uç noktadan uzak", "points": [[0, 0], [100, 0]], "strokeWidth": 4, "center": [115, 0], "radius": 10, "expected": false },
+    { "name": "tek nokta eşik sınırında", "points": [[20, 20]], "strokeWidth": 6, "center": [30, 20], "radius": 10, "expected": true },
+    { "name": "tek nokta eşik dışında", "points": [[20, 20]], "strokeWidth": 6, "center": [34, 20], "radius": 10, "expected": false },
+    { "name": "V çizgisinin içi (uzak)", "points": [[0, 0], [50, 50], [100, 0]], "strokeWidth": 2, "center": [50, 30], "radius": 10, "expected": false },
+    { "name": "V çizgisinin kolu (yakın)", "points": [[0, 0], [50, 50], [100, 0]], "strokeWidth": 2, "center": [50, 42], "radius": 10, "expected": true },
+    { "name": "boş çizgi", "points": [], "strokeWidth": 4, "center": [0, 0], "radius": 10, "expected": false }
+  ],
+  "appendPoint": [
+    { "last": [0, 0], "next": [0, 0], "expected": false },
+    { "last": [0, 0], "next": [0.3, 0.4], "expected": false },
+    { "last": [0, 0], "next": [1, 0], "expected": true },
+    { "last": [10, 10], "next": [13, 14], "expected": true }
+  ],
+  "prefs": [
+    {
+      "name": "boş kayıt varsayılanları verir",
+      "raw": null,
+      "expected": { "v": 1, "penWidth": "medium", "penInk": "ink", "eraserMode": "partial", "eraserSize": "small", "background": "grid", "stylusOnly": false, "stylusPromptShown": false, "autoOpen": false, "introSeen": false }
+    },
+    {
+      "name": "bozuk JSON varsayılanları verir",
+      "raw": "{bozuk",
+      "expected": { "v": 1, "penWidth": "medium", "penInk": "ink", "eraserMode": "partial", "eraserSize": "small", "background": "grid", "stylusOnly": false, "stylusPromptShown": false, "autoOpen": false, "introSeen": false }
+    },
+    {
+      "name": "nesne olmayan JSON varsayılanları verir",
+      "raw": "[1,2]",
+      "expected": { "v": 1, "penWidth": "medium", "penInk": "ink", "eraserMode": "partial", "eraserSize": "small", "background": "grid", "stylusOnly": false, "stylusPromptShown": false, "autoOpen": false, "introSeen": false }
+    },
+    {
+      "name": "bilinmeyen sürüm varsayılanları verir",
+      "raw": "{\"v\":2,\"penWidth\":\"thick\"}",
+      "expected": { "v": 1, "penWidth": "medium", "penInk": "ink", "eraserMode": "partial", "eraserSize": "small", "background": "grid", "stylusOnly": false, "stylusPromptShown": false, "autoOpen": false, "introSeen": false }
+    },
+    {
+      "name": "kısmi kayıt varsayılanlarla birleşir",
+      "raw": "{\"v\":1,\"penWidth\":\"thick\",\"penInk\":\"red\",\"background\":\"ruled\",\"autoOpen\":true}",
+      "expected": { "v": 1, "penWidth": "thick", "penInk": "red", "eraserMode": "partial", "eraserSize": "small", "background": "ruled", "stylusOnly": false, "stylusPromptShown": false, "autoOpen": true, "introSeen": false }
+    },
+    {
+      "name": "geçersiz alanlar tek tek varsayılana döner",
+      "raw": "{\"v\":1,\"penWidth\":\"huge\",\"penInk\":\"purple\",\"eraserMode\":\"stroke\",\"eraserSize\":\"tiny\",\"stylusOnly\":\"yes\"}",
+      "expected": { "v": 1, "penWidth": "medium", "penInk": "ink", "eraserMode": "stroke", "eraserSize": "small", "background": "grid", "stylusOnly": false, "stylusPromptShown": false, "autoOpen": false, "introSeen": false }
+    },
+    {
+      "name": "tam kayıt aynen okunur",
+      "raw": "{\"v\":1,\"penWidth\":\"thin\",\"penInk\":\"green\",\"eraserMode\":\"stroke\",\"eraserSize\":\"large\",\"background\":\"plain\",\"stylusOnly\":true,\"stylusPromptShown\":true,\"autoOpen\":true,\"introSeen\":true}",
+      "expected": { "v": 1, "penWidth": "thin", "penInk": "green", "eraserMode": "stroke", "eraserSize": "large", "background": "plain", "stylusOnly": true, "stylusPromptShown": true, "autoOpen": true, "introSeen": true }
+    }
+  ],
+  "documentSequences": [
+    {
+      "name": "iki çizgi, bir geri al",
+      "ops": [{ "op": "add", "id": "s1" }, { "op": "add", "id": "s2" }, { "op": "undo" }],
+      "expected": { "strokeIds": ["s1"], "canUndo": true, "canRedo": true, "pageCount": 1, "currentPageIndex": 0, "canAddPage": true }
+    },
+    {
+      "name": "geri al sonrası yeni çizgi yineleme geçmişini siler",
+      "ops": [{ "op": "add", "id": "s1" }, { "op": "add", "id": "s2" }, { "op": "undo" }, { "op": "add", "id": "s3" }],
+      "expected": { "strokeIds": ["s1", "s3"], "canUndo": true, "canRedo": false, "pageCount": 1, "currentPageIndex": 0, "canAddPage": true }
+    },
+    {
+      "name": "temizle ve geri al",
+      "ops": [{ "op": "add", "id": "s1" }, { "op": "add", "id": "s2" }, { "op": "clear" }, { "op": "undo" }],
+      "expected": { "strokeIds": ["s1", "s2"], "canUndo": true, "canRedo": true, "pageCount": 1, "currentPageIndex": 0, "canAddPage": true }
+    },
+    {
+      "name": "temizle, geri al, yinele",
+      "ops": [{ "op": "add", "id": "s1" }, { "op": "add", "id": "s2" }, { "op": "clear" }, { "op": "undo" }, { "op": "redo" }],
+      "expected": { "strokeIds": [], "canUndo": true, "canRedo": false, "pageCount": 1, "currentPageIndex": 0, "canAddPage": false }
+    },
+    {
+      "name": "boş sayfayı temizlemek geçmişe yazılmaz",
+      "ops": [{ "op": "clear" }],
+      "expected": { "strokeIds": [], "canUndo": false, "canRedo": false, "pageCount": 1, "currentPageIndex": 0, "canAddPage": false }
+    },
+    {
+      "name": "çizgi silgisini geri almak sırayı korur",
+      "ops": [{ "op": "add", "id": "s1" }, { "op": "add", "id": "s2" }, { "op": "add", "id": "s3" }, { "op": "erase", "ids": ["s1", "s3"] }, { "op": "undo" }],
+      "expected": { "strokeIds": ["s1", "s2", "s3"], "canUndo": true, "canRedo": true, "pageCount": 1, "currentPageIndex": 0, "canAddPage": true }
+    },
+    {
+      "name": "çizgi silgisi geri alınıp yinelenir",
+      "ops": [{ "op": "add", "id": "s1" }, { "op": "add", "id": "s2" }, { "op": "erase", "ids": ["s1"] }, { "op": "undo" }, { "op": "redo" }],
+      "expected": { "strokeIds": ["s2"], "canUndo": true, "canRedo": false, "pageCount": 1, "currentPageIndex": 0, "canAddPage": true }
+    },
+    {
+      "name": "olmayan çizgiyi silmek geçmişe yazılmaz",
+      "ops": [{ "op": "add", "id": "s1" }, { "op": "erase", "ids": ["zz"] }, { "op": "undo" }],
+      "expected": { "strokeIds": [], "canUndo": false, "canRedo": true, "pageCount": 1, "currentPageIndex": 0, "canAddPage": false }
+    },
+    {
+      "name": "geri alma sınırı 100 adım",
+      "ops": [{ "op": "addMany", "count": 101, "prefix": "m" }, { "op": "undoMany", "count": 100 }],
+      "expected": { "strokeIds": ["m1"], "canUndo": false, "canRedo": true, "pageCount": 1, "currentPageIndex": 0, "canAddPage": true }
+    },
+    {
+      "name": "sayfalar ayrı geçmiş tutar",
+      "ops": [{ "op": "addPage" }, { "op": "add", "id": "a1" }, { "op": "addPage" }, { "op": "undo" }, { "op": "addPage" }, { "op": "goToPage", "index": 0 }, { "op": "undo" }],
+      "expected": { "strokeIds": [], "canUndo": false, "canRedo": true, "pageCount": 2, "currentPageIndex": 0, "canAddPage": false }
+    },
+    {
+      "name": "en fazla 5 sayfa",
+      "ops": [
+        { "op": "add", "id": "p1" }, { "op": "addPage" },
+        { "op": "add", "id": "p2" }, { "op": "addPage" },
+        { "op": "add", "id": "p3" }, { "op": "addPage" },
+        { "op": "add", "id": "p4" }, { "op": "addPage" },
+        { "op": "add", "id": "p5" }, { "op": "addPage" }
+      ],
+      "expected": { "strokeIds": ["p5"], "canUndo": true, "canRedo": false, "pageCount": 5, "currentPageIndex": 4, "canAddPage": false }
+    }
+  ]
+}

@@ -234,6 +234,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-190** | **Deneme 2.0: Sabit, Özgün 120 Soruluk KPSS GY-GK Denemesi & Eski Dinamik Denemelerin Kaldırılması** | Denemeler listesindeki, konu havuzundan anlık seçilen eski denemeler (Tam #1/#2, GK oturum, kamp, 15 dk, mini, çeldirici avı) kaldırıldı (Pratik Merkezi'ndeki Çeldirici Avı modu kalır); yerine ÖSYM sırasında, özel yazılmış 120 soru / 130 dk "Sınavist KPSS GY-GK Denemesi 1" geldi (tüm düzeyler, ücretsiz). Veri `mock_exams` + `mock_exam_items`, sorular `question_type = 'mock_exam'` (konu testlerine karışmaz). Kaynak `docs/denemeler/gygk_01/`, derleyici `tools/mock_exam/build_mock_exam.mjs`, migration `18_task190_mock_exams.sql`. Branş denemeleri korunur | 🟢 **Tamamlandı (Eşlenik)** — migration SQL Editor'de çalıştırılmalı | ✅ | ✅ |
 | **TASK-191** | **Web Ana Sayfa: "Her Cihazda" GSAP Cihaz Vitrini (Web · Telefon · Tablet)** | Landing sayfasında `#ozellikler` bölümünden sonra `#cihazlar`: masaüstünde pinli, kaydırmaya bağlı (scrub) 4 adımlı sahne — tarayıcı (`web-panel`), telefon (`mobile-deneme`), tablet (`tablet-home` → `tablet-deneme` geçişi) ve üçünün katmanlı "tek hesap, kaldığın yerden" kompozisyonu; <1024px veya hareket azaltmada statik kartlar. Yeni `TabletBezel`/`TabletFrame`, `tablet-*` ekran görüntüleri, üst menüye "Cihazlar" linki. Yalnızca web vitrini | 🟢 **Tamamlandı (Web)** | ✅ | 🚫 |
 | **TASK-192** | **Apple ile Giriş: Hesap Silmede Apple Yetkisinin İptali (App Store 5.1.1(v))** | Apple ile girişte `provider_refresh_token` istemciye kapalı `apple_oauth_tokens` tablosuna (`store_apple_refresh_token` RPC) yazılır; hesap silinmeden önce `revoke-apple-token` Edge Function'ı Apple `POST /auth/revoke` ile yetkiyi iptal eder (en iyi çaba, silmeyi engellemez) | 🟢 **Tamamlandı (Eşlenik · `20` SQL, Edge Function deploy ve Apple gizli değişkenleri kullanıcıda)** | ✅ | ✅ |
+| **TASK-194** | **Karalama Kâğıdı: Matematik Sorularında Kalemle Çözüm Alanı (Tablet · Telefon · Web)** | Uygun sorularda (Matematik & Geometri vb. veya şekilli soru) "Karala" ile açılan çizim kâğıdı: ekran boyutuna göre 3 düzen (yatay tablet/masaüstü: soru solda dar panel + kâğıt; dikey tablet: soru üstte daraltılabilir; telefon: soru şeridi kâğıdın üstüne açılır), kalem (3 kalınlık × 4 renk), fosforlu, kısmi/tüm çizgi silgisi, geri al/yinele, 5 sayfa, kareli/çizgili/düz kâğıt, avuç içi reddi (ilk kalem dokunuşunda), cevap şeridi (A–E + Onayla/Sonraki). Karalamalar yalnızca bellekte, Supabase değişikliği yok; ortak kurallar `docs/parity_fixtures/scratchpad.json`. Spesifikasyon ve istemler: [`docs/gorev_istemleri/TASK-194_karalama_kagidi.md`](gorev_istemleri/TASK-194_karalama_kagidi.md) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
 ### 📊 Aktif Mobil & Web Eşleniklik Özeti
@@ -7792,3 +7793,27 @@ ADIM 2: `public-cache.ts` (`unstable_cache` / revalidate) isabet oranını, TTFB
 
 #### 🌐 Web Kapsamı (yapıldı)
 - `src/lib/supabase/apple-token-revocation.ts`: aynı üç işlev; `auth/callback/route.ts` `exchangeCodeForSession` sonrası jetonu saklar, `deleteOwnAccountAction` RPC'den önce iptali çağırır. `database.types.ts`'e `store_apple_refresh_token` eklendi.
+
+---
+
+### 📦 TASK-194: Karalama Kâğıdı — Matematik Sorularında Kalemle Çözüm Alanı
+
+- **Durum:** 🟢 Tamamlandı (Eşlenik) · 🌐 Web ✅ · 📱 Mobil ✅
+- **Amaç:** Aday, özellikle tablette, soruyu ekrandan ayırmadan kâğıt gibi bir alana kalemle/parmakla yazarak çözsün; soru tablette solda/üstte küçülür, telefonda kâğıdın üstüne açılan bir şerit olur.
+- **Platform Uygulanabilirliği:** Ortak (iki platform).
+- **Tam spesifikasyon (tek kaynak) ve kopyala-yapıştır istemler:** [`docs/gorev_istemleri/TASK-194_karalama_kagidi.md`](gorev_istemleri/TASK-194_karalama_kagidi.md). Bu paket yalnızca özettir; dosya yolları, sınıf adları, sabitler, metinler ve test vakaları o dosyadadır.
+
+#### 🔗 Ortak Sözleşme
+- **Supabase:** Değişiklik yok. Karalamalar yalnızca bellekte tutulur, test bitince silinir; `user_active_attempts` ve `docs/web_sync_prompt.md` değişmez.
+- **Yerel tercih:** Mobil `kadro_scratchpad_prefs_v1` (`shared_preferences`), Web `kadro_web_scratchpad_prefs_v1` (`localStorage`); aynı JSON biçimi (spesifikasyon §3.4).
+- **İş kuralları:** Uygunluk, düzen seçimi (`<600` telefon · yatay → yan yana · dikey → üst üste), panel ölçüleri, görünürlük/niyet, silgi isabet testi, geri al/yinele/sayfa semantiği ve tüm sabitler spesifikasyon §3'te.
+- **Eşleniklik örnekleri:** Yeni `docs/parity_fixtures/scratchpad.json` (spesifikasyon §3.8, içerik kesin).
+
+#### 📱 Mobil Kapsamı
+- Spesifikasyon §4: `lib/features/quiz/data/scratchpad_rules.dart`, `data/models/scratchpad_document.dart`, `data/models/scratchpad_prefs.dart`, `presentation/widgets/scratchpad/*`, `quiz_screen.dart` entegrasyonu, `test/scratchpad_workspace_test.dart`.
+
+#### 🌐 Web Kapsamı
+- Spesifikasyon §5: `src/domain/scratchpad.ts`, `src/domain/scratchpad-document.ts`, `src/features/quiz/scratchpad/*`, `quiz-studio-workspace.tsx` entegrasyonu, `tests/parity/scratchpad.test.ts`.
+
+#### ✅ Kabul Kriterleri
+- Spesifikasyon §6 listesi.

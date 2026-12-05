@@ -39,6 +39,7 @@ class LocalStorageService {
   static String _keyTopicLessonUnitsCache(String lesson, String topic) =>
       'kadro_topic_lesson_units_${lesson.trim().toLowerCase()}_${topic.trim().toLowerCase()}';
   static const String _keyDownloadedPackages = 'kadro_downloaded_packages';
+  static const String _keyScratchpadPrefs = 'kadro_scratchpad_prefs_v1';
   static String _keyOfflinePackage(String packageId) =>
       'offline_pkg_$packageId';
 
@@ -798,6 +799,32 @@ class LocalStorageService {
     } catch (e) {
       debugPrint('loadTopicLessonUnitsCache hatası: $e');
       return const [];
+    }
+  }
+
+  /// Karalama kâğıdı cihaz tercihlerini ham JSON metni olarak okur (`TASK-194`).
+  ///
+  /// Web/Angular Karşılığı: `localStorage.getItem('kadro_web_scratchpad_prefs_v1')`.
+  Future<String?> loadScratchpadPrefsJson() async {
+    try {
+      final prefs = await _getPrefs();
+      return prefs?.getString(_keyScratchpadPrefs);
+    } catch (e) {
+      debugPrint('loadScratchpadPrefsJson hatası: $e');
+      return null;
+    }
+  }
+
+  /// Karalama kâğıdı cihaz tercihlerini JSON metni olarak kaydeder (`TASK-194`).
+  ///
+  /// Web/Angular Karşılığı: `localStorage.setItem('kadro_web_scratchpad_prefs_v1', json)`.
+  Future<void> saveScratchpadPrefsJson(String json) async {
+    try {
+      final prefs = await _getPrefs();
+      if (prefs == null) return;
+      await prefs.setString(_keyScratchpadPrefs, json);
+    } catch (e) {
+      debugPrint('saveScratchpadPrefsJson hatası: $e');
     }
   }
 
