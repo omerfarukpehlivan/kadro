@@ -1,5 +1,8 @@
 /** E-KPSS derleyicisinin testleri: `node --test tools/ekpss/` */
 import assert from "node:assert/strict";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 
 import { buildSql, compileAll, parseQuestionFile, scopesFor, toRow } from "./compile_questions.mjs";
@@ -70,6 +73,17 @@ test("SQL pasif yükler ve tekrar yüklemede is_active değerine dokunmaz", () =
   assert.match(sql, /'standard', 1, false\)/);
   const update = sql.slice(sql.indexOf("on conflict"), sql.indexOf("commit;"));
   assert.doesNotMatch(update, /is_active/);
+});
+
+test("iki dosyada aynı kimlik reddedilir", () => {
+  const dir = mkdtempSync(join(tmpdir(), "ekpss-"));
+  try {
+    writeFileSync(join(dir, "01_a.md"), file("standart"));
+    writeFileSync(join(dir, "02_b.md"), file("standart", { prompt: "Başka bir soru metni hangisidir?" }));
+    assert.match(compileAll({ dir, check: true }).errors.join("\n"), /dosyasında da var/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("depodaki E-KPSS soru dosyaları hatasız derlenir", () => {

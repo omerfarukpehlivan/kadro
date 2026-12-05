@@ -231,10 +231,14 @@ export function compileAll({ dir = DEFAULT_DIR, check = false } = {}) {
   const files = readdirSync(dir).filter((n) => /^\d{2}_.+\.md$/.test(n)).sort().map((n) => join(dir, n));
   const errors = [];
   const prompts = new Map();
+  const keys = new Map();
   const all = files.map((path) => {
     const parsed = parseQuestionFile(readFileSync(path, "utf8"), { fileName: basename(path), curriculum });
     errors.push(...parsed.errors);
     for (const q of parsed.questions) {
+      // Aynı kimlik iki dosyada olursa UUID çakışır ve biri diğerinin üzerine yazılır.
+      if (keys.has(q.key)) errors.push(`${q.key}: kimlik ${keys.get(q.key)} dosyasında da var`);
+      keys.set(q.key, basename(path));
       const norm = lower(q.prompt.replace(/\s+/g, " "));
       if (prompts.has(norm)) errors.push(`${q.key}: aynı soru metni ${prompts.get(norm)} ile tekrar ediyor`);
       prompts.set(norm, q.key);

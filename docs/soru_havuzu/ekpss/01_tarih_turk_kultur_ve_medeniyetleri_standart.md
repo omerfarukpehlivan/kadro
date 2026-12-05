@@ -410,3 +410,407 @@ Müteferrika matbaasında basılan ilk eser, Arapçadan Türkçeye bir sözlük 
 
 **Çeldirici Tuzağı:**
 Aynı matbaada basılan tanınmış eserlerden olduğu için aday "Cihannüma" seçeneğine yönelebilir. Kâtip Çelebi'nin Cihannüma'sı bu matbaada daha sonra basılmıştır; ilk eser Vankulu Lügati'dir.
+
+### ekpss-tkm-st-021
+- zorluk: 1
+- dogru: B
+
+**Soru:**
+İslamiyet öncesi Türklerde mezarın başına dikilen ve ölen kişinin savaşta yendiği düşmanları temsil ettiğine inanılan taşlara ne ad verilir?
+
+**Şıklar:**
+A) Kurgan
+B) Balbal
+C) Tuğ
+D) Otağ
+E) Örgin
+
+**Açıklama:**
+Mezarın çevresine veya başına dikilen taşlara balbal denir. Bu taşların ölen kişinin öldürdüğü düşmanları temsil ettiğine inanılırdı.
+
+**Çeldirici Tuzağı:**
+Mezarla ilgili iki terimi karıştıran aday "Kurgan" seçeneğine yönelebilir. Kurgan mezarın kendisidir; mezara dikilen taşlar ise balbaldır.
+
+### ekpss-tkm-st-022
+- zorluk: 2
+- dogru: E
+
+**Soru:**
+İslamiyet öncesi Türk devletlerinde kağan da yazılı olmayan hukuk kuralları olan töreye uymak zorundaydı.
+
+Bu bilgi aşağıdakilerden hangisini gösterir?
+
+**Şıklar:**
+A) Yasaların yazılı hâle getirildiğini
+B) Hükümdarların halk oyuyla seçildiğini
+C) Din adamlarının devleti yönettiğini
+D) Törenin hiçbir zaman değiştirilemediğini
+E) Hükümdarın yetkisinin sınırsız olmadığını
+
+**Açıklama:**
+Hükümdarın da törelere bağlı olması, istediği her şeyi yapamayacağı anlamına gelir. Yani hükümdarlık yetkisi kurallarla sınırlanmıştır.
+
+**Çeldirici Tuzağı:**
+Törenin güçlü bağlayıcılığı adayı "Törenin hiçbir zaman değiştirilemediğini" seçeneğine götürebilir. Töre, kurultayda görüşülerek yeni koşullara göre değiştirilebilirdi.
+
+### ekpss-tkm-st-023
+- zorluk: 1
+- dogru: A
+
+**Soru:**
+Asya Hunları ve Köktürklerde ülkenin doğu ve batı olarak ikiye ayrılıp hanedan üyelerince yönetilmesine ne ad verilir?
+
+**Şıklar:**
+A) İkili teşkilat
+B) Onlu sistem
+C) İkta sistemi
+D) Millet sistemi
+E) Tımar sistemi
+
+**Açıklama:**
+Ülkenin iki kanada ayrılarak yönetilmesi ikili teşkilat olarak adlandırılır. Doğu kanadı genellikle üstün sayılmış ve kağan tarafından yönetilmiştir.
+
+**Çeldirici Tuzağı:**
+Sayı çağrışımı adayı "Onlu sistem" seçeneğine yöneltebilir. Onlu sistem ordunun onluk birliklere ayrılmasıdır; ülke yönetiminin bölünmesi değildir.
+
+### ekpss-tkm-st-024
+- zorluk: 1
+- dogru: D
+
+**Soru:**
+Orhun Yazıtları'nın yazımında kullanılan ve Türklere özgü ilk millî alfabe kabul edilen yazı sistemi aşağıdakilerden hangisidir?
+
+**Şıklar:**
+A) Uygur alfabesi
+B) Soğd alfabesi
+C) Kiril alfabesi
+D) Köktürk alfabesi
+E) Arap alfabesi
+
+**Açıklama:**
+Orhun Yazıtları Köktürk (Orhun) alfabesiyle yazılmıştır. Bu alfabe Türklerin kendilerine özgü ilk millî alfabesi sayılır.
+
+**Çeldirici Tuzağı:**
+Eski Türk alfabelerini karıştıran aday "Uygur alfabesi" seçeneğine yönelebilir. Uygur alfabesi daha sonra yaygınlaşmıştır; Orhun Yazıtları'nın alfabesi Köktürk alfabesidir.
+
+### ekpss-tkm-st-025
+- zorluk: 1
+- dogru: C
+
+**Soru:**
+Dünyanın en uzun destanlarından biri olan Manas Destanı aşağıdaki Türk topluluklarından hangisiyle özdeşleşmiştir?
+
+**Şıklar:**
+A) Uygurlar
+B) Hazarlar
+C) Kırgızlar
+D) Avarlar
+E) Peçenekler
+
+**Açıklama:**
+Manas Destanı Kırgız Türklerinin destanıdır ve sözlü gelenek içinde kuşaktan kuşağa aktarılmıştır.
+
+**Çeldirici Tuzağı:**
+Kültürel gelişmişlikleriyle bilindikleri için aday "Uygurlar" seçeneğine yönelebilir. Uygurlarla Türeyiş ve Göç destanları anılır; Manas ise Kırgızlarındır.
+
+### ekpss-tkm-st-026
+- zorluk: 2
+- dogru: E
+
+**Soru:**
+Dünyanın bilinen en eski düğümlü halılarından biri, Orta Asya'daki hangi arkeolojik buluntu alanından çıkarılmıştır?
+
+**Şıklar:**
+A) Anav
+B) Esik Kurganı
+C) Afanasyevo
+D) Andronovo
+E) Pazırık Kurganları
+
+**Açıklama:**
+Altay bölgesindeki Pazırık kurganlarından çıkarılan halı, bilinen en eski düğümlü halılar arasında yer alır.
+
+**Çeldirici Tuzağı:**
+Ünlü bir kurgan olduğu için aday "Esik Kurganı" seçeneğine yönelebilir. Esik Kurganı altın elbiseli adam buluntusuyla tanınır; halı Pazırık'tan çıkmıştır.
+
+### ekpss-tkm-st-027
+- zorluk: 1
+- dogru: B
+
+**Soru:**
+Orta Asya'da tasavvuf düşüncesini Türkçe şiirleriyle yayan ve "Divan-ı Hikmet" adlı eserle anılan şahsiyet kimdir?
+
+**Şıklar:**
+A) Yunus Emre
+B) Ahmet Yesevi
+C) Hacı Bektaş Veli
+D) Yusuf Has Hacib
+E) Edip Ahmet Yükneki
+
+**Açıklama:**
+Ahmet Yesevi'nin hikmet adı verilen şiirleri Divan-ı Hikmet adlı eserde toplanmıştır.
+
+**Çeldirici Tuzağı:**
+Türkçe tasavvuf şiiri denince akla geldiği için aday "Yunus Emre" seçeneğine yönelebilir. Yunus Emre daha sonraki dönemde Anadolu'da yaşamıştır; Divan-ı Hikmet Ahmet Yesevi'ye aittir.
+
+### ekpss-tkm-st-028
+- zorluk: 2
+- dogru: D
+
+**Soru:**
+Karahanlı döneminde yazılan ve doğru sözlülük, cömertlik, bilginin değeri gibi ahlak konularında öğütler veren "Atabetü'l-Hakayık" adlı eser kime aittir?
+
+**Şıklar:**
+A) Kaşgarlı Mahmud
+B) Yusuf Has Hacib
+C) Ahmet Yesevi
+D) Edip Ahmet Yükneki
+E) Nizamülmülk
+
+**Açıklama:**
+Atabetü'l-Hakayık, Edip Ahmet Yükneki tarafından yazılmış bir ahlak ve öğüt kitabıdır.
+
+**Çeldirici Tuzağı:**
+Aynı dönemde öğüt veren bir eser yazdığı için aday "Yusuf Has Hacib" seçeneğine yönelebilir. Yusuf Has Hacib'in eseri Kutadgu Bilig'dir.
+
+### ekpss-tkm-st-029
+- zorluk: 1
+- dogru: A
+
+**Soru:**
+Büyük Selçuklu veziri Nizamülmülk'ün devlet yönetimine ilişkin görüş ve öğütlerini topladığı eser aşağıdakilerden hangisidir?
+
+**Şıklar:**
+A) Siyasetname
+B) Kutadgu Bilig
+C) Mesnevi
+D) Kabusname
+E) Seyahatname
+
+**Açıklama:**
+Siyasetname, Nizamülmülk'ün hükümdara devlet yönetimi hakkında öğütler verdiği eserdir.
+
+**Çeldirici Tuzağı:**
+Yönetim öğütleri içerdiği için aday "Kutadgu Bilig" seçeneğine yönelebilir. Kutadgu Bilig Karahanlı döneminde Yusuf Has Hacib tarafından yazılmıştır.
+
+### ekpss-tkm-st-030
+- zorluk: 2
+- dogru: C
+
+**Soru:**
+"El-Kanun fi't-Tıb" adlı eseri yüzyıllarca Avrupa üniversitelerinde de ders kitabı olarak okutulan Türk-İslam dünyası bilgini kimdir?
+
+**Şıklar:**
+A) Farabi
+B) Biruni
+C) İbn Sina
+D) Harezmi
+E) Uluğ Bey
+
+**Açıklama:**
+İbn Sina'nın tıp alanındaki El-Kanun fi't-Tıb adlı eseri uzun süre temel başvuru kitabı olmuştur.
+
+**Çeldirici Tuzağı:**
+Aynı kültür çevresinin büyük bilginlerinden olduğu için aday "Farabi" seçeneğine yönelebilir. Farabi daha çok felsefe ve mantık çalışmalarıyla tanınır.
+
+### ekpss-tkm-st-031
+- zorluk: 1
+- dogru: D
+
+**Soru:**
+13. ve 14. yüzyıllarda Anadolu'da tasavvuf düşüncesini halkın anlayacağı sade bir Türkçeyle şiirlerine yansıtan şair kimdir?
+
+**Şıklar:**
+A) Mevlana
+B) Baki
+C) Fuzuli
+D) Yunus Emre
+E) Ali Şir Nevai
+
+**Açıklama:**
+Yunus Emre, sade Türkçe ile söylediği ilahi ve şiirlerle tasavvuf düşüncesini geniş halk kesimlerine ulaştırmıştır.
+
+**Çeldirici Tuzağı:**
+Aynı dönemin büyük mutasavvıfı olduğu için aday "Mevlana" seçeneğine yönelebilir. Mevlana eserlerini ağırlıklı olarak Farsça yazmıştır.
+
+### ekpss-tkm-st-032
+- zorluk: 1
+- dogru: A
+
+**Soru:**
+1277 yılında divanda, sarayda ve çarşıda Türkçeden başka dil kullanılmamasını istediği kabul edilen beylik yöneticisi kimdir?
+
+**Şıklar:**
+A) Karamanoğlu Mehmet Bey
+B) Osman Bey
+C) Aydınoğlu Umur Bey
+D) Dulkadiroğlu Alaüddevle Bey
+E) Eretna Bey
+
+**Açıklama:**
+Karamanoğlu Mehmet Bey'in 1277 tarihli buyruğu, Türkçenin resmî ve günlük hayatta öne çıkarılmasının simgesi kabul edilir.
+
+**Çeldirici Tuzağı:**
+En bilinen beylik kurucusu olduğu için aday "Osman Bey" seçeneğine yönelebilir. Türkçe ile ilgili 1277 buyruğu Karamanoğlu Mehmet Bey'e aittir.
+
+### ekpss-tkm-st-033
+- zorluk: 1
+- dogru: E
+
+**Soru:**
+Bir caminin çevresinde medrese, imaret, darüşşifa ve hamam gibi yapıların birlikte yer aldığı yapı topluluğuna ne ad verilir?
+
+**Şıklar:**
+A) Bedesten
+B) Kervansaray
+C) Kümbet
+D) Arasta
+E) Külliye
+
+**Açıklama:**
+Külliye, genellikle bir cami merkez olacak biçimde eğitim, sağlık ve sosyal hizmet yapılarının bir arada kurulduğu topluluktur.
+
+**Çeldirici Tuzağı:**
+Pek çok yapıyla birlikte anılan çarşıyı düşünen aday "Bedesten" seçeneğine yönelebilir. Bedesten değerli malların satıldığı kapalı çarşıdır; yapı topluluğunun adı değildir.
+
+### ekpss-tkm-st-034
+- zorluk: 2
+- dogru: C
+
+**Soru:**
+Osmanlı Devleti'nde gayrimüslim topluluklar din ve mezheplerine göre örgütlenir; inanç, eğitim ve aile hukuku işlerini kendi önderleri aracılığıyla yürütürdü.
+
+Bu uygulama aşağıdakilerden hangisidir?
+
+**Şıklar:**
+A) İskân siyaseti
+B) Devşirme sistemi
+C) Millet sistemi
+D) İltizam sistemi
+E) İstimalet siyaseti
+
+**Açıklama:**
+Toplulukların dinî aidiyetlerine göre örgütlenip kendi iç işlerinde serbest bırakılması Osmanlı millet sistemidir.
+
+**Çeldirici Tuzağı:**
+Hoşgörü anlayışıyla ilişkili olduğu için aday "İstimalet siyaseti" seçeneğine yönelebilir. İstimalet, fethedilen yerlerde halkın gönlünü kazanma siyasetidir; sorudaki örgütlenme biçiminin adı millet sistemidir.
+
+### ekpss-tkm-st-035
+- zorluk: 2
+- dogru: B
+
+**Soru:**
+Osmanlı Devleti'nde halkın zarar görmemesi için temel tüketim mallarına resmî makamlarca en yüksek satış fiyatı belirlenmesine ne ad verilirdi?
+
+**Şıklar:**
+A) Gedik
+B) Narh
+C) Avarız
+D) Tağşiş
+E) Mukataa
+
+**Açıklama:**
+Narh, resmî makamların bir mal için belirlediği tavan fiyattır. Amaç aşırı fiyat artışını önlemektir.
+
+**Çeldirici Tuzağı:**
+Esnaf düzeniyle ilgili olduğu için aday "Gedik" seçeneğine yönelebilir. Gedik, belirli bir mesleği yapma veya dükkân açma hakkıdır; fiyat belirleme değildir.
+
+### ekpss-tkm-st-036
+- zorluk: 1
+- dogru: C
+
+**Soru:**
+Osmanlı Devleti'nde kazalarda davalara bakan, evlenme ve miras gibi işlemleri kayda geçiren, şehrin yönetiminden de sorumlu olan görevli kimdir?
+
+**Şıklar:**
+A) Subaşı
+B) Sancak beyi
+C) Kadı
+D) Muhtesip
+E) Müderris
+
+**Açıklama:**
+Kadı, kazada yargı görevini yürütür; ayrıca belge düzenleme ve yerel yönetimle ilgili görevleri vardır. Tuttuğu kayıtlar şer'iye sicillerinde toplanır.
+
+**Çeldirici Tuzağı:**
+Şehirde güvenlik görevi yaptığı için aday "Subaşı" seçeneğine yönelebilir. Subaşı asayişi sağlar; davaları karara bağlayan görevli kadıdır.
+
+### ekpss-tkm-st-037
+- zorluk: 2
+- dogru: D
+
+**Soru:**
+Osmanlı Devleti'nde görevden alınan veya ölen bazı devlet görevlilerinin mallarına devlet tarafından el konulması uygulamasına ne ad verilir?
+
+**Şıklar:**
+A) İltizam
+B) İkta
+C) Cizye
+D) Müsadere
+E) Vakıf
+
+**Açıklama:**
+Müsadere, devlet görevlilerinin mal varlığına devletin el koymasıdır.
+
+**Çeldirici Tuzağı:**
+Gelir toplamayla ilgili terimleri karıştıran aday "İltizam" seçeneğine yönelebilir. İltizam, vergi toplama hakkının bedel karşılığında kişilere verilmesidir.
+
+### ekpss-tkm-st-038
+- zorluk: 2
+- dogru: B
+
+**Soru:**
+Lale Devri'nde yaşayan ve şenlik sahnelerini anlatan "Surname" resimleriyle tanınan ünlü minyatür sanatçısı kimdir?
+
+**Şıklar:**
+A) Matrakçı Nasuh
+B) Levni
+C) Nakkaş Osman
+D) Şeyh Hamdullah
+E) Osman Hamdi Bey
+
+**Açıklama:**
+Levni, 18. yüzyılın başında yaşamış ve Surname-i Vehbi için yaptığı minyatürlerle tanınmıştır.
+
+**Çeldirici Tuzağı:**
+Ünlü bir minyatür ustası olduğu için aday "Nakkaş Osman" seçeneğine yönelebilir. Nakkaş Osman 16. yüzyılda yaşamıştır; Lale Devri sanatçısı Levni'dir.
+
+### ekpss-tkm-st-039
+- zorluk: 1
+- dogru: E
+
+**Soru:**
+II. Mahmud döneminde yayımlanmaya başlayan ve Osmanlı Devleti'nin ilk resmî gazetesi kabul edilen yayın aşağıdakilerden hangisidir?
+
+**Şıklar:**
+A) Ceride-i Havadis
+B) Tercüman-ı Ahval
+C) Tasvir-i Efkâr
+D) İrade-i Milliye
+E) Takvim-i Vekayi
+
+**Açıklama:**
+Takvim-i Vekayi 1831 yılında yayımlanmaya başlamış ve devletin resmî gazetesi olmuştur.
+
+**Çeldirici Tuzağı:**
+İlk özel Türk gazetelerinden olduğu için aday "Tercüman-ı Ahval" seçeneğine yönelebilir. Tercüman-ı Ahval özel girişimle çıkarılmıştır; ilk resmî gazete Takvim-i Vekayi'dir.
+
+### ekpss-tkm-st-040
+- zorluk: 2
+- dogru: A
+
+**Soru:**
+Fatih Sultan Mehmet'in İstanbul'da yaptırdığı külliyede yer alan ve dönemin en yüksek düzeyli eğitim kurumlarından sayılan medreseler hangisidir?
+
+**Şıklar:**
+A) Sahn-ı Seman Medreseleri
+B) Süleymaniye Medreseleri
+C) Nizamiye Medreseleri
+D) Mustansıriye Medresesi
+E) İznik Orhaniye Medresesi
+
+**Açıklama:**
+Fatih Külliyesi'ndeki sekiz medrese Sahn-ı Seman adıyla anılır ve dönemin yüksek öğretim kurumlarıdır.
+
+**Çeldirici Tuzağı:**
+Osmanlı'nın tanınmış yüksek medreseleri olduğu için aday "Süleymaniye Medreseleri" seçeneğine yönelebilir. Süleymaniye Medreseleri Kanuni Sultan Süleyman döneminde kurulmuştur.

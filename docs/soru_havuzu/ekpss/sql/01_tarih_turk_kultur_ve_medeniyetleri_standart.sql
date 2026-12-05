@@ -1,5 +1,5 @@
 -- =============================================================================
--- E-KPSS · Tarih · Türk Kültür ve Medeniyetleri · standart · 20 soru
+-- E-KPSS · Tarih · Türk Kültür ve Medeniyetleri · standart · 40 soru
 -- Kaynak: docs/soru_havuzu/ekpss/01_tarih_turk_kultur_ve_medeniyetleri_standart.md (elle düzenlemeyin; derleyici üretir)
 --
 -- Sorular PASİF yüklenir (is_active = false): istemcilerde kapsam süzmeyen sorgu
@@ -159,7 +159,151 @@ Bu uygulama aşağıdakilerden hangisinin göstergesidir?',
  '{"options":["Cihannüma","Seyahatname","Vankulu Lügati","Takvim-i Vekayi","Kamus-ı Türki"],"correctIndex":2}'::jsonb,
  'Müteferrika matbaasında basılan ilk eser, Arapçadan Türkçeye bir sözlük olan Vankulu Lügati''dir.',
  'Aynı matbaada basılan tanınmış eserlerden olduğu için aday "Cihannüma" seçeneğine yönelebilir. Kâtip Çelebi''nin Cihannüma''sı bu matbaada daha sonra basılmıştır; ilk eser Vankulu Lügati''dir.',
- array['ekpss_common']::text[], 'standard', 20, false)
+ array['ekpss_common']::text[], 'standard', 20, false),
+-- ekpss-tkm-st-021
+('82903c9a-456e-5755-94e2-f94952f2b40d', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 1,
+ 'İslamiyet öncesi Türklerde mezarın başına dikilen ve ölen kişinin savaşta yendiği düşmanları temsil ettiğine inanılan taşlara ne ad verilir?',
+ '{"options":["Kurgan","Balbal","Tuğ","Otağ","Örgin"],"correctIndex":1}'::jsonb,
+ 'Mezarın çevresine veya başına dikilen taşlara balbal denir. Bu taşların ölen kişinin öldürdüğü düşmanları temsil ettiğine inanılırdı.',
+ 'Mezarla ilgili iki terimi karıştıran aday "Kurgan" seçeneğine yönelebilir. Kurgan mezarın kendisidir; mezara dikilen taşlar ise balbaldır.',
+ array['ekpss_common']::text[], 'standard', 21, false),
+-- ekpss-tkm-st-022
+('b7af4e44-75c6-5b46-b3a1-a5db70bc45c4', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 2,
+ 'İslamiyet öncesi Türk devletlerinde kağan da yazılı olmayan hukuk kuralları olan töreye uymak zorundaydı.
+
+Bu bilgi aşağıdakilerden hangisini gösterir?',
+ '{"options":["Yasaların yazılı hâle getirildiğini","Hükümdarların halk oyuyla seçildiğini","Din adamlarının devleti yönettiğini","Törenin hiçbir zaman değiştirilemediğini","Hükümdarın yetkisinin sınırsız olmadığını"],"correctIndex":4}'::jsonb,
+ 'Hükümdarın da törelere bağlı olması, istediği her şeyi yapamayacağı anlamına gelir. Yani hükümdarlık yetkisi kurallarla sınırlanmıştır.',
+ 'Törenin güçlü bağlayıcılığı adayı "Törenin hiçbir zaman değiştirilemediğini" seçeneğine götürebilir. Töre, kurultayda görüşülerek yeni koşullara göre değiştirilebilirdi.',
+ array['ekpss_common']::text[], 'standard', 22, false),
+-- ekpss-tkm-st-023
+('19ca44c1-e9c3-5448-a220-544a7cd70c7c', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 1,
+ 'Asya Hunları ve Köktürklerde ülkenin doğu ve batı olarak ikiye ayrılıp hanedan üyelerince yönetilmesine ne ad verilir?',
+ '{"options":["İkili teşkilat","Onlu sistem","İkta sistemi","Millet sistemi","Tımar sistemi"],"correctIndex":0}'::jsonb,
+ 'Ülkenin iki kanada ayrılarak yönetilmesi ikili teşkilat olarak adlandırılır. Doğu kanadı genellikle üstün sayılmış ve kağan tarafından yönetilmiştir.',
+ 'Sayı çağrışımı adayı "Onlu sistem" seçeneğine yöneltebilir. Onlu sistem ordunun onluk birliklere ayrılmasıdır; ülke yönetiminin bölünmesi değildir.',
+ array['ekpss_common']::text[], 'standard', 23, false),
+-- ekpss-tkm-st-024
+('0e563e70-4fdf-544c-a1ad-2579d2c12f9d', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 1,
+ 'Orhun Yazıtları''nın yazımında kullanılan ve Türklere özgü ilk millî alfabe kabul edilen yazı sistemi aşağıdakilerden hangisidir?',
+ '{"options":["Uygur alfabesi","Soğd alfabesi","Kiril alfabesi","Köktürk alfabesi","Arap alfabesi"],"correctIndex":3}'::jsonb,
+ 'Orhun Yazıtları Köktürk (Orhun) alfabesiyle yazılmıştır. Bu alfabe Türklerin kendilerine özgü ilk millî alfabesi sayılır.',
+ 'Eski Türk alfabelerini karıştıran aday "Uygur alfabesi" seçeneğine yönelebilir. Uygur alfabesi daha sonra yaygınlaşmıştır; Orhun Yazıtları''nın alfabesi Köktürk alfabesidir.',
+ array['ekpss_common']::text[], 'standard', 24, false),
+-- ekpss-tkm-st-025
+('5d7bd4c0-2964-578a-b2db-1babf215329c', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 1,
+ 'Dünyanın en uzun destanlarından biri olan Manas Destanı aşağıdaki Türk topluluklarından hangisiyle özdeşleşmiştir?',
+ '{"options":["Uygurlar","Hazarlar","Kırgızlar","Avarlar","Peçenekler"],"correctIndex":2}'::jsonb,
+ 'Manas Destanı Kırgız Türklerinin destanıdır ve sözlü gelenek içinde kuşaktan kuşağa aktarılmıştır.',
+ 'Kültürel gelişmişlikleriyle bilindikleri için aday "Uygurlar" seçeneğine yönelebilir. Uygurlarla Türeyiş ve Göç destanları anılır; Manas ise Kırgızlarındır.',
+ array['ekpss_common']::text[], 'standard', 25, false),
+-- ekpss-tkm-st-026
+('a55cdcb9-bb6d-5820-aea2-18bc3099f294', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 2,
+ 'Dünyanın bilinen en eski düğümlü halılarından biri, Orta Asya''daki hangi arkeolojik buluntu alanından çıkarılmıştır?',
+ '{"options":["Anav","Esik Kurganı","Afanasyevo","Andronovo","Pazırık Kurganları"],"correctIndex":4}'::jsonb,
+ 'Altay bölgesindeki Pazırık kurganlarından çıkarılan halı, bilinen en eski düğümlü halılar arasında yer alır.',
+ 'Ünlü bir kurgan olduğu için aday "Esik Kurganı" seçeneğine yönelebilir. Esik Kurganı altın elbiseli adam buluntusuyla tanınır; halı Pazırık''tan çıkmıştır.',
+ array['ekpss_common']::text[], 'standard', 26, false),
+-- ekpss-tkm-st-027
+('98fb4959-dab0-5c7e-8201-f0ac7ed8963d', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 1,
+ 'Orta Asya''da tasavvuf düşüncesini Türkçe şiirleriyle yayan ve "Divan-ı Hikmet" adlı eserle anılan şahsiyet kimdir?',
+ '{"options":["Yunus Emre","Ahmet Yesevi","Hacı Bektaş Veli","Yusuf Has Hacib","Edip Ahmet Yükneki"],"correctIndex":1}'::jsonb,
+ 'Ahmet Yesevi''nin hikmet adı verilen şiirleri Divan-ı Hikmet adlı eserde toplanmıştır.',
+ 'Türkçe tasavvuf şiiri denince akla geldiği için aday "Yunus Emre" seçeneğine yönelebilir. Yunus Emre daha sonraki dönemde Anadolu''da yaşamıştır; Divan-ı Hikmet Ahmet Yesevi''ye aittir.',
+ array['ekpss_common']::text[], 'standard', 27, false),
+-- ekpss-tkm-st-028
+('766115de-f12b-592a-948d-5d982fc8c32c', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 2,
+ 'Karahanlı döneminde yazılan ve doğru sözlülük, cömertlik, bilginin değeri gibi ahlak konularında öğütler veren "Atabetü''l-Hakayık" adlı eser kime aittir?',
+ '{"options":["Kaşgarlı Mahmud","Yusuf Has Hacib","Ahmet Yesevi","Edip Ahmet Yükneki","Nizamülmülk"],"correctIndex":3}'::jsonb,
+ 'Atabetü''l-Hakayık, Edip Ahmet Yükneki tarafından yazılmış bir ahlak ve öğüt kitabıdır.',
+ 'Aynı dönemde öğüt veren bir eser yazdığı için aday "Yusuf Has Hacib" seçeneğine yönelebilir. Yusuf Has Hacib''in eseri Kutadgu Bilig''dir.',
+ array['ekpss_common']::text[], 'standard', 28, false),
+-- ekpss-tkm-st-029
+('7304d105-6b22-577b-ae4e-84d77cf2e85e', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 1,
+ 'Büyük Selçuklu veziri Nizamülmülk''ün devlet yönetimine ilişkin görüş ve öğütlerini topladığı eser aşağıdakilerden hangisidir?',
+ '{"options":["Siyasetname","Kutadgu Bilig","Mesnevi","Kabusname","Seyahatname"],"correctIndex":0}'::jsonb,
+ 'Siyasetname, Nizamülmülk''ün hükümdara devlet yönetimi hakkında öğütler verdiği eserdir.',
+ 'Yönetim öğütleri içerdiği için aday "Kutadgu Bilig" seçeneğine yönelebilir. Kutadgu Bilig Karahanlı döneminde Yusuf Has Hacib tarafından yazılmıştır.',
+ array['ekpss_common']::text[], 'standard', 29, false),
+-- ekpss-tkm-st-030
+('de1c576a-4042-570c-8382-be7dbe66637b', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 2,
+ '"El-Kanun fi''t-Tıb" adlı eseri yüzyıllarca Avrupa üniversitelerinde de ders kitabı olarak okutulan Türk-İslam dünyası bilgini kimdir?',
+ '{"options":["Farabi","Biruni","İbn Sina","Harezmi","Uluğ Bey"],"correctIndex":2}'::jsonb,
+ 'İbn Sina''nın tıp alanındaki El-Kanun fi''t-Tıb adlı eseri uzun süre temel başvuru kitabı olmuştur.',
+ 'Aynı kültür çevresinin büyük bilginlerinden olduğu için aday "Farabi" seçeneğine yönelebilir. Farabi daha çok felsefe ve mantık çalışmalarıyla tanınır.',
+ array['ekpss_common']::text[], 'standard', 30, false),
+-- ekpss-tkm-st-031
+('9085b86b-be99-5618-ac46-69fa4c5ad22c', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 1,
+ '13. ve 14. yüzyıllarda Anadolu''da tasavvuf düşüncesini halkın anlayacağı sade bir Türkçeyle şiirlerine yansıtan şair kimdir?',
+ '{"options":["Mevlana","Baki","Fuzuli","Yunus Emre","Ali Şir Nevai"],"correctIndex":3}'::jsonb,
+ 'Yunus Emre, sade Türkçe ile söylediği ilahi ve şiirlerle tasavvuf düşüncesini geniş halk kesimlerine ulaştırmıştır.',
+ 'Aynı dönemin büyük mutasavvıfı olduğu için aday "Mevlana" seçeneğine yönelebilir. Mevlana eserlerini ağırlıklı olarak Farsça yazmıştır.',
+ array['ekpss_common']::text[], 'standard', 31, false),
+-- ekpss-tkm-st-032
+('b9495aa1-8f50-53e5-9bad-5e3000f1252d', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 1,
+ '1277 yılında divanda, sarayda ve çarşıda Türkçeden başka dil kullanılmamasını istediği kabul edilen beylik yöneticisi kimdir?',
+ '{"options":["Karamanoğlu Mehmet Bey","Osman Bey","Aydınoğlu Umur Bey","Dulkadiroğlu Alaüddevle Bey","Eretna Bey"],"correctIndex":0}'::jsonb,
+ 'Karamanoğlu Mehmet Bey''in 1277 tarihli buyruğu, Türkçenin resmî ve günlük hayatta öne çıkarılmasının simgesi kabul edilir.',
+ 'En bilinen beylik kurucusu olduğu için aday "Osman Bey" seçeneğine yönelebilir. Türkçe ile ilgili 1277 buyruğu Karamanoğlu Mehmet Bey''e aittir.',
+ array['ekpss_common']::text[], 'standard', 32, false),
+-- ekpss-tkm-st-033
+('a9227e30-330a-53a8-8231-94d4fcc19088', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 1,
+ 'Bir caminin çevresinde medrese, imaret, darüşşifa ve hamam gibi yapıların birlikte yer aldığı yapı topluluğuna ne ad verilir?',
+ '{"options":["Bedesten","Kervansaray","Kümbet","Arasta","Külliye"],"correctIndex":4}'::jsonb,
+ 'Külliye, genellikle bir cami merkez olacak biçimde eğitim, sağlık ve sosyal hizmet yapılarının bir arada kurulduğu topluluktur.',
+ 'Pek çok yapıyla birlikte anılan çarşıyı düşünen aday "Bedesten" seçeneğine yönelebilir. Bedesten değerli malların satıldığı kapalı çarşıdır; yapı topluluğunun adı değildir.',
+ array['ekpss_common']::text[], 'standard', 33, false),
+-- ekpss-tkm-st-034
+('5c7bddc9-b922-5f68-b7ea-c24ff8409961', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 2,
+ 'Osmanlı Devleti''nde gayrimüslim topluluklar din ve mezheplerine göre örgütlenir; inanç, eğitim ve aile hukuku işlerini kendi önderleri aracılığıyla yürütürdü.
+
+Bu uygulama aşağıdakilerden hangisidir?',
+ '{"options":["İskân siyaseti","Devşirme sistemi","Millet sistemi","İltizam sistemi","İstimalet siyaseti"],"correctIndex":2}'::jsonb,
+ 'Toplulukların dinî aidiyetlerine göre örgütlenip kendi iç işlerinde serbest bırakılması Osmanlı millet sistemidir.',
+ 'Hoşgörü anlayışıyla ilişkili olduğu için aday "İstimalet siyaseti" seçeneğine yönelebilir. İstimalet, fethedilen yerlerde halkın gönlünü kazanma siyasetidir; sorudaki örgütlenme biçiminin adı millet sistemidir.',
+ array['ekpss_common']::text[], 'standard', 34, false),
+-- ekpss-tkm-st-035
+('8b193295-0506-5ab3-b201-47f82d7caebb', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 2,
+ 'Osmanlı Devleti''nde halkın zarar görmemesi için temel tüketim mallarına resmî makamlarca en yüksek satış fiyatı belirlenmesine ne ad verilirdi?',
+ '{"options":["Gedik","Narh","Avarız","Tağşiş","Mukataa"],"correctIndex":1}'::jsonb,
+ 'Narh, resmî makamların bir mal için belirlediği tavan fiyattır. Amaç aşırı fiyat artışını önlemektir.',
+ 'Esnaf düzeniyle ilgili olduğu için aday "Gedik" seçeneğine yönelebilir. Gedik, belirli bir mesleği yapma veya dükkân açma hakkıdır; fiyat belirleme değildir.',
+ array['ekpss_common']::text[], 'standard', 35, false),
+-- ekpss-tkm-st-036
+('3c6f9b7c-f1f3-5ebf-90f7-4c764a36b881', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 1,
+ 'Osmanlı Devleti''nde kazalarda davalara bakan, evlenme ve miras gibi işlemleri kayda geçiren, şehrin yönetiminden de sorumlu olan görevli kimdir?',
+ '{"options":["Subaşı","Sancak beyi","Kadı","Muhtesip","Müderris"],"correctIndex":2}'::jsonb,
+ 'Kadı, kazada yargı görevini yürütür; ayrıca belge düzenleme ve yerel yönetimle ilgili görevleri vardır. Tuttuğu kayıtlar şer''iye sicillerinde toplanır.',
+ 'Şehirde güvenlik görevi yaptığı için aday "Subaşı" seçeneğine yönelebilir. Subaşı asayişi sağlar; davaları karara bağlayan görevli kadıdır.',
+ array['ekpss_common']::text[], 'standard', 36, false),
+-- ekpss-tkm-st-037
+('e782e47d-2929-5f26-9c60-64e943e62a2d', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 2,
+ 'Osmanlı Devleti''nde görevden alınan veya ölen bazı devlet görevlilerinin mallarına devlet tarafından el konulması uygulamasına ne ad verilir?',
+ '{"options":["İltizam","İkta","Cizye","Müsadere","Vakıf"],"correctIndex":3}'::jsonb,
+ 'Müsadere, devlet görevlilerinin mal varlığına devletin el koymasıdır.',
+ 'Gelir toplamayla ilgili terimleri karıştıran aday "İltizam" seçeneğine yönelebilir. İltizam, vergi toplama hakkının bedel karşılığında kişilere verilmesidir.',
+ array['ekpss_common']::text[], 'standard', 37, false),
+-- ekpss-tkm-st-038
+('314e0118-771d-564e-ae12-97370f05978f', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 2,
+ 'Lale Devri''nde yaşayan ve şenlik sahnelerini anlatan "Surname" resimleriyle tanınan ünlü minyatür sanatçısı kimdir?',
+ '{"options":["Matrakçı Nasuh","Levni","Nakkaş Osman","Şeyh Hamdullah","Osman Hamdi Bey"],"correctIndex":1}'::jsonb,
+ 'Levni, 18. yüzyılın başında yaşamış ve Surname-i Vehbi için yaptığı minyatürlerle tanınmıştır.',
+ 'Ünlü bir minyatür ustası olduğu için aday "Nakkaş Osman" seçeneğine yönelebilir. Nakkaş Osman 16. yüzyılda yaşamıştır; Lale Devri sanatçısı Levni''dir.',
+ array['ekpss_common']::text[], 'standard', 38, false),
+-- ekpss-tkm-st-039
+('cd6b9893-b885-5fc2-ae6e-d9bebbb4c61b', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 1,
+ 'II. Mahmud döneminde yayımlanmaya başlayan ve Osmanlı Devleti''nin ilk resmî gazetesi kabul edilen yayın aşağıdakilerden hangisidir?',
+ '{"options":["Ceride-i Havadis","Tercüman-ı Ahval","Tasvir-i Efkâr","İrade-i Milliye","Takvim-i Vekayi"],"correctIndex":4}'::jsonb,
+ 'Takvim-i Vekayi 1831 yılında yayımlanmaya başlamış ve devletin resmî gazetesi olmuştur.',
+ 'İlk özel Türk gazetelerinden olduğu için aday "Tercüman-ı Ahval" seçeneğine yönelebilir. Tercüman-ı Ahval özel girişimle çıkarılmıştır; ilk resmî gazete Takvim-i Vekayi''dir.',
+ array['ekpss_common']::text[], 'standard', 39, false),
+-- ekpss-tkm-st-040
+('df3549d5-b308-5c36-b5ff-85c82e70bc33', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 2,
+ 'Fatih Sultan Mehmet''in İstanbul''da yaptırdığı külliyede yer alan ve dönemin en yüksek düzeyli eğitim kurumlarından sayılan medreseler hangisidir?',
+ '{"options":["Sahn-ı Seman Medreseleri","Süleymaniye Medreseleri","Nizamiye Medreseleri","Mustansıriye Medresesi","İznik Orhaniye Medresesi"],"correctIndex":0}'::jsonb,
+ 'Fatih Külliyesi''ndeki sekiz medrese Sahn-ı Seman adıyla anılır ve dönemin yüksek öğretim kurumlarıdır.',
+ 'Osmanlı''nın tanınmış yüksek medreseleri olduğu için aday "Süleymaniye Medreseleri" seçeneğine yönelebilir. Süleymaniye Medreseleri Kanuni Sultan Süleyman döneminde kurulmuştur.',
+ array['ekpss_common']::text[], 'standard', 40, false)
 on conflict (id) do update set
   lesson = excluded.lesson, topic = excluded.topic, question_type = excluded.question_type,
   difficulty = excluded.difficulty, prompt_text = excluded.prompt_text,
@@ -190,5 +334,25 @@ commit;
 --   '1f14d922-691d-5219-9055-66aeb53fcc33',
 --   '1fce0c2f-3458-5c79-a499-b5099ce0594f',
 --   'f7343541-29d0-5044-aac8-9118719dbd78',
---   '99691b5a-7549-51b4-a693-f9d1c71c4276'
+--   '99691b5a-7549-51b4-a693-f9d1c71c4276',
+--   '82903c9a-456e-5755-94e2-f94952f2b40d',
+--   'b7af4e44-75c6-5b46-b3a1-a5db70bc45c4',
+--   '19ca44c1-e9c3-5448-a220-544a7cd70c7c',
+--   '0e563e70-4fdf-544c-a1ad-2579d2c12f9d',
+--   '5d7bd4c0-2964-578a-b2db-1babf215329c',
+--   'a55cdcb9-bb6d-5820-aea2-18bc3099f294',
+--   '98fb4959-dab0-5c7e-8201-f0ac7ed8963d',
+--   '766115de-f12b-592a-948d-5d982fc8c32c',
+--   '7304d105-6b22-577b-ae4e-84d77cf2e85e',
+--   'de1c576a-4042-570c-8382-be7dbe66637b',
+--   '9085b86b-be99-5618-ac46-69fa4c5ad22c',
+--   'b9495aa1-8f50-53e5-9bad-5e3000f1252d',
+--   'a9227e30-330a-53a8-8231-94d4fcc19088',
+--   '5c7bddc9-b922-5f68-b7ea-c24ff8409961',
+--   '8b193295-0506-5ab3-b201-47f82d7caebb',
+--   '3c6f9b7c-f1f3-5ebf-90f7-4c764a36b881',
+--   'e782e47d-2929-5f26-9c60-64e943e62a2d',
+--   '314e0118-771d-564e-ae12-97370f05978f',
+--   'cd6b9893-b885-5fc2-ae6e-d9bebbb4c61b',
+--   'df3549d5-b308-5c36-b5ff-85c82e70bc33'
 -- );
