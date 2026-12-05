@@ -1,6 +1,6 @@
 # E-KPSS Soru Havuzu Planı (TASK-141)
 
-> **Durum:** Plan onaylandı (2026-12-05). Parti 1 (40), Parti 2 (70) ve Parti 3 (90) üretildi; derleyici toplamı 200 soru. Yüklemeyi kullanıcı yapar. Biçim: [FORMAT.md](FORMAT.md).
+> **Durum:** Plan onaylandı (2026-12-05). Parti 1 (40), Parti 2 (70), Parti 3 (90) ve Parti 4 (80) üretildi; derleyici toplamı 280 soru. Yüklemeyi kullanıcı yapar. Biçim: [FORMAT.md](FORMAT.md).
 > **Veri:** 2026-12-05'te canlı `public.questions` salt okuma ile incelendi (3.480 aktif `multiple_choice`).
 
 ## 1. Hedef yapı (resmî)
@@ -119,7 +119,7 @@ Bu, yayındaki B Grubu'nu da etkiler. Güncel paylaşımı düzeltmeden yapılma
 | **1 (üretildi)** | Türk Kültür ve Medeniyetleri: 20 standart + 20 sade | 40 |
 | **2 (üretildi)** | Kültür kalan 20 standart + sade İnkılap 50 (`Atatürk İlke ve İnkılapları` 30, `Kurtuluş Savaşı Hazırlık ve Cepheler` 20) | 70 |
 | **3 (üretildi)** | Sade Yurttaşlık, Coğrafya, Güncel (her derste 3 konu × 10; aşağıdaki not) | 90 |
-| 4 | Sade Türkçe | 80 |
+| **4 (üretildi)** | Sade Türkçe: `Sözcükte Anlam` 20, `Cümlede Anlam` 20, `Paragrafta Anlam ve Yapı`, `Yazım Kuralları`, `Noktalama İşaretleri`, `Sözcük Türleri` 10'ar | 80 |
 | 5 | Sade Matematik | 80 |
 | — | Paylaşım migration'ı (2.354 aday, elle gözden geçirme sonrası) | 0 yeni |
 
