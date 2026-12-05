@@ -347,6 +347,11 @@ void main() {
             disabilityGroup: DisabilityGroup.fromKey(g['key'] as String),
           );
           expect(selection.disabilityGroup.bookletKey, g['booklet']);
+          expect(selection.disabilityGroup.isActiveForStudy, g['open']);
+          expect(
+            selection.normalizeForActiveStudy().disabilityGroup.key,
+            g['open'] == true ? g['key'] : 'genel',
+          );
           expect(selection.preferredSourceVariant, g['preferredSourceVariant']);
 
           final exam = ExamBlueprintRegistry.primaryFullExamFor(selection);

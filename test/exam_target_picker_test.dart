@@ -12,9 +12,9 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  group('ExamTargetPickerView & KPSS B Grubu Sınav Kilidi (TASK-179)', () {
+  group('ExamTargetPickerView & Sınav Kilidi (TASK-179/203)', () {
     testWidgets(
-      'Yalnızca KPSS B Grubu seçilebilir; diğer 4 sınav kilitli olup bakım mesajı gösterir',
+      'KPSS B Grubu ve E-KPSS seçilebilir; diğer 3 sınav kilitli olup bakım mesajı gösterir',
       (tester) async {
         tester.view.physicalSize = const Size(430, 900);
         tester.view.devicePixelRatio = 1.0;
@@ -57,13 +57,12 @@ void main() {
         expect(current.family, KpssExamFamily.bGrubu);
         expect(current.educationLevel, EducationLevel.onlisans);
 
-        // 2. Kilitli aileler (E-KPSS, DHBT, MEB-AGS, A Grubu) "Çok Yakında" rozeti taşır;
+        // 2. Kilitli aileler (DHBT, MEB-AGS, A Grubu) "Çok Yakında" rozeti taşır;
         // tıklandığında seçimi değiştirmez ve bakım/geliştirme uyarısı gösterir
         final familyDropdown = find.byKey(
           const ValueKey('picker_family_dropdown'),
         );
         for (final lockedFamily in const [
-          KpssExamFamily.ekpss,
           KpssExamFamily.dhbt,
           KpssExamFamily.mebAgs,
           KpssExamFamily.aGrubu,
@@ -72,7 +71,7 @@ void main() {
           await tester.tap(familyDropdown);
           await tester.pumpAndSettle();
 
-          expect(find.text('Çok Yakında'), findsNWidgets(4));
+          expect(find.text('Çok Yakında'), findsNWidgets(3));
 
           await tester.tap(
             find.byKey(ValueKey('picker_family_${lockedFamily.key}')).last,
@@ -91,6 +90,31 @@ void main() {
           );
           expect(find.text('${lockedFamily.label} · Kilitli'), findsOneWidget);
         }
+
+        // 3. E-KPSS açıktır; yalnız sade kitapçık grupları kilitlidir (TASK-203)
+        await tester.ensureVisible(familyDropdown);
+        await tester.tap(familyDropdown);
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find
+              .byKey(ValueKey('picker_family_${KpssExamFamily.ekpss.key}'))
+              .last,
+        );
+        await tester.pumpAndSettle();
+        expect(current.family, KpssExamFamily.ekpss);
+
+        final groupDropdown = find.byKey(
+          const ValueKey('ekpss_group_dropdown'),
+        );
+        await tester.ensureVisible(groupDropdown);
+        await tester.tap(groupDropdown);
+        await tester.pumpAndSettle();
+        expect(find.text('Çok Yakında'), findsNWidgets(3));
+        final locked = find.byKey(const ValueKey('ekpss_group_isitme1')).last;
+        await tester.ensureVisible(locked);
+        await tester.tap(locked);
+        await tester.pumpAndSettle();
+        expect(current.disabilityGroup, DisabilityGroup.genel);
       },
     );
 

@@ -87,16 +87,7 @@ enum KpssExamFamily {
   /// Angular/Web Karşılığı: `src/domain/exam-selection.ts` içindeki
   /// `isExamFamilyActive(family)` güvenlik kapısı ile eşleniktir.
   bool get isActiveForStudy =>
-      this == KpssExamFamily.bGrubu ||
-      (ekpssPreview && this == KpssExamFamily.ekpss);
-
-  /// `TASK-201` cihaz denemesi için E-KPSS kilidini yalnız yerel derlemede açar:
-  /// `--dart-define=EKPSS_PREVIEW=true`. Yayın (release) derlemesinde bayrak
-  /// verilse bile etkisizdir; gerçek yayın `TASK-203` ile yapılır.
-  ///
-  /// Angular/Web Karşılığı: yalnız geliştirme ortamında açık bir `environment` bayrağı.
-  static const bool ekpssPreview =
-      !kReleaseMode && bool.fromEnvironment('EKPSS_PREVIEW');
+      this == KpssExamFamily.bGrubu || this == KpssExamFamily.ekpss;
 
   static KpssExamFamily fromKey(String? rawKey) => _enumFromKey(
     KpssExamFamily.values,
@@ -183,6 +174,12 @@ enum DisabilityGroup {
     label: 'Bedensel ve Diğer',
     standardExtraMinutes: 0,
   ),
+  genelOkuyuculu(
+    key: 'genel_okuyuculu',
+    bookletKey: 'genel',
+    label: 'Bedensel ve Diğer (Okuyucu ile)',
+    standardExtraMinutes: 40,
+  ),
   isitme2(
     key: 'isitme2',
     bookletKey: 'genel',
@@ -222,7 +219,7 @@ enum DisabilityGroup {
   gelisimsel(
     key: 'gelisimsel_ogrenme',
     bookletKey: 'genel',
-    label: 'Yaygın Gelişimsel / Öğrenme Güçlüğü',
+    label: 'Gelişimsel / Öğrenme / Dil-Konuşma',
     standardExtraMinutes: 20,
   );
 
@@ -243,6 +240,10 @@ enum DisabilityGroup {
   /// Sade metinli kitapçığı (İşitme-1, Zihinsel) kullanan grup mu?
   bool get usesSimplifiedBooklet =>
       bookletKey == 'isitme1' || bookletKey == 'zihinsel';
+
+  /// Seçilebilir grup mu? Sade metinli kitapçıklar içerikleri güçlenene kadar
+  /// (`TASK-204`) "Çok yakında" kalır (`TASK-203`).
+  bool get isActiveForStudy => !usesSimplifiedBooklet;
 
   static DisabilityGroup fromKey(String? rawKey) => _enumFromKey(
     DisabilityGroup.values,
@@ -439,11 +440,21 @@ class ExamSelection {
   static const ExamSelection initial = ExamSelection();
 
   /// Bu seçimin aktif yayındaki çalışma kapsamında açık olup olmadığını döner (`TASK-179`).
-  bool get isActiveForStudy => family.isActiveForStudy;
+  bool get isActiveForStudy =>
+      family.isActiveForStudy &&
+      (family != KpssExamFamily.ekpss || disabilityGroup.isActiveForStudy);
 
-  /// Kilitli (`!isActiveForStudy`) eski kayıtları güvenli biçimde KPSS B Grubu'na düşürür (`TASK-179`).
-  ExamSelection normalizeForActiveStudy() =>
-      family.isActiveForStudy ? this : ExamSelection.initial;
+  /// Kilitli eski kayıtları güvenli seçime düşürür (`TASK-179`, `TASK-203`):
+  /// kilitli sınav ailesi KPSS B Grubu'na, E-KPSS'nin kilitli engel grubu
+  /// E-KPSS içinde `genel` gruba döner.
+  ExamSelection normalizeForActiveStudy() {
+    if (isActiveForStudy) return this;
+    if (!family.isActiveForStudy) return ExamSelection.initial;
+    return copyWith(
+      disabilityGroup: DisabilityGroup.genel,
+      includeExtraTime: false,
+    );
+  }
 
   /// KPSS Lisans B Grubu kısa kurucusu.
   const ExamSelection.bGrubuLisans({

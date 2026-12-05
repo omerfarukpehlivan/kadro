@@ -13,6 +13,7 @@ Yalnızca sitenin çalışması için gerekli çerezleri kullanırız:
 - Oturum çerezleri (adı "sb-" ile başlar, sağlayıcı: Supabase): giriş yaptığınızda oturumunuzu açık tutar ve hesabınızı güvenle tanımamızı sağlar. Oturumu kapattığınızda veya süresi dolduğunda silinir.
 - Tema tercihi (yerel depolama): açık veya koyu tema seçiminizi hatırlar.
 - Misafir modu verileri (yerel depolama): giriş yapmadan çözdüğünüz testleri ve ilerlemenizi yalnızca bu tarayıcıda saklar.
+- Misafir sınav seçimi çerezi (adı "sinavist_guest_exam", birinci taraf, 1 yıl): giriş yapmadan seçtiğiniz sınavı, öğrenim düzeyini ve E-KPSS'de engel grubu / kitapçık seçimini, doğru soruları hazırlayabilmemiz için sunucumuza iletir.
 - Güncel bilgiler tercihleri (yerel depolama): okuduğunuz ve kaydettiğiniz bülten içeriklerini hatırlar.
 - Çerez bildirimi tercihi (yerel depolama): bu sayfaya yönlendiren bildirimi kapattığınızı hatırlar.
 

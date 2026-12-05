@@ -251,12 +251,12 @@ void main() {
       },
     );
 
-    test('TASK-179: Yalnızca KPSS B Grubu aktif sayılır; kilitli aileler B Grubu varsayılanına normalize edilir', () {
+    test('TASK-179/203: KPSS B Grubu ve E-KPSS aktiftir; kilitli aileler B Grubu varsayılanına normalize edilir', () {
       expect(KpssExamFamily.bGrubu.isActiveForStudy, isTrue);
       expect(KpssExamFamily.aGrubu.isActiveForStudy, isFalse);
       expect(KpssExamFamily.dhbt.isActiveForStudy, isFalse);
       expect(KpssExamFamily.mebAgs.isActiveForStudy, isFalse);
-      expect(KpssExamFamily.ekpss.isActiveForStudy, isFalse);
+      expect(KpssExamFamily.ekpss.isActiveForStudy, isTrue);
 
       const onlisans = ExamSelection.bGrubu(
         educationLevel: EducationLevel.onlisans,
@@ -267,10 +267,22 @@ void main() {
         const ExamSelection.dhbt().normalizeForActiveStudy(),
         ExamSelection.initial,
       );
-      expect(
-        const ExamSelection.ekpss().normalizeForActiveStudy(),
-        ExamSelection.initial,
-      );
+      const gorme = ExamSelection.ekpss(disabilityGroup: DisabilityGroup.gorme);
+      expect(gorme.normalizeForActiveStudy(), gorme);
+      // Sade kitapçık grupları TASK-204'e kadar kapalıdır: E-KPSS'de kalır, genel gruba döner.
+      for (final locked in [
+        DisabilityGroup.isitme1,
+        DisabilityGroup.zihinsel,
+        DisabilityGroup.zihinselOkuyuculu,
+      ]) {
+        final normalized = ExamSelection.ekpss(
+          disabilityGroup: locked,
+          includeExtraTime: true,
+        ).normalizeForActiveStudy();
+        expect(normalized.family, KpssExamFamily.ekpss);
+        expect(normalized.disabilityGroup, DisabilityGroup.genel);
+        expect(normalized.includeExtraTime, isFalse);
+      }
       expect(
         const ExamSelection.mebAgs().normalizeForActiveStudy(),
         ExamSelection.initial,
@@ -296,7 +308,7 @@ void main() {
       await notifier.loadFromCloud(
         cloudPrefsOverride: {
           'target_exam': 'dhbt',
-          'exam_selection': const ExamSelection.ekpss().toJson(),
+          'exam_selection': const ExamSelection.dhbt().toJson(),
           'has_completed_onboarding': true,
         },
       );
@@ -304,6 +316,34 @@ void main() {
         container.read(userPreferencesProvider).examSelection.family,
         KpssExamFamily.bGrubu,
       );
+    });
+
+    test('TASK-203: E-KPSS seçimi uygulama yeniden açılınca korunur', () async {
+      SharedPreferences.setMockInitialValues({});
+      Future<void> settle() =>
+          Future<void>.delayed(const Duration(milliseconds: 50));
+
+      final first = ProviderContainer();
+      first.read(userPreferencesProvider);
+      await settle();
+      first
+          .read(userPreferencesProvider.notifier)
+          .setExamSelection(
+            const ExamSelection.ekpss(
+              disabilityGroup: DisabilityGroup.gorme,
+              examCycleYear: 2028,
+            ),
+          );
+      await settle();
+      first.dispose();
+
+      final second = ProviderContainer();
+      addTearDown(second.dispose);
+      second.read(userPreferencesProvider);
+      await settle();
+      final restored = second.read(userPreferencesProvider).examSelection;
+      expect(restored.family, KpssExamFamily.ekpss);
+      expect(restored.disabilityGroup, DisabilityGroup.gorme);
     });
   });
 }

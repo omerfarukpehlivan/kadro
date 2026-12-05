@@ -1,16 +1,26 @@
 {
-  "$comment": "Mobil (kadro) ve Web (kadro-web) için E-KPSS engel grupları, ek süreler ve resmî deneme dağılımı (TASK-200, 2026 kılavuzu bölüm 1.2 ve 3.1). booklet: questions.disability_variant karşılığı. Ek süre yalnız includeExtraTime açıkken eklenir.",
+  "$comment": "Mobil (kadro) ve Web (kadro-web) için E-KPSS engel grupları, ek süreler ve resmî deneme dağılımı (TASK-200/203, 2026 kılavuzu bölüm 1.2 ve 3.1). open: grup ilk yayında seçilebilir mi (kapalı grup E-KPSS içinde genel gruba normalize edilir). booklet: questions.disability_variant karşılığı. Ek süre yalnız includeExtraTime açıkken eklenir.",
   "durationMinutes": 60,
   "groups": [
     {
       "key": "genel",
+      "open": true,
       "booklet": "genel",
       "extraMinutes": 0,
       "durationWithExtraTime": 60,
       "preferredSourceVariant": null
     },
     {
+      "key": "genel_okuyuculu",
+      "open": true,
+      "booklet": "genel",
+      "extraMinutes": 40,
+      "durationWithExtraTime": 100,
+      "preferredSourceVariant": null
+    },
+    {
       "key": "isitme2",
+      "open": true,
       "booklet": "genel",
       "extraMinutes": 20,
       "durationWithExtraTime": 80,
@@ -18,6 +28,7 @@
     },
     {
       "key": "gorme",
+      "open": true,
       "booklet": "gorme",
       "extraMinutes": 40,
       "durationWithExtraTime": 100,
@@ -25,6 +36,7 @@
     },
     {
       "key": "az_goren",
+      "open": true,
       "booklet": "gorme",
       "extraMinutes": 30,
       "durationWithExtraTime": 90,
@@ -32,6 +44,7 @@
     },
     {
       "key": "isitme1",
+      "open": false,
       "booklet": "isitme1",
       "extraMinutes": 20,
       "durationWithExtraTime": 80,
@@ -39,6 +52,7 @@
     },
     {
       "key": "zihinsel",
+      "open": false,
       "booklet": "zihinsel",
       "extraMinutes": 20,
       "durationWithExtraTime": 80,
@@ -46,6 +60,7 @@
     },
     {
       "key": "zihinsel_okuyuculu",
+      "open": false,
       "booklet": "zihinsel",
       "extraMinutes": 40,
       "durationWithExtraTime": 100,
@@ -53,6 +68,7 @@
     },
     {
       "key": "gelisimsel_ogrenme",
+      "open": true,
       "booklet": "genel",
       "extraMinutes": 20,
       "durationWithExtraTime": 80,

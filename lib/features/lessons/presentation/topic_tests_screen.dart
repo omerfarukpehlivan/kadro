@@ -274,6 +274,7 @@ class _TopicTestsScreenState extends ConsumerState<TopicTestsScreen> {
       lesson: widget.lessonName,
       topic: widget.topic,
       testNumber: index + 1,
+      examScope: _effectiveSelection.scopeKey,
     );
 
     final avgDifficulty = chunk.isNotEmpty

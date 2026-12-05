@@ -19,14 +19,11 @@ Canlıdaki 2.170 matematikli metnin hiçbirinde okunuşa ham LaTeX komutu kalmad
 E-KPSS kilidi açıkken Görme (okuyucu ile) seçimiyle denenir.
 
 ### Deneme derlemesi
-Kilit yalnız `--dart-define=EKPSS_PREVIEW=true` ile açılır; yayın (release) derlemesinde bayrak etkisizdir. Misafir olarak deneyin (hesapla girilirse E-KPSS seçimi buluta yazılır).
+E-KPSS `TASK-203` ile açıldı; ayrı bir derleme bayrağı gerekmez. Misafir olarak deneyin (hesapla girilirse seçim buluta yazılır).
 
-- **Android telefon:** `flutter build apk --profile --dart-define=EKPSS_PREVIEW=true` → `build/app/outputs/flutter-apk/app-profile.apk` dosyasını telefona kurun. TalkBack: Ayarlar → Erişilebilirlik.
-- **iPhone:** önce Xcode'da `ios/Runner.xcworkspace` → Signing & Capabilities → Team seçin; telefonu bağlayıp `flutter run --profile --dart-define=EKPSS_PREVIEW=true`. VoiceOver: Ayarlar → Erişilebilirlik.
-- **Simülatör (yalnız görsel kontrol; VoiceOver yoktur):** `flutter run --dart-define=EKPSS_PREVIEW=true`
+- **Android telefon:** `flutter build apk --profile` → `build/app/outputs/flutter-apk/app-profile.apk` dosyasını telefona kurun. TalkBack: Ayarlar → Erişilebilirlik.
+- **iPhone:** önce Xcode'da `ios/Runner.xcworkspace` → Signing & Capabilities → Team seçin; telefonu bağlayıp `flutter run --profile`. VoiceOver: Ayarlar → Erişilebilirlik.
 - Uygulamada: Profil → Hedefi Düzenle → Sınav Ailesi: E-KPSS → Engel Grubu: Görme (Okuyucu ile).
-
-2026-12-06'da iOS Simulator'de doğrulandı: E-KPSS seçilebiliyor, Dersler listesi ve Coğrafya konu testi soruları açılıyor.
 
 ### Kontrol listesi
 

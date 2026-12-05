@@ -9,6 +9,7 @@ import 'package:kadro/features/lessons/data/curriculum_registry.dart';
 import 'package:kadro/features/lessons/data/kpss_lessons.dart';
 import 'package:kadro/features/lessons/presentation/lesson_topics_screen.dart';
 import 'package:kadro/features/lessons/presentation/widgets/lesson_progress_ring.dart';
+import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:kadro/shared/widgets/adaptive_overlay.dart';
 import 'package:kadro/shared/widgets/responsive_grid.dart';
@@ -111,11 +112,17 @@ class _LessonCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final stats = ref.watch(studyStatsProvider);
+    // İlerleme yalnız seçili sınav kapsamından sayılır (`TASK-203`).
+    final scoped = stats.statsSummaryForScope(
+      ref.watch(
+        userPreferencesProvider.select((p) => p.examSelection.scopeKey),
+      ),
+    );
 
-    final sessionSolved = stats.sessionHistory
+    final sessionSolved = scoped.sessions
         .where((s) => s.lesson.toLowerCase() == lesson.name.toLowerCase())
         .length;
-    final questionBasedSolved = ((stats.solvedByLesson[lesson.name] ?? 0) / 10)
+    final questionBasedSolved = ((scoped.solvedByLesson[lesson.name] ?? 0) / 10)
         .floor();
     final solvedCount = sessionSolved > questionBasedSolved
         ? sessionSolved

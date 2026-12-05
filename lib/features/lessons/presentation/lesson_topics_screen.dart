@@ -442,7 +442,11 @@ class _TopicPathNode extends ConsumerWidget {
     final stats = ref.watch(studyStatsProvider);
     final planner = ref.watch(studyPlannerProvider);
     final solvedTestNumbers = <int>{
-      ...stats.solvedTestNumbersForTopic(lesson: lessonName, topic: topic),
+      ...stats.solvedTestNumbersForTopic(
+        lesson: lessonName,
+        topic: topic,
+        examScope: selection.scopeKey,
+      ),
       ...planner.completedTestNumbersForTopic(lesson: lessonName, topic: topic),
     };
     final solvedTestCount = solvedTestNumbers.length;

@@ -711,6 +711,7 @@ class StudyPlannerNotifier extends Notifier<StudyPlannerState> {
             lesson: t.lessonTag,
             topic: t.targetTopic!,
             testNumber: t.targetTestNumber!,
+            examScope: t.examScope,
           );
           if (session != null) {
             dayChanged = true;

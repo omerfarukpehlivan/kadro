@@ -217,6 +217,7 @@ class StudyPlannerScreen extends ConsumerWidget {
                           lesson: task.lessonTag,
                           topic: task.targetTopic!,
                           testNumber: task.targetTestNumber!,
+                          examScope: task.examScope,
                         ) !=
                         null,
                 onToggle: () => notifier.toggleTask(task.id),
@@ -807,7 +808,8 @@ class _AutoStudyProgramBanner extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
     final pace = prefs.studyProgramPace;
-    final remaining = target.detailedRemaining();
+    final selection = prefs.examSelection;
+    final remaining = selection.detailedRemaining();
     final advisory = pace.evaluateSchedule(target, curriculum: curriculum);
     final accent = advisory.canFinishInTime
         ? colorScheme.primary
@@ -845,7 +847,7 @@ class _AutoStudyProgramBanner extends StatelessWidget {
                     ),
                     const SizedBox(height: 1),
                     Text(
-                      '${target.shortTitle} · ${remaining.formattedRemaining}',
+                      '${selection.shortTitle} · ${remaining.formattedRemaining}',
                       style: textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),

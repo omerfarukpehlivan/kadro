@@ -2,7 +2,7 @@
 
 **Kod karşılığı:** `_resolveEkpss` (`curriculum_registry.dart`) → GK 30 (`Tarih 13 / Coğrafya 5 / Vatandaşlık 6 / Güncel 6`) + GY 30 (`Türkçe 15 / Matematik 15`); Vatandaşlık'ta `Engelli Hakları Mevzuatı (5378 Sayılı Kanun)` konusu; engel grubu `disability_variant` (`Genel`, `Görme`, `İşitme-1`, `Zihinsel`).
 
-> ⚠️ Koddaki 13/5/6/6 ve 15/15 sayıları ÖSYM kılavuzundan **teyit edilmedi**; kılavuz PDF'i okunduğunda kontrol edilmeli.
+> ✅ 2026 kılavuzundan teyit edildi (2026-12-06): Türkçe 15, Matematik 15, İnkılap 10, Yurttaşlık 6, Türk Kültür ve Medeniyetleri 3 (Tarih toplam 13), Coğrafya 5, Güncel 6.
 
 ## Resmî Kaynaklar
 

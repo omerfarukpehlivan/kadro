@@ -84,6 +84,7 @@ class _AutoStudyProgramModalState extends ConsumerState<AutoStudyProgramModal> {
             lesson: lesson,
             topic: topic,
             testNumber: testNumber,
+            examScope: selectedCurriculum.scopeKey,
           ) !=
           null;
     }

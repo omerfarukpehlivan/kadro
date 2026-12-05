@@ -244,7 +244,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-200** | **E-KPSS Deneme, Puan ve Süre Uyumu** | Deneme, süre ve ek süreler 2026 kılavuzuyla uyuşur | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-201** | **E-KPSS Erişilebilirlik Kontrolü** | Görme engelli aday uygulamayı ekran okuyucuyla kullanabilir | 🔄 **Devam Ediyor** (kod hazır; cihazda ekran okuyucu denemesi bekliyor) | ❌ | ❌ |
 | **TASK-202** | **E-KPSS İçerik Kontrolü** | Yayına girecek sorular örneklemle okunur, hatalılar düzeltilir | ✅ **Tamamlandı** | ✅ | ✅ |
-| **TASK-203** | **E-KPSS Kilidinin Açılması (İlk Yayın)** | E-KPSS ilk yayında seçilebilir olur | ⏳ **Planlandı** | ❌ | ❌ |
+| **TASK-203** | **E-KPSS Kilidinin Açılması (İlk Yayın)** | E-KPSS ilk yayında seçilebilir olur | 🔄 **Devam Ediyor** (kod hazır; deneme bitirme / puan akışı elle denenecek) | ❌ | ❌ |
 | **TASK-204** | **E-KPSS İşitme-1 ve Zihinsel İçeriğini Güçlendirme** | Bu iki kitapçık için Tarih, Güncel ve sınav düzeyi içerik artırılır | ⏳ **Planlandı** | ❌ | ❌ |
 | **TASK-205** | **Tarih, Coğrafya ve Vatandaşlık Doğru Şık Dağılımı** | B Grubu'nda doğru şık harfi yığılması giderilir | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-206** | **Tarih Soruları Okuması & Kaynak Atfı Temizliği** | Paylaşılan İnkılap sorularının kalanı okunur; olgu hataları ve kişi eseri atıfları düzeltilir | ✅ **Tamamlandı** | ✅ | ✅ |
@@ -8080,7 +8080,7 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 - Engel grubu seçimi 8 seçeneğe çıktı; soru kitapçığı 4 olarak kaldı (`bookletKey`). Veritabanı değişmedi.
 - Düzeltilen hata: E-KPSS denemesinin Matematik bölümü yanlış ders adı yüzünden iki istemcide de boş geliyordu.
 - Ek süresi olmayan grupta (Bedensel ve Diğer) ek süre anahtarı kapalıdır; eski "+20 dk aday tercihi" kaldırıldı. Görme (okuyuculu) 30 dk yerine 40 dk.
-- Doğrulanacak varsayım: İşitme-2 ve yaygın gelişimsel bozukluk / öğrenme güçlüğü grupları Genel kitapçığa bağlandı; ikincisinin kitapçığı kılavuzdan teyit edilmeli.
+- İşitme-2 ve yaygın gelişimsel bozukluk / öğrenme güçlüğü gruplarının Genel kitapçığa bağlanması 2026 kılavuzundan teyit edildi (2026-12-06).
 - Puan motoru: yalnız ders dağılımı etiketi güncellendi. 40–100 formülü yaklaşıktır, ÖSYM'nin standart puan yöntemiyle karşılaştırılmadı.
 
 #### ✅ Kabul Kriterleri
@@ -8132,12 +8132,21 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 ### 📦 TASK-203: E-KPSS Kilidinin Açılması (İlk Yayın)
 
-- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Durum:** 🔄 Devam Ediyor · 🌐 Web ❌ · 📱 Mobil ❌
 - **Amaç:** E-KPSS ilk yayında seçilebilir olur.
-- **Bağımlılık:** TASK-196–202
+- **Bağımlılık:** TASK-196–200, 202 (`TASK-201` cihaz denemesi mağaza yayınının koşuludur)
 
 #### 🔗 Ortak Sözleşme
-- Genel / Görme / İşitme-2 açılır. İşitme-1 ve Zihinsel'in ilk yayında açılıp açılmayacağı TASK-204 sonucuna göre ayrıca kararlaştırılır. `GEMINI.md`, mağaza ve vitrin metinleri güncellenir.
+- Genel kitapçığı kullanan gruplar açılır: Bedensel ve Diğer, İşitme-2, Görme (okuyucu ile), Az Gören, Yaygın Gelişimsel / Öğrenme Güçlüğü / Dil ve Konuşma. İşitme-1, Zihinsel ve Zihinsel (okuyucu ile) `TASK-204` bitene kadar "Çok yakında" kalır.
+- Eksik grup eklenir: kitapçığı okuyucuyla alan genel engelli (kılavuz 3.1, 1-c: 40 dk, Genel kitapçık). Gelişimsel grubun etiketine dil ve konuşma bozukluğu eklenir.
+- B Grubu'nda çözülen testlerin E-KPSS'de "çözüldü" görünmesi incelenir ve ayrılır.
+- `GEMINI.md`, mağaza ve vitrin metinleri güncellenir.
+
+#### 🧭 Kararlar (2026-12-06; kullanıcı yetkisiyle)
+- Kilit kodda açılabilir (uygulama henüz yayında değil). Mağaza yayınından önce zorunlu: `TASK-201` cihaz denemesi, E-KPSS'ye açık Vatandaşlık sorularının tamamının okunması, Güncel sorularının tarih kontrolü ve "Kişi eseri" notlarla benzerlik taraması (PDF'ler gerekli).
+- Yayın sonrasına bırakılanlar: `TASK-204`, konu anlatımı şekillerinin sözlü açıklaması, Türkçe / Matematik / Coğrafya tam okuması (örneklemler temize yakındı; hata bildirimiyle izlenir).
+- Puan hesabı "yaklaşık puan" uyarısıyla kalır: ÖSYM puanı aday grubunun ortalama ve standart sapmasına dayanır, uygulamada birebir hesaplanamaz.
+- Kılavuz teyidi (2026 EKPSS kılavuzu, 1. ve 3.1, 3.10 bölümleri): İşitme-2 ve gelişimsel / öğrenme güçlüğü gruplarının Genel kitapçığı, ek süreler, 60 soru / 60 dk dağılımı ve net kuralı (Y/4) doğrulandı.
 
 #### 📱 Mobil Kapsamı
 - `KpssExamFamily.isActiveForStudy`, hedef seçici, ilgili testler.
@@ -8146,7 +8155,13 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 - `isExamFamilyActive`, seçici, SEO / vitrin metinleri.
 
 #### ✅ Kabul Kriterleri
-- [ ] E-KPSS seçilip ders, test, deneme ve puan akışı iki platformda uçtan uca denenmiştir
+- [ ] E-KPSS seçilip ders, test, deneme ve puan akışı iki platformda uçtan uca denenmiştir (2026-12-06: seçim, dersler, konu testi iki platformda; deneme açılışı mobilde 60 soru / 100 dk, webde deneme listesi denendi. Deneme bitirme ve puan hesaplayıcı elle denenmedi)
+
+#### 📝 Uygulama Notu (2026-12-06)
+- Kilit iki istemcide açıldı; `genel_okuyuculu` grubu eklendi; kapalı gruplar E-KPSS içinde `genel` gruba döner (`docs/parity_fixtures/ekpss_exam.json` `open`). `EKPSS_PREVIEW` bayrağı kaldırıldı.
+- Düzeltilenler: B Grubu ilerlemesinin E-KPSS'de görünmesi; mobil ana sayfa geri sayımı ve planlayıcı bandında E-KPSS yerine KPSS yazması; web misafirinde sunucunun hep KPSS Lisans seçmesi (`sinavist_guest_exam` çerezi, çerez politikasına eklendi); webde E-KPSS döneminin tek yıl kalması.
+- **Mağaza yayını için yeni koşul (hukukçu bakmalı):** engel grubu KVKK'da özel nitelikli (sağlık) veridir; gizlilik metni bunu anmıyor ve açık rıza adımı yok. Girişli kullanıcıda profilde, web misafirinde çerezde tutulur.
+- Açık: planlayıcının "yetişir mi" hesabı hâlâ eski KPSS tarih anahtarını kullanır; web E-KPSS deneme listesinde "Ortak KPSS Genel Kültür Provası" da görünür; mağaza metni hazırlanmadı.
 
 ### 📦 TASK-204: E-KPSS İşitme-1 ve Zihinsel İçeriğini Güçlendirme
 

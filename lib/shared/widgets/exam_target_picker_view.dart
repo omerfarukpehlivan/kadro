@@ -116,6 +116,9 @@ class _ExamTargetPickerViewState extends State<ExamTargetPickerView> {
         widget.onChanged(
           current.copyWith(
             family: KpssExamFamily.ekpss,
+            disabilityGroup: current.disabilityGroup.isActiveForStudy
+                ? current.disabilityGroup
+                : DisabilityGroup.genel,
             oabtBranch: OabtBranch.none,
             selectedFieldLessons: const [],
             examCycleYear: current.examCycleYear.isEven
@@ -149,37 +152,8 @@ class _ExamTargetPickerViewState extends State<ExamTargetPickerView> {
           isItemDisabled: (family) => !family.isActiveForStudy,
           onDisabledItemTap: (family) =>
               setState(() => _lockedNoticeFamily = family),
-          itemTrailingBuilder: (family, isCurrent, isDisabled) {
-            if (!isDisabled) return null;
-            return Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 3,
-                  ),
-                  decoration: BoxDecoration(
-                    color: colorScheme.tertiaryContainer,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(
-                    'Çok Yakında',
-                    style: textTheme.labelSmall?.copyWith(
-                      color: colorScheme.onTertiaryContainer,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 6),
-                PhosphorIcon(
-                  PhosphorIconsRegular.lock,
-                  size: 14,
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              ],
-            );
-          },
+          itemTrailingBuilder: (family, isCurrent, isDisabled) =>
+              isDisabled ? const _ComingSoonTrailing() : null,
           onChanged: _selectFamily,
         ),
         if (_lockedNoticeFamily != null) ...[
@@ -358,6 +332,9 @@ class _ExamTargetPickerViewState extends State<ExamTargetPickerView> {
               items: DisabilityGroup.values,
               itemKeyBuilder: (g) => ValueKey('ekpss_group_${g.key}'),
               itemLabelBuilder: (g) => g.label,
+              isItemDisabled: (g) => !g.isActiveForStudy,
+              itemTrailingBuilder: (g, isCurrent, isDisabled) =>
+                  isDisabled ? const _ComingSoonTrailing() : null,
               onChanged: (group) => widget.onChanged(
                 selection.copyWith(
                   disabilityGroup: group,
@@ -564,5 +541,40 @@ enum _BGroupLevelOption {
     return selection.examCycleYear <= 2027
         ? _BGroupLevelOption.lisans2027
         : _BGroupLevelOption.lisans2028;
+  }
+}
+
+/// Kilitli açılır liste satırındaki "Çok Yakında" rozeti ve kilit ikonu.
+class _ComingSoonTrailing extends StatelessWidget {
+  const _ComingSoonTrailing();
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          decoration: BoxDecoration(
+            color: colorScheme.tertiaryContainer,
+            borderRadius: BorderRadius.circular(999),
+          ),
+          child: Text(
+            'Çok Yakında',
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: colorScheme.onTertiaryContainer,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        const SizedBox(width: 6),
+        PhosphorIcon(
+          PhosphorIconsRegular.lock,
+          size: 14,
+          color: colorScheme.onSurfaceVariant,
+        ),
+      ],
+    );
   }
 }

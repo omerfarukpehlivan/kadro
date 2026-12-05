@@ -8,7 +8,6 @@ import 'package:kadro/core/utils/exam_calendar_utils.dart';
 import 'package:kadro/core/utils/leitner_queue_summary.dart';
 import 'package:kadro/core/utils/responsive_layout.dart';
 import 'package:kadro/features/auth/data/auth_notifier.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
 import 'package:kadro/features/flashcards/presentation/flashcards_screen.dart';
 import 'package:kadro/features/home/data/home_greeting.dart';
 import 'package:kadro/features/lessons/data/curriculum_registry.dart';
@@ -782,7 +781,9 @@ class _ExamCountdownBanner extends ConsumerWidget {
     final remoteConfig =
         ref.watch(appRemoteConfigProvider).asData?.value ??
         AppRemoteConfig.fallback;
-    final selection = ExamSelection.fromLegacyTarget(prefs.targetExam);
+    // Eski `targetExam` anahtarı sınav ailesini taşımaz; E-KPSS seçiliyken KPSS
+    // gösterilmemesi için seçimin kendisi okunur (`TASK-203`).
+    final selection = prefs.examSelection;
     final remaining = selection.detailedRemaining(config: remoteConfig);
     final hasArrived = remaining.hasArrived;
     final breakdown = _breakdown(remaining);

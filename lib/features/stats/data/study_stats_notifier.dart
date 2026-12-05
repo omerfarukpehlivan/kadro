@@ -353,16 +353,19 @@ class StudyStatsState {
   }
 
   /// Belirli bir ders ve konuya ait çözülen farklı test numaraları kümesini döner.
+  /// [examScope] verilirse yalnız o sınav kapsamındaki oturumlar sayılır; böylece
+  /// B Grubu'nda çözülen test E-KPSS'de "çözüldü" görünmez (`TASK-203`).
   Set<int> solvedTestNumbersForTopic({
     required String lesson,
     required String topic,
+    String? examScope,
   }) {
     final targetPattern = '$lesson · $topic · Test ';
     final topicOnlyPattern = '$topic · Test ';
     final regex = RegExp(r'Test (\d+)');
     final solvedNumbers = <int>{};
 
-    for (final s in sessionHistory) {
+    for (final s in sessionsForScope(examScope)) {
       final matchesFull = s.title.contains(targetPattern);
       final matchesTopicInLesson =
           s.lesson.toLowerCase() == lesson.toLowerCase() &&
@@ -385,8 +388,13 @@ class StudyStatsState {
   int countSolvedTestsForTopic({
     required String lesson,
     required String topic,
+    String? examScope,
   }) {
-    return solvedTestNumbersForTopic(lesson: lesson, topic: topic).length;
+    return solvedTestNumbersForTopic(
+      lesson: lesson,
+      topic: topic,
+      examScope: examScope,
+    ).length;
   }
 
   /// Başlığı verilen önekle başlayan en son oturum kaydını döner (örn. deneme sınavları).
