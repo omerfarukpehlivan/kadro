@@ -69,6 +69,12 @@ Supabase projenizde (`https://supabase.com/dashboard/project/<project-id>/sql`):
 - **Not:** `12_math_figures.sql` sonrasında çalıştırılmalıdır; idempotenttir (tekrar çalıştırılırsa sorular ve sıra güncellenir). Yerelde PGlite ile iki kez art arda çalıştırılıp RLS ile denendi. Eski dinamik denemelerin ayrı verisi olmadığı için silinen veri yoktur; `quiz_sessions` geçmişi korunur.
 - **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın. Geri alma: dosyanın başındaki "Geri Alma" notu.
 
+### 9. Adım: Senkron Faz 2 — Açılış Paketi, Yanlış Defteri & Misafir Aktarımı (`TASK-189`)
+- **Dosya:** `docs/supabase_migrations/19_task189_sync_bundle_mistakes_guest_import.sql`
+- **İçerik:** `updated_at` kolonları ve tetikleyicileri, `public.user_mistakes` (soru başına tek yanlış defteri satırı, RLS, eski loglardan geri doldurma), `record_quiz_result`'ın yanlışları `user_mistakes`'e de yazması, `public.get_sync_bundle(text, timestamptz)` açılış paketi ve `public.import_guest_progress(jsonb)` + `public.guest_imports` (idempotent misafir aktarımı, 24 saatte en fazla 1800 XP).
+- **Not:** `17_task187_resume_and_quiz_rpc.sql` sonrasında **postgres** rolüyle çalıştırılmalıdır; idempotenttir. Yerelde PGlite ile iki kez art arda çalıştırılıp backfill, since davranışı, RLS, idempotent aktarım ve `guest_import.json` sunucu vakalarıyla test edildi.
+- **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın. Geri alma: dosyanın başındaki "Geri Alma" notu.
+
 ---
 
 ## 🛡️ Çevrimdışı ve Offline-First Güvencesi

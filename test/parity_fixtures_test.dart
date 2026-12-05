@@ -4,6 +4,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kadro/core/utils/leitner_scheduler.dart';
 import 'package:kadro/features/exams/data/mock_difficulty_cap.dart';
+import 'package:kadro/features/mistakes/data/mistake_sync_rules.dart';
+import 'package:kadro/features/stats/data/guest_import_payload.dart';
+import 'package:kadro/features/stats/data/models/sync_bundle.dart';
 import 'package:kadro/features/exams/data/models/exam_selection.dart';
 import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
 import 'package:kadro/features/quiz/data/question_repository.dart';
@@ -387,6 +390,137 @@ void main() {
       final expectedCapped = c['capped'] as int;
       test(c['description'] as String, () {
         expect(capXpForProfileUpdate(rawXp), equals(expectedCapped));
+      });
+    }
+  });
+
+  group('Eşleniklik: Açılış paketi (sync_bundle.json, TASK-189)', () {
+    final fixture = _loadFixture('sync_bundle.json');
+
+    test('Bölüm adları sözleşmeyle aynı', () {
+      expect(SyncBundle.sectionNames, fixture['sections']);
+    });
+
+    for (final c in (fixture['parse'] as List).cast<Map<String, dynamic>>()) {
+      test('Paket · ${c['description']}', () {
+        final bundle = SyncBundle.tryParse(c['bundle']);
+        final expected = c['expected'] as Map<String, dynamic>?;
+        if (expected == null) {
+          expect(bundle, isNull);
+          return;
+        }
+        expect(bundle, isNotNull);
+        expect(bundle!.presentSections, expected['present']);
+        expect(
+          bundle.serverTime.toUtc().toIso8601String(),
+          expected['serverTime'],
+        );
+        expect(bundle.activeAttempt != null, expected['hasActiveAttempt']);
+      });
+    }
+
+    DateTime? dt(Object? v) => v is String ? DateTime.parse(v) : null;
+
+    for (final c
+        in (fixture['mistake_merge'] as List).cast<Map<String, dynamic>>()) {
+      test('Yanlış birleştirme · ${c['description']}', () {
+        final local = c['local'] as Map<String, dynamic>?;
+        final cloud = c['cloud'] as Map<String, dynamic>;
+        final result = MistakeSyncRules.resolveMistakeMerge(
+          local: local == null
+              ? null
+              : MistakeLeitnerState(
+                  box: local['box'] as int,
+                  nextReviewAt: dt(local['nextReviewAt'])!,
+                  streak: local['streak'] as int,
+                ),
+          localChangedAt: local == null ? null : dt(local['changedAt']),
+          cloud: MistakeLeitnerState(
+            box: cloud['review_box'] as int,
+            nextReviewAt: dt(cloud['next_review_at'])!,
+            streak: cloud['box4_streak'] as int,
+          ),
+          cloudUpdatedAt: dt(cloud['updated_at']),
+        );
+        final expected = c['expected'] as Map<String, dynamic>;
+        expect(result.source, expected['source']);
+        expect(result.state.box, expected['box']);
+        expect(
+          result.state.nextReviewAt.toUtc().toIso8601String(),
+          expected['nextReviewAt'],
+        );
+        expect(result.state.streak, expected['streak']);
+      });
+    }
+
+    for (final c
+        in (fixture['resolved_removal'] as List).cast<Map<String, dynamic>>()) {
+      test('Çözülen yanlış · ${c['description']}', () {
+        expect(
+          MistakeSyncRules.shouldRemoveResolved(
+            localChangedAt: dt(c['localChangedAt']),
+            resolvedAt: dt(c['resolvedAt'])!,
+          ),
+          c['expectedRemove'],
+        );
+      });
+    }
+  });
+
+  group('Eşleniklik: Misafir aktarımı (guest_import.json, TASK-189)', () {
+    final fixture = _loadFixture('guest_import.json');
+
+    test('Sınırlar sözleşmeyle aynı', () {
+      final limits = fixture['limits'] as Map<String, dynamic>;
+      expect(GuestImportLimits.sessions, limits['sessions']);
+      expect(GuestImportLimits.mistakes, limits['mistakes']);
+      expect(GuestImportLimits.flashcardReviews, limits['flashcard_reviews']);
+      expect(GuestImportLimits.topicLessons, limits['topic_lessons']);
+      expect(GuestImportLimits.xpPer24h, limits['xp_per_24h']);
+    });
+
+    List<Map<String, dynamic>> rows(Object? spec, String field) {
+      if (spec is! Map) return const [];
+      final start = DateTime.parse(spec['start'] as String);
+      final step = spec['stepMinutes'] as int;
+      return List.generate(
+        spec['count'] as int,
+        (i) => {
+          field: start
+              .add(Duration(minutes: step * i))
+              .toUtc()
+              .toIso8601String(),
+        },
+      );
+    }
+
+    for (final c in (fixture['payload'] as List).cast<Map<String, dynamic>>()) {
+      test('Paket · ${c['description']}', () {
+        final input = c['input'] as Map<String, dynamic>;
+        final payload = GuestImportPayload.build(
+          xp: input['xp'] as int,
+          sessions: rows(input['sessionDates'], 'completed_at'),
+          mistakes: rows(input['mistakeDates'], 'last_wrong_at'),
+        );
+        final expected = c['expected'] as Map<String, dynamic>;
+        expect(payload.xp, expected['xp']);
+        expect(payload.sessions.length, expected['sessionCount']);
+        expect(payload.mistakes.length, expected['mistakeCount']);
+        expect(payload.isEmpty, expected['isEmpty']);
+        if (expected['newestSessionAt'] != null) {
+          expect(
+            DateTime.parse(payload.sessions.first['completed_at'] as String)
+                .toUtc()
+                .toIso8601String(),
+            expected['newestSessionAt'],
+          );
+          expect(
+            DateTime.parse(payload.sessions.last['completed_at'] as String)
+                .toUtc()
+                .toIso8601String(),
+            expected['oldestKeptSessionAt'],
+          );
+        }
       });
     }
   });

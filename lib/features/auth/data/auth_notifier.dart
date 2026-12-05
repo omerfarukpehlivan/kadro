@@ -5,11 +5,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kadro/core/config/supabase_config.dart';
 import 'package:kadro/core/legal/legal_documents.dart';
 import 'package:kadro/core/services/local_storage_service.dart';
+import 'package:kadro/core/utils/uuid_v4.dart';
 import 'package:kadro/features/flashcards/data/flashcard_review_repository.dart';
 import 'package:kadro/features/mistakes/data/mistake_repository.dart';
 import 'package:kadro/features/planner/data/study_planner_notifier.dart';
 import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
+import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
+import 'package:kadro/features/stats/data/guest_import_payload.dart';
+import 'package:kadro/features/stats/data/models/sync_bundle.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
+import 'package:kadro/features/stats/data/sync_bundle_store.dart';
 import 'package:kadro/features/topic_lessons/data/topic_lesson_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -82,66 +87,194 @@ class AuthNotifier extends Notifier<AuthUserState> {
   Future<void>? _activeHydration;
 
   /// Yeni cihazda veya ilk oturum açılışında tüm bulut verilerini (tercihler,
-  /// XP/seri, çalışma planı ve yanlış defteri) sıralı olarak yerel state ile birleştirir.
-  Future<void> _hydrateAllFromCloud() {
+  /// XP/seri, çalışma planı ve yanlış defteri) yerel state ile birleştirir.
+  ///
+  /// [freshSignIn] `true` ise (kullanıcı az önce giriş yaptı) önce misafir
+  /// verisi hesaba aktarılır ve tam paket istenir; uygulama yeniden açıldığında
+  /// (`false`) yalnızca son paketten beri değişenler istenir (`TASK-189`).
+  Future<void> _hydrateAllFromCloud({bool freshSignIn = false}) {
     final existing = _activeHydration;
     if (existing != null) return existing;
 
-    final future = _runHydrationSequence();
+    final future = _runHydrationSequence(freshSignIn: freshSignIn);
     _activeHydration = future;
     return future;
   }
 
-  Future<void> _runHydrationSequence() async {
+  Future<void> _runHydrationSequence({required bool freshSignIn}) async {
     if (!ref.mounted) return;
     state = state.copyWith(isHydrating: true);
+    const store = SyncBundleStore();
+    final userId = SupabaseConfig.clientOrNull?.auth.currentUser?.id;
+    SyncBundle? bundle;
     try {
       final accountKey = state.email ?? state.userId;
 
+      // 0. Misafirken biriken ilerleme hesaba aktarılır (import_guest_progress),
+      // ardından 8–12 sıralı istek yerine tek açılış paketi (get_sync_bundle) çekilir.
+      // Paket alınamazsa (RPC yok / ağ hatası) aşağıdaki adımlar eski yoldan,
+      // tablo tablo yükler.
+      if (userId != null) {
+        try {
+          await _importGuestProgress(userId, freshSignIn: freshSignIn);
+        } catch (e) {
+          debugPrint('Misafir aktarımı hatası: $e');
+        }
+        if (!ref.mounted) return;
+        final since = freshSignIn ? null : await store.loadSince(userId);
+        bundle = await const CloudSyncRepository().fetchSyncBundle(
+          since: since,
+        );
+        if (!ref.mounted) return;
+      }
+      CloudSyncRepository.useBundle(bundle);
+      final activeBundle = bundle;
+      bool changed(List<String> sections) =>
+          activeBundle == null || sections.any(activeBundle.has);
+
       // 1. Önce kullanıcı tercihleri çekilir: hasCompletedOnboarding, targetExam,
       // studyProgramPace ve focusLesson netleşmeden plan üretilmemelidir.
-      try {
-        await ref
-            .read(userPreferencesProvider.notifier)
-            .loadFromCloud(accountKey: accountKey);
-      } catch (_) {}
-      if (!ref.mounted) return;
+      if (changed(const ['profile'])) {
+        try {
+          await ref
+              .read(userPreferencesProvider.notifier)
+              .loadFromCloud(accountKey: accountKey);
+        } catch (_) {}
+        if (!ref.mounted) return;
+      }
 
       // 2. İstatistik ve günlük soru kotası bulutla eşitlenir.
-      try {
-        await ref
-            .read(studyStatsProvider.notifier)
-            .loadFromCloud(accountKey: accountKey);
-      } catch (_) {}
-      if (!ref.mounted) return;
+      if (changed(const ['profile', 'sessions', 'mastery'])) {
+        try {
+          await ref
+              .read(studyStatsProvider.notifier)
+              .loadFromCloud(accountKey: accountKey);
+        } catch (_) {}
+        if (!ref.mounted) return;
+      }
 
       // 3. Planlayıcı görevleri tercihlerle sıralı ve tutarlı biçimde yüklenir.
-      try {
-        await ref
-            .read(studyPlannerProvider.notifier)
-            .loadTasksFromCloud(accountKey: accountKey);
-      } catch (_) {}
-      if (!ref.mounted) return;
+      if (changed(const ['planner'])) {
+        try {
+          await ref
+              .read(studyPlannerProvider.notifier)
+              .loadTasksFromCloud(accountKey: accountKey);
+        } catch (_) {}
+        if (!ref.mounted) return;
+      }
 
       // 4. Hata defteri, bilgi kartı Leitner tekrarları ve konu anlatımı ilerlemesi buluttan eşitlenir.
       try {
-        await const MistakeRepository().hydrateFromCloud();
-        final activeScope = ref
-            .read(userPreferencesProvider)
-            .examSelection
-            .scopeKey;
-        await const FlashcardReviewRepository().hydrateFromCloud(activeScope);
-        await const TopicLessonProgressRepository().hydrateFromCloud();
-        if (ref.mounted) {
-          ref.read(topicLessonProgressProvider.notifier).refresh();
+        if (changed(const ['mistakes'])) {
+          await const MistakeRepository().hydrateFromCloud();
+        }
+        if (changed(const ['flashcard_reviews'])) {
+          final activeScope = ref
+              .read(userPreferencesProvider)
+              .examSelection
+              .scopeKey;
+          await const FlashcardReviewRepository().hydrateFromCloud(activeScope);
+        }
+        if (changed(const ['topic_lesson_progress'])) {
+          await const TopicLessonProgressRepository().hydrateFromCloud();
+          if (ref.mounted) {
+            ref.read(topicLessonProgressProvider.notifier).refresh();
+          }
         }
       } catch (_) {}
+
+      // Bir sonraki açılışta yalnızca bu andan beri değişenler istensin.
+      if (bundle != null && userId != null) {
+        await store.saveSince(userId, bundle.serverTime);
+      }
     } finally {
+      CloudSyncRepository.useBundle(null);
       _activeHydration = null;
       if (ref.mounted) {
         state = state.copyWith(isHydrating: false);
       }
     }
+  }
+
+  /// Misafirken biriken oturum, yanlış, kart tekrarı, konu anlatımı ve XP'yi
+  /// `import_guest_progress` RPC'si ile hesaba aktarır (`TASK-189`).
+  ///
+  /// Paket önce diske yazılır (import_id ile); ağ hatasında bir sonraki açılışta
+  /// aynı id ile yeniden gönderilir ve sunucu ikinci kez uygulamaz. Başarıdan
+  /// sonra hesap için "aktarıldı" işareti konur; çıkışa kadar tekrar aktarılmaz.
+  Future<void> _importGuestProgress(
+    String userId, {
+    required bool freshSignIn,
+  }) async {
+    const store = SyncBundleStore();
+    var payload = await store.loadPendingImport(userId);
+    if (payload == null) {
+      if (!freshSignIn || await store.isImportDone(userId)) return;
+      final built = _buildGuestImportPayload();
+      if (built.isEmpty) {
+        await store.markImportDone(userId);
+        return;
+      }
+      payload = built.toJson(generateUuidV4());
+      await store.savePendingImport(userId, payload);
+    }
+    final result = await const CloudSyncRepository().importGuestProgress(
+      payload,
+    );
+    if (result == null) return; // geçici hata → sonra yeniden denenir
+    await store.clearPendingImport();
+    await store.markImportDone(userId);
+  }
+
+  /// Cihazdaki misafir verisinden aktarım paketini kurar.
+  GuestImportPayload _buildGuestImportPayload() {
+    final stats = ref.read(studyStatsProvider);
+    return GuestImportPayload.build(
+      xp: stats.totalXp,
+      sessions: stats.sessionHistory
+          .map(
+            (s) => <String, dynamic>{
+              'id': s.id.isNotEmpty
+                  ? s.id
+                  : '${s.title}_${s.completedAt.toIso8601String()}',
+              'exam_scope': s.examScope,
+              'session_title': s.title,
+              'lesson': s.lesson,
+              'total_questions': s.totalQuestions,
+              'correct_count': s.correctCount,
+              'wrong_count': s.wrongCount,
+              'empty_count': s.emptyCount,
+              'net_score': s.netScore,
+              'duration_seconds': s.durationSeconds,
+              'completed_at': s.completedAt.toUtc().toIso8601String(),
+            },
+          )
+          .toList(),
+      mistakes: const MistakeRepository().exportForGuestImport(),
+      flashcardReviews: const FlashcardReviewRepository().allProgress
+          .map(
+            (p) => <String, dynamic>{
+              'card_id': p.cardId,
+              'exam_scope': p.examScope,
+              'review_box': p.reviewBox,
+              'next_review_at': p.nextReviewAt.toUtc().toIso8601String(),
+              'last_reviewed_at': p.lastReviewedAt?.toUtc().toIso8601String(),
+              'box4_streak': p.box4ConsecutiveCorrect,
+              'is_graduated': p.isGraduated,
+            },
+          )
+          .toList(),
+      topicLessons: const TopicLessonProgressRepository().allProgress.values
+          .map(
+            (p) => <String, dynamic>{
+              'unit_id': p.unitId,
+              'exam_scope': p.examScope,
+              'completed_at': p.completedAt?.toUtc().toIso8601String(),
+              'last_opened_at': p.lastOpenedAt.toUtc().toIso8601String(),
+            },
+          )
+          .toList(),
+    );
   }
 
   @override
@@ -169,7 +302,11 @@ class AuthNotifier extends Notifier<AuthUserState> {
             errorMessage: null,
           );
           if (shouldHydrate) {
-            unawaited(_hydrateAllFromCloud());
+            unawaited(
+              _hydrateAllFromCloud(
+                freshSignIn: data.event == AuthChangeEvent.signedIn,
+              ),
+            );
           }
         } else if (data.event == AuthChangeEvent.signedOut) {
           _activeHydration = null;
@@ -236,7 +373,7 @@ class AuthNotifier extends Notifier<AuthUserState> {
           email: effectiveEmail,
           displayName: displayName,
         );
-        await _hydrateAllFromCloud();
+        await _hydrateAllFromCloud(freshSignIn: true);
         if (ref.mounted) {
           state = state.copyWith(isLoading: false);
         }
@@ -268,7 +405,7 @@ class AuthNotifier extends Notifier<AuthUserState> {
               user.userMetadata?['display_name'] as String? ??
               (user.email?.split('@').first ?? 'Memur Adayı'),
         );
-        await _hydrateAllFromCloud();
+        await _hydrateAllFromCloud(freshSignIn: true);
         if (ref.mounted) {
           state = state.copyWith(isLoading: false);
         }
@@ -317,7 +454,7 @@ class AuthNotifier extends Notifier<AuthUserState> {
                   ? rawIdentifier.split('@').first
                   : rawIdentifier),
       );
-      await _hydrateAllFromCloud();
+      await _hydrateAllFromCloud(freshSignIn: true);
       if (ref.mounted) {
         state = state.copyWith(isLoading: false);
       }
@@ -340,7 +477,7 @@ class AuthNotifier extends Notifier<AuthUserState> {
           email: user.email,
           displayName: displayName.trim(),
         );
-        await _hydrateAllFromCloud();
+        await _hydrateAllFromCloud(freshSignIn: true);
         if (ref.mounted) {
           state = state.copyWith(isLoading: false);
         }
@@ -406,7 +543,7 @@ class AuthNotifier extends Notifier<AuthUserState> {
         email: demoEmail,
         displayName: '$providerLabel ile Giriş Yapan Aday',
       );
-      await _hydrateAllFromCloud();
+      await _hydrateAllFromCloud(freshSignIn: true);
       if (ref.mounted) {
         state = state.copyWith(isLoading: false);
       }
@@ -454,6 +591,11 @@ class AuthNotifier extends Notifier<AuthUserState> {
   Future<void> signOut() async {
     _activeHydration = null;
     final accountKey = state.email ?? state.userId;
+    try {
+      await const SyncBundleStore().clearForSignOut(
+        SupabaseConfig.clientOrNull?.auth.currentUser?.id ?? state.userId,
+      );
+    } catch (_) {}
     if (accountKey != null && accountKey.trim().isNotEmpty) {
       try {
         final plannerNotifier = ref.read(studyPlannerProvider.notifier);

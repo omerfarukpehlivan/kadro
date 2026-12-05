@@ -1,0 +1,126 @@
+{
+  "$comment": "TASK-189 açılış paketi (get_sync_bundle) ortak kuralları. Sunucu, p_since verildiğinde o andan (30 sn örtüşmeli) beri değişmeyen bölümleri pakete KOYMAZ ve adını 'unchanged' dizisine yazar; 'active_attempt' her zaman döner (null = yarım test yok). İstemci yalnızca pakette bulunan bölümleri yerel duruma uygular, değişmeyenlere dokunmaz. Yanlış defteri birleştirmesi: buluttaki açık kayıt, yereldeki kayıttan daha yeni (updated_at >= yerel son değişiklik) ya da yerelde değişiklik zamanı yoksa bulut kazanır; 'resolved' listesindeki soru, yerel son değişiklik çözümden daha eski (veya yok) ise yerelden silinir.",
+  "overlap_seconds": 30,
+  "sections": [
+    "profile",
+    "planner",
+    "sessions",
+    "mistakes",
+    "flashcard_reviews",
+    "topic_lesson_progress",
+    "mastery",
+    "active_attempt"
+  ],
+  "parse": [
+    {
+      "description": "Tam paket (since yok): tüm bölümler var",
+      "bundle": {
+        "server_time": "2026-12-05T10:00:00Z",
+        "since": null,
+        "scope": "lisans_gygk",
+        "unchanged": [],
+        "profile": { "total_xp": 120 },
+        "planner": { "planner_state": {}, "study_tasks": [] },
+        "sessions": [],
+        "mistakes": { "open": [], "resolved": [] },
+        "flashcard_reviews": [],
+        "topic_lesson_progress": [],
+        "mastery": [],
+        "active_attempt": null
+      },
+      "expected": {
+        "present": ["profile", "planner", "sessions", "mistakes", "flashcard_reviews", "topic_lesson_progress", "mastery", "active_attempt"],
+        "serverTime": "2026-12-05T10:00:00.000Z",
+        "hasActiveAttempt": false
+      }
+    },
+    {
+      "description": "Artımlı paket: yalnızca yanlışlar değişmiş",
+      "bundle": {
+        "server_time": "2026-12-05T11:00:00Z",
+        "since": "2026-12-05T10:00:00Z",
+        "scope": "lisans_gygk",
+        "unchanged": ["profile", "planner", "sessions", "flashcard_reviews", "topic_lesson_progress", "mastery"],
+        "mistakes": { "open": [{ "question_id": "q1", "review_box": 2 }], "resolved": [] },
+        "active_attempt": null
+      },
+      "expected": {
+        "present": ["mistakes", "active_attempt"],
+        "serverTime": "2026-12-05T11:00:00.000Z",
+        "hasActiveAttempt": false
+      }
+    },
+    {
+      "description": "Hiçbir şey değişmemiş ama yarım test var",
+      "bundle": {
+        "server_time": "2026-12-05T12:00:00Z",
+        "since": "2026-12-05T11:00:00Z",
+        "scope": "lisans_gygk",
+        "unchanged": ["profile", "planner", "sessions", "mistakes", "flashcard_reviews", "topic_lesson_progress", "mastery"],
+        "active_attempt": { "attempt_id": "a1" }
+      },
+      "expected": {
+        "present": ["active_attempt"],
+        "serverTime": "2026-12-05T12:00:00.000Z",
+        "hasActiveAttempt": true
+      }
+    },
+    {
+      "description": "Geçersiz paket (server_time yok) → null",
+      "bundle": { "scope": "lisans_gygk" },
+      "expected": null
+    }
+  ],
+  "mistake_merge": [
+    {
+      "description": "Yerelde yok → buluttan eklenir",
+      "local": null,
+      "cloud": { "review_box": 2, "next_review_at": "2026-12-08T09:00:00Z", "box4_streak": 0, "updated_at": "2026-12-05T09:00:00Z" },
+      "expected": { "source": "cloud", "box": 2, "nextReviewAt": "2026-12-08T09:00:00.000Z", "streak": 0 }
+    },
+    {
+      "description": "Bulut daha yeni → bulut kazanır",
+      "local": { "box": 1, "nextReviewAt": "2026-12-06T09:00:00Z", "streak": 0, "changedAt": "2026-12-04T09:00:00Z" },
+      "cloud": { "review_box": 3, "next_review_at": "2026-12-12T09:00:00Z", "box4_streak": 0, "updated_at": "2026-12-05T09:00:00Z" },
+      "expected": { "source": "cloud", "box": 3, "nextReviewAt": "2026-12-12T09:00:00.000Z", "streak": 0 }
+    },
+    {
+      "description": "Yerel daha yeni → yerel kalır",
+      "local": { "box": 4, "nextReviewAt": "2026-12-19T09:00:00Z", "streak": 1, "changedAt": "2026-12-05T10:00:00Z" },
+      "cloud": { "review_box": 3, "next_review_at": "2026-12-12T09:00:00Z", "box4_streak": 0, "updated_at": "2026-12-05T09:00:00Z" },
+      "expected": { "source": "local", "box": 4, "nextReviewAt": "2026-12-19T09:00:00.000Z", "streak": 1 }
+    },
+    {
+      "description": "Eşit zaman → bulut kazanır",
+      "local": { "box": 2, "nextReviewAt": "2026-12-08T09:00:00Z", "streak": 0, "changedAt": "2026-12-05T09:00:00Z" },
+      "cloud": { "review_box": 1, "next_review_at": "2026-12-06T09:00:00Z", "box4_streak": 0, "updated_at": "2026-12-05T09:00:00Z" },
+      "expected": { "source": "cloud", "box": 1, "nextReviewAt": "2026-12-06T09:00:00.000Z", "streak": 0 }
+    },
+    {
+      "description": "Yerelde değişiklik zamanı yok → bulut kazanır",
+      "local": { "box": 4, "nextReviewAt": "2026-12-19T09:00:00Z", "streak": 1, "changedAt": null },
+      "cloud": { "review_box": 2, "next_review_at": "2026-12-08T09:00:00Z", "box4_streak": 0, "updated_at": "2026-12-01T09:00:00Z" },
+      "expected": { "source": "cloud", "box": 2, "nextReviewAt": "2026-12-08T09:00:00.000Z", "streak": 0 }
+    }
+  ],
+  "resolved_removal": [
+    {
+      "description": "Çözüm yerel değişiklikten yeni → yerelden silinir",
+      "localChangedAt": "2026-12-04T09:00:00Z",
+      "resolvedAt": "2026-12-05T09:00:00Z",
+      "expectedRemove": true
+    },
+    {
+      "description": "Yerelde çözümden sonra yeniden yanlış → kalır",
+      "localChangedAt": "2026-12-05T10:00:00Z",
+      "resolvedAt": "2026-12-05T09:00:00Z",
+      "expectedRemove": false
+    },
+    {
+      "description": "Yerel değişiklik zamanı yok → silinir",
+      "localChangedAt": null,
+      "resolvedAt": "2026-12-05T09:00:00Z",
+      "expectedRemove": true
+    }
+  ]
+}

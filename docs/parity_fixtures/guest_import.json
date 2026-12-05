@@ -1,0 +1,73 @@
+{
+  "$comment": "TASK-189 misafir verisinin hesaba aktarılması (import_guest_progress). 'limits' ve 'payload' istemcilerin paketi kurarken uyguladığı kurallardır (mobil + web parity testleri). 'server_merge' ve 'xp_credit' sunucudaki SQL birleştirme kurallarıdır (migration 19'un PGlite testi bu vakaları çalıştırır). Aktarım import_id ile idempotenttir; başarıda istemci yerel misafir verisini temizler (web) veya hesap için 'aktarıldı' işareti koyar (mobil).",
+  "limits": {
+    "sessions": 200,
+    "mistakes": 300,
+    "flashcard_reviews": 1000,
+    "topic_lessons": 1000,
+    "xp_per_24h": 1800
+  },
+  "payload": [
+    {
+      "description": "Negatif XP 0'a çekilir",
+      "input": { "xp": -40, "sessionDates": [], "mistakeDates": [] },
+      "expected": { "xp": 0, "sessionCount": 0, "mistakeCount": 0, "isEmpty": true }
+    },
+    {
+      "description": "Yalnızca XP varsa paket boş sayılmaz",
+      "input": { "xp": 35, "sessionDates": [], "mistakeDates": [] },
+      "expected": { "xp": 35, "sessionCount": 0, "mistakeCount": 0, "isEmpty": false }
+    },
+    {
+      "description": "Oturum ve yanlışlar en yeniden eskiye sıralanıp sınırda kesilir",
+      "input": {
+        "xp": 100,
+        "sessionDates": { "count": 230, "start": "2026-11-01T00:00:00Z", "stepMinutes": 60 },
+        "mistakeDates": { "count": 310, "start": "2026-11-01T00:00:00Z", "stepMinutes": 30 }
+      },
+      "expected": {
+        "xp": 100,
+        "sessionCount": 200,
+        "mistakeCount": 300,
+        "isEmpty": false,
+        "newestSessionAt": "2026-11-10T13:00:00.000Z",
+        "oldestKeptSessionAt": "2026-11-02T06:00:00.000Z"
+      }
+    }
+  ],
+  "server_merge": {
+    "mistakes": [
+      {
+        "description": "İkisi de açık → küçük kutu kazanır, yanlış sayıları toplanır",
+        "account": { "review_box": 3, "box4_streak": 0, "wrong_count": 2, "last_wrong_at": "2026-12-01T09:00:00Z", "resolved_at": null },
+        "guest": { "review_box": 1, "box4_streak": 0, "wrong_count": 1, "last_wrong_at": "2026-12-03T09:00:00Z" },
+        "expected": { "review_box": 1, "wrong_count": 3, "resolved": false, "last_wrong_at": "2026-12-03T09:00:00Z" }
+      },
+      {
+        "description": "Hesapta çözülmüş, misafir yanlışı daha eski → çözülmüş kalır",
+        "account": { "review_box": 4, "box4_streak": 2, "wrong_count": 2, "last_wrong_at": "2026-11-20T09:00:00Z", "resolved_at": "2026-12-02T09:00:00Z" },
+        "guest": { "review_box": 2, "box4_streak": 0, "wrong_count": 1, "last_wrong_at": "2026-12-01T09:00:00Z" },
+        "expected": { "review_box": 4, "wrong_count": 3, "resolved": true, "last_wrong_at": "2026-12-01T09:00:00Z" }
+      },
+      {
+        "description": "Hesapta çözülmüş, misafir yanlışı çözümden sonra → yeniden açılır (misafir kutusu)",
+        "account": { "review_box": 4, "box4_streak": 2, "wrong_count": 2, "last_wrong_at": "2026-11-20T09:00:00Z", "resolved_at": "2026-12-02T09:00:00Z" },
+        "guest": { "review_box": 2, "box4_streak": 0, "wrong_count": 1, "last_wrong_at": "2026-12-04T09:00:00Z" },
+        "expected": { "review_box": 2, "wrong_count": 3, "resolved": false, "last_wrong_at": "2026-12-04T09:00:00Z" }
+      },
+      {
+        "description": "Hesapta yok → misafir kaydı aynen eklenir",
+        "account": null,
+        "guest": { "review_box": 2, "box4_streak": 0, "wrong_count": 1, "last_wrong_at": "2026-12-04T09:00:00Z" },
+        "expected": { "review_box": 2, "wrong_count": 1, "resolved": false, "last_wrong_at": "2026-12-04T09:00:00Z" }
+      }
+    ]
+  },
+  "xp_credit": [
+    { "description": "Tavan altında tamamı aktarılır", "xp": 450, "creditedLast24h": 0, "expected": 450 },
+    { "description": "Tek seferde en fazla 1800", "xp": 2500, "creditedLast24h": 0, "expected": 1800 },
+    { "description": "Son 24 saatte aktarılanla birlikte 1800'ü aşamaz", "xp": 500, "creditedLast24h": 1500, "expected": 300 },
+    { "description": "Tavan dolmuşsa 0", "xp": 500, "creditedLast24h": 1800, "expected": 0 },
+    { "description": "Negatif XP 0", "xp": -10, "creditedLast24h": 0, "expected": 0 }
+  ]
+}

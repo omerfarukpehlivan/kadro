@@ -14,6 +14,10 @@ class MistakeReviewEntry {
   final DateTime? lastReviewedAt;
   final int box4ConsecutiveCorrect;
 
+  /// Bu cihazda kaydın son değiştiği an (`TASK-189`). Bulutla birleştirmede
+  /// hangi tarafın daha yeni olduğuna bakılır (`MistakeSyncRules`).
+  final DateTime? updatedAt;
+
   const MistakeReviewEntry({
     required this.question,
     this.examScope = 'lisans_gk',
@@ -21,6 +25,7 @@ class MistakeReviewEntry {
     required this.nextReviewAt,
     this.lastReviewedAt,
     this.box4ConsecutiveCorrect = 0,
+    this.updatedAt,
   });
 
   /// Yeni yanlış yapılan bir soru için Kutu 1'de hemen vadesi gelmiş kayıt üretir.
@@ -35,6 +40,7 @@ class MistakeReviewEntry {
       reviewBox: LeitnerScheduler.minBox,
       nextReviewAt: now ?? DateTime.now(),
       box4ConsecutiveCorrect: 0,
+      updatedAt: now ?? DateTime.now(),
     );
   }
 
@@ -48,6 +54,7 @@ class MistakeReviewEntry {
     DateTime? nextReviewAt,
     DateTime? lastReviewedAt,
     int? box4ConsecutiveCorrect,
+    DateTime? updatedAt,
   }) {
     return MistakeReviewEntry(
       question: question ?? this.question,
@@ -60,6 +67,7 @@ class MistakeReviewEntry {
       lastReviewedAt: lastReviewedAt ?? this.lastReviewedAt,
       box4ConsecutiveCorrect:
           box4ConsecutiveCorrect ?? this.box4ConsecutiveCorrect,
+      updatedAt: updatedAt ?? this.updatedAt,
     );
   }
 
@@ -73,6 +81,7 @@ class MistakeReviewEntry {
       if (lastReviewedAt != null)
         'last_reviewed_at': lastReviewedAt!.toIso8601String(),
       'box4_consecutive_correct': box4ConsecutiveCorrect,
+      if (updatedAt != null) 'updated_at': updatedAt!.toIso8601String(),
     };
   }
 
@@ -113,6 +122,9 @@ class MistakeReviewEntry {
         nextReviewAt: parsedNext ?? now,
         lastReviewedAt: parsedLast,
         box4ConsecutiveCorrect: rawStreak.clamp(0, 10),
+        updatedAt: json['updated_at'] is String
+            ? DateTime.tryParse(json['updated_at'] as String)
+            : null,
       );
     }
 

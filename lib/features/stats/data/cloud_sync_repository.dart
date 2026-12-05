@@ -10,6 +10,7 @@ import 'package:kadro/features/planner/data/models/study_task.dart';
 import 'package:kadro/features/quiz/data/models/active_attempt.dart';
 import 'package:kadro/features/stats/data/sync_outbox.dart';
 import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
+import 'package:kadro/features/stats/data/models/sync_bundle.dart';
 import 'package:kadro/features/topic_lessons/data/models/topic_lesson_models.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
     show PostgrestException, SupabaseClient, UserAttributes;
@@ -34,6 +35,77 @@ class CloudSyncRepository {
       const CloudSyncRepository().executeOutboxOp,
     );
     SyncOutbox.instance.start();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Açılış paketi (get_sync_bundle) — TASK-189
+  // ---------------------------------------------------------------------------
+
+  static SyncBundle? _activeBundle;
+
+  /// Hidrasyon sırasında kullanılan açılış paketi. Doluyken `fetch*` metotları
+  /// ağa gitmeden veriyi bu paketten okur; pakette olmayan (değişmemiş) bölüm
+  /// için boş/`null` döner ki yerel veri olduğu gibi kalsın.
+  ///
+  /// Angular/Web karşılığı: `APP_INITIALIZER` sonucunu servislerin ilk
+  /// okumasında paylaşan istek-içi önbellek.
+  static SyncBundle? get activeBundle => _activeBundle;
+
+  /// Hidrasyon başında paketi etkinleştirir, sonunda `null` ile kapatır.
+  static void useBundle(SyncBundle? bundle) => _activeBundle = bundle;
+
+  /// `get_sync_bundle` RPC'si ile açılış paketini tek istekte çeker.
+  ///
+  /// [since] bir önceki paketin `serverTime` değeridir; verilirse değişmeyen
+  /// bölümler pakette yer almaz. RPC kurulmamışsa (migration 19 çalıştırılmadıysa)
+  /// veya ağ hatasında `null` döner → çağıran eski sıralı yükleme yoluna düşer.
+  Future<SyncBundle?> fetchSyncBundle({String? scope, DateTime? since}) async {
+    final client = SupabaseConfig.clientOrNull;
+    if (client == null || client.auth.currentUser == null) return null;
+    try {
+      final response = await client.rpc(
+        'get_sync_bundle',
+        params: {
+          'p_scope': ?scope,
+          'p_since': ?since?.toUtc().toIso8601String(),
+        },
+      );
+      return SyncBundle.tryParse(response);
+    } catch (e) {
+      debugPrint('Supabase get_sync_bundle hatası: $e');
+      return null;
+    }
+  }
+
+  /// Misafir verisini `import_guest_progress` RPC'si ile hesaba aktarır.
+  ///
+  /// Dönüş: başarıda RPC sonucu; RPC yoksa `{'missing': true}`; ağ/oturum
+  /// hatasında `null` (paket saklanır, sonra yeniden denenir).
+  Future<Map<String, dynamic>?> importGuestProgress(
+    Map<String, dynamic> payload,
+  ) async {
+    final client = SupabaseConfig.clientOrNull;
+    if (client == null || client.auth.currentUser == null) return null;
+    try {
+      final response = await client.rpc(
+        'import_guest_progress',
+        params: {'p_payload': payload},
+      );
+      if (response is Map) return Map<String, dynamic>.from(response);
+      return null;
+    } on PostgrestException catch (e) {
+      debugPrint(
+        'Supabase import_guest_progress hatası: ${e.code} ${e.message}',
+      );
+      if (_isMissingFunction(e)) return const {'missing': true};
+      if (_classifyPostgrestError(e).outcome == OutboxOpOutcome.drop) {
+        return const {'rejected': true};
+      }
+      return null;
+    } catch (e) {
+      debugPrint('Supabase import_guest_progress geçici hata: $e');
+      return null;
+    }
   }
 
   /// Tamamlanan test oturumunu kaydeder (`TASK-187`).
@@ -181,6 +253,7 @@ class CloudSyncRepository {
   static const String outboxInsertAttemptLogs = 'insert_attempt_logs';
   static const String outboxUpsertActiveAttempt = 'upsert_active_attempt';
   static const String outboxDeleteActiveAttempt = 'delete_active_attempt';
+  static const String outboxUpsertMistake = 'upsert_mistake';
 
   /// Yarım test işlemleri aynı anahtarla kuyruğa girer; yalnızca en sonuncusu kalır.
   static const String activeAttemptDedupeKey = 'active_attempt';
@@ -218,6 +291,10 @@ class CloudSyncRepository {
     final client = SupabaseConfig.clientOrNull;
     final userId = client?.auth.currentUser?.id;
     if (client == null || userId == null) return null;
+    final bundle = _activeBundle;
+    if (bundle != null && bundle.has('active_attempt')) {
+      return ActiveAttempt.tryParse(bundle.activeAttempt);
+    }
     try {
       final row = await client
           .from('user_active_attempts')
@@ -284,6 +361,23 @@ class CloudSyncRepository {
           await client
               .from('user_active_attempts')
               .upsert(row, onConflict: 'user_id');
+          return const OutboxOpResult(OutboxOpOutcome.done);
+        case outboxUpsertMistake:
+          final row = Map<String, dynamic>.from(op.payload)
+            ..remove('legacy_question_text')
+            ..['user_id'] = userId;
+          try {
+            await client
+                .from('user_mistakes')
+                .upsert(row, onConflict: 'user_id,exam_scope,question_id');
+          } on PostgrestException catch (e) {
+            // Tablo yoksa (migration 19 çalıştırılmadıysa) eski log yoluna düş.
+            if (e.code == '42P01' || e.code == 'PGRST205') {
+              await _legacyMistakeLogUpdate(client, userId, op.payload);
+              return const OutboxOpResult(OutboxOpOutcome.done);
+            }
+            rethrow;
+          }
           return const OutboxOpResult(OutboxOpOutcome.done);
         case outboxDeleteActiveAttempt:
           await client
@@ -375,6 +469,27 @@ class CloudSyncRepository {
     if (attempts.isNotEmpty) {
       await client.from('question_attempt_logs').insert(attempts);
     }
+  }
+
+  /// `user_mistakes` yoksa Leitner durumunu eski yoldan (`question_attempt_logs`,
+  /// soru metniyle) yazar.
+  Future<void> _legacyMistakeLogUpdate(
+    SupabaseClient client,
+    String userId,
+    Map<String, dynamic> payload,
+  ) async {
+    final text = payload['legacy_question_text']?.toString();
+    if (text == null || text.trim().isEmpty) return;
+    await client
+        .from('question_attempt_logs')
+        .update({
+          'review_box': payload['review_box'],
+          'next_review_at': payload['next_review_at'],
+          'box4_streak': payload['box4_streak'],
+          'is_resolved_in_mistakes': payload['resolved_at'] != null,
+        })
+        .eq('user_id', userId)
+        .eq('question_text', text);
   }
 
   /// Kullanıcının toplam XP, lig seviyesi, seri ve günlük hedefini `public.profiles` tablosuna senkronize eder.
@@ -472,6 +587,15 @@ class CloudSyncRepository {
     final userId = client?.auth.currentUser?.id;
     if (client == null || userId == null) return null;
 
+    final bundle = _activeBundle;
+    if (bundle != null) {
+      if (!bundle.has('profile') && !bundle.has('planner')) return null;
+      return {
+        ...?bundle.profile,
+        if (bundle.has('planner')) 'planner_state': bundle.plannerState ?? {},
+      };
+    }
+
     try {
       final response = await client
           .from('profiles')
@@ -490,6 +614,11 @@ class CloudSyncRepository {
     final client = SupabaseConfig.clientOrNull;
     final userId = client?.auth.currentUser?.id;
     if (client == null || userId == null) return const [];
+
+    final bundle = _activeBundle;
+    if (bundle != null) {
+      return bundle.sessions.map(QuizSessionRecord.fromMap).toList();
+    }
 
     try {
       final List<dynamic> response = await client
@@ -513,6 +642,11 @@ class CloudSyncRepository {
     final client = SupabaseConfig.clientOrNull;
     final userId = client?.auth.currentUser?.id;
     if (client == null || userId == null) return const [];
+
+    final bundle = _activeBundle;
+    if (bundle != null) {
+      return bundle.studyTasks.map(StudyTask.fromMap).toList();
+    }
 
     try {
       final List<dynamic> response = await client
@@ -717,6 +851,9 @@ class CloudSyncRepository {
     final userId = client?.auth.currentUser?.id;
     if (client == null || userId == null) return const [];
 
+    final bundle = _activeBundle;
+    if (bundle != null) return bundle.mastery;
+
     try {
       final List<dynamic> response = await client
           .from('user_topic_mastery')
@@ -793,6 +930,20 @@ class CloudSyncRepository {
     final userId = client?.auth.currentUser?.id;
     if (client == null || userId == null) return const [];
 
+    final bundle = _activeBundle;
+    if (bundle != null &&
+        _equivalentScopes(bundle.scope).contains(examScope.trim())) {
+      return bundle.flashcardReviews
+          .where((row) => (row['card_id'] ?? '').toString().isNotEmpty)
+          .map(
+            (row) => FlashcardReviewProgress.fromJson({
+              ...row,
+              'box4_consecutive_correct': row['box4_streak'],
+            }),
+          )
+          .toList();
+    }
+
     try {
       final List<dynamic> response = await client
           .from('user_flashcard_reviews')
@@ -841,6 +992,14 @@ class CloudSyncRepository {
     final userId = client?.auth.currentUser?.id;
     if (client == null || userId == null) return const [];
 
+    final bundle = _activeBundle;
+    if (bundle != null) {
+      return bundle.topicLessonProgress
+          .map(TopicLessonUnitProgress.fromJson)
+          .where((e) => e.unitId.isNotEmpty)
+          .toList();
+    }
+
     try {
       final List<dynamic> response = await client
           .from('user_topic_lesson_progress')
@@ -856,6 +1015,120 @@ class CloudSyncRepository {
       debugPrint('Supabase fetchTopicLessonProgress hatası: $e');
       return const [];
     }
+  }
+
+  /// B Grubu eşdeğer kapsamları (`lisans_gk` ≡ `lisans_gygk`).
+  static Set<String> _equivalentScopes(String scope) {
+    final trimmed = scope.trim();
+    for (final level in const ['lisans', 'onlisans', 'ortaogretim']) {
+      if (trimmed == '${level}_gk' || trimmed == '${level}_gygk') {
+        return {'${level}_gk', '${level}_gygk'};
+      }
+    }
+    return {trimmed};
+  }
+
+  @visibleForTesting
+  static const String mistakeColumns =
+      'question_id, exam_scope, lesson, topic, last_selected_answer, '
+      'review_box, next_review_at, box4_streak, wrong_count, last_wrong_at, '
+      'updated_at';
+
+  /// Yanlış defterini `user_mistakes` tablosundan çeker (`TASK-189`).
+  ///
+  /// Açılış paketi etkinse paketten okur. Dönüş: `open` (açık yanlışlar) ve
+  /// `resolved` (son 30 günde çözülenler) listeleri; tablo yoksa (migration 19
+  /// çalıştırılmadıysa) veya ağ hatasında `null` → çağıran eski log yoluna düşer.
+  Future<
+    ({List<Map<String, dynamic>> open, List<Map<String, dynamic>> resolved})?
+  >
+  fetchMistakeSnapshot({String? examScope}) async {
+    final client = SupabaseConfig.clientOrNull;
+    final userId = client?.auth.currentUser?.id;
+    if (client == null || userId == null) return null;
+
+    final bundle = _activeBundle;
+    if (bundle != null && bundle.has('mistakes')) {
+      return (open: bundle.openMistakes, resolved: bundle.resolvedMistakes);
+    }
+
+    try {
+      var openQuery = client
+          .from('user_mistakes')
+          .select(mistakeColumns)
+          .eq('user_id', userId)
+          .isFilter('resolved_at', null);
+      var resolvedQuery = client
+          .from('user_mistakes')
+          .select('question_id, exam_scope, resolved_at')
+          .eq('user_id', userId)
+          .gt(
+            'resolved_at',
+            DateTime.now()
+                .toUtc()
+                .subtract(const Duration(days: 30))
+                .toIso8601String(),
+          );
+      if (examScope != null && examScope.trim().isNotEmpty) {
+        final scopes = _equivalentScopes(examScope).toList();
+        openQuery = openQuery.inFilter('exam_scope', scopes);
+        resolvedQuery = resolvedQuery.inFilter('exam_scope', scopes);
+      }
+      final results = await Future.wait([
+        openQuery.order('last_wrong_at', ascending: false).limit(300),
+        resolvedQuery.limit(500),
+      ]);
+      return (
+        open: results[0].cast<Map<String, dynamic>>(),
+        resolved: results[1].cast<Map<String, dynamic>>(),
+      );
+    } catch (e) {
+      debugPrint('Supabase fetchMistakeSnapshot (user_mistakes) hatası: $e');
+      return null;
+    }
+  }
+
+  /// Yanlış defterindeki bir sorunun Leitner durumunu `user_mistakes` tablosuna
+  /// soru kimliğiyle yazar (`TASK-189`). İşlem kalıcı kuyruğa girer; aynı soru
+  /// için bekleyen eski durum varsa yalnızca en sonuncusu gönderilir.
+  ///
+  /// `wrong_count` gönderilmez: yanlış sayısını `record_quiz_result` RPC'si artırır.
+  /// [legacyQuestionText] tablo yoksa eski log güncellemesi için kullanılır.
+  Future<void> upsertMistakeState({
+    required String questionId,
+    required String examScope,
+    required String lesson,
+    required String topic,
+    required int reviewBox,
+    required DateTime nextReviewAt,
+    required int box4Streak,
+    DateTime? resolvedAt,
+    bool isNewWrong = false,
+    String? legacyQuestionText,
+  }) async {
+    final client = SupabaseConfig.clientOrNull;
+    final userId = client?.auth.currentUser?.id;
+    final qid = questionId.trim();
+    if (client == null || userId == null || qid.isEmpty) return;
+
+    final payload = <String, dynamic>{
+      'question_id': qid,
+      'exam_scope': examScope,
+      'lesson': lesson.isEmpty ? 'Genel' : lesson,
+      'topic': topic.isEmpty ? 'Genel' : topic,
+      'review_box': reviewBox,
+      'next_review_at': nextReviewAt.toUtc().toIso8601String(),
+      'box4_streak': box4Streak,
+      'resolved_at': resolvedAt?.toUtc().toIso8601String(),
+      if (isNewWrong) 'last_wrong_at': DateTime.now().toUtc().toIso8601String(),
+      'legacy_question_text': ?legacyQuestionText,
+    };
+    final queued = await SyncOutbox.instance.enqueue(
+      outboxUpsertMistake,
+      payload,
+      dedupeKey: 'mistake:$qid',
+    );
+    if (queued) unawaited(SyncOutbox.instance.flush());
   }
 
   /// Giriş yapmış kullanıcının çözülmemiş yanlış soru kayıtlarını çeker.

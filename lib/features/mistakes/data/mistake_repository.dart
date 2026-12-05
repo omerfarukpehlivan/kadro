@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:kadro/core/services/local_storage_service.dart';
 import 'package:kadro/core/utils/leitner_scheduler.dart';
+import 'package:kadro/features/mistakes/data/mistake_sync_rules.dart';
 import 'package:kadro/features/mistakes/data/models/mistake_review_entry.dart';
 import 'package:kadro/features/quiz/data/models/question.dart';
 import 'package:kadro/features/quiz/data/question_repository.dart';
@@ -77,6 +78,31 @@ class MistakeRepository {
     return null;
   }
 
+  /// Kaydın Leitner durumunu buluta (`user_mistakes`, soru kimliğiyle) yazar.
+  ///
+  /// Eskiden soru metniyle `question_attempt_logs` güncelleniyordu; aynı metinli
+  /// sorular karışıyor ve cihazlar arası Leitner kayboluyordu (`TASK-189`).
+  void _pushState(
+    MistakeReviewEntry entry, {
+    DateTime? resolvedAt,
+    bool isNewWrong = false,
+  }) {
+    unawaited(
+      _cloudSync.upsertMistakeState(
+        questionId: entry.question.id,
+        examScope: entry.examScope,
+        lesson: entry.question.lesson,
+        topic: entry.question.topic,
+        reviewBox: entry.reviewBox,
+        nextReviewAt: entry.nextReviewAt,
+        box4Streak: entry.box4ConsecutiveCorrect,
+        resolvedAt: resolvedAt,
+        isNewWrong: isNewWrong,
+        legacyQuestionText: entry.question.text,
+      ),
+    );
+  }
+
   /// Yanlış çözülen bir soruyu deftere ekler (zaten varsa Kutu 1'e geri düşürür).
   void addMistake(
     Question question, {
@@ -96,15 +122,7 @@ class MistakeRepository {
       );
       _entries.add(entry);
       unawaited(_storage.saveMistakeEntries(_entries));
-      unawaited(
-        _cloudSync.syncMistakeReviewState(
-          questionText: question.text,
-          reviewBox: entry.reviewBox,
-          nextReviewAt: entry.nextReviewAt,
-          box4Streak: entry.box4ConsecutiveCorrect,
-          isResolved: false,
-        ),
-      );
+      _pushState(entry, isNewWrong: true);
       return;
     }
 
@@ -121,18 +139,11 @@ class MistakeRepository {
       nextReviewAt: transition.nextReviewAt,
       lastReviewedAt: transition.lastReviewedAt,
       box4ConsecutiveCorrect: transition.box4ConsecutiveCorrect,
+      updatedAt: effectiveNow,
     );
     _entries[existingIdx] = updated;
     unawaited(_storage.saveMistakeEntries(_entries));
-    unawaited(
-      _cloudSync.syncMistakeReviewState(
-        questionText: updated.question.text,
-        reviewBox: updated.reviewBox,
-        nextReviewAt: updated.nextReviewAt,
-        box4Streak: updated.box4ConsecutiveCorrect,
-        isResolved: false,
-      ),
-    );
+    _pushState(updated, isNewWrong: true);
   }
 
   /// Soru tekrar çözüldüğünde Leitner kutusunu (`1·3·7·14 gün`) ilerletir veya
@@ -161,43 +172,29 @@ class MistakeRepository {
       now: effectiveNow,
     );
 
-    if (transition.isGraduated) {
-      _entries.removeAt(idx);
-      unawaited(_storage.saveMistakeEntries(_entries));
-      unawaited(
-        _cloudSync.syncMistakeReviewState(
-          questionText: existing.question.text,
-          reviewBox: transition.reviewBox,
-          nextReviewAt: transition.nextReviewAt,
-          box4Streak: transition.box4ConsecutiveCorrect,
-          isResolved: true,
-        ),
-      );
-      return transition;
-    }
-
     final updated = existing.copyWith(
       reviewBox: transition.reviewBox,
       nextReviewAt: transition.nextReviewAt,
       lastReviewedAt: transition.lastReviewedAt,
       box4ConsecutiveCorrect: transition.box4ConsecutiveCorrect,
+      updatedAt: effectiveNow,
     );
+
+    if (transition.isGraduated) {
+      _entries.removeAt(idx);
+      unawaited(_storage.saveMistakeEntries(_entries));
+      _pushState(updated, resolvedAt: effectiveNow);
+      return transition;
+    }
+
     _entries[idx] = updated;
     unawaited(_storage.saveMistakeEntries(_entries));
-    unawaited(
-      _cloudSync.syncMistakeReviewState(
-        questionText: updated.question.text,
-        reviewBox: updated.reviewBox,
-        nextReviewAt: updated.nextReviewAt,
-        box4Streak: updated.box4ConsecutiveCorrect,
-        isResolved: false,
-      ),
-    );
+    _pushState(updated, isNewWrong: !isCorrect);
     return transition;
   }
 
   /// Kullanıcı çöp kutusu ikonuyla manuel sildiğinde soruyu kalıcı olarak çıkarır
-  /// ve Supabase üzerinde `is_resolved_in_mistakes = true` yapar.
+  /// ve bulutta çözüldü (`resolved_at`) olarak işaretler.
   void removeMistake(String questionId) {
     MistakeReviewEntry? resolvedEntry;
     for (final entry in _entries) {
@@ -211,11 +208,7 @@ class MistakeRepository {
     unawaited(_storage.saveMistakeEntries(_entries));
 
     if (resolvedEntry != null) {
-      unawaited(
-        _cloudSync.markMistakeResolved(
-          questionText: resolvedEntry.question.text,
-        ),
-      );
+      _pushState(resolvedEntry, resolvedAt: DateTime.now());
     }
   }
 
@@ -229,16 +222,150 @@ class MistakeRepository {
     }
   }
 
-  /// Buluttaki çözülmemiş yanlış soruları ve Leitner kutu/vade alanlarını çeker.
+  /// Misafir aktarımı (`import_guest_progress`) için yerel yanlışları sunucu
+  /// biçiminde döner (`TASK-189`).
+  List<Map<String, dynamic>> exportForGuestImport() {
+    return _entries.map((e) {
+      final changed = e.updatedAt ?? e.lastReviewedAt ?? e.nextReviewAt;
+      return <String, dynamic>{
+        'question_id': e.question.id,
+        'exam_scope': e.examScope,
+        'lesson': e.question.lesson,
+        'topic': e.question.topic,
+        'review_box': e.reviewBox,
+        'next_review_at': e.nextReviewAt.toUtc().toIso8601String(),
+        'box4_streak': e.box4ConsecutiveCorrect,
+        'wrong_count': 1,
+        'last_wrong_at': changed.toUtc().toIso8601String(),
+      };
+    }).toList();
+  }
+
+  /// Buluttaki yanlış defterini yerel defterle birleştirir (`TASK-189`).
   ///
-  /// Performans & Egress (`TASK-129`): Tüm soru havuzunu indirmek yerine
-  /// yalnızca eksik `question_id` listesini [QuestionRepository.fetchQuestionsByIds]
-  /// ile nokta atışı çeker; ID bulunamazsa yerel JSON üzerinden `text` eşleşmesine düşer.
+  /// Önce `user_mistakes` (açılış paketi veya tablo) denenir: açık kayıtlarda
+  /// daha yeni olan taraf kazanır, başka cihazda çözülenler yerelden düşer
+  /// (`MistakeSyncRules`, `docs/parity_fixtures/sync_bundle.json`). Eksik sorular
+  /// [QuestionRepository.fetchQuestionsByIds] ile nokta atışı çekilir.
+  /// Tablo yoksa eski `question_attempt_logs` yoluna düşer.
   Future<void> hydrateFromCloud([
     QuestionRepository questionRepository = const QuestionRepository(),
     CloudSyncRepository? cloudSync,
   ]) async {
     final syncRepo = cloudSync ?? _cloudSync;
+    final snapshot = await syncRepo.fetchMistakeSnapshot();
+    if (snapshot == null) {
+      await _hydrateFromLegacyLogs(questionRepository, syncRepo);
+      return;
+    }
+
+    var changed = false;
+    DateTime? parse(Object? raw) =>
+        raw is String ? DateTime.tryParse(raw) : null;
+
+    // 1) Başka cihazda çözülenleri yerelden düşür
+    for (final row in snapshot.resolved) {
+      final qid = row['question_id']?.toString().trim() ?? '';
+      final resolvedAt = parse(row['resolved_at']);
+      if (qid.isEmpty || resolvedAt == null) continue;
+      final before = _entries.length;
+      _entries.removeWhere(
+        (e) =>
+            e.question.id == qid &&
+            MistakeSyncRules.shouldRemoveResolved(
+              localChangedAt: e.updatedAt ?? e.lastReviewedAt,
+              resolvedAt: resolvedAt,
+            ),
+      );
+      if (_entries.length != before) changed = true;
+    }
+
+    // 2) Açık kayıtlar: yerelde varsa daha yeni taraf kazanır, yoksa eklenir
+    final now = DateTime.now();
+    final missing = <Map<String, dynamic>>[];
+    for (final row in snapshot.open) {
+      final qid = row['question_id']?.toString().trim() ?? '';
+      if (qid.isEmpty) continue;
+      final cloudState = MistakeLeitnerState(
+        box: ((row['review_box'] as num?)?.toInt() ?? 1).clamp(
+          LeitnerScheduler.minBox,
+          LeitnerScheduler.maxBox,
+        ),
+        nextReviewAt: parse(row['next_review_at']) ?? now,
+        streak: ((row['box4_streak'] as num?)?.toInt() ?? 0).clamp(0, 10),
+      );
+      final idx = _entries.indexWhere((e) => e.question.id == qid);
+      if (idx == -1) {
+        missing.add(row);
+        continue;
+      }
+      final local = _entries[idx];
+      final merge = MistakeSyncRules.resolveMistakeMerge(
+        local: MistakeLeitnerState(
+          box: local.reviewBox,
+          nextReviewAt: local.nextReviewAt,
+          streak: local.box4ConsecutiveCorrect,
+        ),
+        localChangedAt: local.updatedAt ?? local.lastReviewedAt,
+        cloud: cloudState,
+        cloudUpdatedAt: parse(row['updated_at']),
+      );
+      if (merge.source == 'cloud') {
+        _entries[idx] = local.copyWith(
+          reviewBox: cloudState.box,
+          nextReviewAt: cloudState.nextReviewAt,
+          box4ConsecutiveCorrect: cloudState.streak,
+          updatedAt: parse(row['updated_at']),
+        );
+        changed = true;
+      }
+    }
+
+    if (missing.isNotEmpty) {
+      List<Question> fetched = const [];
+      try {
+        fetched = await questionRepository.fetchQuestionsByIds(
+          missing.map((r) => r['question_id'].toString().trim()).toList(),
+        );
+      } catch (_) {}
+      final byId = {for (final q in fetched) q.id: q};
+      for (final row in missing) {
+        final question = byId[row['question_id'].toString().trim()];
+        if (question == null) continue;
+        if (_entries.any((e) => e.question.id == question.id)) continue;
+        final rawScope = (row['exam_scope'] as String?)?.trim();
+        _entries.add(
+          MistakeReviewEntry(
+            question: question,
+            examScope: (rawScope != null && rawScope.isNotEmpty)
+                ? rawScope
+                : 'lisans_gygk',
+            reviewBox: ((row['review_box'] as num?)?.toInt() ?? 1).clamp(
+              LeitnerScheduler.minBox,
+              LeitnerScheduler.maxBox,
+            ),
+            nextReviewAt: parse(row['next_review_at']) ?? now,
+            box4ConsecutiveCorrect: ((row['box4_streak'] as num?)?.toInt() ?? 0)
+                .clamp(0, 10),
+            updatedAt: parse(row['updated_at']),
+          ),
+        );
+        changed = true;
+      }
+    }
+
+    if (changed) unawaited(_storage.saveMistakeEntries(_entries));
+  }
+
+  /// Eski şema yolu: çözülmemiş yanlışları `question_attempt_logs`'tan çeker.
+  ///
+  /// Performans & Egress (`TASK-129`): Tüm soru havuzunu indirmek yerine
+  /// yalnızca eksik `question_id` listesini [QuestionRepository.fetchQuestionsByIds]
+  /// ile nokta atışı çeker; ID bulunamazsa yerel JSON üzerinden `text` eşleşmesine düşer.
+  Future<void> _hydrateFromLegacyLogs(
+    QuestionRepository questionRepository,
+    CloudSyncRepository syncRepo,
+  ) async {
     final unresolvedLogs = await syncRepo.fetchUnresolvedMistakes();
     if (unresolvedLogs.isEmpty) return;
 

@@ -185,6 +185,11 @@ class FlashcardReviewRepository {
     unawaited(_storage.saveFlashcardReviews(examScope, map));
   }
 
+  /// Bellekteki tüm kapsamların kart tekrar kayıtları (misafir aktarımı için,
+  /// `TASK-189`).
+  List<FlashcardReviewProgress> get allProgress =>
+      _byScope.values.expand((m) => m.values).toList(growable: false);
+
   /// Oturum kapatıldığında bellekteki tüm kart tekrar durumlarını sıfırlar.
   void clearLocal() {
     _byScope.clear();
