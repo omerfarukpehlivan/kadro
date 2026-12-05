@@ -112,5 +112,13 @@ Supabase projenizde (`https://supabase.com/dashboard/project/<project-id>/sql`):
 - **Not:** İkisi de idempotenttir; yerelde canlı veri kopyasıyla PGlite'ta denendi, 2026-12-06'da canlıda çalıştırıldı. Güncel içerik SQL'leri düz `insert` olduğu için yeniden çalıştırılmaz.
 - **İşlem:** Her dosyayı SQL Editör'de ayrı ayrı **RUN** edin. `28` sonucu her harf için 48 soru (%20) göstermelidir.
 
+### 16. Adım: Tarih, Coğrafya ve Vatandaşlık Şık Sırası (`TASK-205`)
+- **Dosya:** `docs/supabase_migrations/29_task205_option_balance.sql` (üretici `tools/options/balance_options.mjs`)
+- **İçerik:** 964 sorunun şık sırasını değiştirerek üç derste doğru harf dağılımını %20'ye getirir; yarım testlerdeki işaretli şıkları taşır.
+- **Not:** Idempotenttir; beklenmeyen bir satır varsa hiçbir şey değişmez. Yerelde canlı veri kopyasıyla PGlite'ta denendi, 2026-12-06'da canlıda çalıştırıldı. Bu derslerin eski içerik SQL'leri yeniden çalıştırılmaz.
+- **İşlem:** SQL Editör'e yapıştırıp **RUN** butonuna basın.
+
+---
+
 ## 🛡️ Çevrimdışı ve Offline-First Güvencesi
 Uygulama, **Offline-First** mimarisi sayesinde internet bağlantısı olmadığında veya Supabase'e erişilemediğinde otomatik olarak yerel `sample_questions.json`, `sample_flashcards.dart`, `true_false_item.dart`, `concept_match_set.dart` ve `map_practice_data.dart` kaynaklarını kullanır. Kullanıcı hiçbir zaman beyaz ekran veya bağlantı hatasıyla karşılaşmaz.

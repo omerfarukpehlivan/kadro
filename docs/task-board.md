@@ -246,6 +246,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-202** | **E-KPSS İçerik Kontrolü** | Yayına girecek sorular örneklemle okunur, hatalılar düzeltilir | ⏳ **Planlandı** | ❌ | ❌ |
 | **TASK-203** | **E-KPSS Kilidinin Açılması (İlk Yayın)** | E-KPSS ilk yayında seçilebilir olur | ⏳ **Planlandı** | ❌ | ❌ |
 | **TASK-204** | **E-KPSS İşitme-1 ve Zihinsel İçeriğini Güçlendirme** | Bu iki kitapçık için Tarih, Güncel ve sınav düzeyi içerik artırılır | ⏳ **Planlandı** | ❌ | ❌ |
+| **TASK-205** | **Tarih, Coğrafya ve Vatandaşlık Doğru Şık Dağılımı** | B Grubu'nda doğru şık harfi yığılması giderilir | ✅ **Tamamlandı** | ✅ | ✅ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
 ### 📊 Aktif Mobil & Web Eşleniklik Özeti
@@ -8151,3 +8152,26 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 #### ✅ Kabul Kriterleri
 - [ ] Her derste en az 10 tekrarsız denemelik soru
 - [ ] Açılıp açılmayacağı kararı verildi
+
+### 📦 TASK-205: Tarih, Coğrafya ve Vatandaşlık Doğru Şık Dağılımı
+
+- **Durum:** ✅ Tamamlandı (2026-12-06) · 🌐 Web ✅ · 📱 Mobil ✅
+- **Amaç:** Doğru şık harfi yığılması (Tarih %46 A, Coğrafya %40 A, Vatandaşlık %41 B) giderilir.
+- **Bağımlılık:** TASK-199
+
+#### 🔗 Ortak Sözleşme
+- Şık sırası ve `correctIndex` birlikte değişir; soru ve şık metinleri değişmez. Harf atfı yapan, öncüllü, sayı dizili ve "Hiçbiri" şıklı sorular yerinde kalır.
+
+#### 📱 Mobil Kapsamı
+- Yedek `sample_questions.json` aynı sırayı alır; yanlış defteri ve yarım test etkisi `TASK-199` ile aynıdır.
+
+#### 🌐 Web Kapsamı
+- Kod değişikliği yok; soru önbelleği saatlik ömürle veya yeni yayınla yenilenir.
+
+#### 📝 Uygulama Notu (2026-12-06)
+- Üretici `tools/options/balance_options.mjs` canlı salt okuma dökümünden `29_task205_option_balance.sql` üretir (964 soru; her derste her harf %20). Yerelde canlı veri kopyasıyla PGlite'ta denendi.
+- Eski üretici ve içerik SQL'leri (`scripts/{tarih,cografya,vatandaslik}_generator`, `docs/soru_havuzu/`) güncellenmedi: üreticiler depodaki dosyaları aynen yeniden üretmiyor. Bu SQL'ler yeniden çalıştırılmaz; çalıştırılırsa kopya soru ve eski şık sırası oluşur.
+
+#### ✅ Kabul Kriterleri
+- [x] Yerelde üç derste her harf %15–25, doğru şık metni aynı (`flutter test` 873, analiz 0 hata)
+- [x] Migration canlıda çalıştırıldı ve doğrulandı (salt okuma: üç derste her harf %20,0; 964 sorunun şık sırası değişti, doğru şık metni, soru metni ve kapsamlar aynı)
