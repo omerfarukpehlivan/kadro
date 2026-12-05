@@ -86,7 +86,17 @@ enum KpssExamFamily {
   ///
   /// Angular/Web Karşılığı: `src/domain/exam-selection.ts` içindeki
   /// `isExamFamilyActive(family)` güvenlik kapısı ile eşleniktir.
-  bool get isActiveForStudy => this == KpssExamFamily.bGrubu;
+  bool get isActiveForStudy =>
+      this == KpssExamFamily.bGrubu ||
+      (ekpssPreview && this == KpssExamFamily.ekpss);
+
+  /// `TASK-201` cihaz denemesi için E-KPSS kilidini yalnız yerel derlemede açar:
+  /// `--dart-define=EKPSS_PREVIEW=true`. Yayın (release) derlemesinde bayrak
+  /// verilse bile etkisizdir; gerçek yayın `TASK-203` ile yapılır.
+  ///
+  /// Angular/Web Karşılığı: yalnız geliştirme ortamında açık bir `environment` bayrağı.
+  static const bool ekpssPreview =
+      !kReleaseMode && bool.fromEnvironment('EKPSS_PREVIEW');
 
   static KpssExamFamily fromKey(String? rawKey) => _enumFromKey(
     KpssExamFamily.values,
