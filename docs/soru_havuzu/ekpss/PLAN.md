@@ -1,6 +1,6 @@
 # E-KPSS Soru Havuzu Planı (TASK-141)
 
-> **Durum:** Plan onaylandı (2026-12-05). Parti 1–5 üretildi: §3'teki 360 sorunun tamamı (40 standart + 320 sade). Yüklemeyi kullanıcı yapar. Biçim: [FORMAT.md](FORMAT.md).
+> **Durum:** Plan onaylandı (2026-12-05). Parti 1–5 üretildi: §3'teki 360 sorunun tamamı (40 standart + 320 sade). 360 soru 2026-12-05'te Supabase'e **pasif** yüklendi (`00_tum_ekpss_yukleme.sql`; kullanıcı sayımı 360). Biçim: [FORMAT.md](FORMAT.md).
 > **Veri:** 2026-12-05'te canlı `public.questions` salt okuma ile incelendi (3.480 aktif `multiple_choice`).
 
 ## 1. Hedef yapı (resmî)
@@ -33,7 +33,7 @@ Kapsam dışı: Osmanlı siyasi tarihi, Çağdaş Türk ve Dünya Tarihi.
 
 ### Paylaşım listesi (`docs/supabase_migrations/24_task141_ekpss_shared_pool.sql`)
 
-Üretici: `tools/ekpss/build_share_migration.mjs`. Henüz Supabase'de çalıştırılmadı.
+Üretici: `tools/ekpss/build_share_migration.mjs`. Supabase'de çalıştırıldı (2026-12-05); 1.570 satır doğrulandı.
 
 | Ders | B Grubu | Paylaşılan | Tüm düzeyler | Yalnız lisans |
 |---|---:|---:|---:|---:|
@@ -47,7 +47,7 @@ Kapsam dışı: Osmanlı siyasi tarihi, Çağdaş Türk ve Dünya Tarihi.
 
 Dışarıda kalan 1.910: Güncel 480 (doğru şık yığılması, düzeltilince eklenecek) · kapsam dışı konu 630 · 350 karakterden uzun kök 238 (artık tüm derslerde) · geometri 110 · şekilli 110 · birebir kopya 248 · Sözel Mantık 67 · görsele atıf 27.
 
-- **Birebir kopyalar:** canlı B Grubu havuzunda 580 soru iki kez kayıtlı (Vatandaşlık 300, Güncel 240, Tarih 40). E-KPSS'ye her sorudan tek kopya gider. Temizlik migration'ı `25_task195_delete_duplicate_questions.sql` (henüz çalıştırılmadı) listedeki satırları korur.
+- **Birebir kopyalar:** canlı B Grubu havuzunda 580 soru iki kez kayıtlı (Vatandaşlık 300, Güncel 240, Tarih 40). E-KPSS'ye her sorudan tek kopya gider. Temizlik migration'ı `25_task195_delete_duplicate_questions.sql` (2026-12-05'te çalıştırıldı) listedeki satırları korur; aşağıdaki sayılar temizlik öncesine aittir.
 - **Gözden geçirme kapsamı:** görsel, biçim, geometri ve numaralı yer işareti taşıyan 111 aday ile işaretsizlerden rastgele 60 aday okundu; görsele dayanan soru bulunmadı. **Listenin tamamı tek tek okunmadı.**
 - **Açık risk:** Matematik adaylarında LaTeX vardır; ekran okuyucuyla okunuşu doğrulanmadı.
 - Geometri resmî tabloda ayrıca geçmediği için dışarıda. Uluslararası Kuruluşlar `konu_matrisi.md` §7 #9 gereği dışarıda.
