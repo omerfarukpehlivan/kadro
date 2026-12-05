@@ -238,7 +238,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-194** | **Karalama Kâğıdı: Matematik Sorularında Kalemle Çözüm Alanı (Tablet · Telefon · Web)** | Uygun sorularda (Matematik & Geometri vb. veya şekilli soru) "Karala" ile açılan çizim kâğıdı: ekran boyutuna göre 3 düzen (yatay tablet/masaüstü: soru solda dar panel + kâğıt; dikey tablet: soru üstte daraltılabilir; telefon: soru şeridi kâğıdın üstüne açılır), kalem (3 kalınlık × 4 renk), fosforlu, kısmi/tüm çizgi silgisi, geri al/yinele, 5 sayfa, kareli/çizgili/düz kâğıt, avuç içi reddi (ilk kalem dokunuşunda), cevap şeridi (A–E + Onayla/Sonraki). Karalamalar yalnızca bellekte, Supabase değişikliği yok; ortak kurallar `docs/parity_fixtures/scratchpad.json`. Spesifikasyon ve istemler: [`docs/gorev_istemleri/TASK-194_karalama_kagidi.md`](gorev_istemleri/TASK-194_karalama_kagidi.md) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-195** | **B Grubu Birebir Kopya Soruların Silinmesi (580 Kayıt) & Test Sayısı Hizalaması** | `25_task195_delete_duplicate_questions.sql` ile iki kez yüklenmiş 580 soru silinir (3.480 → 2.900; yedek tablolu), atıflar kalan kimliğe taşınır; test sayıları 348 → 290. Migration canlıda çalıştırıldı ve doğrulandı (2026-12-05) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-196** | **E-KPSS Soru Sızıntısını Kapatma & Varyant Görünürlüğü** | Kapsam süzmeyen sorgu yolları kapatılır; sade/standart soru her engel grubunda doğru görünür | ✅ **Tamamlandı** | ✅ | ✅ |
-| **TASK-197** | **E-KPSS Boş Konu ve Boş Dersleri Doğru Gösterme** | Sorusu olmayan konu test varmış gibi görünüp boş açılmaz | ⏳ **Planlandı** | ❌ | ❌ |
+| **TASK-197** | **E-KPSS Boş Konu ve Boş Dersleri Doğru Gösterme** | Sorusu olmayan konu test varmış gibi görünüp boş açılmaz | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-198** | **Türk Kültür ve Medeniyetleri Sorularını Yayına Alma** | 40 standart ve 20 sade soru kontrol edilip aktif edilir | ⏳ **Planlandı** | ❌ | ❌ |
 | **TASK-199** | **E-KPSS Güncel Soruları (Doğru Şık Yığılması Düzeltmesi dahil)** | Standart kitapçıkta boş olan Güncel dersi doldurulur | ⏳ **Planlandı** | ❌ | ❌ |
 | **TASK-200** | **E-KPSS Deneme, Puan ve Süre Uyumu** | Deneme, süre ve ek süreler 2026 kılavuzuyla uyuşur | ⏳ **Planlandı** | ❌ | ❌ |
@@ -5981,7 +5981,7 @@ ADIM 1: `tools/` içindeki soru doğrulama ve ayrıştırma betiklerini güncell
 - [x] 📱🌐 `preferred` verilmeyen yollarda `zihinsel` görünürlüğü (§4 #4)
 - [x] 📱🌐 `standard` / `simplified` eşleniklik örnekleri (§4 #5)
 - [x] 📱🌐 Seçim süzmeyen havuz yollarının kapatılması (§4 #7)
-- [ ] 📱🌐 Sorusu olmayan konuların boş test göstermemesi
+- [x] 📱🌐 Sorusu olmayan konuların boş test göstermemesi
 - [ ] Soruların uzman içerik kontrolü
 - [ ] Güncel sorularının paylaşımı (doğru şık yığılması düzeltildikten sonra)
 - [ ] Engelli Hakları içeriği (sınavda çıktığı teyit edilirse)
@@ -7989,7 +7989,7 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 ### 📦 TASK-197: E-KPSS Boş Konu ve Boş Dersleri Doğru Gösterme
 
-- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Durum:** ✅ Tamamlandı (2026-12-05; commit edilmedi) · 🌐 Web ✅ · 📱 Mobil ✅
 - **Amaç:** Sorusu olmayan konu test varmış gibi görünüp boş açılmaz.
 - **Bağımlılık:** TASK-196
 
@@ -8002,8 +8002,15 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 #### 🌐 Web Kapsamı
 - Aynı davranış (`curriculum.ts`, ders stüdyosu, planlayıcı).
 
+#### 📝 Uygulama Notu (2026-12-05)
+- E-KPSS'de sabit / yedek test sayısı yok: sayı havuzdan okunur, sorusu olmayan konu "Yakında", hiç sorusu olmayan ders yaklaşan dersler listesine geçer. Sayım okunamazsa konu açılmaz (mobil: "Bağlantı Gerekli"). B Grubu sabit sayıları değişmedi.
+- Boş konu artık ders havuzuna düşmez (konu testi, ders indirme, `/coz`); mobilde konu testinde örnek soru gösterilmez.
+- Planlayıcı E-KPSS'de yalnız sorusu olan konulara test görevi yazar; sayım yoksa test görevi yazmaz.
+- 📱 `poolTestCountsProvider` + `CurriculumRegistry.registerPoolTestCounts`. 🌐 `src/domain/pool-counts.ts`, `fetchPoolTestCounts`.
+- Açık (`TASK-203`): web misafirinin sunucu tarafı seçimi her zaman KPSS Lisans'tır; misafir E-KPSS seçerse planda test görevi çıkmaz, ders ve test sayfaları B içeriği gösterir. `/mufredat` E-KPSS test sütununda "—" yazar.
+
 #### ✅ Kabul Kriterleri
-- [ ] Dört engel grubu ve üç düzeyde boş açılan konu testi yoktur
+- [x] Dört engel grubu ve üç düzeyde boş açılan konu testi yoktur (örnek havuzla test: `test/ekpss_empty_topic_test.dart`, `docs/parity_fixtures/pool_test_counts.json`; canlı E-KPSS akışı `TASK-203`'te denenir)
 
 ### 📦 TASK-198: Türk Kültür ve Medeniyetleri Sorularını Yayına Alma
 

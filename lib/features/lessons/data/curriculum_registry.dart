@@ -1,8 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kadro/core/services/offline_download_service.dart';
 import 'package:kadro/features/exams/data/models/exam_selection.dart';
 import 'package:kadro/features/lessons/data/kpss_lessons.dart';
 import 'package:kadro/features/lessons/data/models/exam_curriculum.dart';
+import 'package:kadro/features/lessons/data/pool_test_counts.dart';
 import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
+import 'package:kadro/features/quiz/data/question_repository.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Kullanıcının seçili sınav boyutlarını temsil eden merkezi [ExamSelection] provider'ı.
@@ -21,7 +24,27 @@ final activeExamSelectionProvider = Provider<ExamSelection>((ref) {
 /// `computed(() => CurriculumRegistry.resolve(...))` selector sinyali.
 final activeCurriculumProvider = Provider<ExamCurriculum>((ref) {
   final selection = ref.watch(activeExamSelectionProvider);
+  // Havuz sayımları geldiğinde müfredat yeniden çözülür (`TASK-197`).
+  ref.watch(poolTestCountsProvider);
   return CurriculumRegistry.resolve(selection);
+});
+
+/// Sayımı havuzdan gelen sınavlarda (E-KPSS) aktif seçimin test sayılarını
+/// yükleyip [CurriculumRegistry]'ye kaydeder; diğer sınavlarda `null` döner.
+///
+/// Angular/Web Karşılığı: Seçim değişince veri çeken `resource()` sinyali.
+final poolTestCountsProvider = FutureProvider<PoolTestCounts?>((ref) async {
+  final selection = ref.watch(activeExamSelectionProvider);
+  if (!CurriculumRegistry.resolve(selection).usesPoolCounts) return null;
+  // Bağlantı geri geldiğinde sayım yeniden denenir.
+  ref.watch(isOnlineProvider);
+  final counts = await ref
+      .watch(questionRepositoryProvider)
+      .fetchPoolTestCounts(selection);
+  if (counts != null) {
+    CurriculumRegistry.registerPoolTestCounts(selection, counts);
+  }
+  return counts;
 });
 
 T _safeReadOrWatch<T>(
@@ -311,13 +334,31 @@ abstract final class CurriculumRegistry {
     ),
   };
 
+  /// Havuzdan okunan test sayıları; düzey ve engel grubuna göre ayrıdır.
+  static final Map<String, PoolTestCounts> _poolTestCounts = {};
+
+  static String _poolKey(ExamSelection selection) =>
+      '${selection.scopeKey}|${selection.disabilityGroup.key}';
+
+  static void registerPoolTestCounts(
+    ExamSelection selection,
+    PoolTestCounts counts,
+  ) => _poolTestCounts[_poolKey(selection)] = counts;
+
+  static bool hasPoolTestCounts(ExamSelection selection) =>
+      _poolTestCounts.containsKey(_poolKey(selection));
+
+  static void clearPoolTestCounts() => _poolTestCounts.clear();
+
   /// Seçili sınava göre eksiksiz [ExamCurriculum] tanımını deterministik biçimde çözer.
   static ExamCurriculum resolve(ExamSelection selection) {
     switch (selection.family) {
       case KpssExamFamily.bGrubu:
         return _resolveBGrubu(selection);
       case KpssExamFamily.ekpss:
-        return _resolveEkpss(selection);
+        final base = _resolveEkpss(selection);
+        final counts = _poolTestCounts[_poolKey(selection)];
+        return counts == null ? base : base.withPoolTestCounts(counts);
       case KpssExamFamily.dhbt:
         return _resolveDhbt(selection);
       case KpssExamFamily.mebAgs:
@@ -454,7 +495,7 @@ abstract final class CurriculumRegistry {
   };
 
   /// B Grubu ders tanımını E-KPSS'ye uyarlar. B Grubu test sayıları taşınmaz;
-  /// gerçek sayı havuzdan gelir, 1 yalnızca veri gelene kadarki yedektir.
+  /// sayı yalnız gerçek havuzdan gelir (`TASK-197`).
   static LessonSpec _toEkpssLesson(Lesson lesson, int questionCount) {
     final topics = lesson.id == 'tarih'
         ? _ekpssTarihTopics
@@ -465,7 +506,7 @@ abstract final class CurriculumRegistry {
       lesson,
       questionCountOverride: questionCount,
       availabilityOverride: CurriculumAvailability.ready,
-      fallbackTestCount: 1,
+      fallbackTestCount: 0,
     ).copyWith(topics: topics);
   }
 
@@ -489,6 +530,7 @@ abstract final class CurriculumRegistry {
       totalQuestions: 60,
       standardDurationMinutes: 60 + extraMinutes,
       availability: CurriculumAvailability.partial,
+      usesPoolCounts: true,
       activeSectionTitle: 'E-KPSS Genel Kültür & Genel Yetenek (60 Soru)',
       upcomingSectionTitle: '',
       activeLessons: lessons,

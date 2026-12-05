@@ -409,10 +409,14 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
     });
   }
 
-  /// B Grubu dışındaki seçimlerde ekrandaki yedek örnek sorular kapsam dışıdır;
-  /// sorgu boş döndüyse test yerine boş durum gösterilir. `setState` içinde çağrılır.
+  /// Konu testinde ve B Grubu dışındaki seçimlerde ekrandaki yedek örnek sorular
+  /// yanlış içeriktir; sorgu boş döndüyse boş durum gösterilir (`TASK-197`).
+  /// `setState` içinde çağrılır.
   void _markPoolEmptyIfScoped() {
-    if (_activeExamSelection().family == KpssExamFamily.bGrubu) return;
+    if (widget.topicFilter == null &&
+        _activeExamSelection().family == KpssExamFamily.bGrubu) {
+      return;
+    }
     _isPoolEmpty = true;
     _timer?.cancel();
   }
@@ -429,6 +433,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
         : await widget.questionRepository.fetchQuestions(
             lesson: widget.lessonFilter,
             topic: widget.topicFilter,
+            strictTopicFilter: widget.topicFilter != null,
             selection: selection,
             preferredSourceVariant: variant,
             limit: widget.topicTestNumber != null ? 500 : 60,
@@ -1135,7 +1140,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
           child: EmptyStateView(
             title: 'Soru Havuzu Hazırlanıyor',
             description:
-                'Seçtiğin sınav için bu testte henüz soru yok. '
+                'Bu testte henüz soru yok. '
                 'Başka bir konuyla devam edebilirsin.',
             actionLabel: 'Geri Dön',
             onAction: () => Navigator.of(context).maybePop(),

@@ -11,6 +11,7 @@ import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
 import 'package:kadro/features/games/data/models/concept_match_set.dart';
 import 'package:kadro/features/games/data/models/true_false_item.dart';
 import 'package:kadro/features/lessons/data/curriculum_registry.dart';
+import 'package:kadro/features/lessons/data/pool_test_counts.dart';
 import 'package:kadro/features/quiz/data/models/question.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
     show PostgrestFilterBuilder, PostgrestList;
@@ -118,6 +119,10 @@ class QuestionRepository {
       'difficulty, image_url, figure_svg, interaction_data, order_index, '
       'exam_scopes, sub_branch, education_level, disability_variant, '
       'source_variant';
+  @visibleForTesting
+  static const String poolCountColumns =
+      'id, lesson, topic, exam_scopes, sub_branch, education_level, '
+      'disability_variant, source_variant';
   @visibleForTesting
   static const String trueFalseColumns =
       'id, lesson, topic, prompt_text, interaction_data, explanation, '
@@ -1472,6 +1477,39 @@ class QuestionRepository {
       chunks.add(sorted.sublist(i, end));
     }
     return chunks;
+  }
+
+  /// [selection] için havuzdaki tüm derslerin konu test sayılarını tek taramada
+  /// okur (`TASK-197`). Havuza ulaşılamazsa `null` döner: "boş" ile
+  /// "bilinmiyor" karışmaz.
+  Future<PoolTestCounts?> fetchPoolTestCounts(ExamSelection selection) async {
+    try {
+      if (assetLoader != null) {
+        final local = await _loadLocalPoolForSelection(selection);
+        return buildPoolTestCounts(local.questions, selection);
+      }
+      final client = SupabaseConfig.clientOrNull;
+      if (client == null) return null;
+      const pageSize = 1000;
+      final questions = <Question>[];
+      for (var from = 0; ; from += pageSize) {
+        final List<dynamic> page = await _applyAudienceFilter(
+          client
+              .from('questions')
+              .select(poolCountColumns)
+              .eq('question_type', 'multiple_choice'),
+          selection,
+        ).order('id', ascending: true).range(from, from + pageSize - 1);
+        questions.addAll(
+          page.map((row) => Question.fromSupabase(row as Map<String, dynamic>)),
+        );
+        if (page.length < pageSize) break;
+      }
+      return buildPoolTestCounts(questions, selection);
+    } catch (e) {
+      debugPrint('[QuestionRepository] havuz sayımı okunamadı: $e');
+      return null;
+    }
   }
 
   /// Belirli bir derse ve opsiyonel sınav kapsamına ait soruları çekip her konudaki

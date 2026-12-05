@@ -182,7 +182,10 @@ enum StudyProgramPace {
     final canFinish = finishDays <= remaining;
     final String msg;
 
-    if (!canFinish) {
+    if (totalTests == 0) {
+      // Sayımı havuzdan gelen sınavda henüz veri yok (`TASK-197`).
+      msg = 'Soru havuzu yüklendiğinde bitirme tahmini gösterilecek.';
+    } else if (!canFinish) {
       if (insufficient.length > 1 && this != StudyProgramPace.dk90) {
         final minsList = insufficient
             .take(insufficient.length > 3 ? 3 : insufficient.length)

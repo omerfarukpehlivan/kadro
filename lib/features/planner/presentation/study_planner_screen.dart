@@ -5,6 +5,7 @@ import 'package:kadro/shared/widgets/kadro_filter_chips.dart';
 import 'package:kadro/core/theme/app_spacing.dart';
 import 'package:kadro/core/utils/responsive_layout.dart';
 import 'package:kadro/features/lessons/data/curriculum_registry.dart';
+import 'package:kadro/features/lessons/data/models/exam_curriculum.dart';
 import 'package:kadro/features/planner/data/models/study_task.dart';
 import 'package:kadro/features/planner/data/services/auto_study_program_generator.dart';
 import 'package:kadro/features/planner/data/study_planner_notifier.dart';
@@ -45,6 +46,7 @@ class StudyPlannerScreen extends ConsumerWidget {
     final isSplitPane = ResponsiveBreakpoints.usesSplitPane(context);
     final upcomingTasks = notifier.previewUpcomingTasks();
     final activeSelection = prefs.examSelection;
+    readOrWatchCurriculum(ref);
     final activeCurriculum = CurriculumRegistry.resolve(activeSelection);
     final showSprintSuggestion = AutoStudyProgramGenerator.isWithinSprintWindow(
       activeSelection,
@@ -139,6 +141,7 @@ class StudyPlannerScreen extends ConsumerWidget {
     );
 
     final autoProgramBanner = _AutoStudyProgramBanner(
+      curriculum: activeCurriculum,
       prefs: prefs,
       target: prefs.targetExam,
     );
@@ -790,8 +793,13 @@ class _AddTaskBottomSheetState extends ConsumerState<_AddTaskBottomSheet> {
 class _AutoStudyProgramBanner extends StatelessWidget {
   final UserPreferencesState prefs;
   final KpssExamTarget target;
+  final ExamCurriculum curriculum;
 
-  const _AutoStudyProgramBanner({required this.prefs, required this.target});
+  const _AutoStudyProgramBanner({
+    required this.prefs,
+    required this.target,
+    required this.curriculum,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -800,7 +808,7 @@ class _AutoStudyProgramBanner extends StatelessWidget {
     final textTheme = theme.textTheme;
     final pace = prefs.studyProgramPace;
     final remaining = target.detailedRemaining();
-    final advisory = pace.evaluateSchedule(target);
+    final advisory = pace.evaluateSchedule(target, curriculum: curriculum);
     final accent = advisory.canFinishInTime
         ? colorScheme.primary
         : colorScheme.tertiary;

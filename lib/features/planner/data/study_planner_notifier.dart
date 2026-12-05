@@ -228,6 +228,11 @@ class StudyPlannerNotifier extends Notifier<StudyPlannerState> {
       (_, next) => syncCompletedFromStats(next),
     );
 
+    // Sayımı havuzdan gelen sınavda plan, sayımlardan önce kurulmuş olabilir.
+    ref.listen(poolTestCountsProvider, (_, next) {
+      if (next.value != null) _fillPoolQuizTasks();
+    });
+
     // 1. main.dart üzerinden önceden yüklenmiş tam durum varsa anında ilk karede göster
     final preloadedState = ref.watch(initialPlannerStateProvider);
     if (preloadedState != null) {
@@ -822,6 +827,45 @@ class StudyPlannerNotifier extends Notifier<StudyPlannerState> {
     unawaited(_storage.savePlannerDayTasks(state.cycleDay, nextTasks));
     _persistAndSyncSnapshot();
     unawaited(_cloudSync.insertStudyTask(pulledTask));
+  }
+
+  /// Havuz sayımları gelince bugünün listesinde konu testi yoksa ekler
+  /// (`TASK-197`); diğer görevler ve ilerleme korunur.
+  void _fillPoolQuizTasks() {
+    final prefs = ref.read(userPreferencesProvider);
+    final selection = prefs.examSelection;
+    final curriculum = CurriculumRegistry.resolve(selection);
+    if (!curriculum.usesPoolCounts ||
+        !prefs.hasActiveStudyProgram ||
+        state.examScope != selection.scopeKey ||
+        state.tasks.any((t) => t.actionType == StudyTaskActionType.quiz)) {
+      return;
+    }
+    final quizTasks =
+        AutoStudyProgramGenerator.generateDailyTasks(
+              examTarget: prefs.targetExam,
+              pace: prefs.studyProgramPace,
+              focusLesson: prefs.focusLesson,
+              cycleDay: state.cycleDay,
+              curriculum: curriculum,
+              examScope: selection.scopeKey,
+              isSprintMode: state.isSprintModeActive,
+            )
+            .where(
+              (t) =>
+                  t.actionType == StudyTaskActionType.quiz &&
+                  !_completedTaskIds.contains(t.id),
+            )
+            .toList();
+    if (quizTasks.isEmpty) return;
+
+    final nextTasks = [...quizTasks, ...state.tasks];
+    _dayTasksCache.removeWhere((day, _) => day > state.cycleDay);
+    _dayTasksCache[state.cycleDay] = nextTasks;
+    state = state.copyWith(tasks: nextTasks);
+    unawaited(_storage.saveStudyTasks(nextTasks));
+    unawaited(_storage.savePlannerDayTasks(state.cycleDay, nextTasks));
+    _persistAndSyncSnapshot();
   }
 
   ExamCurriculum? _resolveCurriculumForCall(

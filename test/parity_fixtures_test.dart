@@ -9,6 +9,11 @@ import 'package:kadro/features/mistakes/data/mistake_sync_rules.dart';
 import 'package:kadro/features/stats/data/guest_import_payload.dart';
 import 'package:kadro/features/stats/data/models/sync_bundle.dart';
 import 'package:kadro/features/exams/data/models/exam_selection.dart';
+import 'package:kadro/features/planner/data/services/auto_study_program_generator.dart';
+import 'package:kadro/features/planner/data/models/study_task.dart';
+import 'package:kadro/features/planner/data/models/study_program_pace.dart';
+import 'package:kadro/features/lessons/data/pool_test_counts.dart';
+import 'package:kadro/features/lessons/data/curriculum_registry.dart';
 import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
 import 'package:kadro/features/quiz/data/question_repository.dart';
 import 'package:kadro/features/quiz/data/models/active_attempt.dart';
@@ -232,6 +237,93 @@ void main() {
           );
         });
       }
+    },
+  );
+
+  group(
+    'Eşleniklik: Havuz test sayıları (pool_test_counts.json, TASK-197)',
+    () {
+      final fixture = _loadFixture('pool_test_counts.json');
+      final pool = [
+        for (final row
+            in (fixture['pool'] as List).cast<Map<String, dynamic>>())
+          for (var i = 0; i < (row['questions'] as int); i++)
+            Question(
+              id: '${row['topic']}_$i',
+              lesson: row['lesson'] as String,
+              topic: row['topic'] as String,
+              text: 'Soru',
+              options: const ['A', 'B'],
+              correctIndex: 0,
+              explanation: '',
+              examScopes: (row['examScopes'] as List).cast<String>(),
+              sourceVariant: row['sourceVariant'] as String?,
+            ),
+      ];
+      tearDown(CurriculumRegistry.clearPoolTestCounts);
+
+      for (final c in (fixture['cases'] as List).cast<Map<String, dynamic>>()) {
+        test(c['description'] as String, () {
+          final selection = ExamSelection.fromJson(
+            c['selection'] as Map<String, dynamic>,
+          );
+          final expected = c['expectedTests'] as Map<String, dynamic>;
+          expect(buildPoolTestCounts(pool, selection), expected);
+
+          CurriculumRegistry.registerPoolTestCounts(
+            selection,
+            buildPoolTestCounts(pool, selection),
+          );
+          final curriculum = CurriculumRegistry.resolve(selection);
+          for (final lesson in curriculum.allLessons) {
+            for (final topic in lesson.topics) {
+              expect(
+                lesson.testCountForTopic(topic),
+                (expected[lesson.name] as Map?)?[topic] ?? 0,
+                reason: '${lesson.name} / $topic',
+              );
+            }
+          }
+          expect(
+            curriculum.activeLessons.map((l) => l.name).toSet(),
+            expected.keys.toSet(),
+          );
+
+          // Planlayıcı hiçbir gün boş konuya test görevi yazmaz.
+          for (var day = 1; day <= 10; day++) {
+            final tasks = AutoStudyProgramGenerator.generateDailyTasks(
+              examTarget: selection.toLegacyTarget(),
+              pace: StudyProgramPace.dk90,
+              cycleDay: day,
+              curriculum: curriculum,
+              examScope: selection.scopeKey,
+            ).where((t) => t.actionType == StudyTaskActionType.quiz);
+            expect(tasks, isNotEmpty);
+            for (final task in tasks) {
+              final tests =
+                  (expected[task.lessonTag] as Map?)?[task.targetTopic];
+              expect(tests, isNotNull, reason: task.title);
+              expect(task.targetTestNumber, lessThanOrEqualTo(tests as int));
+            }
+          }
+        });
+      }
+
+      test('Sayım yokken E-KPSS konu testi ve test görevi üretmez', () {
+        const selection = ExamSelection.ekpss();
+        final curriculum = CurriculumRegistry.resolve(selection);
+
+        expect(curriculum.totalTestCount, 0);
+        expect(
+          AutoStudyProgramGenerator.generateDailyTasks(
+            examTarget: selection.toLegacyTarget(),
+            pace: StudyProgramPace.dk60,
+            curriculum: curriculum,
+            examScope: selection.scopeKey,
+          ).where((t) => t.actionType == StudyTaskActionType.quiz),
+          isEmpty,
+        );
+      });
     },
   );
 

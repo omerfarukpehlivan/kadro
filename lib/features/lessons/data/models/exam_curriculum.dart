@@ -150,6 +150,10 @@ class ExamCurriculum {
   final bool supportsFlashcards;
   final String upcomingContextLabel;
 
+  /// Test sayıları sabit tabloda tutulmaz, yalnız gerçek havuzdan gelir
+  /// (`TASK-197`, E-KPSS). Sayımlar gelene kadar her konu 0 testtir.
+  final bool usesPoolCounts;
+
   const ExamCurriculum({
     required this.scopeKey,
     required this.title,
@@ -165,7 +169,53 @@ class ExamCurriculum {
     this.supportsMiniGames = true,
     this.supportsFlashcards = true,
     this.upcomingContextLabel = 'KPSS Genel Yetenek',
+    this.usesPoolCounts = false,
   });
+
+  /// Havuz sayımlarını müfredata işler: sayımda olmayan konu 0 testtir, hiç
+  /// testi olmayan ders "Yakında" listesine geçer.
+  ExamCurriculum withPoolTestCounts(Map<String, Map<String, int>> counts) {
+    final ready = <LessonSpec>[];
+    final empty = <LessonSpec>[];
+    for (final lesson in activeLessons) {
+      final counted = lesson.copyWith(
+        defaultTestCountsByTopic: {
+          for (final topic in lesson.topics)
+            topic: counts[lesson.name]?[topic] ?? 0,
+        },
+        fallbackTestCount: 0,
+      );
+      if (counted.totalTestCount > 0) {
+        ready.add(counted);
+      } else {
+        empty.add(
+          counted.copyWith(
+            availability: CurriculumAvailability.comingSoon,
+            badgeText: 'Yakında',
+          ),
+        );
+      }
+    }
+    return ExamCurriculum(
+      scopeKey: scopeKey,
+      title: title,
+      summaryLabel: summaryLabel,
+      totalQuestions: totalQuestions,
+      standardDurationMinutes: standardDurationMinutes,
+      availability: availability,
+      activeSectionTitle: activeSectionTitle,
+      upcomingSectionTitle: empty.isEmpty
+          ? upcomingSectionTitle
+          : 'Soru Havuzu Hazırlanıyor',
+      activeLessons: ready,
+      upcomingLessons: [...empty, ...upcomingLessons],
+      supportsTurkeyMapWorkshop: supportsTurkeyMapWorkshop,
+      supportsMiniGames: supportsMiniGames,
+      supportsFlashcards: supportsFlashcards,
+      upcomingContextLabel: empty.isEmpty ? upcomingContextLabel : title,
+      usesPoolCounts: usesPoolCounts,
+    );
+  }
 
   /// Aktif ve yaklaşan tüm derslerin birleşik listesi.
   List<LessonSpec> get allLessons => [...activeLessons, ...upcomingLessons];

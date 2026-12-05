@@ -1,0 +1,45 @@
+{
+  "$comment": "Mobil (kadro) ve Web (kadro-web) için E-KPSS havuz test sayıları (TASK-197). `pool` satırları `questions` kadar çoğaltılır; test sayısı ceil(soru/10). `expectedTests` listesinde olmayan her E-KPSS konusu 0 testtir ve açılmaz.",
+  "pool": [
+    { "lesson": "Tarih", "topic": "Atatürk İlke ve İnkılapları", "examScopes": ["lisans_gk", "b_grubu_gk", "ekpss_common"], "sourceVariant": "standard", "questions": 21 },
+    { "lesson": "Tarih", "topic": "Türk Kültür ve Medeniyetleri", "examScopes": ["ekpss_common"], "sourceVariant": "simplified", "questions": 20 },
+    { "lesson": "Coğrafya", "topic": "Türkiye'nin Coğrafi Konumu", "examScopes": ["lisans_gk", "b_grubu_gk", "ekpss_common"], "sourceVariant": null, "questions": 10 },
+    { "lesson": "Vatandaşlık", "topic": "İdare Hukuku", "examScopes": ["lisans_gk", "b_grubu_gk", "ekpss_lisans"], "sourceVariant": "standard", "questions": 11 },
+    { "lesson": "Güncel Bilgiler", "topic": "UNESCO Miras Listesi", "examScopes": ["lisans_gk", "b_grubu_gk"], "sourceVariant": null, "questions": 30 }
+  ],
+  "cases": [
+    {
+      "description": "Genel kitapçık, lisans",
+      "selection": { "family": "ekpss", "educationLevel": "lisans", "disabilityGroup": "genel" },
+      "expectedTests": {
+        "Tarih": { "Atatürk İlke ve İnkılapları": 3 },
+        "Coğrafya": { "Türkiye'nin Coğrafi Konumu": 1 },
+        "Vatandaşlık": { "İdare Hukuku": 2 }
+      }
+    },
+    {
+      "description": "Görme, ön lisans: yalnız lisans soruları sayılmaz",
+      "selection": { "family": "ekpss", "educationLevel": "onlisans", "disabilityGroup": "gorme" },
+      "expectedTests": {
+        "Tarih": { "Atatürk İlke ve İnkılapları": 3 },
+        "Coğrafya": { "Türkiye'nin Coğrafi Konumu": 1 }
+      }
+    },
+    {
+      "description": "İşitme-1, lisans: sade ve etiketsiz sorular",
+      "selection": { "family": "ekpss", "educationLevel": "lisans", "disabilityGroup": "isitme1" },
+      "expectedTests": {
+        "Tarih": { "Türk Kültür ve Medeniyetleri": 2 },
+        "Coğrafya": { "Türkiye'nin Coğrafi Konumu": 1 }
+      }
+    },
+    {
+      "description": "Zihinsel, ortaöğretim",
+      "selection": { "family": "ekpss", "educationLevel": "ortaogretim", "disabilityGroup": "zihinsel" },
+      "expectedTests": {
+        "Tarih": { "Türk Kültür ve Medeniyetleri": 2 },
+        "Coğrafya": { "Türkiye'nin Coğrafi Konumu": 1 }
+      }
+    }
+  ]
+}

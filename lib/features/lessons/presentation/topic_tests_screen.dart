@@ -103,6 +103,7 @@ class _TopicTestsScreenState extends ConsumerState<TopicTestsScreen> {
           lesson: widget.lessonName,
           topic: widget.topic,
           selection: selection,
+          strictTopicFilter: true,
           limit: 500,
         );
       } catch (_) {
@@ -110,6 +111,7 @@ class _TopicTestsScreenState extends ConsumerState<TopicTestsScreen> {
           lesson: widget.lessonName,
           topic: widget.topic,
           selection: selection,
+          strictTopicFilter: true,
           limit: 500,
         );
       }

@@ -39,12 +39,19 @@ class _LessonTopicsScreenState extends ConsumerState<LessonTopicsScreen> {
 
   Lesson get lesson => widget.lesson;
 
-  String? get _effectiveSelectedTopic {
-    if (lesson.topics.isEmpty) return null;
-    if (_selectedTopic != null && lesson.topics.contains(_selectedTopic)) {
+  /// Sayımı havuzdan gelen sınavlarda testi olmayan konu seçilemez (`TASK-197`).
+  bool _isTopicOpen(ExamSelection selection, String topic) {
+    final curriculum = CurriculumRegistry.resolve(selection);
+    return !curriculum.usesPoolCounts ||
+        curriculum.topicTestCount(lesson.name, topic) > 0;
+  }
+
+  String? _effectiveSelectedTopic(ExamSelection selection) {
+    final open = lesson.topics.where((t) => _isTopicOpen(selection, t));
+    if (_selectedTopic != null && open.contains(_selectedTopic)) {
       return _selectedTopic;
     }
-    return lesson.topics.first;
+    return open.isEmpty ? null : open.first;
   }
 
   Future<void> _downloadAllTopics(BuildContext context, WidgetRef ref) async {
@@ -82,6 +89,7 @@ class _LessonTopicsScreenState extends ConsumerState<LessonTopicsScreen> {
           lesson: lesson.name,
           topic: topic,
           selection: selection,
+          strictTopicFilter: true,
           limit: 500,
         );
         // Süzgeç boş dönen konu için paket açılmaz (`TASK-196`).
@@ -138,12 +146,15 @@ class _LessonTopicsScreenState extends ConsumerState<LessonTopicsScreen> {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final selection = readOrWatchExamSelection(ref);
+    // Havuz sayımları geldiğinde ekran yeniden çizilir.
+    readOrWatchCurriculum(ref);
     final mood = TugrulMoodExtension.fromLesson(lesson.name);
     final accent = mood.accentColor(colorScheme);
     final isSplitPane = ResponsiveBreakpoints.usesSplitPane(context);
-    final activeTopic = _effectiveSelectedTopic;
+    final activeTopic = _effectiveSelectedTopic(selection);
     final canStartBranchMock =
         !lesson.isComingSoon &&
+        lesson.topics.any((t) => _isTopicOpen(selection, t)) &&
         lesson.questionCount > 0 &&
         lesson.topics.isNotEmpty;
 
@@ -435,22 +446,36 @@ class _TopicPathNode extends ConsumerWidget {
       ...planner.completedTestNumbersForTopic(lesson: lessonName, topic: topic),
     };
     final solvedTestCount = solvedTestNumbers.length;
-    final topicCountsAsync = ref.watch(
-      lessonTopicTestCountsProvider(
-        TopicCountQueryKey(
-          scopeKey: selection.scopeKey,
-          lessonName: lessonName,
+    readOrWatchCurriculum(ref);
+    final curriculum = CurriculumRegistry.resolve(selection);
+    final int rawTotalTests;
+    if (curriculum.usesPoolCounts) {
+      rawTotalTests = curriculum.topicTestCount(lessonName, topic);
+    } else {
+      final topicCountsAsync = ref.watch(
+        lessonTopicTestCountsProvider(
+          TopicCountQueryKey(
+            scopeKey: selection.scopeKey,
+            lessonName: lessonName,
+          ),
         ),
-      ),
-    );
-    final fetchedCount = topicCountsAsync.value?[topic];
-    final rawTotalTests = (fetchedCount != null && fetchedCount > 0)
-        ? fetchedCount
-        : CurriculumRegistry.defaultTopicTestCount(
-            lessonName,
-            topic,
-            selection: selection,
-          );
+      );
+      final fetchedCount = topicCountsAsync.value?[topic];
+      rawTotalTests = (fetchedCount != null && fetchedCount > 0)
+          ? fetchedCount
+          : CurriculumRegistry.defaultTopicTestCount(
+              lessonName,
+              topic,
+              selection: selection,
+            );
+    }
+    // Testi olmayan (veya sayısı henüz bilinmeyen) konu açılmaz; indirilmiş
+    // paket varsa çevrimdışı açılabilir (`TASK-197`).
+    final isLocked =
+        curriculum.usesPoolCounts && rawTotalTests == 0 && !isDownloaded;
+    final lockLabel = CurriculumRegistry.hasPoolTestCounts(selection)
+        ? 'Yakında'
+        : 'Bağlantı Gerekli';
     final totalTests = solvedTestCount > rawTotalTests
         ? solvedTestCount
         : rawTotalTests;
@@ -538,7 +563,7 @@ class _TopicPathNode extends ConsumerWidget {
             child: Padding(
               padding: const EdgeInsets.only(bottom: 16),
               child: TactileCard(
-                onTap: () => _startTopicTest(context, ref),
+                onTap: isLocked ? null : () => _startTopicTest(context, ref),
                 borderColor: isSelected
                     ? colorScheme.primary
                     : isAllTestsSolved
@@ -567,7 +592,13 @@ class _TopicPathNode extends ConsumerWidget {
                         spacing: 6,
                         runSpacing: 4,
                         children: [
-                          if (isAllTestsSolved)
+                          if (isLocked)
+                            KadroBadge(
+                              label: lockLabel,
+                              icon: PhosphorIconsRegular.lockSimple,
+                              tone: KadroBadgeTone.neutral,
+                            )
+                          else if (isAllTestsSolved)
                             KadroBadge(
                               label: '$solvedTestCount/$totalTests Test',
                               icon: PhosphorIconsFill.checkCircle,
@@ -603,7 +634,9 @@ class _TopicPathNode extends ConsumerWidget {
                     Align(
                       alignment: Alignment.centerRight,
                       child: FilledButton.tonal(
-                        onPressed: () => _startTopicTest(context, ref),
+                        onPressed: isLocked
+                            ? null
+                            : () => _startTopicTest(context, ref),
                         style: FilledButton.styleFrom(
                           minimumSize: const Size(0, 38),
                           visualDensity: VisualDensity.compact,
