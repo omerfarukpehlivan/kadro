@@ -11,11 +11,11 @@ Kişisel verileriniz veri sorumlusu sıfatıyla {{controllerName}} tarafından i
 
 ## 2. İşlediğimiz kişisel veriler
 
-- Hesap bilgileri: e-posta adresi, kullanıcı adı, görünen ad ve şifreniz (şifre şifrelenmiş olarak saklanır, biz göremeyiz). Google ile giriş yaparsanız Google'ın bizimle paylaştığı ad ve e-posta adresi.
+- Hesap bilgileri: e-posta adresi, kullanıcı adı, görünen ad ve şifreniz (şifre şifrelenmiş olarak saklanır, biz göremeyiz). Google ile giriş yaparsanız Google'ın bizimle paylaştığı ad ve e-posta adresi. Apple ile giriş yaparsanız Apple'ın bizimle paylaştığı ad ve e-posta adresi; "E-postamı Gizle" seçeneğini kullanırsanız gerçek adresiniz yerine Apple'ın oluşturduğu yönlendirme adresi.
 - Çalışma verileri: hedef sınavınız, çözdüğünüz testler ve verdiğiniz cevaplar, doğru/yanlış/boş sayıları, çözüm süreleri, yanlış defteriniz, ilerlemeniz, seriniz ve puanlarınız.
 - Satın alma bilgileri: Sınavist PRO paket türü, başlangıç ve bitiş tarihi, işlem numarası. Kart ve ödeme bilgileriniz bize ulaşmaz; Google Play veya App Store tarafından işlenir.
 - Cihaz ve kullanım bilgileri: cihaz modeli, işletim sistemi ve uygulama sürümü, IP adresi, uygulama hata kayıtları.
-- Reklam bilgileri (yalnızca mobil uygulamada, ücretsiz kullanımda): cihazınızın reklam kimliği ve reklam etkileşimleri.
+- Reklam bilgileri (ücretsiz kullanımda): mobil uygulamada cihazınızın reklam kimliği ve reklam etkileşimleri. Ayrıca, reklam sıklığını sınırlamak ve günlük ücretsiz soru hakkınızı doğru hesaplamak için hesabınıza bağlı reklam sayaçları (ilk kullanım tarihi, aktif gün sayısı, gösterilen ve izlenen reklam sayıları, reklamla kazanılan soru hakları) tutulur ve cihazlarınız arasında eşitlenir.
 - Bize gönderdikleriniz: hatalı soru bildirimleri ve destek talepleriniz.
 
 Sağlık verisi gibi özel nitelikli kişisel veri işlemiyoruz.
@@ -25,7 +25,7 @@ Sağlık verisi gibi özel nitelikli kişisel veri işlemiyoruz.
 - Hesabınızı açmak, çalışmalarınızı kaydetmek ve cihazlarınız arasında eşitlemek: sözleşmenin kurulması ve ifası (KVKK m.5/2-c).
 - Sınavist PRO satın alımınızı tanımlamak ve doğrulamak: sözleşmenin ifası (m.5/2-c). Satın alma kayıtlarını mevzuatın gerektirdiği süre saklamak: hukuki yükümlülük (m.5/2-ç).
 - Hataları tespit etmek, hizmetin güvenliğini sağlamak ve kötüye kullanımı önlemek: meşru menfaat (m.5/2-f).
-- Ücretsiz kullanımda kişiselleştirilmemiş reklam göstermek: meşru menfaat (m.5/2-f). Kişiselleştirilmiş reklam yalnızca açık rızanızla gösterilir (m.5/1); rızanızı dilediğiniz an uygulamadaki Profil > Hukuki & Gizlilik > Reklam tercihlerini değiştir adımından geri alabilirsiniz.
+- Ücretsiz kullanımda kişiselleştirilmemiş reklam göstermek: meşru menfaat (m.5/2-f). Kişiselleştirilmiş reklam yalnızca açık rızanızla gösterilir (m.5/1); rızanızı dilediğiniz an uygulamadaki Profil > Hukuki & Gizlilik > Reklam tercihlerini değiştir adımından geri alabilirsiniz. Reklam sayaçlarını reklam sıklığını sınırlamak ve ücretsiz soru hakkını hesaplamak için işlemek: sözleşmenin ifası (m.5/2-c) ve meşru menfaat (m.5/2-f).
 - Destek taleplerinizi ve başvurularınızı yanıtlamak: meşru menfaat (m.5/2-f) ve hukuki yükümlülük (m.5/2-ç).
 - Çalışma hatırlatmaları göndermek: yalnızca cihazınızda bildirim izni verirseniz.
 
@@ -39,7 +39,7 @@ Kişisel verilerinizi satmayız ve kiralamayız. Verileriniz yalnızca hizmetin 
 
 - Supabase: veri tabanı, oturum açma ve depolama.
 - Google: Google ile giriş, Google Play ödemeleri ve Google AdMob reklam hizmeti.
-- Apple: App Store ödemeleri.
+- Apple: Apple ile giriş ve App Store ödemeleri.
 - RevenueCat: abonelik doğrulama.
 - Sentry: uygulama hata kayıtları.
 - Vercel: web sitesinin barındırılması.
@@ -52,7 +52,7 @@ Yukarıdaki hizmet sağlayıcıların sunucuları Türkiye dışında (Avrupa Bi
 
 ## 7. Saklama süreleri
 
-- Hesap ve çalışma verileri: hesabınız açık olduğu sürece saklanır. Hesabınızı sildiğinizde derhal silinir.
+- Hesap, çalışma verileri ve reklam sayaçları: hesabınız açık olduğu sürece saklanır. Hesabınızı sildiğinizde derhal silinir.
 - Satın alma kayıtları: ilgili vergi ve ticaret mevzuatının öngördüğü süre boyunca saklanır.
 - Hata kayıtları: en fazla 90 gün saklanır.
 - Misafir olarak kullanımda verileriniz yalnızca kendi cihazınızda veya tarayıcınızda tutulur; bize gönderilmez.

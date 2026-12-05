@@ -6671,17 +6671,21 @@ ADIM 4: Doğrulama & Testler
   - ADIM 2: `AdService` UMP rızası toplar, `canRequestAds()` false ise SDK başlatılmaz; Profil > Hukuki & Gizlilik'e "Reklam tercihlerini değiştir" (yalnızca UMP gerekli dediğinde).
   - ADIM 3: AdMob App ID `manifestPlaceholders` ile, reklam birimi ve RevenueCat anahtarları `--dart-define` ile (`config/release.example.json`); debug'da test kimlikleri. `bundleRelease`, `key.properties` veya kimliklerden biri eksikse Gradle hatasıyla durur (debug anahtarla AAB üretilemez).
   - ADIM 4: `POST_NOTIFICATIONS` manifest'te; izin soğuk açılışta değil Profil > "Günlük hatırlatma" anahtarı açılınca istenir, reddedilirse anahtar kapalı kalır (iOS izni de bu ana taşındı).
-- **Web ilerleme (Claude, 2026-11-29):** ADIM 1–2 uygulandı, ADIM 3 yayın bekliyor; lint 0 hata, `tsc` temiz, `test:parity` 92/92, yerelde `/gizlilik` ve `/hesap-silme` 200. Web kolonu `kadro.app` üzerinde iki sayfa 200 dönünce ve `app-ads.txt` yayıncı kimliğiyle yayında olunca ✅ yapılacak.
+- **Web ilerleme (Claude, 2026-11-29):** ADIM 1–2 uygulandı, ADIM 3 yayın bekliyor; lint 0 hata, `tsc` temiz, `test:parity` 92/92, yerelde `/gizlilik` ve `/hesap-silme` 200. Web kolonu `sinavist.app` üzerinde iki sayfa 200 dönünce ve `app-ads.txt` yayıncı kimliğiyle yayında olunca ✅ yapılacak.
   - ADIM 1: `/gizlilik` metni (`src/domain/legal.ts`) mobil `LegalDocuments.privacyBody` ile aynı içeriğe getirildi (ikisi de güncellendi): Supabase, Google ile Giriş, Google Play + RevenueCat, AdMob (UMP rızası), Sentry adıyla; yurt dışı aktarım (KVKK md. 9) bölümü eklendi.
   - ADIM 2: `/hesap-silme` oturumsuz erişilebilir; uygulama + geliştirici adı, üç silme yolu (web, uygulama içi, e-posta), silinen/saklanan veriler ve abonelik iptali uyarısı. Oturum açıksa "SİL" onaylı buton `deleteOwnAccountAction` (RPC) çağırır, hata olursa başarı gösterilmez. Footer, sitemap ve robots'a eklendi.
   - ADIM 3 (hazırlık): `/app-ads.txt` route'u `ADMOB_PUBLISHER_ID` ortam değişkeninden üretilir (tanımsızken 404).
+- **Yeniden denetim (Claude, 2026-12-05, `/app-store-audit`):** Tarayıcı `critical=1 high=6 medium=6` verdi; elle doğrulamada kod tarafında engelleyici kalmadı. CRITICAL `APPLE-4.0-SIWA-RELAY-DOMAIN` yanlış alarm (`auth_notifier.dart:539` yalnızca demo e-postası, doğrulama listesi değil); `APPLE-4.8` yanlış alarm (Apple ile giriş var, TASK-188); `ANDROID-RUNTIME-PERMISSIONS` yanlış alarm (izin hatırlatıcı açılınca isteniyor, ret işleniyor). Hedef API 36, `PrivacyInfo.xcprivacy` doğrulayıcıdan geçti, geçiş reklamı yalnızca sonuç ekranından çıkışta ve UMP rızasına bağlı (Play rahatsız edici reklam politikasına uygun).
+  - **ENGEL (yayın öncesi):** `sinavist.app` için DNS kaydı yok; `/gizlilik`, `/hesap-silme`, `/kullanim-kosullari`, `/app-ads.txt` erişilemiyor (eski `kadro.app/gizlilik` 404). Web yayını (Vercel + alan adı, TASK-152) yapılmadan Play gönderimi yapılamaz.
+  - **YÜKSEK (✅ 2026-12-05 düzeltildi, `docs/legal/gizlilik.md` → mobil + web üretildi):** Gizlilik metni Apple ile girişte alınan ad/e-postayı ve TASK-193 ile Supabase'de tutulan reklam sayaçlarını (`user_ad_state`) anmıyor; Apple yalnızca ödeme için listeleniyor. Metin + Play Veri Güvenliği formu buna göre güncellenmeli.
+  - **ORTA / el ile:** Play Veri Güvenliği formuna geçiş reklamı ve reklam sayaçları eklenmeli; `AD_ID` beyanı; 12 test kullanıcısı × 14 gün; içerik derecelendirme; demo hesap. Özel URL şeması `com.omer.kadro://login-callback` yalnızca Supabase PKCE dönüşü için (düşük risk; App Links/Universal Links ileride). `ANDROID-RESTORE-CREDENTIALS` Nisan 2027'ye kadar zorunlu değil.
 - **Amaç:** Google Play (ve ileride App Store) gönderiminde ret yememek. 2026-11-21 tarihli `/app-store-audit` denetiminde çıkan engelleyici bulguları kapatmak; bu görev bitmeden **yayına çıkılmaz**.
 - **Platform Uygulanabilirliği:** Ortak — yasal sayfalar web'de, uygulama içi düzeltmeler mobilde.
 - **Denetim aracı:** `.claude/skills/app-store-compliance/` (mjmirza/app-store-compliance v2.4.0) ve `/app-store-audit` komutu. Tarayıcı `.claude/`, `.agents/` klasörlerini de taradığı için yalnızca gönderilen dosyalar (`lib`, `android`, `ios`, `assets`, `pubspec.*`) geçici bir kopyaya alınıp taranır.
 
 #### 🔗 Ortak Sözleşme (İki platform birebir uyar)
 - **Supabase:** Değişiklik yok. `delete_user_account()` RPC'si mevcut (`docs/supabase_schema.sql:343`); hata dönerse istemci bunu başarı saymaz.
-- **Yasal URL'ler (kesin):** `https://kadro.app/gizlilik` ve `https://kadro.app/hesap-silme` (`lib/core/legal/legal_documents.dart`). İkisi de oturum açmadan, uygulama dışından erişilebilir olmalı ve 200 dönmeli (denetim tarihinde 404).
+- **Yasal URL'ler (kesin):** `https://sinavist.app/gizlilik` ve `https://sinavist.app/hesap-silme` (`lib/core/legal/legal_documents.dart`). İkisi de oturum açmadan, uygulama dışından erişilebilir olmalı ve 200 dönmeli (denetim tarihinde 404).
 - **Hesap silme kuralı:** Silme yalnızca RPC başarılı olursa "tamamlandı" sayılır; başarısızsa kullanıcı oturumda kalır ve hata mesajı görür. Web'deki silme akışı da aynı kurala uyar.
 - **Eşleniklik örnekleri:** Gerekmez.
 
@@ -6713,7 +6717,7 @@ GÖREV: TASK-164 — Yayın Öncesi Mağaza Uyumluluk Kapısı (Web / Next.js)
 
 ADIM 1: `/gizlilik` sayfası — mobildeki legal_documents.dart gizlilik metniyle aynı içerik (AdMob, Sentry, Supabase, RevenueCat açıkça adlandırılır), oturumsuz erişilebilir, SEO indexlenebilir.
 ADIM 2: `/hesap-silme` sayfası — uygulama adı + geliştirici adı, silme adımları (uygulama içi yol: Profil > Hukuki & Gizlilik > Hesabımı ve Verilerimi Sil), silinen/saklanan veri türleri ve saklama süresi; oturum açıksa doğrudan silme butonu (`delete_user_account` RPC, hata durumunda başarı gösterilmez).
-ADIM 3: `kadro.app` alan adında iki sayfanın 200 döndüğünü doğrula; `app-ads.txt` dosyasını kök dizinde yayınla (AdMob yayıncı kimliğiyle).
+ADIM 3: `sinavist.app` alan adında iki sayfanın 200 döndüğünü doğrula; `app-ads.txt` dosyasını kök dizinde yayınla (AdMob yayıncı kimliğiyle).
 ```
 
 #### 👤 Kullanıcının (Ömer) Elle Yapacakları — Play Console
@@ -6734,7 +6738,7 @@ ADIM 3: `kadro.app` alan adında iki sayfanın 200 döndüğünü doğrula; `app
   - Kalan: Sign in with Apple (Apple Developer hesabı + Supabase Apple sağlayıcısı gerekir), Xcode'da derleme; iPhone, iPad ve Apple Silicon Mac'te test (Mac'te AdMob ve satın alma davranışı doğrulanmalı).
 
 #### ✅ Kabul Kriterleri
-- [ ] `https://kadro.app/gizlilik` ve `https://kadro.app/hesap-silme` 200 dönüyor
+- [ ] `https://sinavist.app/gizlilik` ve `https://sinavist.app/hesap-silme` 200 dönüyor
 - [ ] RPC hatasında uygulama "silindi" demiyor (testle doğrulandı)
 - [ ] AB kullanıcısında ilk açılışta UMP rıza formu çıkıyor, rıza yoksa reklam yüklenmiyor
 - [ ] Release derlemede test AdMob/RevenueCat kimliği yok
