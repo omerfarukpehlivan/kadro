@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:kadro/core/theme/app_spacing.dart';
 import 'package:kadro/core/utils/responsive_layout.dart';
 import 'package:kadro/features/auth/data/auth_notifier.dart';
@@ -422,6 +424,17 @@ class ProfileScreen extends ConsumerWidget {
           ),
           const AdPrivacyOptionsTile(),
           ListTile(
+            key: const ValueKey('profile_report_ad_tile'),
+            leading: const PhosphorIcon(PhosphorIconsRegular.flag, size: 20),
+            title: const Text('Uygunsuz bir reklam bildir'),
+            subtitle: const Text('destek@sinavist.app'),
+            trailing: const PhosphorIcon(
+              PhosphorIconsRegular.caretRight,
+              size: 16,
+            ),
+            onTap: () => _reportInappropriateAd(context),
+          ),
+          ListTile(
             leading: const PhosphorIcon(
               PhosphorIconsRegular.certificate,
               size: 20,
@@ -526,6 +539,36 @@ class ProfileScreen extends ConsumerWidget {
         );
       },
     );
+  }
+
+  /// Apple App Review 2.5.18: Uygunsuz reklam bildirimi için destek e-postasını açar.
+  Future<void> _reportInappropriateAd(BuildContext context) async {
+    final uri = Uri(
+      scheme: 'mailto',
+      path: 'destek@sinavist.app',
+      queryParameters: const {
+        'subject': 'Uygunsuz Reklam Bildirimi (Sınavist)',
+      },
+    );
+    var launched = false;
+    try {
+      launched = await launchUrl(uri);
+    } catch (_) {
+      launched = false;
+    }
+    if (!context.mounted) return;
+    if (!launched) {
+      await Clipboard.setData(const ClipboardData(text: 'destek@sinavist.app'));
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'E-posta uygulaması açılamadı; destek@sinavist.app panoya kopyalandı.',
+          ),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
   }
 }
 

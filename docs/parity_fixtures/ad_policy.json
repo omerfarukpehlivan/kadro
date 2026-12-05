@@ -1,0 +1,445 @@
+{
+  "$comment": "TASK-193 Kademeli Reklam Politikası — mobil (Flutter) ve web (Next.js) ortak beklenen çıktıları (docs/ad_policy.md §11–§12). Her vakanın etkin config'i = default_config ⊕ fixture_config ⊕ case.config; yalnızca 'useDefaultConfig: true' olan vaka default_config kullanır. Girdi = base_input ⊕ case.input. Kod içi varsayılan sabit default_config ile birebir eşit olmalıdır.",
+  "default_config": {
+    "version": 1,
+    "enabled": true,
+    "base_daily_free_limit": 30,
+    "reward_amount": 20,
+    "rewarded_daily_cap": 5,
+    "rewarded_min_interval_seconds": 60,
+    "honeymoon_active_days": 3,
+    "welcome_gift_amount": 20,
+    "interstitials_enabled": false,
+    "interstitial_rollout_percent": 0,
+    "regular": {
+      "min_active_days": 11,
+      "min_tenure_days": 14,
+      "daily_cap": 2,
+      "min_gap_minutes": 20,
+      "every_n_quizzes": 3
+    },
+    "mature": {
+      "min_active_days": 25,
+      "min_tenure_days": 30,
+      "daily_cap": 4,
+      "min_gap_minutes": 10,
+      "every_n_quizzes": 2
+    },
+    "interstitial_quiz_kinds": [
+      "topic_test",
+      "mistake_review",
+      "branch_mock"
+    ],
+    "min_quiz_answered": 10,
+    "tough_result_accuracy": 0.4,
+    "rewarded_interstitial_cooldown_minutes": 30,
+    "lapse_inactive_days": 7,
+    "winback_days": 2,
+    "pro_grace_days": 7
+  },
+  "fixture_config": {
+    "interstitials_enabled": true,
+    "interstitial_rollout_percent": 100
+  },
+  "base_input": {
+    "isPro": false,
+    "today": "2026-12-05",
+    "activeDays": 11,
+    "firstActiveDate": "2026-11-21",
+    "lapseReturnDate": null,
+    "proExpiredDate": null,
+    "bucket": 0,
+    "dailySolved": 10,
+    "dailyFreeLimit": 30,
+    "welcomeGiftClaimedToday": false,
+    "rewardedToday": 0,
+    "interstitialsToday": 0,
+    "minutesSinceLastInterstitial": null,
+    "minutesSinceLastRewarded": null,
+    "quizzesToday": 3,
+    "quizzesSinceLastInterstitial": 3,
+    "lastQuiz": {
+      "kind": "topic_test",
+      "answered": 20,
+      "correct": 14
+    }
+  },
+  "cases": [
+    {
+      "name": "01 · PRO kullanıcı: kota dolsa da teklif ve reklam yok",
+      "input": {
+        "isPro": true,
+        "dailySolved": 30,
+        "dailyFreeLimit": 30
+      },
+      "expected": {
+        "phase": "pro",
+        "quotaExhausted": false,
+        "quotaOffer": "none",
+        "rewardedRemaining": 0,
+        "interstitialShow": false,
+        "interstitialReason": "pro"
+      }
+    },
+    {
+      "name": "02 · Balayı 1. gün, kota dolu, hediye alınmadı → welcome_gift",
+      "input": {
+        "activeDays": 1,
+        "firstActiveDate": "2026-12-05",
+        "dailySolved": 30,
+        "dailyFreeLimit": 30,
+        "welcomeGiftClaimedToday": false
+      },
+      "expected": {
+        "phase": "honeymoon",
+        "quotaExhausted": true,
+        "quotaOffer": "welcome_gift",
+        "rewardedRemaining": 5,
+        "interstitialShow": false,
+        "interstitialReason": "phase"
+      }
+    },
+    {
+      "name": "03 · Balayı 3. gün, kota dolu, hediye alındı → ödüllü emniyet supabı",
+      "input": {
+        "activeDays": 3,
+        "firstActiveDate": "2026-12-03",
+        "dailySolved": 30,
+        "dailyFreeLimit": 30,
+        "welcomeGiftClaimedToday": true,
+        "rewardedToday": 0
+      },
+      "expected": {
+        "phase": "honeymoon",
+        "quotaExhausted": true,
+        "quotaOffer": "rewarded",
+        "rewardedRemaining": 5,
+        "interstitialShow": false,
+        "interstitialReason": "phase"
+      }
+    },
+    {
+      "name": "04 · Alışma 4. aktif gün, tenure 3, kota dolu → rewarded, geçiş yok",
+      "input": {
+        "activeDays": 4,
+        "firstActiveDate": "2026-12-02",
+        "dailySolved": 30,
+        "dailyFreeLimit": 30
+      },
+      "expected": {
+        "phase": "warmup",
+        "quotaExhausted": true,
+        "quotaOffer": "rewarded",
+        "rewardedRemaining": 5,
+        "interstitialShow": false,
+        "interstitialReason": "phase"
+      }
+    },
+    {
+      "name": "05 · Takvim kapısı: 12 aktif gün ama tenure 12 → hâlâ warmup",
+      "input": {
+        "activeDays": 12,
+        "firstActiveDate": "2026-11-23"
+      },
+      "expected": {
+        "phase": "warmup",
+        "quotaExhausted": false,
+        "quotaOffer": "none",
+        "rewardedRemaining": 5,
+        "interstitialShow": false,
+        "interstitialReason": "phase"
+      }
+    },
+    {
+      "name": "06 · Düzenli faz (11 aktif gün, 14 tenure): geçiş reklamı izinli",
+      "input": {
+        "activeDays": 11,
+        "firstActiveDate": "2026-11-21"
+      },
+      "expected": {
+        "phase": "regular",
+        "quotaExhausted": false,
+        "quotaOffer": "none",
+        "rewardedRemaining": 5,
+        "interstitialShow": true,
+        "interstitialReason": "ok"
+      }
+    },
+    {
+      "name": "07 · Düzenli faz, 5 ödüllü dolmuş + kota dolu → pro_only",
+      "input": {
+        "rewardedToday": 5,
+        "dailySolved": 30,
+        "dailyFreeLimit": 30
+      },
+      "expected": {
+        "phase": "regular",
+        "quotaExhausted": true,
+        "quotaOffer": "pro_only",
+        "rewardedRemaining": 0,
+        "interstitialShow": true,
+        "interstitialReason": "ok"
+      }
+    },
+    {
+      "name": "08 · Günün ilk testi → first_quiz_of_day",
+      "input": {
+        "quizzesToday": 1
+      },
+      "expected": {
+        "phase": "regular",
+        "quotaExhausted": false,
+        "quotaOffer": "none",
+        "rewardedRemaining": 5,
+        "interstitialShow": false,
+        "interstitialReason": "first_quiz_of_day"
+      }
+    },
+    {
+      "name": "09 · 120 soruluk deneme sınavı → placement engeli",
+      "input": {
+        "lastQuiz": {
+          "kind": "mock_exam",
+          "answered": 120,
+          "correct": 80
+        }
+      },
+      "expected": {
+        "phase": "regular",
+        "quotaExhausted": false,
+        "quotaOffer": "none",
+        "rewardedRemaining": 5,
+        "interstitialShow": false,
+        "interstitialReason": "placement"
+      }
+    },
+    {
+      "name": "10 · 9 cevaplı kısa test → short_quiz engeli",
+      "input": {
+        "lastQuiz": {
+          "kind": "topic_test",
+          "answered": 9,
+          "correct": 7
+        }
+      },
+      "expected": {
+        "phase": "regular",
+        "quotaExhausted": false,
+        "quotaOffer": "none",
+        "rewardedRemaining": 5,
+        "interstitialShow": false,
+        "interstitialReason": "short_quiz"
+      }
+    },
+    {
+      "name": "11 · Düşük başarı oranı (7/20 = 0.35 < 0.40) → tough_result",
+      "input": {
+        "lastQuiz": {
+          "kind": "topic_test",
+          "answered": 20,
+          "correct": 7
+        }
+      },
+      "expected": {
+        "phase": "regular",
+        "quotaExhausted": false,
+        "quotaOffer": "none",
+        "rewardedRemaining": 5,
+        "interstitialShow": false,
+        "interstitialReason": "tough_result"
+      }
+    },
+    {
+      "name": "12 · Son ödüllü reklam 12 dk önce (< 30 dk) → rewarded_cooldown",
+      "input": {
+        "minutesSinceLastRewarded": 12
+      },
+      "expected": {
+        "phase": "regular",
+        "quotaExhausted": false,
+        "quotaOffer": "none",
+        "rewardedRemaining": 5,
+        "interstitialShow": false,
+        "interstitialReason": "rewarded_cooldown"
+      }
+    },
+    {
+      "name": "13 · Düzenli faz günlük geçiş tavanı (2/2) → daily_cap",
+      "input": {
+        "interstitialsToday": 2
+      },
+      "expected": {
+        "phase": "regular",
+        "quotaExhausted": false,
+        "quotaOffer": "none",
+        "rewardedRemaining": 5,
+        "interstitialShow": false,
+        "interstitialReason": "daily_cap"
+      }
+    },
+    {
+      "name": "14 · Düzenli faz en kısa ara dolmadı (19 dk < 20 dk) → cooldown",
+      "input": {
+        "minutesSinceLastInterstitial": 19
+      },
+      "expected": {
+        "phase": "regular",
+        "quotaExhausted": false,
+        "quotaOffer": "none",
+        "rewardedRemaining": 5,
+        "interstitialShow": false,
+        "interstitialReason": "cooldown"
+      }
+    },
+    {
+      "name": "15 · Düzenli faz her 3 testte bir (2 < 3) → every_n",
+      "input": {
+        "quizzesSinceLastInterstitial": 2
+      },
+      "expected": {
+        "phase": "regular",
+        "quotaExhausted": false,
+        "quotaOffer": "none",
+        "rewardedRemaining": 5,
+        "interstitialShow": false,
+        "interstitialReason": "every_n"
+      }
+    },
+    {
+      "name": "16 · Olgun faz (25 aktif gün, 30 tenure, 3/4, 10 dk, 2 test) → show true",
+      "input": {
+        "activeDays": 25,
+        "firstActiveDate": "2026-11-05",
+        "interstitialsToday": 3,
+        "minutesSinceLastInterstitial": 10,
+        "quizzesSinceLastInterstitial": 2
+      },
+      "expected": {
+        "phase": "mature",
+        "quotaExhausted": false,
+        "quotaOffer": "none",
+        "rewardedRemaining": 5,
+        "interstitialShow": true,
+        "interstitialReason": "ok"
+      }
+    },
+    {
+      "name": "17 · Olgun faz + uzun aradan dün dönüş (1 gün < 2) → winback",
+      "input": {
+        "activeDays": 25,
+        "firstActiveDate": "2026-11-05",
+        "interstitialsToday": 3,
+        "minutesSinceLastInterstitial": 10,
+        "quizzesSinceLastInterstitial": 2,
+        "lapseReturnDate": "2026-12-04"
+      },
+      "expected": {
+        "phase": "mature",
+        "quotaExhausted": false,
+        "quotaOffer": "none",
+        "rewardedRemaining": 5,
+        "interstitialShow": false,
+        "interstitialReason": "winback"
+      }
+    },
+    {
+      "name": "18 · Olgun faz + uzun aradan 2 gün önce dönüş (2 >= 2) → show true",
+      "input": {
+        "activeDays": 25,
+        "firstActiveDate": "2026-11-05",
+        "interstitialsToday": 3,
+        "minutesSinceLastInterstitial": 10,
+        "quizzesSinceLastInterstitial": 2,
+        "lapseReturnDate": "2026-12-03"
+      },
+      "expected": {
+        "phase": "mature",
+        "quotaExhausted": false,
+        "quotaOffer": "none",
+        "rewardedRemaining": 5,
+        "interstitialShow": true,
+        "interstitialReason": "ok"
+      }
+    },
+    {
+      "name": "19 · Olgun faz + PRO bitişinin 6. günü (< 7 gün) → pro_grace",
+      "input": {
+        "activeDays": 25,
+        "firstActiveDate": "2026-11-05",
+        "interstitialsToday": 3,
+        "minutesSinceLastInterstitial": 10,
+        "quizzesSinceLastInterstitial": 2,
+        "proExpiredDate": "2026-11-29"
+      },
+      "expected": {
+        "phase": "mature",
+        "quotaExhausted": false,
+        "quotaOffer": "none",
+        "rewardedRemaining": 5,
+        "interstitialShow": false,
+        "interstitialReason": "pro_grace"
+      }
+    },
+    {
+      "name": "20 · Deney kovası sınırda (bucket 50 >= rollout 50) → rollout",
+      "config": {
+        "interstitial_rollout_percent": 50
+      },
+      "input": {
+        "activeDays": 25,
+        "firstActiveDate": "2026-11-05",
+        "interstitialsToday": 3,
+        "minutesSinceLastInterstitial": 10,
+        "quizzesSinceLastInterstitial": 2,
+        "bucket": 50
+      },
+      "expected": {
+        "phase": "mature",
+        "quotaExhausted": false,
+        "quotaOffer": "none",
+        "rewardedRemaining": 5,
+        "interstitialShow": false,
+        "interstitialReason": "rollout"
+      }
+    },
+    {
+      "name": "21 · Varsayılan config (interstitials_enabled false) → disabled",
+      "useDefaultConfig": true,
+      "input": {
+        "activeDays": 25,
+        "firstActiveDate": "2026-11-05",
+        "interstitialsToday": 3,
+        "minutesSinceLastInterstitial": 10,
+        "quizzesSinceLastInterstitial": 2
+      },
+      "expected": {
+        "phase": "mature",
+        "quotaExhausted": false,
+        "quotaOffer": "none",
+        "rewardedRemaining": 5,
+        "interstitialShow": false,
+        "interstitialReason": "disabled"
+      }
+    },
+    {
+      "name": "22 · Acil kapatma (enabled false), Alışma fazı kota dolu → pro_only",
+      "config": {
+        "enabled": false
+      },
+      "input": {
+        "activeDays": 6,
+        "firstActiveDate": "2026-11-29",
+        "dailySolved": 30,
+        "dailyFreeLimit": 30
+      },
+      "expected": {
+        "phase": "warmup",
+        "quotaExhausted": true,
+        "quotaOffer": "pro_only",
+        "rewardedRemaining": 0,
+        "interstitialShow": false,
+        "interstitialReason": "disabled"
+      }
+    }
+  ]
+}

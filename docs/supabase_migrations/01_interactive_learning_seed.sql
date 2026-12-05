@@ -1,6 +1,6 @@
 -- =============================================================================
 -- SINAVİST KPSS LİSANS GENEL KÜLTÜR — İNTERAKTİF ÖĞRENME & OYUNLAR SUPABASE MİGRASYONU
--- Oluşturulma: 2026-11-22T04:16:42.588562
+-- Oluşturulma: 2026-12-05T15:14:21.621989
 -- İçerik:
 --   1. public.flashcards (200 Adet KPSS Şifre & Hap Bilgi Kartı)
 --   2. public.questions - true_false (100 Adet 60 Saniyede Pençe Şimşek Önermesi)

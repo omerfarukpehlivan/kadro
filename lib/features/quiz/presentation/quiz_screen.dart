@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kadro/core/services/ad_policy_notifier.dart';
 import 'package:kadro/core/config/supabase_config.dart';
 import 'package:kadro/core/theme/app_spacing.dart';
 import 'package:kadro/core/utils/math_text.dart';
@@ -131,6 +132,10 @@ class QuizScreen extends ConsumerStatefulWidget {
   /// [questions] kayıttaki sırayla dolu gelmelidir.
   final ActiveAttempt? resumeAttempt;
 
+  /// Reklam politikası test türü (`topic_test` | `mistake_review` | `branch_mock`
+  /// | `mock_exam` | `lesson_check`, TASK-193). Verilmezse otomatik türetilir.
+  final String? quizKind;
+
   const QuizScreen({
     super.key,
     this.questions,
@@ -154,6 +159,7 @@ class QuizScreen extends ConsumerStatefulWidget {
     this.prebuiltSectionRanges,
     this.taskId,
     this.resumeAttempt,
+    this.quizKind,
   });
 
   @override
@@ -541,6 +547,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             ?(widget.mockExamNumber ?? widget.blueprint?.mockNumber),
         'task_id': ?widget.taskId,
         if (widget.isBranchMock) 'is_branch_mock': true,
+        'quiz_kind': _resolvedQuizKind,
       },
       startedAt: _startedAt,
       updatedAt: DateTime.now().toUtc(),
@@ -563,6 +570,27 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
     }
     if (widget.onlyDistractorTraps) return 'trap_hunt';
     return 'topic_quiz';
+  }
+
+  /// `record_quiz_result` ve geçiş reklamı kararı için standart test türü (`TASK-193`).
+  String get _resolvedQuizKind {
+    if (widget.quizKind != null && widget.quizKind!.isNotEmpty) {
+      return widget.quizKind!;
+    }
+    final resumedKind = widget.resumeAttempt?.contextString('quiz_kind');
+    if (resumedKind != null && resumedKind.isNotEmpty) return resumedKind;
+    if (widget.isBranchMock ||
+        widget.resumeAttempt?.context['is_branch_mock'] == true) {
+      return 'branch_mock';
+    }
+    if (widget.blueprint != null || widget.mockExamNumber != null) {
+      return 'mock_exam';
+    }
+    final lowerTitle = (widget.customTitle ?? '').toLowerCase();
+    if (lowerTitle.contains('yanlış') || lowerTitle.contains('leitner')) {
+      return 'mistake_review';
+    }
+    return 'topic_test';
   }
 
   /// Her etkileşimden sonra yarım test durumunu cihaza (anında) ve buluta
@@ -775,23 +803,27 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
     );
   }
 
-  /// Geliştirme ve UX testleri sürecinde günlük 30 soru limiti kapısını
-  /// geçici olarak devre dışı bırakan bayrak (Feature Flag).
-  /// Canlıya çıkarken `false` yapıldığında limit kontrolü tekrar devreye girer.
-  static const bool _bypassDailyQuestionLimit = true;
+  /// Günlük 30 soru limiti kapısı (`TASK-193`, `docs/ad_policy.md` §15.1).
+  static const bool _bypassDailyQuestionLimit = false;
 
   void _nextQuestion() {
     if (!_bypassDailyQuestionLimit) {
       try {
         final prefs = ref.read(userPreferencesProvider);
         final stats = ref.read(studyStatsProvider);
-        if (!prefs.isPro &&
-            stats.effectiveDailySolvedCount() >=
-                prefs.effectiveDailyFreeLimit()) {
-          Navigator.of(
-            context,
-            rootNavigator: true,
-          ).push(MaterialPageRoute(builder: (_) => const PaywallScreen()));
+        final decision = ref
+            .read(adPolicyProvider.notifier)
+            .evaluate(
+              isPro: prefs.isPro,
+              dailySolved: stats.effectiveDailySolvedCount(),
+              dailyFreeLimit: prefs.effectiveDailyFreeLimit(),
+            );
+        if (decision.quotaExhausted) {
+          Navigator.of(context, rootNavigator: true).push(
+            MaterialPageRoute(
+              builder: (_) => const PaywallScreen(isQuotaGate: true),
+            ),
+          );
           return;
         }
       } catch (_) {
@@ -971,6 +1003,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             attempts: _buildCloudAttempts(),
             applyProfileInCloud: true,
             sessionMode: _sessionMode,
+            quizKind: _resolvedQuizKind,
             topic:
                 widget.topicFilter ??
                 widget.resumeAttempt?.contextString('topic'),
@@ -1012,6 +1045,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                   ? '${widget.lessonFilter} Testi'
                   : 'Genel Kültür Testi'),
           taskId: widget.taskId,
+          quizKind: _resolvedQuizKind,
         ),
       ),
     );

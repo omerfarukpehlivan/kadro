@@ -19,8 +19,13 @@ class AdService {
   static bool _isInitialized = false;
   static bool _mockMode = false;
   static RewardedAd? _rewardedAd;
+  static InterstitialAd? _interstitialAd;
   static bool _isLoading = false;
+  static bool _isLoadingInterstitial = false;
   static bool _canRequestAds = false;
+  static bool? _testCanRequestAdsOverride;
+  static bool _forceRewardedUnavailableForTest = false;
+  static bool _forceInterstitialReadyForTest = false;
   static ConsentStatus _consentStatus = ConsentStatus.unknown;
 
   /// Profilde "Reklam tercihlerini değiştir" girişinin gösterilip
@@ -37,12 +42,22 @@ class AdService {
   static const String _iosRewardedId = String.fromEnvironment(
     'ADMOB_IOS_REWARDED_ID',
   );
+  static const String _androidInterstitialId = String.fromEnvironment(
+    'ADMOB_ANDROID_INTERSTITIAL_ID',
+  );
+  static const String _iosInterstitialId = String.fromEnvironment(
+    'ADMOB_IOS_INTERSTITIAL_ID',
+  );
 
   /// Google'ın herkese açık test reklam birimleri (yalnızca debug/profile).
   static const String _androidTestRewardedId =
       'ca-app-pub-3940256099942544/5224354917';
   static const String _iosTestRewardedId =
       'ca-app-pub-3940256099942544/1712485313';
+  static const String _androidTestInterstitialId =
+      'ca-app-pub-3940256099942544/1033173712';
+  static const String _iosTestInterstitialId =
+      'ca-app-pub-3940256099942544/4411468910';
 
   static bool get _isMobilePlatform =>
       !kIsWeb && (Platform.isAndroid || Platform.isIOS);
@@ -54,16 +69,46 @@ class AdService {
     _mockMode = true;
   }
 
+  /// Testlerde UMP `canRequestAds` durumunu geçersiz kılar (`docs/ad_policy.md` §6.4).
+  @visibleForTesting
+  static void setCanRequestAdsForTest(bool? value) {
+    _testCanRequestAdsOverride = value;
+  }
+
+  /// Testlerde ödüllü reklamın yüklü olmama durumunu simüle eder (§6.4).
+  @visibleForTesting
+  static void setRewardedUnavailableForTest(bool unavailable) {
+    _forceRewardedUnavailableForTest = unavailable;
+  }
+
+  /// Testlerde geçiş reklamının yüklü olduğunu simüle eder (§7.3).
+  @visibleForTesting
+  static void setInterstitialReadyForTest(bool ready) {
+    _forceInterstitialReadyForTest = ready;
+  }
+
   /// Testler arası reklam servis durumunu sıfırlar.
   @visibleForTesting
   static void resetForTest() {
     _isInitialized = false;
     _mockMode = false;
     _rewardedAd = null;
+    _interstitialAd = null;
     _isLoading = false;
+    _isLoadingInterstitial = false;
     _canRequestAds = false;
+    _testCanRequestAdsOverride = null;
+    _forceRewardedUnavailableForTest = false;
+    _forceInterstitialReadyForTest = false;
     _consentStatus = ConsentStatus.unknown;
     privacyOptionsRequired.value = false;
+  }
+
+  /// UMP rızasına göre reklam istenip istenemeyeceği (§6.4, §8.7).
+  static bool get canRequestAds {
+    if (_testCanRequestAdsOverride != null) return _testCanRequestAdsOverride!;
+    if (_mockMode || _isFlutterTest) return true;
+    return _canRequestAds;
   }
 
   /// Ödüllü reklamların mevcut ortamda desteklenip desteklenmediğini döner.
@@ -71,6 +116,22 @@ class AdService {
     if (_mockMode) return true;
     if (_isFlutterTest) return true;
     return _isMobilePlatform && rewardedAdUnitId.isNotEmpty;
+  }
+
+  /// Ödüllü reklamın şu an gösterime hazır (yüklü) olup olmadığını döner (§6.4).
+  static bool get isRewardedAdReady {
+    if (!canRequestAds || !isRewardedAdSupported) return false;
+    if (_forceRewardedUnavailableForTest) return false;
+    if (_mockMode || _isFlutterTest) return true;
+    return _isInitialized && _rewardedAd != null;
+  }
+
+  /// Geçiş reklamının şu an gösterime hazır (yüklü) olup olmadığını döner (§7.3).
+  static bool get isInterstitialAdReady {
+    if (!canRequestAds) return false;
+    if (_forceInterstitialReadyForTest) return true;
+    if (_mockMode) return true;
+    return _isInitialized && _interstitialAd != null;
   }
 
   /// Platforma göre ödüllü reklam birimi kimliği.
@@ -84,6 +145,21 @@ class AdService {
     }
     if (Platform.isIOS) {
       return _resolveUnitId(_iosRewardedId, _iosTestRewardedId);
+    }
+    return '';
+  }
+
+  /// Platforma göre geçiş reklamı (interstitial) birimi kimliği (`TASK-193`).
+  ///
+  /// Release derlemede `--dart-define` ile kimlik verilmediyse boş döner ve
+  /// geçiş reklamı kapalı kalır; test kimliği mağaza sürümüne girmez.
+  static String get interstitialAdUnitId {
+    if (kIsWeb) return '';
+    if (Platform.isAndroid) {
+      return _resolveUnitId(_androidInterstitialId, _androidTestInterstitialId);
+    }
+    if (Platform.isIOS) {
+      return _resolveUnitId(_iosInterstitialId, _iosTestInterstitialId);
     }
     return '';
   }
@@ -180,6 +256,8 @@ class AdService {
       if (!_canRequestAds) {
         _rewardedAd?.dispose();
         _rewardedAd = null;
+        _interstitialAd?.dispose();
+        _interstitialAd = null;
         return;
       }
       await _initializeSdkIfAllowed();
@@ -286,5 +364,84 @@ class AdService {
         onUserEarnedReward();
       },
     );
+  }
+
+  /// Geçiş reklamını (interstitial) önceden belleğe yükler (`TASK-193`, §7.4).
+  ///
+  /// Yalnızca `regular`/`mature` fazında ve `interstitials_enabled` açıkken
+  /// çağrılır; UMP rızası ve iOS kişiselleştirilmemiş reklam kuralı aynen geçerlidir.
+  static void loadInterstitialAd() {
+    if (_mockMode ||
+        !_isInitialized ||
+        !_canRequestAds ||
+        _isLoadingInterstitial ||
+        _interstitialAd != null ||
+        !_isMobilePlatform ||
+        interstitialAdUnitId.isEmpty) {
+      return;
+    }
+    _isLoadingInterstitial = true;
+
+    InterstitialAd.load(
+      adUnitId: interstitialAdUnitId,
+      request: buildAdRequest(
+        isIos: Platform.isIOS,
+        consentStatus: _consentStatus,
+      ),
+      adLoadCallback: InterstitialAdLoadCallback(
+        onAdLoaded: (ad) {
+          _interstitialAd = ad;
+          _isLoadingInterstitial = false;
+        },
+        onAdFailedToLoad: (error) {
+          debugPrint('Geçiş reklamı yüklenemedi: $error');
+          _interstitialAd = null;
+          _isLoadingInterstitial = false;
+        },
+      ),
+    );
+  }
+
+  /// Yüklü geçiş reklamını gösterir; reklam gerçekten gösterilip kapandıysa `true` döner.
+  ///
+  /// Yüklü değilse veya gösterilemezse `false` döner (ilke 4: sayaçlar değişmez).
+  static Future<bool> showInterstitialAd() async {
+    if (!canRequestAds) return false;
+    if (_forceInterstitialReadyForTest || _mockMode) {
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      return true;
+    }
+    if (!_isInitialized || _interstitialAd == null) {
+      return false;
+    }
+
+    final ad = _interstitialAd!;
+    _interstitialAd = null;
+    final completer = Completer<bool>();
+    var didShow = false;
+
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdShowedFullScreenContent: (_) {
+        didShow = true;
+      },
+      onAdDismissedFullScreenContent: (dismissedAd) {
+        dismissedAd.dispose();
+        if (!completer.isCompleted) completer.complete(didShow);
+      },
+      onAdFailedToShowFullScreenContent: (failedAd, error) {
+        debugPrint('Geçiş reklamı gösterilemedi: $error');
+        failedAd.dispose();
+        if (!completer.isCompleted) completer.complete(false);
+      },
+    );
+
+    try {
+      await ad.show();
+    } catch (e) {
+      debugPrint('Geçiş reklamı show hatası: $e');
+      ad.dispose();
+      if (!completer.isCompleted) completer.complete(false);
+    }
+    return completer.future;
   }
 }

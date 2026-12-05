@@ -105,6 +105,7 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
           customTitle: _selectedLesson == 'Tümü'
               ? 'Yanlış Defteri Testi'
               : '$_selectedLesson Yanlışları Testi',
+          quizKind: 'mistake_review',
           onCompleted: _notifyDone,
           taskId: widget.taskId,
         ),
@@ -144,6 +145,7 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
           questions: dueQuestions,
           mistakeRepository: widget.mistakeRepository,
           customTitle: 'Günlük Leitner Tekrarı (${dueQuestions.length} Soru)',
+          quizKind: 'mistake_review',
           onCompleted: _notifyDone,
           taskId: widget.taskId,
         ),

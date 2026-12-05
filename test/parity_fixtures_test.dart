@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kadro/core/services/ad_policy.dart';
 import 'package:kadro/core/utils/leitner_scheduler.dart';
 import 'package:kadro/features/exams/data/mock_difficulty_cap.dart';
 import 'package:kadro/features/mistakes/data/mistake_sync_rules.dart';
@@ -772,6 +773,78 @@ void main() {
         expect(doc.pages.length, expected['pageCount']);
         expect(doc.currentPageIndex, expected['currentPageIndex']);
         expect(doc.canAddPage, expected['canAddPage']);
+      });
+    }
+  });
+
+  group('Eşleniklik: Kademeli reklam politikası (ad_policy.json)', () {
+    final fixture = _loadFixture('ad_policy.json');
+    final defaultConfigMap = Map<String, dynamic>.from(
+      fixture['default_config'] as Map,
+    );
+    final fixtureConfigMap = Map<String, dynamic>.from(
+      fixture['fixture_config'] as Map,
+    );
+    final baseInputMap = Map<String, dynamic>.from(
+      fixture['base_input'] as Map,
+    );
+
+    test('Varsayılan sabit (AdPolicyConfig.defaults) == default_config', () {
+      expect(AdPolicyConfig.defaults.toJson(), equals(defaultConfigMap));
+    });
+
+    Map<String, dynamic> deepMerge(
+      Map<String, dynamic> base,
+      Map<String, dynamic>? override,
+    ) {
+      if (override == null) return Map<String, dynamic>.from(base);
+      final merged = Map<String, dynamic>.from(base);
+      for (final entry in override.entries) {
+        final existing = merged[entry.key];
+        if (existing is Map && entry.value is Map) {
+          merged[entry.key] = deepMerge(
+            Map<String, dynamic>.from(existing),
+            Map<String, dynamic>.from(entry.value as Map),
+          );
+        } else {
+          merged[entry.key] = entry.value;
+        }
+      }
+      return merged;
+    }
+
+    for (final c in (fixture['cases'] as List).cast<Map<String, dynamic>>()) {
+      test(c['name'] as String, () {
+        final useDefaultConfig = c['useDefaultConfig'] == true;
+        final caseConfig = c['config'] is Map
+            ? Map<String, dynamic>.from(c['config'] as Map)
+            : null;
+        final effectiveConfigMap = useDefaultConfig
+            ? deepMerge(defaultConfigMap, caseConfig)
+            : deepMerge(
+                deepMerge(defaultConfigMap, fixtureConfigMap),
+                caseConfig,
+              );
+
+        final caseInput = c['input'] is Map
+            ? Map<String, dynamic>.from(c['input'] as Map)
+            : null;
+        final effectiveInputMap = Map<String, dynamic>.from(baseInputMap);
+        if (caseInput != null) {
+          effectiveInputMap.addAll(caseInput);
+        }
+
+        final config = AdPolicyConfig.fromJson(effectiveConfigMap);
+        final input = AdPolicyInput.fromJson(effectiveInputMap);
+        final decision = resolveAdPolicy(input, config);
+        final expected = c['expected'] as Map<String, dynamic>;
+
+        expect(decision.phase.wireName, expected['phase']);
+        expect(decision.quotaExhausted, expected['quotaExhausted']);
+        expect(decision.quotaOffer.wireName, expected['quotaOffer']);
+        expect(decision.rewardedRemaining, expected['rewardedRemaining']);
+        expect(decision.interstitialShow, expected['interstitialShow']);
+        expect(decision.interstitialReason, expected['interstitialReason']);
       });
     }
   });

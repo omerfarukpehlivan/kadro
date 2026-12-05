@@ -278,15 +278,17 @@ class UserPreferencesNotifier extends Notifier<UserPreferencesState> {
     unawaited(_storage.saveUserPreferences(state));
   }
 
-  /// Ödüllü reklam izlendiğinde ek soru hakkı tanımlar (varsayılan +20 soru).
+  /// Ödüllü reklam veya hoş geldin hediyesi sonrası sunucudan (veya çevrimdışı
+  /// iyimser hesaplamadan) gelen günlük ücretsiz soru limitini yerel duruma yazar.
   ///
-  /// Yeni soru limiti bugünün tarih damgasıyla hem hesap bazlı yedeğe hem cihaz kotasına hem de buluta işlenir.
-  void rewardExtraQuestions([int amount = 20]) {
-    final today = UserPreferencesState.todayDateKey();
-    final baseLimit = state.effectiveDailyFreeLimit();
-    final newLimit = baseLimit + amount;
+  /// Not (`TASK-193`): İstemci artık `profiles.daily_free_limit` değerini
+  /// doğrudan buluta yazmaz; limit artışı yalnızca `claim_ad_reward` /
+  /// `claim_welcome_gift` RPC'leriyle sunucuda yapılır.
+  void applyServerDailyFreeLimit(int limit, {String? todayYmd}) {
+    final today = todayYmd ?? UserPreferencesState.todayDateKey();
+    final safeLimit = limit < 30 ? 30 : limit;
     state = state.copyWith(
-      dailyFreeQuestionLimit: newLimit,
+      dailyFreeQuestionLimit: safeLimit,
       dailyQuotaDate: today,
     );
     unawaited(_storage.saveUserPreferences(state));
@@ -294,18 +296,22 @@ class UserPreferencesNotifier extends Notifier<UserPreferencesState> {
       _storage.saveDeviceDailyQuota(
         dateKey: today,
         solvedCount: 0,
-        freeLimit: newLimit,
+        freeLimit: safeLimit,
       ),
     );
     if (_accountKey != null) {
       unawaited(_storage.saveAccountUserPreferences(_accountKey!, state));
     }
-    unawaited(
-      _cloudSync.syncUserPreferences(
-        dailyFreeQuestionLimit: newLimit,
-        dailyQuotaDate: today,
-      ),
-    );
+  }
+
+  /// Ödüllü reklam izlendiğinde yerel ek soru hakkı tanımlar (varsayılan +20 soru).
+  ///
+  /// Buluta doğrudan `daily_free_limit` yazılmaz (`TASK-193`); sunucu eşitlemesi
+  /// `AdPolicyNotifier.claimAdReward` / `claimWelcomeGift` RPC'leri ile yapılır.
+  void rewardExtraQuestions([int amount = 20]) {
+    final today = UserPreferencesState.todayDateKey();
+    final baseLimit = state.effectiveDailyFreeLimit();
+    applyServerDailyFreeLimit(baseLimit + amount, todayYmd: today);
   }
 
   /// Uygulama temasını (Sistem, Açık veya Koyu) günceller.

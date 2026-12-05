@@ -3,6 +3,7 @@ import 'dart:async' show StreamSubscription, unawaited;
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kadro/core/config/supabase_config.dart';
+import 'package:kadro/core/services/ad_policy_notifier.dart';
 import 'package:kadro/core/legal/legal_documents.dart';
 import 'package:kadro/core/services/local_storage_service.dart';
 import 'package:kadro/core/utils/uuid_v4.dart';
@@ -144,6 +145,13 @@ class AuthNotifier extends Notifier<AuthUserState> {
         if (!ref.mounted) return;
       }
 
+      // 1b. Kademeli reklam durumu ve yapılandırması açılış paketinden uygulanır (TASK-193).
+      if (activeBundle != null) {
+        try {
+          ref.read(adPolicyProvider.notifier).applyFromSyncBundle(activeBundle);
+        } catch (_) {}
+      }
+
       // 2. İstatistik ve günlük soru kotası bulutla eşitlenir.
       if (changed(const ['profile', 'sessions', 'mastery'])) {
         try {
@@ -252,6 +260,7 @@ class AuthNotifier extends Notifier<AuthUserState> {
           )
           .toList(),
       mistakes: const MistakeRepository().exportForGuestImport(),
+      adState: ref.read(adPolicyProvider.notifier).exportGuestAdState(),
       flashcardReviews: const FlashcardReviewRepository().allProgress
           .map(
             (p) => <String, dynamic>{
@@ -634,6 +643,7 @@ class AuthNotifier extends Notifier<AuthUserState> {
     ref.read(studyStatsProvider.notifier).reset();
     ref.read(userPreferencesProvider.notifier).reset();
     ref.read(studyPlannerProvider.notifier).reset();
+    ref.read(adPolicyProvider.notifier).resetForSignOut();
     const MistakeRepository().clearLocal();
     const FlashcardReviewRepository().clearLocal();
     const TopicLessonProgressRepository().clearLocal();

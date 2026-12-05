@@ -24,6 +24,7 @@ class GuestImportPayload {
   final List<Map<String, dynamic>> mistakes;
   final List<Map<String, dynamic>> flashcardReviews;
   final List<Map<String, dynamic>> topicLessons;
+  final Map<String, dynamic>? adState;
 
   const GuestImportPayload({
     required this.xp,
@@ -31,6 +32,7 @@ class GuestImportPayload {
     required this.mistakes,
     required this.flashcardReviews,
     required this.topicLessons,
+    this.adState,
   });
 
   /// Paket kurallarını uygular: XP en az 0; listeler [dateOf] alanına göre
@@ -41,6 +43,7 @@ class GuestImportPayload {
     List<Map<String, dynamic>> mistakes = const [],
     List<Map<String, dynamic>> flashcardReviews = const [],
     List<Map<String, dynamic>> topicLessons = const [],
+    Map<String, dynamic>? adState,
   }) {
     return GuestImportPayload(
       xp: xp < 0 ? 0 : xp,
@@ -64,6 +67,7 @@ class GuestImportPayload {
         'last_opened_at',
         GuestImportLimits.topicLessons,
       ),
+      adState: adState,
     );
   }
 
@@ -73,7 +77,8 @@ class GuestImportPayload {
       sessions.isEmpty &&
       mistakes.isEmpty &&
       flashcardReviews.isEmpty &&
-      topicLessons.isEmpty;
+      topicLessons.isEmpty &&
+      (adState == null || adState!.isEmpty);
 
   /// RPC gövdesi (`p_payload`).
   Map<String, dynamic> toJson(String importId) => {
@@ -83,6 +88,7 @@ class GuestImportPayload {
     'mistakes': mistakes,
     'flashcard_reviews': flashcardReviews,
     'topic_lessons': topicLessons,
+    if (adState != null && adState!.isNotEmpty) 'ad_state': adState,
   };
 
   /// [rows] listesini [field] tarihine göre en yeniden eskiye sıralar ve

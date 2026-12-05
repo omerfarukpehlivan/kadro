@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kadro/core/services/ad_policy.dart';
+import 'package:kadro/core/services/ad_policy_notifier.dart';
 import 'package:kadro/shared/widgets/kadro_badge.dart';
 import 'package:kadro/core/services/ad_service.dart';
 import 'package:kadro/core/services/purchase_service.dart';
@@ -8,17 +10,26 @@ import 'package:kadro/core/utils/responsive_layout.dart';
 import 'package:kadro/features/auth/data/auth_notifier.dart';
 import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
 import 'package:kadro/features/profile/presentation/widgets/subscription_terms_notice.dart';
+import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:kadro/shared/widgets/tactile_card.dart';
 import 'package:kadro/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-/// Sınavist PRO abonelik seçenekleri ve ödüllü soru hakkı ekranı (Paywall).
+/// Sınavist PRO abonelik seçenekleri ve kota bitimi teklif ekranı (Paywall, `TASK-193`).
 ///
-/// Telefon ve tablet için uygulama içi satın alma ve abonelik geri yükleme sunar.
+/// Telefon ve tablet için uygulama içi satın alma, abonelik geri yükleme ve
+/// `quotaOffer` değerine göre balayı hediyesi / ödüllü reklam / PRO teklifi sunar.
 class PaywallScreen extends ConsumerStatefulWidget {
   final String? reasonMessage;
 
-  const PaywallScreen({super.key, this.reasonMessage});
+  /// Günlük soru kotası dolduğu için açıldıysa `true` (`docs/ad_policy.md` §6.2).
+  final bool isQuotaGate;
+
+  const PaywallScreen({
+    super.key,
+    this.reasonMessage,
+    this.isQuotaGate = false,
+  });
 
   @override
   ConsumerState<PaywallScreen> createState() => _PaywallScreenState();
@@ -27,6 +38,70 @@ class PaywallScreen extends ConsumerStatefulWidget {
 class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   SubscriptionPlan _selectedPlan = SubscriptionPlan.yearly;
   bool _isLoading = false;
+  bool _isClaimingQuota = false;
+  bool _showWarmupNoticeInSession = false;
+  bool _warmupNoticeChecked = false;
+
+  Future<void> _handleClaimWelcomeGift() async {
+    if (_isClaimingQuota) return;
+    setState(() => _isClaimingQuota = true);
+    final ok = await ref.read(adPolicyProvider.notifier).claimWelcomeGift();
+    if (!mounted) return;
+    setState(() => _isClaimingQuota = false);
+    if (ok) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('+20 soru hakkı tanımlandı.'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      Navigator.of(context).pop();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Hoş geldin hediyesi şu an tanımlanamadı.'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
+  }
+
+  Future<void> _handleWatchRewardedAd() async {
+    if (_isClaimingQuota) return;
+    setState(() => _isClaimingQuota = true);
+    var earned = false;
+    await AdService.showRewardedAd(
+      onUserEarnedReward: () {
+        earned = true;
+      },
+    );
+    if (!mounted) return;
+    if (!earned) {
+      setState(() => _isClaimingQuota = false);
+      return;
+    }
+    final ok = await ref.read(adPolicyProvider.notifier).claimAdReward();
+    if (!mounted) return;
+    setState(() => _isClaimingQuota = false);
+    if (ok) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('+20 soru hakkı tanımlandı.'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      Navigator.of(context).pop();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Bugünkü ödüllü reklam hakkına ulaştın veya biraz beklemen gerekiyor.',
+          ),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
+  }
 
   Future<void> _handlePurchase() async {
     setState(() => _isLoading = true);
@@ -94,7 +169,49 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final supportsAds = AdService.isRewardedAdSupported;
+    final prefs = ref.watch(userPreferencesProvider);
+    final stats = ref.watch(studyStatsProvider);
+    final adPolicyState = ref.watch(adPolicyProvider);
+    final decision = ref
+        .read(adPolicyProvider.notifier)
+        .evaluate(
+          isPro: prefs.isPro,
+          dailySolved: stats.effectiveDailySolvedCount(),
+          dailyFreeLimit: prefs.effectiveDailyFreeLimit(),
+        );
+
+    final isQuotaContext = widget.isQuotaGate || decision.quotaExhausted;
+    var effectiveOffer = isQuotaContext ? decision.quotaOffer : QuotaOffer.none;
+    if (effectiveOffer == QuotaOffer.rewarded && !AdService.canRequestAds) {
+      // §6.4: UMP rızası yoksa ödüllü teklif gizlenir, pro_only gösterilir.
+      effectiveOffer = QuotaOffer.proOnly;
+    }
+
+    if (!_warmupNoticeChecked &&
+        isQuotaContext &&
+        decision.phase == AdPhase.warmup &&
+        !adPolicyState.warmupNoticeSeen) {
+      _warmupNoticeChecked = true;
+      _showWarmupNoticeInSession = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          ref.read(adPolicyProvider.notifier).markWarmupNoticeSeen();
+        }
+      });
+    }
+
+    final Widget? quotaOfferSection = effectiveOffer == QuotaOffer.none
+        ? null
+        : _QuotaOfferCard(
+            offer: effectiveOffer,
+            rewardedRemaining: decision.rewardedRemaining,
+            isRewardedReady: AdService.isRewardedAdReady,
+            isBusy: _isClaimingQuota || _isLoading,
+            showWarmupNotice: _showWarmupNoticeInSession,
+            onClaimWelcomeGift: _handleClaimWelcomeGift,
+            onWatchRewardedAd: _handleWatchRewardedAd,
+            onContinueTomorrow: () => Navigator.of(context).pop(),
+          );
 
     final heroCard = TactileCard(
       backgroundColor: Color.alphaBlend(
@@ -282,32 +399,6 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           onPressed: _isLoading ? null : _handleRestore,
           child: const Text('Satın Almaları Geri Yükle'),
         ),
-        if (supportsAds) ...[
-          const SizedBox(height: 4),
-          OutlinedButton.icon(
-            key: const ValueKey('paywall_rewarded_ad_button'),
-            onPressed: () {
-              AdService.showRewardedAd(
-                onUserEarnedReward: () {
-                  ref
-                      .read(userPreferencesProvider.notifier)
-                      .rewardExtraQuestions(20);
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('+20 soru hakkı tanımlandı.'),
-                        behavior: SnackBarBehavior.floating,
-                      ),
-                    );
-                    Navigator.of(context).pop();
-                  }
-                },
-              );
-            },
-            icon: const PhosphorIcon(PhosphorIconsRegular.playCircle, size: 18),
-            label: const Text('Kısa Reklam İzle (+20 Soru Hakkı Kazan)'),
-          ),
-        ],
       ],
     );
 
@@ -323,6 +414,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
               child: ListView(
                 padding: AppSpacing.pagePadding(context),
                 children: [
+                  if (quotaOfferSection != null) ...[
+                    quotaOfferSection,
+                    AppSpacing.gapMd,
+                  ],
                   if (widget.reasonMessage != null) ...[
                     TactileCard(
                       backgroundColor: colorScheme.tertiaryContainer,
@@ -425,6 +520,166 @@ class _ProFeatureRow extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Günlük ücretsiz soru kotası dolduğunda `quotaOffer` değerine göre sunulan
+/// teklif kartı (`TASK-193`, `docs/ad_policy.md` §6.2–§6.4).
+class _QuotaOfferCard extends StatelessWidget {
+  final QuotaOffer offer;
+  final int rewardedRemaining;
+  final bool isRewardedReady;
+  final bool isBusy;
+  final bool showWarmupNotice;
+  final VoidCallback onClaimWelcomeGift;
+  final VoidCallback onWatchRewardedAd;
+  final VoidCallback onContinueTomorrow;
+
+  const _QuotaOfferCard({
+    required this.offer,
+    required this.rewardedRemaining,
+    required this.isRewardedReady,
+    required this.isBusy,
+    required this.showWarmupNotice,
+    required this.onClaimWelcomeGift,
+    required this.onWatchRewardedAd,
+    required this.onContinueTomorrow,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (showWarmupNotice) ...[
+          TactileCard(
+            key: const ValueKey('paywall_warmup_notice_card'),
+            backgroundColor: cs.secondaryContainer,
+            borderColor: cs.secondary,
+            lipColor: cs.secondary,
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                PhosphorIcon(
+                  PhosphorIconsFill.info,
+                  size: 18,
+                  color: cs.onSecondaryContainer,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Hoş geldin dönemin bitti. Sınavist\'i ücretsiz kullanmaya devam etmek için kota dolunca kısa bir reklam izleyebilir ya da PRO ile reklamsız çalışabilirsin.',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: cs.onSecondaryContainer,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          AppSpacing.gapSm,
+        ],
+        TactileCard(
+          key: ValueKey('paywall_quota_offer_${offer.wireName}'),
+          backgroundColor: offer == QuotaOffer.welcomeGift
+              ? cs.secondaryContainer
+              : cs.surfaceContainerLow,
+          borderColor: offer == QuotaOffer.welcomeGift
+              ? cs.secondary
+              : cs.primary,
+          lipColor: offer == QuotaOffer.welcomeGift ? cs.secondary : cs.primary,
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (offer == QuotaOffer.welcomeGift) ...[
+                Text(
+                  'Yeni başladığın için bugünlük hediyemiz: 20 soru daha, reklamsız.',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: cs.onSecondaryContainer,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  key: const ValueKey('paywall_welcome_gift_button'),
+                  onPressed: isBusy ? null : onClaimWelcomeGift,
+                  icon: const PhosphorIcon(PhosphorIconsFill.gift, size: 18),
+                  label: const Text('Hediyeni al: +20 soru'),
+                ),
+              ] else if (offer == QuotaOffer.rewarded) ...[
+                Text(
+                  'Bugünkü 30 ücretsiz sorunu bitirdin. Kısa bir reklamla 20 soru daha çözebilirsin.',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: cs.onSurface,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Bugün $rewardedRemaining hakkın kaldı',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: cs.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  key: const ValueKey('paywall_rewarded_ad_button'),
+                  onPressed: (isBusy || !isRewardedReady)
+                      ? null
+                      : onWatchRewardedAd,
+                  icon: const PhosphorIcon(
+                    PhosphorIconsRegular.playCircle,
+                    size: 18,
+                  ),
+                  label: Text(
+                    isRewardedReady
+                        ? 'Kısa reklam izle (+20 soru)'
+                        : 'Şu an reklam bulunamadı',
+                  ),
+                ),
+                if (!isRewardedReady) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    'Şu an reklam bulunamadı, birazdan tekrar dene',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: cs.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 4),
+                TextButton(
+                  key: const ValueKey('paywall_continue_tomorrow_button'),
+                  onPressed: isBusy ? null : onContinueTomorrow,
+                  child: const Text('Yarın devam et'),
+                ),
+              ] else ...[
+                Text(
+                  'Bugünlük ücretsiz hakların bitti. Yarın 30 yeni soru seni bekliyor.',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: cs.onSurface,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                TextButton(
+                  key: const ValueKey('paywall_continue_tomorrow_button'),
+                  onPressed: isBusy ? null : onContinueTomorrow,
+                  child: const Text('Yarın devam et'),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

@@ -100,4 +100,10 @@ class SyncBundle {
 
   /// Yarım test satırı (yoksa `null`).
   Map<String, dynamic>? get activeAttempt => _map(_raw['active_attempt']);
+
+  /// Kullanıcının kademeli reklam durumu (`user_ad_state`, TASK-193).
+  Map<String, dynamic>? get adState => _map(_raw['ad_state']);
+
+  /// Sunucu reklam politikası yapılandırması (`app_config.ad_policy`, TASK-193).
+  Map<String, dynamic>? get adPolicy => _map(_raw['ad_policy']);
 }

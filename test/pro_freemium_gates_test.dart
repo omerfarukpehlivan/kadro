@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kadro/core/services/ad_policy_notifier.dart';
 import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
 import 'package:kadro/features/exams/presentation/exams_screen.dart';
 import 'package:kadro/features/mistakes/data/mistake_repository.dart';
@@ -74,6 +75,20 @@ void main() {
         final container = ProviderContainer();
         addTearDown(container.dispose);
 
+        // Alışma fazı (4. aktif gün): balayı sonrası kota dolunca ödüllü reklam sunulur (TASK-193)
+        final today = AdPolicyNotifier.turkeyTodayYmd();
+        container
+            .read(adPolicyProvider.notifier)
+            .applyServerResponse(
+              adStateJson: {
+                'first_active_date': '2026-11-01',
+                'active_days': 4,
+                'last_active_date': today,
+                'ad_day': today,
+                'rewarded_today': 0,
+              },
+            );
+
         // Kullanıcı 30 soruluk limite ulaştı
         for (var i = 0; i < 30; i++) {
           container
@@ -91,15 +106,13 @@ void main() {
         await tester.pumpWidget(
           UncontrolledProviderScope(
             container: container,
-            child: const MaterialApp(home: PaywallScreen()),
+            child: const MaterialApp(home: PaywallScreen(isQuotaGate: true)),
           ),
         );
+        await tester.pumpAndSettle();
 
         expect(find.text('Sınavist PRO'), findsOneWidget);
-        expect(
-          find.text('Kısa Reklam İzle (+20 Soru Hakkı Kazan)'),
-          findsOneWidget,
-        );
+        expect(find.text('Kısa reklam izle (+20 soru)'), findsOneWidget);
 
         // Ödüllü reklama tıkla
         final adButton = find.byKey(

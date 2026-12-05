@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "kadro-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "/Users/pc/.gemini/antigravity/scratch/kadro-web", "run", "dev"],
+      "port": 3000
+    }
+  ]
+}

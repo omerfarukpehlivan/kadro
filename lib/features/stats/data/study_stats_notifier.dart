@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
+import 'package:kadro/core/services/ad_policy_notifier.dart';
 import 'package:kadro/core/services/local_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
@@ -740,6 +741,7 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
     List<Map<String, dynamic>> attempts = const [],
     bool applyProfileInCloud = false,
     String sessionMode = 'topic_quiz',
+    String? quizKind,
     String? topic,
   }) {
     state = state.copyWith(sessionHistory: [session, ...state.sessionHistory]);
@@ -758,12 +760,25 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
       unawaited(_storage.saveAccountStudyStats(_accountKey!, state));
     }
 
+    // Yerel reklam politikası sayaçlarını güncelle (misafir + anında sonuç ekranı kararı).
+    if (applyProfileInCloud) {
+      ref
+          .read(adPolicyProvider.notifier)
+          .recordQuizCompletedLocally(
+            answered: session.correctCount + session.wrongCount,
+            correct: session.correctCount,
+            quizKind: quizKind,
+            now: now,
+          );
+    }
+
     unawaited(
       _recordSessionInCloud(
         session,
         attempts: attempts,
         applyProfileInCloud: applyProfileInCloud,
         sessionMode: sessionMode,
+        quizKind: quizKind,
         topic: topic,
       ),
     );
@@ -774,6 +789,7 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
     required List<Map<String, dynamic>> attempts,
     required bool applyProfileInCloud,
     required String sessionMode,
+    String? quizKind,
     String? topic,
   }) async {
     Map<String, dynamic>? response;
@@ -782,6 +798,7 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
         session: session,
         attempts: attempts,
         sessionMode: sessionMode,
+        quizKind: quizKind,
         topic: topic,
         applyProfile: applyProfileInCloud,
       );
@@ -789,6 +806,20 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
       debugPrint('[StudyStatsNotifier] recordQuizResult hatası: $e');
     }
     if (!ref.mounted) return;
+
+    final adStateRaw = response?['ad_state'];
+    if (adStateRaw is Map) {
+      final profileRaw = response?['profile'];
+      final serverLimit = profileRaw is Map
+          ? (profileRaw['daily_free_limit'] as num?)?.toInt()
+          : null;
+      ref
+          .read(adPolicyProvider.notifier)
+          .applyServerResponse(
+            dailyFreeLimit: serverLimit,
+            adStateJson: Map<String, dynamic>.from(adStateRaw),
+          );
+    }
 
     final profile = response?['profile'];
     if (profile is Map && response?['legacy'] != true) {

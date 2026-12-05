@@ -1,8 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kadro/app/router.dart';
+import 'package:kadro/core/services/ad_policy.dart';
+import 'package:kadro/core/services/ad_policy_notifier.dart';
+import 'package:kadro/core/services/ad_service.dart';
 import 'package:kadro/core/theme/app_spacing.dart';
 import 'package:kadro/core/utils/responsive_layout.dart';
 import 'package:kadro/core/widgets/test_pdf_export_sheet.dart';
@@ -19,6 +24,7 @@ import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
 import 'package:kadro/features/quiz/data/models/question.dart';
 import 'package:kadro/features/quiz/data/models/quiz_result.dart';
 import 'package:kadro/features/quiz/presentation/widgets/victory_story_card.dart';
+import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:kadro/features/topic_lessons/presentation/topic_lesson_screen.dart';
 import 'package:kadro/shared/widgets/kadro_badge.dart';
 import 'package:kadro/shared/widgets/kadro_confirm_dialog.dart';
@@ -33,6 +39,7 @@ class QuizResultScreen extends StatefulWidget {
   final String? testTitle;
   final ExamSelection? examSelection;
   final String? taskId;
+  final String? quizKind;
 
   const QuizResultScreen({
     super.key,
@@ -41,6 +48,7 @@ class QuizResultScreen extends StatefulWidget {
     this.testTitle,
     this.examSelection,
     this.taskId,
+    this.quizKind,
   });
 
   @override
@@ -224,26 +232,80 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
     }
   }
 
+  bool _exitingWithInterstitial = false;
+
+  /// Test sonucundan çıkışta geçiş reklamı kararını değerlendirir (`TASK-193`, §7.1).
+  ///
+  /// Varsayılan config'te `interstitials_enabled = false` olduğu için yayında
+  /// kapalıdır. Açıldığında yalnızca karar `interstitialShow == true` VE reklam
+  /// yüklüyse gösterilir; gerçekten gösterildiyse `record_interstitial` kaydedilir.
+  Future<void> _exitWithInterstitial(VoidCallback navigate) async {
+    if (_exitingWithInterstitial) return;
+    _exitingWithInterstitial = true;
+    try {
+      if (_hasProviderScope(context) && AdService.isInterstitialAdReady) {
+        final container = ProviderScope.containerOf(context, listen: false);
+        final prefs = container.read(userPreferencesProvider);
+        final stats = container.read(studyStatsProvider);
+        final lastQuiz = widget.quizKind != null
+            ? AdPolicyLastQuiz(
+                kind: widget.quizKind!,
+                answered: result.correctCount + result.wrongCount,
+                correct: result.correctCount,
+              )
+            : null;
+        final decision = container
+            .read(adPolicyProvider.notifier)
+            .evaluate(
+              isPro: prefs.isPro,
+              dailySolved: stats.effectiveDailySolvedCount(),
+              dailyFreeLimit: prefs.effectiveDailyFreeLimit(),
+              lastQuiz: lastQuiz,
+            );
+        if (decision.interstitialShow) {
+          final shown = await AdService.showInterstitialAd();
+          if (shown) {
+            unawaited(
+              container
+                  .read(adPolicyProvider.notifier)
+                  .recordInterstitialShown(),
+            );
+          }
+        }
+      }
+    } catch (_) {
+      // Reklam gösterilemezse kullanıcı çıkışı engellenmez (ilke 4).
+    } finally {
+      _exitingWithInterstitial = false;
+    }
+    if (!mounted) return;
+    navigate();
+  }
+
   void _goToHome() {
-    // Önce tüm sekme dallarında ve aktif context/kök Navigator yığınlarında
-    // açık kalan imperatif MaterialPageRoute sayfalarını temizle.
-    popBranchToRoot();
+    unawaited(
+      _exitWithInterstitial(() {
+        // Önce tüm sekme dallarında ve aktif context/kök Navigator yığınlarında
+        // açık kalan imperatif MaterialPageRoute sayfalarını temizle.
+        popBranchToRoot();
 
-    final rootNav = Navigator.maybeOf(context, rootNavigator: true);
-    final branchNav = Navigator.maybeOf(context);
+        final rootNav = Navigator.maybeOf(context, rootNavigator: true);
+        final branchNav = Navigator.maybeOf(context);
 
-    if (branchNav != null && branchNav != rootNav && branchNav.canPop()) {
-      branchNav.popUntil((route) => route.isFirst);
-    }
+        if (branchNav != null && branchNav != rootNav && branchNav.canPop()) {
+          branchNav.popUntil((route) => route.isFirst);
+        }
 
-    if (rootNav != null && rootNav.canPop()) {
-      rootNav.popUntil((route) => route.isFirst);
-    }
+        if (rootNav != null && rootNav.canPop()) {
+          rootNav.popUntil((route) => route.isFirst);
+        }
 
-    final router = GoRouter.maybeOf(context);
-    if (router != null) {
-      router.go('/');
-    }
+        final router = GoRouter.maybeOf(context);
+        if (router != null) {
+          router.go('/');
+        }
+      }),
+    );
   }
 
   @override
@@ -385,11 +447,15 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
             onNextTaskPressed: () {
               if (ref != null && nextTask != null) {
                 final taskToLaunch = nextTask;
-                final nav = Navigator.maybeOf(context);
-                if (nav != null && nav.canPop()) {
-                  nav.pop();
-                }
-                StudyTaskLauncher.launch(context, ref, taskToLaunch);
+                unawaited(
+                  _exitWithInterstitial(() {
+                    final nav = Navigator.maybeOf(context);
+                    if (nav != null && nav.canPop()) {
+                      nav.pop();
+                    }
+                    StudyTaskLauncher.launch(context, ref, taskToLaunch);
+                  }),
+                );
               }
             },
             onHomePressed: _goToHome,
@@ -407,11 +473,15 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
             onPressed: () {
               if (ref != null) {
                 final taskToLaunch = nextTask;
-                final nav = Navigator.maybeOf(context);
-                if (nav != null && nav.canPop()) {
-                  nav.pop();
-                }
-                StudyTaskLauncher.launch(context, ref, taskToLaunch);
+                unawaited(
+                  _exitWithInterstitial(() {
+                    final nav = Navigator.maybeOf(context);
+                    if (nav != null && nav.canPop()) {
+                      nav.pop();
+                    }
+                    StudyTaskLauncher.launch(context, ref, taskToLaunch);
+                  }),
+                );
               }
             },
             style: FilledButton.styleFrom(
@@ -436,8 +506,12 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
             const SizedBox(height: 8),
             FilledButton.tonalIcon(
               onPressed: () {
-                Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (_) => const MistakesScreen()),
+                unawaited(
+                  _exitWithInterstitial(() {
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(builder: (_) => const MistakesScreen()),
+                    );
+                  }),
                 );
               },
               icon: const PhosphorIcon(
@@ -482,8 +556,12 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
           if (result.wrongCount > 0) ...[
             FilledButton.tonalIcon(
               onPressed: () {
-                Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (_) => const MistakesScreen()),
+                unawaited(
+                  _exitWithInterstitial(() {
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(builder: (_) => const MistakesScreen()),
+                    );
+                  }),
                 );
               },
               icon: const PhosphorIcon(
@@ -533,8 +611,12 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
         if (result.wrongCount > 0) ...[
           FilledButton.icon(
             onPressed: () {
-              Navigator.of(context).pushReplacement(
-                MaterialPageRoute(builder: (_) => const MistakesScreen()),
+              unawaited(
+                _exitWithInterstitial(() {
+                  Navigator.of(context).pushReplacement(
+                    MaterialPageRoute(builder: (_) => const MistakesScreen()),
+                  );
+                }),
               );
             },
             icon: const PhosphorIcon(
@@ -558,8 +640,12 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
           const SizedBox(height: 8),
           OutlinedButton.icon(
             onPressed: () {
-              Navigator.of(context).pushReplacement(
-                MaterialPageRoute(builder: (_) => const FlashcardsScreen()),
+              unawaited(
+                _exitWithInterstitial(() {
+                  Navigator.of(context).pushReplacement(
+                    MaterialPageRoute(builder: (_) => const FlashcardsScreen()),
+                  );
+                }),
               );
             },
             icon: const PhosphorIcon(PhosphorIconsRegular.cards, size: 18),

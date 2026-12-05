@@ -234,6 +234,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-190** | **Deneme 2.0: Sabit, Özgün 120 Soruluk KPSS GY-GK Denemesi & Eski Dinamik Denemelerin Kaldırılması** | Denemeler listesindeki, konu havuzundan anlık seçilen eski denemeler (Tam #1/#2, GK oturum, kamp, 15 dk, mini, çeldirici avı) kaldırıldı (Pratik Merkezi'ndeki Çeldirici Avı modu kalır); yerine ÖSYM sırasında, özel yazılmış 120 soru / 130 dk "Sınavist KPSS GY-GK Denemesi 1" geldi (tüm düzeyler, ücretsiz). Veri `mock_exams` + `mock_exam_items`, sorular `question_type = 'mock_exam'` (konu testlerine karışmaz). Kaynak `docs/denemeler/gygk_01/`, derleyici `tools/mock_exam/build_mock_exam.mjs`, migration `18_task190_mock_exams.sql`. Branş denemeleri korunur | 🟢 **Tamamlandı (Eşlenik)** — migration SQL Editor'de çalıştırılmalı | ✅ | ✅ |
 | **TASK-191** | **Web Ana Sayfa: "Her Cihazda" GSAP Cihaz Vitrini (Web · Telefon · Tablet)** | Landing sayfasında `#ozellikler` bölümünden sonra `#cihazlar`: masaüstünde pinli, kaydırmaya bağlı (scrub) 4 adımlı sahne — tarayıcı (`web-panel`), telefon (`mobile-deneme`), tablet (`tablet-home` → `tablet-deneme` geçişi) ve üçünün katmanlı "tek hesap, kaldığın yerden" kompozisyonu; <1024px veya hareket azaltmada statik kartlar. Yeni `TabletBezel`/`TabletFrame`, `tablet-*` ekran görüntüleri, üst menüye "Cihazlar" linki. Yalnızca web vitrini | 🟢 **Tamamlandı (Web)** | ✅ | 🚫 |
 | **TASK-192** | **Apple ile Giriş: Hesap Silmede Apple Yetkisinin İptali (App Store 5.1.1(v))** | Apple ile girişte `provider_refresh_token` istemciye kapalı `apple_oauth_tokens` tablosuna (`store_apple_refresh_token` RPC) yazılır; hesap silinmeden önce `revoke-apple-token` Edge Function'ı Apple `POST /auth/revoke` ile yetkiyi iptal eder (en iyi çaba, silmeyi engellemez) | 🟢 **Tamamlandı (Eşlenik · `20` SQL, Edge Function deploy ve Apple gizli değişkenleri kullanıcıda)** | ✅ | ✅ |
+| **TASK-193** | **Kademeli Reklam Politikası: Yeni Kullanıcı Balayı, Faz Geçişleri & Sunucu Taraflı Reklam Ödülü** | Kurallar [`docs/ad_policy.md`](ad_policy.md): ilk 3 aktif gün hiç reklam yok, kota bitince reklamsız "Hoş geldin hediyesi" +20 (günde 1); 4.–10. aktif gün yalnızca isteğe bağlı ödüllü reklam (+20, günde en çok 5); 11. aktif gün + 14. takvim günü sonrası günde en çok 2, 25. aktif gün + 30. takvim günü sonrası en çok 4 geçiş reklamı (yalnızca test sonucundan çıkışta; yayında kapalı başlar, deneyle açılır). İki platform aynı saf karar fonksiyonunu (`ad_policy.dart` / `ad-policy.ts`) ve `ad_policy.json` parity fixture'ını kullanır; sayaçlar `user_ad_state` tablosunda, ayarlar `app_config.ad_policy`'de, ek soru hakkı yalnızca `claim_welcome_gift` / `claim_ad_reward` RPC'leriyle verilir. Migration: `21_task193_ad_policy.sql`. İstemler: [`docs/gorev_istemleri/TASK-193_gemini.md`](gorev_istemleri/TASK-193_gemini.md) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-194** | **Karalama Kâğıdı: Matematik Sorularında Kalemle Çözüm Alanı (Tablet · Telefon · Web)** | Uygun sorularda (Matematik & Geometri vb. veya şekilli soru) "Karala" ile açılan çizim kâğıdı: ekran boyutuna göre 3 düzen (yatay tablet/masaüstü: soru solda dar panel + kâğıt; dikey tablet: soru üstte daraltılabilir; telefon: soru şeridi kâğıdın üstüne açılır), kalem (3 kalınlık × 4 renk), fosforlu, kısmi/tüm çizgi silgisi, geri al/yinele, 5 sayfa, kareli/çizgili/düz kâğıt, avuç içi reddi (ilk kalem dokunuşunda), cevap şeridi (A–E + Onayla/Sonraki). Karalamalar yalnızca bellekte, Supabase değişikliği yok; ortak kurallar `docs/parity_fixtures/scratchpad.json`. Spesifikasyon ve istemler: [`docs/gorev_istemleri/TASK-194_karalama_kagidi.md`](gorev_istemleri/TASK-194_karalama_kagidi.md) | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
@@ -247,7 +248,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
   5. `TASK-164`: Yayın Öncesi Mağaza Uyumluluk Kapısı (`app-store-audit`) (`📱 ❌ · 🌐 ❌`)
 - **Sonradan İptal Edilen / Başka Görevle Değiştirilen Eski Görevler (`➖` / `➖` — Ele Alınmıyor):** `TASK-11`, `TASK-12`, `TASK-14`–`TASK-17`, `TASK-31`–`TASK-33`, `TASK-56` (*eski tema/Lucide/MascotCoachBanner katmanı -> `TASK-66`, `TASK-67`, `TASK-68`, `TASK-107 - TASK-108`, `TASK-112` ile yenilendi*), `TASK-30` (*eski GK Onboarding -> `TASK-131` ile yenilendi*), `TASK-64` (*tekil konu indirme ikonu -> `TASK-75` ile sadeleştirildi*), `TASK-78` (*Pomodoro Stüdyosu `824eac4` ile kaldırıldı; Geri Sayım `TASK-126`'da*), `TASK-110` (*tempo adaptasyonu -> `TASK-116` ile yenilendi*), `TASK-111` (*GY 'Yakında' vitrini -> `TASK-133` ile gerçek müfredata geçti*), `TASK-119` (*Auth-First kapısı -> `TASK-155` Misafir Öncelikli Açılış ile iptal edildi*), `TASK-140` (*Ortak GY-GK B Grubu üretimi `TASK-165..178` ile tamamlandı; son rötuşlar `TASK-180`'de*), `TASK-156` (*Flutter Web Wasm SEO -> `kadro-web` Next.js ayrışmasıyla iptal edildi*).
 - **⏸️ İleri Faza Ertelenenler ("Çok Yakında" Kapsamı — Şu An Başlanmayacak):** `TASK-139`, `TASK-141`–`TASK-144` (E-KPSS, DHBT, MEB-AGS + ÖABT, KPSS A Grubu veri üretimi & çoklu sınav linter), `*[GELECEK FAZ]*` (Pazar 20:00 Canlı KPSS Denemesi).
-- **Diğer Bekleyen / Kısmi Kalemler:** `TASK-40` & `TASK-99` (🌐 Web ödeme — `iyzico`, kullanıcı kararıyla ertelendi), `TASK-152` (🌐 Web Billing + Vercel), `TASK-161` (`🟢 Tamamlandı (Eşlenik): 🌐 ✅ · 📱 ✅`).
+- **Diğer Bekleyen / Kısmi Kalemler:** `TASK-193` (Kademeli Reklam Politikası — `📱 ✅ · 🌐 ✅`; yalnızca 🌐 ADIM 3 web reklam adaptörü + çerez onayı, Google Ad Manager hesabı hazır olunca), `TASK-40` & `TASK-99` (🌐 Web ödeme — `iyzico`, kullanıcı kararıyla ertelendi), `TASK-152` (🌐 Web Billing + Vercel), `TASK-161` (`🟢 Tamamlandı (Eşlenik): 🌐 ✅ · 📱 ✅`).
 - **🌐 Web'e Özgü, `kadro-web`'de Takip Edilenler (Mobil `🚫`):** `TASK-145`, `TASK-146`, `TASK-147`, `TASK-149`, `TASK-151` (`Web ✅`) ve `TASK-152` (`Web ❌`: `06_web_subscriptions.sql` uygulandı, **`iyzico` Web Billing + Vercel** kullanıcı kararıyla ertelendi). Tablet ortak düzenlerini koruyan `TASK-148` ve `TASK-150` *(iptal edilen Pomodoro hariç)* her iki platformda da `✅`'tir.
 - **🟡 Kısmi — Mobil'de Aktif Olup Web'de Kalan Ödeme Kalemleri (`Web ❌ · Mobil ✅`):** `TASK-40` & `TASK-99` *(aktif web kredi kartı ödeme adımı `iyzico` kullanıcı talebiyle ertelendi; mevcut `PRO` kontrolleri `profiles.is_pro` ve `user_subscriptions` üzerinden aktiftir)*. Eşlenik hale getirilen görevler (`TASK-29`, `TASK-37`, `TASK-39`, `TASK-47`, `TASK-48`, `TASK-52`, `TASK-57`, `TASK-65`, `TASK-68`, `TASK-76`, `TASK-90`, `TASK-94`, `TASK-113`, `TASK-116`, `TASK-121`, `TASK-124`, `TASK-130`–`TASK-138`, `TASK-154`, `TASK-155`, `TASK-157`–`TASK-159`, `TASK-162`, `TASK-163`, `TASK-165`–`TASK-168`, `TASK-172`, `TASK-174`–`TASK-176`) `kadro-web` üzerinde uygulanıp **`Web ✅`** durumuna geçirildi.
 - **📱 Mobile Özgü Native / Mağaza Kalemleri (`Web 🚫 · Mobil ✅`):** `TASK-41` & `TASK-88` (AdMob Ödüllü Reklam & Play Store release), `TASK-43` & `TASK-97` (Yerel bildirimler & Sentry), `TASK-54` (App Icon & Native Splash), `TASK-55` (Kadro PRO çevrimdışı indirme), `TASK-96` (`FLAG_SECURE` ekran görüntüsü koruması), `TASK-98` (Google Play In-App Review), `TASK-100 - TASK-106` *(Android keystore/release mobil özgü; Sync, Geri Sayım ve Otomatik Plan her iki tarafta aktif)*.
@@ -7793,6 +7794,81 @@ ADIM 2: `public-cache.ts` (`unstable_cache` / revalidate) isabet oranını, TTFB
 
 #### 🌐 Web Kapsamı (yapıldı)
 - `src/lib/supabase/apple-token-revocation.ts`: aynı üç işlev; `auth/callback/route.ts` `exchangeCodeForSession` sonrası jetonu saklar, `deleteOwnAccountAction` RPC'den önce iptali çağırır. `database.types.ts`'e `store_apple_refresh_token` eklendi.
+
+---
+
+### 📦 TASK-193: Kademeli Reklam Politikası — Yeni Kullanıcı Balayı, Faz Geçişleri & Sunucu Taraflı Reklam Ödülü
+
+- **Durum:** 🟢 Tamamlandı (Eşlenik) · 🌐 Web ✅ · 📱 Mobil ✅
+- **Amaç:** Yeni kullanıcı ilk günlerinde uygulamayı reklamsız yaşasın, reklam yükü kullanım arttıkça kontrollü ve tavanlı olarak artsın; aynı hesap iki platformda aynı fazda, aynı kota ve aynı reklam sayaçlarıyla çalışsın.
+- **Platform Uygulanabilirliği:** Ortak (karar fonksiyonu, kota, sayaçlar ve RPC'ler ortak; reklam teslim adaptörü platforma özgü: mobil AdMob, web Google Ad Manager GPT)
+- **Kurallar (tek kaynak):** [`docs/ad_policy.md`](ad_policy.md). Bu paket yalnızca uygulama adımlarını içerir; sayılar ve karar sırası o dosyadadır, burada tekrar yazılmaz.
+- **Gemini istemleri (sıralı):** [`docs/gorev_istemleri/TASK-193_gemini.md`](gorev_istemleri/TASK-193_gemini.md) — İstem 1 (SQL + fixture) → kullanıcı migration'ı çalıştırır → İstem 2 (Mobil) ve İstem 3 (Web).
+- **İnceleme düzeltmeleri (2026-12-05):**
+  - `22_task193_limit_trigger_fix.sql` (çalıştırıldı): `prevent_daily_free_limit_tampering` `security invoker` yapıldı; `security definer` iken `current_user` hep `postgres` olduğundan koruma hiç çalışmıyordu.
+  - `23_xp_trigger_fix.sql`: aynı hata XP tetikleyicisinde de vardı; düzeltildi (aşırı artış hata fırlatmak yerine sessizce geri alınır, lig adı XP'den sunucuda hesaplanır).
+  - Web: günlük limit `/coz` ve `/panel`'de profildeki (dünden kalmış olabilecek) `daily_free_limit` yerine bugünkü `user_ad_state`'ten tek formülle (`computeTodayFreeLimit`) hesaplanır.
+  - Karar: 120 soruluk deneme sınavı (`mock_exam`) günlük ücretsiz kotaya sayılmaya devam eder (kullanıcı kararı).
+
+#### 🔗 Ortak Sözleşme (İki platform birebir uyar)
+- **Supabase (`docs/supabase_migrations/21_task193_ad_policy.sql`):**
+  - `public.app_config` tablosuna `ad_policy jsonb` kolonu; varsayılan değer `ad_policy.md` §10.1 JSON'u (`interstitials_enabled: false`, `interstitial_rollout_percent: 0`).
+  - `public.user_ad_state` (kullanıcı başına 1 satır, kolonlar §10.2). RLS: kullanıcı yalnızca kendi satırını okur; yazma yalnızca `security definer` RPC'lerle. `bucket` (0–99) satır oluşurken sunucuda rastgele atanır, değişmez. Var olan kullanıcılar için `first_active_date` / `active_days` / `last_active_date`, `quiz_sessions` geçmişinden (Türkiye günü) doldurulur.
+  - Yeni RPC'ler (§10.3): `claim_welcome_gift(p_event_id uuid)`, `claim_ad_reward(p_event_id uuid, p_platform text)`, `record_interstitial(p_event_id uuid, p_platform text)`. Üçü de `p_event_id` ile tekrar gönderime dayanıklı, Türkiye gününü sunucuda hesaplar (`now() at time zone 'Europe/Istanbul'`), `ad_day` farklıysa günlük sayaçları sıfırlar ve güncel `{ daily_free_limit, user_ad_state }` döner.
+  - `record_quiz_result` genişler: `p_session` içine isteğe bağlı `quiz_kind` alanı (`topic_test` | `mistake_review` | `branch_mock` | `mock_exam` | `lesson_check`). Alan yoksa test geçiş reklamı için uygun sayılmaz (güvenli varsayılan). RPC aktif gün, `last_active_date`, `lapse_return_date` (§8.1), `quizzes_today` ve `quizzes_since_last_interstitial` sayaçlarını günceller.
+  - `get_sync_bundle` (TASK-189) yanıtına `user_ad_state` ve `app_config.ad_policy` eklenir; `import_guest_progress` misafir reklam durumunu §8.3 kuralıyla (`active_days` max, `first_active_date` min) birleştirir.
+- **Veri formatı:** `docs/web_sync_prompt.md` içine `user_ad_state` alanları ve `quiz_kind` değerleri eklenir.
+- **İş kuralları:** `ad_policy.md` §5 (fazlar), §6 (kota: temel 30, ödül +20, günde en çok 5 ödül, balayında günde 1 reklamsız +20 hediye), §7 (geçiş reklamı yer ve karar sırası), §8 (özel durumlar). **İstemci `daily_free_limit` değerini artık doğrudan yazmaz**; limit yalnızca RPC'lerle artar.
+- **Eşleniklik örnekleri:** `docs/parity_fixtures/ad_policy.json`: §12'deki 22 vaka + `default_config` (kod içindeki varsayılan sabitin §10.1 ile aynı olduğu da doğrulanır).
+
+#### 📱 Mobil Kapsamı (`kadro` — Flutter)
+```text
+GÖREV: TASK-193 — Kademeli Reklam Politikası (Mobil / Flutter)
+ÖNEMLİ: GEMINI.md kurallarına birebir uy. Kurallar docs/ad_policy.md içindedir; Ortak Sözleşme bölümünün dışına çıkma. Bitince flutter-verify adımlarını çalıştır ve task-board'da yalnızca "Mobil de Yapıldı" kolonunu güncelle.
+ADIM 1: Karar fonksiyonu
+- lib/core/services/ad_policy.dart: saf Dart (Flutter importu yok). `AdPolicyConfig` (fromJson + `AdPolicyConfig.defaults` = ad_policy.md §10.1), `AdPolicyInput`, `AdPolicyDecision { phase, quotaExhausted, quotaOffer, rewardedRemaining, interstitialShow, interstitialReason }`, `AdPhase` ve `QuotaOffer` enum'ları, `resolveAdPolicy(input, config)` (§11 sözde kodu birebir; kural sırası ve engel kodları aynı).
+- test/parity_fixtures_test.dart: docs/parity_fixtures/ad_policy.json vakalarını ve default_config eşitliğini doğrula.
+ADIM 2: Durum ve ayarlar
+- `user_ad_state` + `ad_policy` açılış paketinden (get_sync_bundle) okunur; misafirde LocalStorageService içinde yerel tutulur.
+- Cihaz yüksek su işareti: `kadro_device_ad_state` anahtarı (en büyük activeDays, en eski firstActiveDate); karar girdisi max(hesap, cihaz) ile beslenir (§8.4).
+- record_quiz_result çağrısına `quiz_kind` eklenir (konu testi, yanlış defteri, branş denemesi, sabit deneme, kontrol soruları ayrımı).
+ADIM 3: Kota bitince ekran
+- quiz_screen.dart: `_bypassDailyQuestionLimit = false`.
+- PaywallScreen: `quotaOffer` değerine göre üç durum (§6.2 metinleri): `welcome_gift` (reklamsız hediye butonu), `rewarded` (ödüllü reklam + kalan hak), `pro_only`. Reklam yüklenmemişse buton pasif "Şu an reklam bulunamadı" (§6.4). `warmup` fazında kota ilk kez bittiğinde tek seferlik balayı bitiş kartı (§6.3; bayrak yerel).
+- UserPreferencesNotifier.rewardExtraQuestions kaldırılır; yerine `claim_ad_reward` / `claim_welcome_gift` RPC çağrısı (çevrimdışıysa yerelde hemen tanımla + SyncOutbox kuyruğu; sunucu tavanı aşılmışsa sonraki eşitlemede sunucu değeri geçerli).
+ADIM 4: Geçiş reklamı (yayında kapalı)
+- AdService: InterstitialAd yükleme/gösterme; reklam birimi `--dart-define ADMOB_ANDROID_INTERSTITIAL_ID` / `ADMOB_IOS_INTERSTITIAL_ID` (config/release.example.json'a anahtar ekle; debug'da Google test kimliği). Yalnızca faz regular/mature iken önceden yükle; UMP/ATT kuralları aynen geçerli.
+- QuizResultScreen: kullanıcı sonuç ekranından çıkarken `resolveAdPolicy(...).interstitialShow` true ve reklam yüklüyse göster, gerçekten gösterildiyse `record_interstitial` çağır; reklam kapanınca hedef ekrana git.
+ADIM 5: Uyumluluk
+- Profil > Hukuki & Gizlilik: "Uygunsuz bir reklam bildir" girişi (destek@sinavist.app; Apple 2.5.18).
+- docs/legal/*.md kaynaklı metinlerde değişiklik gerekiyorsa `node tools/legal/build_legal_texts.mjs` ile yeniden üret (üretilmiş dosyaları elle düzenleme).
+```
+
+#### 🌐 Web Kapsamı (`kadro-web` — Next.js)
+```text
+GÖREV: TASK-193 — Kademeli Reklam Politikası (Web / Next.js)
+ÖNEMLİ: kadro-web/AGENTS.md kurallarına birebir uy. Kurallar ../kadro/docs/ad_policy.md içindedir; Ortak Sözleşme bölümünün dışına çıkma. Bitince lint/test adımlarını çalıştır ve ../kadro/docs/task-board.md içinde yalnızca "Web de Yapıldı" kolonunu güncelle.
+ADIM 1: Karar fonksiyonu
+- src/domain/ad-policy.ts: saf TS, mobil ile aynı tipler, `DEFAULT_AD_POLICY` (= ad_policy.md §10.1) ve `resolveAdPolicy` (§11 birebir).
+- tests/parity/parity.test.ts: ad_policy.json vakaları + default_config eşitliği (`npm run test:parity`).
+ADIM 2: Durum ve kota ekranı
+- `user_ad_state` + `ad_policy` sync bundle'dan (src/domain/sync-bundle.ts) okunur; misafirde localStorage `kadro_device_ad_state` (§8.3, §8.4).
+- src/app/(app)/coz/actions.ts: record_quiz_result'a `quiz_kind` eklenir; doğrudan `daily_free_limit` yazımı kaldırılır.
+- src/features/quiz/quiz-studio-workspace.tsx "Günlük Ücretsiz Kota Doldu" diyaloğu `quotaOffer`'a göre: `welcome_gift` → `claim_welcome_gift` (webde de çalışır), `rewarded` → web reklamı yokken `pro_only` görünümü + "Mobil uygulamada kısa bir reklamla 20 soru daha kazanabilirsin." (§9.3), `pro_only`.
+- src/features/pro/pro-workspace.tsx SSS metnindeki webde ödüllü reklam vaadini §9.3'e göre düzelt.
+ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır olunca; o zamana kadar yapılmaz)
+- Çerez bildirimi gerçek onay penceresine dönüşür (KVKK açık rıza; AEA/BK için Google sertifikalı CMP); onay yoksa reklam yok.
+- GPT Rewarded adaptörü (`OutOfPageFormat.REWARDED`; `null` dönerse teklif yok), `RewardedSlotGrantedEvent` → `claim_ad_reward`. Web geçiş reklamı yalnızca §7.1'deki tek noktayla sınırlanabiliyorsa açılır, aksi halde kapalı kalır.
+- legal metinler ("yalnızca mobil uygulamada" ifadeleri, çerez politikası) kadro/docs/legal kaynağından güncellenip yeniden üretilir.
+```
+
+#### ✅ Kabul Kriterleri
+- [ ] Yeni hesapla ilk 3 aktif gün hiçbir reklam teklifi görülmüyor; kota bitince reklamsız +20 hediye günde 1 kez alınabiliyor (iki platformda)
+- [ ] 4. aktif günden itibaren kota bitince ödüllü reklam (mobil) / PRO + mobil yönlendirme (web) gösteriliyor; günde 5 ödülden sonra yalnızca PRO teklifi kalıyor
+- [ ] Aynı hesapla telefonda alınan ödül/hediye webde de sayılıyor; günlük tavan iki platformun toplamına uygulanıyor; istemci `daily_free_limit` yazamıyor
+- [ ] `interstitials_enabled: false` iken hiçbir koşulda geçiş reklamı yok; açıkken yalnızca test sonucundan çıkışta ve §7.3 kurallarına göre gösteriliyor
+- [ ] Yeni hesap açmak veya oturumu kapatıp açmak aynı cihazda balayını yeniden başlatmıyor
+- [ ] `docs/parity_fixtures/ad_policy.json` vakaları iki depodaki eşleniklik testlerinde yeşil
 
 ---
 

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:kadro/core/services/ad_policy.dart';
 import 'package:kadro/features/flashcards/data/models/flashcard_review_progress.dart';
 import 'package:kadro/features/mistakes/data/models/mistake_review_entry.dart';
 import 'package:kadro/features/planner/data/models/planner_sync_snapshot.dart';
@@ -828,8 +829,121 @@ class LocalStorageService {
     }
   }
 
+  // --- 9. Kademeli Reklam Politikası Yerel Durumu & Cihaz Yüksek Su İşareti (TASK-193) ---
+
+  static const String _keyDeviceAdState = 'kadro_device_ad_state';
+  static const String _keyUserAdState = 'kadro_user_ad_state_v1';
+  static const String _keyAdPolicyConfig = 'kadro_ad_policy_config_v1';
+  static const String _keyWarmupNoticeSeen = 'kadro_ad_warmup_notice_seen_v1';
+
+  /// Cihaz düzeyinde yüksek su işaretini okur (`kadro_device_ad_state`).
+  Future<DeviceAdWatermark> loadDeviceAdWatermark() async {
+    try {
+      final prefs = await _getPrefs();
+      if (prefs == null) return DeviceAdWatermark.empty;
+      final raw = prefs.getString(_keyDeviceAdState);
+      if (raw == null || raw.isEmpty) return DeviceAdWatermark.empty;
+      final decoded = jsonDecode(raw);
+      if (decoded is Map) {
+        return DeviceAdWatermark.fromJson(Map<String, dynamic>.from(decoded));
+      }
+    } catch (e) {
+      debugPrint('loadDeviceAdWatermark hatası: $e');
+    }
+    return DeviceAdWatermark.empty;
+  }
+
+  /// Cihaz yüksek su işaretini yalnızca ileri yönde (monotonik) saklar.
+  Future<void> saveDeviceAdWatermark(DeviceAdWatermark watermark) async {
+    try {
+      final prefs = await _getPrefs();
+      if (prefs == null) return;
+      await prefs.setString(_keyDeviceAdState, jsonEncode(watermark.toJson()));
+    } catch (e) {
+      debugPrint('saveDeviceAdWatermark hatası: $e');
+    }
+  }
+
+  /// Kullanıcının (veya misafirin) yerel reklam durumunu okur.
+  Future<UserAdState> loadUserAdState() async {
+    try {
+      final prefs = await _getPrefs();
+      if (prefs == null) return UserAdState.empty;
+      final raw = prefs.getString(_keyUserAdState);
+      if (raw == null || raw.isEmpty) return UserAdState.empty;
+      final decoded = jsonDecode(raw);
+      if (decoded is Map) {
+        return UserAdState.fromJson(Map<String, dynamic>.from(decoded));
+      }
+    } catch (e) {
+      debugPrint('loadUserAdState hatası: $e');
+    }
+    return UserAdState.empty;
+  }
+
+  /// Kullanıcının (veya misafirin) yerel reklam durumunu yazar.
+  Future<void> saveUserAdState(UserAdState state) async {
+    try {
+      final prefs = await _getPrefs();
+      if (prefs == null) return;
+      await prefs.setString(_keyUserAdState, jsonEncode(state.toJson()));
+    } catch (e) {
+      debugPrint('saveUserAdState hatası: $e');
+    }
+  }
+
+  /// Sunucudan en son alınan `app_config.ad_policy` yapılandırmasını okur.
+  Future<AdPolicyConfig> loadAdPolicyConfig() async {
+    try {
+      final prefs = await _getPrefs();
+      if (prefs == null) return AdPolicyConfig.defaults;
+      final raw = prefs.getString(_keyAdPolicyConfig);
+      if (raw == null || raw.isEmpty) return AdPolicyConfig.defaults;
+      final decoded = jsonDecode(raw);
+      if (decoded is Map) {
+        return AdPolicyConfig.fromJson(Map<String, dynamic>.from(decoded));
+      }
+    } catch (e) {
+      debugPrint('loadAdPolicyConfig hatası: $e');
+    }
+    return AdPolicyConfig.defaults;
+  }
+
+  /// Sunucudan alınan `app_config.ad_policy` yapılandırmasını önbelleğe yazar.
+  Future<void> saveAdPolicyConfig(AdPolicyConfig config) async {
+    try {
+      final prefs = await _getPrefs();
+      if (prefs == null) return;
+      await prefs.setString(_keyAdPolicyConfig, jsonEncode(config.toJson()));
+    } catch (e) {
+      debugPrint('saveAdPolicyConfig hatası: $e');
+    }
+  }
+
+  /// `warmup` fazında balayı bitiş bildiriminin daha önce görülüp görülmediğini okur.
+  Future<bool> loadWarmupNoticeSeen() async {
+    try {
+      final prefs = await _getPrefs();
+      return prefs?.getBool(_keyWarmupNoticeSeen) ?? false;
+    } catch (e) {
+      debugPrint('loadWarmupNoticeSeen hatası: $e');
+      return false;
+    }
+  }
+
+  /// `warmup` fazında balayı bitiş bildiriminin görüldüğünü kaydeder.
+  Future<void> saveWarmupNoticeSeen(bool seen) async {
+    try {
+      final prefs = await _getPrefs();
+      await prefs?.setBool(_keyWarmupNoticeSeen, seen);
+    } catch (e) {
+      debugPrint('saveWarmupNoticeSeen hatası: $e');
+    }
+  }
+
   /// Test izolasyonu veya fabrika ayarlarına dönüş için aktif oturum anahtarlarını temizler.
-  /// Cihaz günlük kota sayacı (`kadro_device_daily_quota`) suistimali önlemek için korunur.
+  /// Cihaz günlük kota sayacı (`kadro_device_daily_quota`) ve cihaz reklam
+  /// yüksek su işareti (`kadro_device_ad_state`) suistimali önlemek için korunur.
   Future<void> clearAll() async {
     try {
       final prefs = await _getPrefs();
@@ -849,6 +963,7 @@ class LocalStorageService {
       await prefs.remove(_keyCurrentAffairsReadIds);
       await prefs.remove(_keyCurrentAffairsBookmarkedIds);
       await prefs.remove(_keyTopicLessonProgress);
+      await prefs.remove(_keyUserAdState);
       final allKeys = prefs.getKeys();
       for (final key in allKeys) {
         if (key.startsWith('kadro_planner_day_tasks_') ||

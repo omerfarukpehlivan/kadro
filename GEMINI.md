@@ -13,6 +13,7 @@ This project (**Sınavist**, working name *Kadro*) is a commercial KPSS preparat
     - **KPSS A Grubu (`P4–P48`):** 9 Alan Bilgisi testi (Hukuk, İktisat, Maliye, Muhasebe, İşletme, Kamu Yönetimi, Uluslararası İlişkiler, ÇEKO, İstatistik; 40'ar soru).
   - **Kapsam & Ad Uzayı Kuralı:** Çoklu sınav içerikleri `exam_scopes`, `sub_branch`, `education_level`, `disability_variant` ve `source_variant` alanlarıyla ayrıştırılır; aynı veya ortak dersler ad uzayı çakışması oluşturmadan kanonik isimlerle yönetilir.
 - **Gelir Modeli:** Hibrit Freemium (**Sınavist PRO** abonelik + günlük 30 soru limiti sonrası **Ödüllü Reklam** ile +20 soru).
+- **Reklam Politikası (tek kaynak `docs/ad_policy.md`):** Reklam sıklığı, yeni kullanıcı balayı (ilk 3 aktif gün reklamsız), faz geçişleri, geçiş reklamı yerleri/tavanları ve reklamla kazanılan kota mobil ve webde aynı karar fonksiyonuyla uygulanır. Reklamla ilgili her değişiklik önce bu dosyaya yazılır.
 - **Özgün İçerik Kuralı:** Sorular özgün olmalı; ÖSYM'nin telifli çıkmış sorularını birebir içerik olarak ekleme.
 - **"ÖSYM Çeldirici Tuzağı" (UWorld Modeli) Kuralı:** Hazırlanan tüm sınav türlerindeki soruların açıklamasında adayın en çok düşebileceği yanıltıcı şıkkı deşifre eden ve neden doğru sanıldığını açıklayan `distractorTrap` ("⚠️ ÖSYM Çeldirici Tuzağı") analizi yer almalıdır. Soru çözüm ekranında bu bölüm özel altın/kehribar uyarı rozetiyle öne çıkarılır.
 

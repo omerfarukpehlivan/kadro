@@ -126,6 +126,24 @@ Yanlış defterinde `isGraduated` olan soru çözülmüş sayılır (`is_resolve
 
 `profiles.is_pro` ve `subscriptions` tablosundan oku. Web'de satın alma akışı ayrıdır. PRO durumu hesap üzerinden iki platformda ortaktır.
 
+### 2.7 Kademeli Reklam Politikası ve Günlük Kota Koruması (`TASK-193`, `21_task193_ad_policy.sql`)
+
+Kurallar: `docs/ad_policy.md` (§5–§12). Eşleniklik örnekleri: `docs/parity_fixtures/ad_policy.json`.
+
+- **İstemci `profiles.daily_free_limit` değerini ARTIRAMAZ:** `profiles` üzerindeki `BEFORE UPDATE` tetikleyicisi (`trg_prevent_daily_free_limit_tampering`) istemci kaynaklı artışları sessizce eski değere döndürür. Günlük limit yalnızca aşağıdaki `SECURITY DEFINER` RPC'lerle artar; istemciler `syncUserPreferences` veya doğrudan `profiles.update` içinde `daily_free_limit` göndermemelidir.
+- **`public.user_ad_state` (kullanıcı başına 1 satır, yalnızca `SELECT` RLS):**
+  `user_id`, `first_active_date`, `active_days`, `last_active_date`, `lapse_return_date`, `pro_expired_date`, `bucket` (`0–99` deney kovası), `ad_day`, `welcome_gift_claimed`, `rewarded_today`, `last_rewarded_at`, `interstitials_today`, `last_interstitial_at`, `quizzes_today`, `quizzes_since_last_interstitial`, `updated_at`.
+- **`record_quiz_result` (`p_session.quiz_kind`):**
+  İsteğe bağlı `quiz_kind` alanı: `'topic_test' | 'mistake_review' | 'branch_mock' | 'mock_exam' | 'lesson_check'` (boş veya farklıysa `null` → geçiş reklamına uygun sayılmaz). Başarılı ve en az 1 cevaplı oturumda `user_ad_state` aktif gün / uzun ara / test sayaçları güncellenir ve yanıt JSON'una `ad_state` eklenir. Gün dönümünde `daily_free_limit`, `ad_today_free_limit` ile birleştirildiği için günün ilk testinden önce alınan ödüller kaybolmaz.
+- **Yeni RPC'ler (`authenticated` açık, `anon` kapalı; dönüş: `{ ok, duplicate, reason?, daily_free_limit, ad_state }`):**
+  - `claim_welcome_gift(p_event_id uuid, p_platform text default 'web')`: Balayı fazında (`active_days <= honeymoon_active_days`) günde 1 kez reklamsız `+20` soru (`ad_policy.enabled`'dan bağımsız). Hata kodları: `pro`, `not_honeymoon`, `already_claimed`.
+  - `claim_ad_reward(p_event_id uuid, p_platform text)`: `p_platform ∈ ('android','ios','web')`. Ödüllü reklam izlenince `+20` soru. Hata kodları: `pro`, `disabled`, `daily_cap`, `too_soon`.
+  - `record_interstitial(p_event_id uuid, p_platform text)`: Geçiş reklamı gösterim kaydı (`interstitials_today + 1`, `last_interstitial_at = now()`, `quizzes_since_last_interstitial = 0`).
+  - Üç RPC de `p_event_id` ile tekrar gönderime dayanıklıdır (`duplicate: true`); `claim_*` RPC'leri `profiles.daily_free_limit` değerini günceller, `profiles.last_study_date` değerine dokunmaz.
+- **Açılış paketi (`get_sync_bundle`) ve misafir aktarımı (`import_guest_progress`):**
+  - `get_sync_bundle` yanıtına her çağrıda `ad_state` (bugüne göre sıfırlanmış `user_ad_state` satırı) ve `ad_policy` (`app_config.global_config.ad_policy`) eklenir.
+  - `import_guest_progress` payload'ında `ad_state` varsa `first_active_date = least(...)`, `active_days = greatest(...)`, `last_active_date = greatest(...)` ile birleştirilir.
+
 ## 3. Çakışma ve canlı eşitleme (mobilde eksik olan, web'de yap)
 
 - Uygulama öne gelince (`visibilitychange` visible, pencere focus) ve her 60 sn'de bir, kullanıcı aktifken, `hydrateAllFromCloud()`'u **sessizce** (yükleme göstergesi olmadan) tekrar çalıştır.

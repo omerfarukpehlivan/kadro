@@ -130,6 +130,7 @@ class CloudSyncRepository {
     required QuizSessionRecord session,
     List<Map<String, dynamic>> attempts = const [],
     String sessionMode = 'topic_quiz',
+    String? quizKind,
     String? topic,
     bool applyProfile = true,
   }) async {
@@ -147,6 +148,7 @@ class CloudSyncRepository {
         'exam_scope': session.examScope,
         'session_title': session.title,
         'session_mode': sessionMode,
+        'quiz_kind': ?quizKind,
         'lesson': session.lesson,
         'topic': ?topic,
         'total_questions': session.totalQuestions,
@@ -254,6 +256,63 @@ class CloudSyncRepository {
   static const String outboxUpsertActiveAttempt = 'upsert_active_attempt';
   static const String outboxDeleteActiveAttempt = 'delete_active_attempt';
   static const String outboxUpsertMistake = 'upsert_mistake';
+  static const String outboxClaimWelcomeGift = 'claim_welcome_gift';
+  static const String outboxClaimAdReward = 'claim_ad_reward';
+  static const String outboxRecordInterstitial = 'record_interstitial';
+
+  /// Balayı hoş geldin hediyesini (`claim_welcome_gift`) kalıcı kuyrukla sunucuya iletir.
+  ///
+  /// Çevrimdışıysa kuyrukta bekler (`null` döner); çevrimiçiyse sunucunun
+  /// `{ ok, duplicate, reason?, daily_free_limit, ad_state }` yanıtını döner.
+  Future<Map<String, dynamic>?> claimWelcomeGift({
+    required String eventId,
+    required String platform,
+  }) => _enqueueAndFlushAdEvent(
+    type: outboxClaimWelcomeGift,
+    eventId: eventId,
+    platform: platform,
+  );
+
+  /// Ödüllü reklam hakkını (`claim_ad_reward`) kalıcı kuyrukla sunucuya iletir.
+  Future<Map<String, dynamic>?> claimAdReward({
+    required String eventId,
+    required String platform,
+  }) => _enqueueAndFlushAdEvent(
+    type: outboxClaimAdReward,
+    eventId: eventId,
+    platform: platform,
+  );
+
+  /// Geçiş reklamı gösterimini (`record_interstitial`) kalıcı kuyrukla sunucuya kaydeder.
+  Future<Map<String, dynamic>?> recordInterstitial({
+    required String eventId,
+    required String platform,
+  }) => _enqueueAndFlushAdEvent(
+    type: outboxRecordInterstitial,
+    eventId: eventId,
+    platform: platform,
+  );
+
+  Future<Map<String, dynamic>?> _enqueueAndFlushAdEvent({
+    required String type,
+    required String eventId,
+    required String platform,
+  }) async {
+    final client = SupabaseConfig.clientOrNull;
+    if (client == null || client.auth.currentUser == null) return null;
+    final queued = await SyncOutbox.instance.enqueue(type, {
+      'event_id': eventId,
+      'platform': platform,
+    });
+    if (!queued) return null;
+    final results = await SyncOutbox.instance.flush();
+    for (final response in results.values) {
+      if (response is Map && response['_event_id']?.toString() == eventId) {
+        return Map<String, dynamic>.from(response);
+      }
+    }
+    return null;
+  }
 
   /// Yarım test işlemleri aynı anahtarla kuyruğa girer; yalnızca en sonuncusu kalır.
   static const String activeAttemptDedupeKey = 'active_attempt';
@@ -386,6 +445,32 @@ class CloudSyncRepository {
               .eq('user_id', userId)
               .eq('attempt_id', op.payload['attempt_id'].toString());
           return const OutboxOpResult(OutboxOpOutcome.done);
+        case outboxClaimWelcomeGift:
+        case outboxClaimAdReward:
+        case outboxRecordInterstitial:
+          final eventId = op.payload['event_id']?.toString();
+          final platform = op.payload['platform']?.toString() ?? 'android';
+          if (eventId == null || eventId.isEmpty) {
+            return OutboxOpResult.drop;
+          }
+          try {
+            final response = await client.rpc(
+              op.type,
+              params: {'p_event_id': eventId, 'p_platform': platform},
+            );
+            final wrapped = response is Map
+                ? <String, dynamic>{
+                    ...Map<String, dynamic>.from(response),
+                    '_event_id': eventId,
+                  }
+                : <String, dynamic>{'_event_id': eventId};
+            return OutboxOpResult(OutboxOpOutcome.done, wrapped);
+          } on PostgrestException catch (e) {
+            if (_isMissingFunction(e)) {
+              return OutboxOpResult.drop;
+            }
+            rethrow;
+          }
         default:
           return OutboxOpResult.drop;
       }

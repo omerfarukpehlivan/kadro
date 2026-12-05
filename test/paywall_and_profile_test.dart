@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kadro/core/services/ad_policy_notifier.dart';
 import 'package:kadro/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
 import 'package:kadro/features/profile/presentation/profile_screen.dart';
@@ -74,6 +75,25 @@ void main() {
 
         final container = ProviderContainer();
         addTearDown(container.dispose);
+
+        // Alışma fazı (4. aktif gün) + günlük 30 soru kotası dolu sahte durum (TASK-193)
+        final today = AdPolicyNotifier.turkeyTodayYmd();
+        container
+            .read(adPolicyProvider.notifier)
+            .applyServerResponse(
+              adStateJson: {
+                'first_active_date': '2026-11-01',
+                'active_days': 4,
+                'last_active_date': today,
+                'ad_day': today,
+                'rewarded_today': 0,
+              },
+            );
+        for (var i = 0; i < 30; i++) {
+          container
+              .read(studyStatsProvider.notifier)
+              .recordAnswer(lesson: 'Tarih', isCorrect: true);
+        }
 
         await tester.pumpWidget(
           UncontrolledProviderScope(
@@ -179,6 +199,25 @@ void main() {
         final container = ProviderContainer();
         addTearDown(container.dispose);
 
+        // Alışma fazı (4. aktif gün) + günlük 30 soru kotası dolu sahte durum (TASK-193)
+        final today = AdPolicyNotifier.turkeyTodayYmd();
+        container
+            .read(adPolicyProvider.notifier)
+            .applyServerResponse(
+              adStateJson: {
+                'first_active_date': '2026-11-01',
+                'active_days': 4,
+                'last_active_date': today,
+                'ad_day': today,
+                'rewarded_today': 0,
+              },
+            );
+        for (var i = 0; i < 30; i++) {
+          container
+              .read(studyStatsProvider.notifier)
+              .recordAnswer(lesson: 'Tarih', isCorrect: true);
+        }
+
         await tester.pumpWidget(
           UncontrolledProviderScope(
             container: container,
@@ -231,6 +270,25 @@ void main() {
 
         final container = ProviderContainer();
         addTearDown(container.dispose);
+
+        // Alışma fazı (4. aktif gün) + günlük 30 soru kotası dolu sahte durum (TASK-193)
+        final today = AdPolicyNotifier.turkeyTodayYmd();
+        container
+            .read(adPolicyProvider.notifier)
+            .applyServerResponse(
+              adStateJson: {
+                'first_active_date': '2026-11-01',
+                'active_days': 4,
+                'last_active_date': today,
+                'ad_day': today,
+                'rewarded_today': 0,
+              },
+            );
+        for (var i = 0; i < 30; i++) {
+          container
+              .read(studyStatsProvider.notifier)
+              .recordAnswer(lesson: 'Tarih', isCorrect: true);
+        }
 
         await tester.pumpWidget(
           UncontrolledProviderScope(
@@ -314,6 +372,25 @@ void main() {
 
         final container = ProviderContainer();
         addTearDown(container.dispose);
+
+        // Alışma fazı (4. aktif gün) + günlük 30 soru kotası dolu sahte durum (TASK-193)
+        final today = AdPolicyNotifier.turkeyTodayYmd();
+        container
+            .read(adPolicyProvider.notifier)
+            .applyServerResponse(
+              adStateJson: {
+                'first_active_date': '2026-11-01',
+                'active_days': 4,
+                'last_active_date': today,
+                'ad_day': today,
+                'rewarded_today': 0,
+              },
+            );
+        for (var i = 0; i < 30; i++) {
+          container
+              .read(studyStatsProvider.notifier)
+              .recordAnswer(lesson: 'Tarih', isCorrect: true);
+        }
 
         await tester.pumpWidget(
           UncontrolledProviderScope(
