@@ -39,7 +39,7 @@ insert into public.questions (
 ('0a946a55-ed67-5faf-8a6e-5eb8335c9dae', 'Türkçe', 'Noktalama İşaretleri', 'multiple_choice', 1,
  '“Pazardan elma___ armut ve üzüm aldım.” cümlesinde boşluğa ne gelir?',
  '{"options":["Nokta","İki nokta","Soru işareti","Virgül","Kesme işareti"],"correctIndex":3}'::jsonb,
- 'Art arda sayılan eşya adları virgülle ayrılır. Elma ile armut arasına virgül gelir.',
+ 'Art arda sayılan meyve adları virgülle ayrılır. Elma ile armut arasına virgül gelir.',
  '"İki nokta" bir açıklama veya liste başlamadan önce kullanılır. Sayılan sözcükler arasına virgül konur.',
  array['ekpss_common']::text[], 'simplified', 4, false),
 -- ekpss-nkt-sd-005

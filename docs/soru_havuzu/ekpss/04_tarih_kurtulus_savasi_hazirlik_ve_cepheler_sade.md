@@ -404,3 +404,203 @@ Halkın kurduğu direniş birliklerine Kuvayımilliye denir. Bu birlikler düzen
 
 **Çeldirici Tuzağı:**
 "Hilafet Ordusu" da aynı yıllarda kurulmuştur. Ama o ordu milli mücadeleye karşı kurulmuştur.
+
+### ekpss-ksv-sd-021
+- zorluk: 1
+- dogru: A
+
+**Soru:**
+Kurtuluş Savaşı'nda Güney Cephesi'nde hangi devletle savaşıldı?
+
+**Şıklar:**
+A) Fransa
+B) Yunanistan
+C) Ermenistan
+D) Rusya
+E) Bulgaristan
+
+**Açıklama:**
+Güney Cephesi'nde bölge halkı Fransa ve iş birlikçilerine karşı direndi. Düzenli ordu olmadan büyük başarı kazanıldı.
+
+**Çeldirici Tuzağı:**
+"Yunanistan" ile Batı Cephesi'nde savaşıldı. Güney Cephesi'nde karşılaşılan işgalci devlet ise Fransa'dır.
+
+### ekpss-ksv-sd-022
+- zorluk: 1
+- dogru: B
+
+**Soru:**
+Güney Cephesi'ndeki direnişi nedeniyle "Kahraman" unvanı alan şehir hangisidir?
+
+**Şıklar:**
+A) Antep
+B) Maraş
+C) Urfa
+D) Adana
+E) Mersin
+
+**Açıklama:**
+Maraş halkı işgale karşı büyük bir direniş gösterdi. Bu nedenle şehre 1973 yılında "Kahraman" unvanı verildi.
+
+**Çeldirici Tuzağı:**
+"Antep" şehri direnişi nedeniyle "Gazi" unvanını aldı. "Kahraman" unvanı ise Maraş şehrine verilmiştir.
+
+### ekpss-ksv-sd-023
+- zorluk: 1
+- dogru: C
+
+**Soru:**
+Güney Cephesi'ndeki direnişi nedeniyle "Şanlı" unvanı alan şehir hangisidir?
+
+**Şıklar:**
+A) Maraş
+B) Antep
+C) Urfa
+D) Hatay
+E) Kilis
+
+**Açıklama:**
+Urfa halkı kendi gücüyle işgalcileri şehirden çıkardı. Bu kahramanlık nedeniyle şehre 1984 yılında "Şanlı" unvanı verildi.
+
+**Çeldirici Tuzağı:**
+"Maraş" şehrine "Kahraman" unvanı verilmiştir. "Şanlı" unvanını alan Güney Cephesi şehri ise Urfa'dır.
+
+### ekpss-ksv-sd-024
+- zorluk: 1
+- dogru: D
+
+**Soru:**
+İstiklal Marşı Türkiye Büyük Millet Meclisi'nde hangi yıl kabul edildi?
+
+**Şıklar:**
+A) 1919
+B) 1920
+C) 1922
+D) 1921
+E) 1923
+
+**Açıklama:**
+İstiklal Marşı 12 Mart 1921 tarihinde Meclis tarafından kabul edildi. Sözlerini Mehmet Akif Ersoy yazdı.
+
+**Çeldirici Tuzağı:**
+"1920" Türkiye Büyük Millet Meclisi'nin açıldığı yıldır. İstiklal Marşı ise bir yıl sonra, 1921'de kabul edildi.
+
+### ekpss-ksv-sd-025
+- zorluk: 2
+- dogru: E
+
+**Soru:**
+İstiklal Marşı'nın günümüzde okunan bestesini kim yaptı?
+
+**Şıklar:**
+A) Mehmet Akif Ersoy
+B) Ali Rıfat Çağatay
+C) Cemal Reşit Rey
+D) Ahmet Adnan Saygun
+E) Osman Zeki Üngör
+
+**Açıklama:**
+İstiklal Marşı'nın günümüzde çalınan bestesini Osman Zeki Üngör yaptı. Bu beste 1930 yılından beri kullanılıyor.
+
+**Çeldirici Tuzağı:**
+"Mehmet Akif Ersoy" İstiklal Marşı'nın sözlerini yazan şairdir. Günümüzdeki besteyi yapan sanatçı ise Osman Zeki Üngör'dür.
+
+### ekpss-ksv-sd-026
+- zorluk: 2
+- dogru: A
+
+**Soru:**
+Kurtuluş Savaşı'nda Sovyet Rusya ile imzalanan dostluk antlaşması hangisidir?
+
+**Şıklar:**
+A) Moskova Antlaşması
+B) Gümrü Antlaşması
+C) Ankara Antlaşması
+D) Mudanya Ateşkesi
+E) Sevr Antlaşması
+
+**Açıklama:**
+Moskova Antlaşması, 16 Mart 1921 tarihinde Sovyet Rusya ile imzalandı. Böylece doğu güvenliği ve diplomatik destek güçlendi.
+
+**Çeldirici Tuzağı:**
+"Gümrü Antlaşması" Doğu Cephesi'nde Ermenistan ile imzalandı. Sovyet Rusya ile imzalanan antlaşma Moskova Antlaşması'dır.
+
+### ekpss-ksv-sd-027
+- zorluk: 2
+- dogru: B
+
+**Soru:**
+Türkiye'nin doğu sınırını kesin olarak belirleyen 1921 antlaşması hangisidir?
+
+**Şıklar:**
+A) Gümrü Antlaşması
+B) Kars Antlaşması
+C) Ankara Antlaşması
+D) Lozan Antlaşması
+E) Mudanya Ateşkesi
+
+**Açıklama:**
+Kars Antlaşması, Sakarya Zaferi'nden sonra 13 Ekim 1921'de imzalandı. Bu antlaşma ile doğu sınırımız kesinleşti.
+
+**Çeldirici Tuzağı:**
+"Gümrü Antlaşması" doğuda imzalanan ilk antlaşmadır. Doğu sınırını kesin olarak çizen ise Kars Antlaşması'dır.
+
+### ekpss-ksv-sd-028
+- zorluk: 2
+- dogru: C
+
+**Soru:**
+Güney Cephesi'ndeki savaşı bitiren 1921 tarihli antlaşma hangisidir?
+
+**Şıklar:**
+A) Moskova Antlaşması
+B) Kars Antlaşması
+C) Ankara Antlaşması
+D) Gümrü Antlaşması
+E) Lozan Antlaşması
+
+**Açıklama:**
+1921 Ankara Antlaşması Fransa ile imzalandı. Bu antlaşma ile Güney Cephesi'ndeki savaş sona erdi.
+
+**Çeldirici Tuzağı:**
+"Kars Antlaşması" doğu sınırını kesinleştiren antlaşmadır. Güney Cephesi'ni kapatan ise Fransa ile yapılan Ankara Antlaşması'dır.
+
+### ekpss-ksv-sd-029
+- zorluk: 1
+- dogru: D
+
+**Soru:**
+Kurtuluş Savaşı'nda dünyaya doğru haber vermek için kurulan ajans hangisidir?
+
+**Şıklar:**
+A) İrade-i Milliye
+B) Hakimiyet-i Milliye
+C) Ceride-i Resmiye
+D) Anadolu Ajansı
+E) Albayrak Gazetesi
+
+**Açıklama:**
+Anadolu Ajansı, Mustafa Kemal'in öncülüğünde 6 Nisan 1920'de kuruldu. Kurtuluş mücadelesinin sesini dünyaya duyurdu.
+
+**Çeldirici Tuzağı:**
+"Hakimiyet-i Milliye" Ankara'da çıkarılan bir gazetedir. Haber ajansı olarak kurulan kurum ise Anadolu Ajansı'dır.
+
+### ekpss-ksv-sd-030
+- zorluk: 1
+- dogru: E
+
+**Soru:**
+Büyük Taarruz'da 9 Eylül 1922 günü düşmandan kurtarılan şehir hangisidir?
+
+**Şıklar:**
+A) Ankara
+B) Samsun
+C) Erzurum
+D) Sivas
+E) İzmir
+
+**Açıklama:**
+Türk ordusu Büyük Taarruz'da hızla ilerledi. 9 Eylül 1922 günü İzmir düşman işgalinden kurtarıldı.
+
+**Çeldirici Tuzağı:**
+"Samsun" Kurtuluş Savaşı'nın başladığı 19 Mayıs 1919 ile anılır. 9 Eylül 1922 günü kurtarılan şehir ise İzmir'dir.

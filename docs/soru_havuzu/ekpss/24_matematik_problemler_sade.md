@@ -171,7 +171,7 @@ E) 40
 Yüzde 10, sayının onda biri demektir. 200’ün onda biri 20 eder.
 
 **Çeldirici Tuzağı:**
-"190" lira indirimden sonra kalan paradır. Soruda yüzde 10’luk kısım soruluyor.
+"190" sayısı 200’den doğrudan 10 çıkarılınca bulunur. Soruda yüzde 10 hesaplanır.
 
 ### ekpss-yih-sd-009
 - zorluk: 2

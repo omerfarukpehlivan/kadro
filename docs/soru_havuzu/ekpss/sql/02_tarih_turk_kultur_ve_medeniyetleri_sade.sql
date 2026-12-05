@@ -1,5 +1,5 @@
 -- =============================================================================
--- E-KPSS · Tarih · Türk Kültür ve Medeniyetleri · sade · 20 soru
+-- E-KPSS · Tarih · Türk Kültür ve Medeniyetleri · sade · 30 soru
 -- Kaynak: docs/soru_havuzu/ekpss/02_tarih_turk_kultur_ve_medeniyetleri_sade.md (elle düzenlemeyin; derleyici üretir)
 --
 -- Sorular PASİF yüklenir (is_active = false): istemcilerde kapsam süzmeyen sorgu
@@ -153,7 +153,77 @@ insert into public.questions (
  '{"options":["Evliya Çelebi","Katip Çelebi","Piri Reis","Ali Kuşçu","Naima"],"correctIndex":0}'::jsonb,
  'Seyahatname''yi Evliya Çelebi yazmıştır. Kitapta gezdiği şehirleri ve insanları anlatır.',
  '"Katip Çelebi" adı Evliya Çelebi ile karıştırılabilir. Ama Katip Çelebi daha çok bilim kitapları yazmıştır.',
- array['ekpss_common']::text[], 'simplified', 20, false)
+ array['ekpss_common']::text[], 'simplified', 20, false),
+-- ekpss-tkm-sd-021
+('52103738-54bd-5009-b902-d4c6d5d33a9f', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 1,
+ 'Eski Türklerde cenaze törenine ne ad verilirdi?',
+ '{"options":["Yuğ","Toy","Kurultay","Otağ","Töre"],"correctIndex":0}'::jsonb,
+ 'Eski Türklerde ölen kişinin ardından yapılan cenaze törenine yuğ denirdi. Yuğ töreninde ağıtlar yakılırdı.',
+ '"Toy" sözcüğü de toplu bir törendir. Ama toy cenaze değil, şenlik ve ziyafet anlamındadır.',
+ array['ekpss_common']::text[], 'simplified', 21, false),
+-- ekpss-tkm-sd-022
+('aec90bf4-eb75-5d67-9784-6f56c7163b74', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 1,
+ 'Eski Türklerde devleti yönetme yetkisinin Tanrı''dan geldiği inancı nedir?',
+ '{"options":["Töre","Kut","Yuğ","Balbal","Boy"],"correctIndex":1}'::jsonb,
+ 'Eski Türklerde devleti yönetme yetkisinin Tanrı tarafından verildiğine inanılırdı. Bu inanca kut denirdi.',
+ '"Töre" devlet ve toplum yaşamını düzenleyen kurallardır. Yönetme yetkisinin kaynağı ise kut inancıdır.',
+ array['ekpss_common']::text[], 'simplified', 22, false),
+-- ekpss-tkm-sd-023
+('9c84633a-9e80-57db-84c5-4aa7dbdcc2c3', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 1,
+ 'Türk-İslam devletlerinde yoksullara ücretsiz yemek dağıtılan yer neresidir?',
+ '{"options":["Kervansaray","Bedesten","İmaret","Medrese","Külliye"],"correctIndex":2}'::jsonb,
+ 'İmaretler, yoksullara ve yolculara ücretsiz sıcak yemek dağıtılan aşevleridir. Vakıflar tarafından desteklenirdi.',
+ '"Bedesten" değerli malların satıldığı kapalı çarşıdır. Yemek dağıtılan hayır kurumu ise imarettir.',
+ array['ekpss_common']::text[], 'simplified', 23, false),
+-- ekpss-tkm-sd-024
+('723c48da-0894-5543-a273-fd55f46f6ec0', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 2,
+ 'Osmanlı Devleti''nde maliye işlerinden sorumlu en üst görevli kimdir?',
+ '{"options":["Kazasker","Nişancı","Reisülküttab","Defterdar","Kaptan-ı Derya"],"correctIndex":3}'::jsonb,
+ 'Defterdar, Osmanlı Devleti''nde hazineyi ve devlet bütçesini yöneten görevlidir. Gelir ve giderleri takip ederdi.',
+ '"Nişancı" padişahın fermanlarına tuğra çeker ve tapu kayıtlarını tutardı. Maliye işlerine ise defterdar bakardı.',
+ array['ekpss_common']::text[], 'simplified', 24, false),
+-- ekpss-tkm-sd-025
+('e29b622b-da03-5c58-87bc-506f1e82955b', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 2,
+ 'Osmanlı''da gelir karşılığı asker yetiştirilen toprak sistemi hangisidir?',
+ '{"options":["Vakıf","İltizam","Lonca","Malikane","Tımar"],"correctIndex":4}'::jsonb,
+ 'Tımar sisteminde toprağın geliri görevlilere verilirdi. Görevliler bu gelirle devlete atlı asker yetiştirirdi.',
+ '"Vakıf" geliri hayır işlerine ayrılan topraklardır. Asker yetiştirmeye dayalı toprak sistemi ise tımardır.',
+ array['ekpss_common']::text[], 'simplified', 25, false),
+-- ekpss-tkm-sd-026
+('386e135c-72d0-5e42-85f8-8d87a30cbe93', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 1,
+ 'Osmanlı kültüründe güzel yazı yazma sanatına ne ad verilir?',
+ '{"options":["Hat","Ebru","Çini","Minyatür","Tezhip"],"correctIndex":0}'::jsonb,
+ 'Hat, güzel yazı yazma sanatıdır. Bu sanatla uğraşan ustalara hattat adı verilirdi.',
+ '"Ebru" su yüzüne boya serperek kâğıda aktarma sanatıdır. Güzel yazı yazma sanatı ise hattır.',
+ array['ekpss_common']::text[], 'simplified', 26, false),
+-- ekpss-tkm-sd-027
+('c313d524-6310-5d8e-98a8-196d58d0a8b7', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 2,
+ 'El yazması kitapları altın ve boyayla süsleme sanatına ne denir?',
+ '{"options":["Çini","Tezhip","Kakmacılık","Oymacılık","Dokumacılık"],"correctIndex":1}'::jsonb,
+ 'Tezhip, kitap sayfalarının kenarlarını altın ve renkli boyalarla süsleme sanatıdır. Sanatçısına müzehhip denir.',
+ '"Çini" fırınlanmış toprağı süsleyerek duvar kaplama sanatıdır. Kitap süsleme sanatı ise tezhiptir.',
+ array['ekpss_common']::text[], 'simplified', 27, false),
+-- ekpss-tkm-sd-028
+('51215432-2b6d-53e1-8c3c-a2873fce217e', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 1,
+ 'Osmanlı''da ilk Türk matbaasını kuran öncü isim kimdir?',
+ '{"options":["Mimar Sinan","Piri Reis","İbrahim Müteferrika","Evliya Çelebi","Katip Çelebi"],"correctIndex":2}'::jsonb,
+ 'İbrahim Müteferrika, Lale Devri''nde ilk Türk matbaasını kurdu. Böylece kitapların çoğaltılması kolaylaştı.',
+ '"Katip Çelebi" ünlü bir bilim insanı ve yazardır. İlk Türk matbaasını kuran kişi ise İbrahim Müteferrika''dır.',
+ array['ekpss_common']::text[], 'simplified', 28, false),
+-- ekpss-tkm-sd-029
+('93d51d03-f086-5c7d-8a07-d78cdc184c51', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 2,
+ 'Anadolu''da kurulan ilk medrese olan Yağıbasan Medresesi hangi ilimizdedir?',
+ '{"options":["Konya","Sivas","Erzurum","Tokat","Kayseri"],"correctIndex":3}'::jsonb,
+ 'Yağıbasan Medresesi, Danişmentliler tarafından Tokat''ın Niksar ilçesinde yaptırıldı. Anadolu''daki ilk medrese olarak bilinir.',
+ '"Konya" Selçuklu döneminden çok sayıda medreseye ev sahipliği yapar. Ancak Yağıbasan Medresesi Tokat ilindedir.',
+ array['ekpss_common']::text[], 'simplified', 29, false),
+-- ekpss-tkm-sd-030
+('d384c516-c478-50ef-bd6a-131819615c1a', 'Tarih', 'Türk Kültür ve Medeniyetleri', 'multiple_choice', 1,
+ 'Türkçeyi resmi dil ilan eden Anadolu beyliği hangisidir?',
+ '{"options":["Germiyanoğulları","Aydınoğulları","Menteşeoğulları","Candaroğulları","Karamanoğulları"],"correctIndex":4}'::jsonb,
+ 'Karamanoğlu Mehmet Bey, 1277 yılında Türkçeyi resmi dil ilan etti. Devlet işlerinde Türkçe konuşulmasını istedi.',
+ '"Aydınoğulları" Ege kıyılarında denizcilikle öne çıkan bir beyliktir. Türkçeyi resmi dil yapan beylik ise Karamanoğulları''dır.',
+ array['ekpss_common']::text[], 'simplified', 30, false)
 on conflict (id) do update set
   lesson = excluded.lesson, topic = excluded.topic, question_type = excluded.question_type,
   difficulty = excluded.difficulty, prompt_text = excluded.prompt_text,
@@ -184,5 +254,15 @@ commit;
 --   'a2633d2d-4fd9-5694-8a16-9da2776b6c38',
 --   '33756fe6-be27-50e7-8d2c-6902e2557a0f',
 --   'd9f8849f-72b1-50fc-8e5e-333b4f28db55',
---   'ff5e5bd8-ef83-5de4-9273-e588c4793ff6'
+--   'ff5e5bd8-ef83-5de4-9273-e588c4793ff6',
+--   '52103738-54bd-5009-b902-d4c6d5d33a9f',
+--   'aec90bf4-eb75-5d67-9784-6f56c7163b74',
+--   '9c84633a-9e80-57db-84c5-4aa7dbdcc2c3',
+--   '723c48da-0894-5543-a273-fd55f46f6ec0',
+--   'e29b622b-da03-5c58-87bc-506f1e82955b',
+--   '386e135c-72d0-5e42-85f8-8d87a30cbe93',
+--   'c313d524-6310-5d8e-98a8-196d58d0a8b7',
+--   '51215432-2b6d-53e1-8c3c-a2873fce217e',
+--   '93d51d03-f086-5c7d-8a07-d78cdc184c51',
+--   'd384c516-c478-50ef-bd6a-131819615c1a'
 -- );

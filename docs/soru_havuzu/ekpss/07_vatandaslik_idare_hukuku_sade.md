@@ -30,7 +30,7 @@ E) Müdür
 - dogru: C
 
 **Soru:**
-İlçede devleti temsil eden yönetici kimdir?
+İlçenin en büyük yönetim amiri kimdir?
 
 **Şıklar:**
 A) Vali

@@ -79,7 +79,7 @@ insert into public.questions (
  array['ekpss_common']::text[], 'simplified', 9, false),
 -- ekpss-bbk-sd-010
 ('e4a539a3-5839-53d8-93c6-0e4b700b4f9a', 'Matematik & Geometri', 'Bölme-Bölünebilme ve EBOB-EKOK', 'multiple_choice', 2,
- 'İki zil 6 ve 8 dakikada bir çalıyor. Birlikte çaldıktan kaç dakika sonra yine birlikte çalarlar?',
+ 'İki zil 6 ve 8 dakikada bir çalıyor. Birlikte çaldıktan en az kaç dakika sonra yine birlikte çalarlar?',
  '{"options":["14","48","2","24","12"],"correctIndex":3}'::jsonb,
  '6 ve 8 sayılarının en küçük ortak katı aranır. Bu sayı 24 olur.',
  '"14" sayısı süreler toplanınca bulunur. Birlikte çalma için ortak kat gerekir.',

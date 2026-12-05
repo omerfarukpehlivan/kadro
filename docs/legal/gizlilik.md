@@ -18,11 +18,12 @@ Kişisel verileriniz veri sorumlusu sıfatıyla {{controllerName}} tarafından i
 - Reklam bilgileri (ücretsiz kullanımda): mobil uygulamada cihazınızın reklam kimliği ve reklam etkileşimleri. Ayrıca, reklam sıklığını sınırlamak ve günlük ücretsiz soru hakkınızı doğru hesaplamak için hesabınıza bağlı reklam sayaçları (ilk kullanım tarihi, aktif gün sayısı, gösterilen ve izlenen reklam sayıları, reklamla kazanılan soru hakları) tutulur ve cihazlarınız arasında eşitlenir.
 - Bize gönderdikleriniz: hatalı soru bildirimleri ve destek talepleriniz.
 
-Sağlık verisi gibi özel nitelikli kişisel veri işlemiyoruz.
+- Özel nitelikli kişisel veri (yalnızca E-KPSS seçiminde ve açık rızanızla): E-KPSS'ye hazırlanmayı seçerseniz, size uygun soru kitapçığını (ör. görme kitapçığı veya genel kitapçık) ve ek sınav süresini sunabilmek için seçtiğiniz engel grubu bilgisini (KVKK m.6 kapsamında sağlık verisi) yalnızca ayrı ve önceden işaretlenmemiş açık rızanızı vermeniz hâlinde işleriz. Açık rıza vermezseniz engel grubu bilginiz sunucularımıza, profilinize veya çerezlerinize kaydedilmez. Bunun dışında herhangi bir sağlık verisi veya özel nitelikli kişisel veri işlemiyoruz.
 
 ## 3. İşleme amaçları ve hukuki sebepler
 
 - Hesabınızı açmak, çalışmalarınızı kaydetmek ve cihazlarınız arasında eşitlemek: sözleşmenin kurulması ve ifası (KVKK m.5/2-c).
+- E-KPSS engel grubu / kitapçık ve ek süre tercihinizi kaydetmek, uygun soru süzgecini uygulamak ve cihazlarınız arasında eşitlemek: yalnızca ayrı açık rızanızla (KVKK m.6/3-a). Rızanızı dilediğiniz an uygulamadaki Profil > Hukuki & Gizlilik > E-KPSS engel grubu rızasını geri al adımından veya web sitesindeki Profil > Sınav Tercihi bölümünden geri alabilirsiniz; rıza geri alındığında engel grubu tercihiniz profilinizden, sunucudan ve çerezlerinizden derhal silinir ve sınav hedefiniz genel KPSS B Grubu'na döner.
 - Sınavist PRO satın alımınızı tanımlamak ve doğrulamak: sözleşmenin ifası (m.5/2-c). Satın alma kayıtlarını mevzuatın gerektirdiği süre saklamak: hukuki yükümlülük (m.5/2-ç).
 - Hataları tespit etmek, hizmetin güvenliğini sağlamak ve kötüye kullanımı önlemek: meşru menfaat (m.5/2-f).
 - Ücretsiz kullanımda kişiselleştirilmemiş reklam göstermek: meşru menfaat (m.5/2-f). Kişiselleştirilmiş reklam yalnızca açık rızanızla gösterilir (m.5/1); rızanızı dilediğiniz an uygulamadaki Profil > Hukuki & Gizlilik > Reklam tercihlerini değiştir adımından geri alabilirsiniz. Reklam sayaçlarını reklam sıklığını sınırlamak ve ücretsiz soru hakkını hesaplamak için işlemek: sözleşmenin ifası (m.5/2-c) ve meşru menfaat (m.5/2-f).
@@ -53,6 +54,7 @@ Yukarıdaki hizmet sağlayıcıların sunucuları Türkiye dışında (Avrupa Bi
 ## 7. Saklama süreleri
 
 - Hesap, çalışma verileri ve reklam sayaçları: hesabınız açık olduğu sürece saklanır. Hesabınızı sildiğinizde derhal silinir.
+- E-KPSS engel grubu tercihi: yalnızca açık rızanız geçerli olduğu sürece saklanır; rızanızı geri aldığınızda, başka bir sınav ailesine geçtiğinizde veya hesabınızı sildiğinizde derhal silinir.
 - Satın alma kayıtları: ilgili vergi ve ticaret mevzuatının öngördüğü süre boyunca saklanır.
 - Hata kayıtları: en fazla 90 gün saklanır.
 - Misafir olarak kullanımda verileriniz yalnızca kendi cihazınızda veya tarayıcınızda tutulur; bize gönderilmez.
@@ -69,7 +71,7 @@ Haklarınızla ilgili taleplerinizi, hesabınıza kayıtlı e-posta adresinizden
 
 ## 10. Çerezler
 
-Web sitemizde yalnızca sitenin çalışması için gerekli çerezler kullanılır; ayrıntılar {{website}}/cerez-politikasi sayfasındadır. Mobil uygulama çerez kullanmaz; tercihlerinizi yalnızca cihazınızda saklar.
+Web sitemizde yalnızca sitenin çalışması için gerekli çerezler kullanılır; ayrıntılar {{website}}/cerez-politikasi sayfasındadır. E-KPSS engel grubu tercihi misafir çerezine ("sinavist_guest_exam") yalnızca açık rızanızla yazılır. Mobil uygulama çerez kullanmaz; tercihlerinizi cihazınızda saklar ve engel grubu bilgisini yalnızca açık rızanızla buluta eşitler.
 
 ## 11. Yaş sınırı
 

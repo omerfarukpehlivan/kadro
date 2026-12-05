@@ -269,19 +269,17 @@ void main() {
       );
       const gorme = ExamSelection.ekpss(disabilityGroup: DisabilityGroup.gorme);
       expect(gorme.normalizeForActiveStudy(), gorme);
-      // Sade kitapçık grupları TASK-204'e kadar kapalıdır: E-KPSS'de kalır, genel gruba döner.
-      for (final locked in [
+      // TASK-204 ile İşitme-1 ve Zihinsel grupları da seçilebilir durumdadır.
+      for (final group in [
         DisabilityGroup.isitme1,
         DisabilityGroup.zihinsel,
         DisabilityGroup.zihinselOkuyuculu,
       ]) {
-        final normalized = ExamSelection.ekpss(
-          disabilityGroup: locked,
+        final selection = ExamSelection.ekpss(
+          disabilityGroup: group,
           includeExtraTime: true,
-        ).normalizeForActiveStudy();
-        expect(normalized.family, KpssExamFamily.ekpss);
-        expect(normalized.disabilityGroup, DisabilityGroup.genel);
-        expect(normalized.includeExtraTime, isFalse);
+        );
+        expect(selection.normalizeForActiveStudy(), selection);
       }
       expect(
         const ExamSelection.mebAgs().normalizeForActiveStudy(),

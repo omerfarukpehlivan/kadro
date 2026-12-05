@@ -404,3 +404,203 @@ Seyahatname'yi Evliya Çelebi yazmıştır. Kitapta gezdiği şehirleri ve insan
 
 **Çeldirici Tuzağı:**
 "Katip Çelebi" adı Evliya Çelebi ile karıştırılabilir. Ama Katip Çelebi daha çok bilim kitapları yazmıştır.
+
+### ekpss-tkm-sd-021
+- zorluk: 1
+- dogru: A
+
+**Soru:**
+Eski Türklerde cenaze törenine ne ad verilirdi?
+
+**Şıklar:**
+A) Yuğ
+B) Toy
+C) Kurultay
+D) Otağ
+E) Töre
+
+**Açıklama:**
+Eski Türklerde ölen kişinin ardından yapılan cenaze törenine yuğ denirdi. Yuğ töreninde ağıtlar yakılırdı.
+
+**Çeldirici Tuzağı:**
+"Toy" sözcüğü de toplu bir törendir. Ama toy cenaze değil, şenlik ve ziyafet anlamındadır.
+
+### ekpss-tkm-sd-022
+- zorluk: 1
+- dogru: B
+
+**Soru:**
+Eski Türklerde devleti yönetme yetkisinin Tanrı'dan geldiği inancı nedir?
+
+**Şıklar:**
+A) Töre
+B) Kut
+C) Yuğ
+D) Balbal
+E) Boy
+
+**Açıklama:**
+Eski Türklerde devleti yönetme yetkisinin Tanrı tarafından verildiğine inanılırdı. Bu inanca kut denirdi.
+
+**Çeldirici Tuzağı:**
+"Töre" devlet ve toplum yaşamını düzenleyen kurallardır. Yönetme yetkisinin kaynağı ise kut inancıdır.
+
+### ekpss-tkm-sd-023
+- zorluk: 1
+- dogru: C
+
+**Soru:**
+Türk-İslam devletlerinde yoksullara ücretsiz yemek dağıtılan yer neresidir?
+
+**Şıklar:**
+A) Kervansaray
+B) Bedesten
+C) İmaret
+D) Medrese
+E) Külliye
+
+**Açıklama:**
+İmaretler, yoksullara ve yolculara ücretsiz sıcak yemek dağıtılan aşevleridir. Vakıflar tarafından desteklenirdi.
+
+**Çeldirici Tuzağı:**
+"Bedesten" değerli malların satıldığı kapalı çarşıdır. Yemek dağıtılan hayır kurumu ise imarettir.
+
+### ekpss-tkm-sd-024
+- zorluk: 2
+- dogru: D
+
+**Soru:**
+Osmanlı Devleti'nde maliye işlerinden sorumlu en üst görevli kimdir?
+
+**Şıklar:**
+A) Kazasker
+B) Nişancı
+C) Reisülküttab
+D) Defterdar
+E) Kaptan-ı Derya
+
+**Açıklama:**
+Defterdar, Osmanlı Devleti'nde hazineyi ve devlet bütçesini yöneten görevlidir. Gelir ve giderleri takip ederdi.
+
+**Çeldirici Tuzağı:**
+"Nişancı" padişahın fermanlarına tuğra çeker ve tapu kayıtlarını tutardı. Maliye işlerine ise defterdar bakardı.
+
+### ekpss-tkm-sd-025
+- zorluk: 2
+- dogru: E
+
+**Soru:**
+Osmanlı'da gelir karşılığı asker yetiştirilen toprak sistemi hangisidir?
+
+**Şıklar:**
+A) Vakıf
+B) İltizam
+C) Lonca
+D) Malikane
+E) Tımar
+
+**Açıklama:**
+Tımar sisteminde toprağın geliri görevlilere verilirdi. Görevliler bu gelirle devlete atlı asker yetiştirirdi.
+
+**Çeldirici Tuzağı:**
+"Vakıf" geliri hayır işlerine ayrılan topraklardır. Asker yetiştirmeye dayalı toprak sistemi ise tımardır.
+
+### ekpss-tkm-sd-026
+- zorluk: 1
+- dogru: A
+
+**Soru:**
+Osmanlı kültüründe güzel yazı yazma sanatına ne ad verilir?
+
+**Şıklar:**
+A) Hat
+B) Ebru
+C) Çini
+D) Minyatür
+E) Tezhip
+
+**Açıklama:**
+Hat, güzel yazı yazma sanatıdır. Bu sanatla uğraşan ustalara hattat adı verilirdi.
+
+**Çeldirici Tuzağı:**
+"Ebru" su yüzüne boya serperek kâğıda aktarma sanatıdır. Güzel yazı yazma sanatı ise hattır.
+
+### ekpss-tkm-sd-027
+- zorluk: 2
+- dogru: B
+
+**Soru:**
+El yazması kitapları altın ve boyayla süsleme sanatına ne denir?
+
+**Şıklar:**
+A) Çini
+B) Tezhip
+C) Kakmacılık
+D) Oymacılık
+E) Dokumacılık
+
+**Açıklama:**
+Tezhip, kitap sayfalarının kenarlarını altın ve renkli boyalarla süsleme sanatıdır. Sanatçısına müzehhip denir.
+
+**Çeldirici Tuzağı:**
+"Çini" fırınlanmış toprağı süsleyerek duvar kaplama sanatıdır. Kitap süsleme sanatı ise tezhiptir.
+
+### ekpss-tkm-sd-028
+- zorluk: 1
+- dogru: C
+
+**Soru:**
+Osmanlı'da ilk Türk matbaasını kuran öncü isim kimdir?
+
+**Şıklar:**
+A) Mimar Sinan
+B) Piri Reis
+C) İbrahim Müteferrika
+D) Evliya Çelebi
+E) Katip Çelebi
+
+**Açıklama:**
+İbrahim Müteferrika, Lale Devri'nde ilk Türk matbaasını kurdu. Böylece kitapların çoğaltılması kolaylaştı.
+
+**Çeldirici Tuzağı:**
+"Katip Çelebi" ünlü bir bilim insanı ve yazardır. İlk Türk matbaasını kuran kişi ise İbrahim Müteferrika'dır.
+
+### ekpss-tkm-sd-029
+- zorluk: 2
+- dogru: D
+
+**Soru:**
+Anadolu'da kurulan ilk medrese olan Yağıbasan Medresesi hangi ilimizdedir?
+
+**Şıklar:**
+A) Konya
+B) Sivas
+C) Erzurum
+D) Tokat
+E) Kayseri
+
+**Açıklama:**
+Yağıbasan Medresesi, Danişmentliler tarafından Tokat'ın Niksar ilçesinde yaptırıldı. Anadolu'daki ilk medrese olarak bilinir.
+
+**Çeldirici Tuzağı:**
+"Konya" Selçuklu döneminden çok sayıda medreseye ev sahipliği yapar. Ancak Yağıbasan Medresesi Tokat ilindedir.
+
+### ekpss-tkm-sd-030
+- zorluk: 1
+- dogru: E
+
+**Soru:**
+Türkçeyi resmi dil ilan eden Anadolu beyliği hangisidir?
+
+**Şıklar:**
+A) Germiyanoğulları
+B) Aydınoğulları
+C) Menteşeoğulları
+D) Candaroğulları
+E) Karamanoğulları
+
+**Açıklama:**
+Karamanoğlu Mehmet Bey, 1277 yılında Türkçeyi resmi dil ilan etti. Devlet işlerinde Türkçe konuşulmasını istedi.
+
+**Çeldirici Tuzağı:**
+"Aydınoğulları" Ege kıyılarında denizcilikle öne çıkan bir beyliktir. Türkçeyi resmi dil yapan beylik ise Karamanoğulları'dır.

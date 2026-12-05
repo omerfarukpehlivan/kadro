@@ -129,7 +129,7 @@ E) 24
 10 ile çarpınca virgül bir basamak sağa kayar. Böylece 24 bulunur.
 
 **Çeldirici Tuzağı:**
-"0,24" sonucu virgül sola kaydırılınca çıkar. Çarpmada sayı büyümelidir.
+"0,24" sonucu virgül sola kaydırılınca çıkar. 10 ile çarpınca sayı büyür.
 
 ### ekpss-ras-sd-007
 - zorluk: 1

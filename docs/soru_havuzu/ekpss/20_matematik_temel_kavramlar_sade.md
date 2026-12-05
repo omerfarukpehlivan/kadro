@@ -378,7 +378,7 @@ D) 1000
 E) 1001
 
 **Açıklama:**
-Dört basamaklı sayılar 1000 ile başlar. Bundan küçük sayılar üç basamaklıdır.
+Dört basamaklı doğal sayılar 1000 ile başlar. Bir önceki sayı olan 999 üç basamaklıdır.
 
 **Çeldirici Tuzağı:**
 "1111" dört basamaklıdır ama en küçüğü sayılmaz. 1000 sayısı ondan daha küçüktür.

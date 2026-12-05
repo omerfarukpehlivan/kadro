@@ -65,7 +65,7 @@ insert into public.questions (
  array['ekpss_common']::text[], 'simplified', 7, false),
 -- ekpss-ysi-sd-008
 ('0ad6c222-92b8-5f17-83bb-774c2a17ea22', 'Coğrafya', 'Türkiye''nin Yer Şekilleri ve İklimi', 'multiple_choice', 2,
- 'Türkiye’nin kuzeyinde doğu batı yönünde uzanan büyük deprem hattı hangisidir?',
+ 'Türkiye’nin kuzeyinde doğu-batı yönünde uzanan büyük deprem hattı hangisidir?',
  '{"options":["Doğu Anadolu Fayı","Ege graben sistemi","Kuzey Anadolu Fayı","Ölü Deniz Fayı","Toros kıvrımları"],"correctIndex":2}'::jsonb,
  'Bu hat Kuzey Anadolu Fayı’dır. Bu fay üzerinde büyük depremler yaşanmıştır.',
  '"Doğu Anadolu Fayı" da çok önemli bir hattır. Ama o güneybatıdan kuzeydoğuya doğru uzanır.',

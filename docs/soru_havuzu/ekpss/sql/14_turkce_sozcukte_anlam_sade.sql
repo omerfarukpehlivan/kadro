@@ -80,7 +80,7 @@ insert into public.questions (
 -- ekpss-sza-sd-010
 ('7e1b573e-37a8-5439-b3c5-69eb8198b6e0', 'Türkçe', 'Sözcükte Anlam', 'multiple_choice', 2,
  'Hangi cümlede “ağır” sözcüğü gerçek anlamıyla kullanılmıştır?',
- '{"options":["Sözleri çok ağırdı.","Ağır bir suçlama yaptı.","Ağır başlı biridir.","Bu koli çok ağır.","Ağır sözler söyledi."],"correctIndex":3}'::jsonb,
+ '{"options":["Sözleri çok ağırdı.","Ağır bir suçlama yaptı.","Ağır bir görev üstlendi.","Bu koli çok ağır.","Ağır sözler söyledi."],"correctIndex":3}'::jsonb,
  'Kolinin ağır olması tartıda çok gelmesidir. Bu, sözcüğün gerçek anlamıdır.',
  '"Sözleri çok ağırdı." cümlesinde kırıcı sözler anlatılır. Orada ağır mecaz anlamdadır.',
  array['ekpss_common']::text[], 'simplified', 10, false),

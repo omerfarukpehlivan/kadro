@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kadro/features/exams/data/models/exam_selection.dart';
 import 'package:kadro/shared/widgets/kadro_dropdown.dart';
+import 'package:kadro/shared/widgets/legal_document_viewer_screen.dart';
 import 'package:kadro/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -13,10 +14,18 @@ class ExamTargetPickerView extends StatefulWidget {
   final ExamSelection value;
   final ValueChanged<ExamSelection> onChanged;
 
+  /// KVKK m.6: E-KPSS engel grubu (sağlık verisi) açık rıza kutusunun durumu (`TASK-208`).
+  final bool ekpssConsentGranted;
+
+  /// Verildiğinde E-KPSS seçiliyse ayrı, önceden işaretlenmemiş açık rıza kartı gösterilir.
+  final ValueChanged<bool>? onEkpssConsentChanged;
+
   const ExamTargetPickerView({
     super.key,
     required this.value,
     required this.onChanged,
+    this.ekpssConsentGranted = false,
+    this.onEkpssConsentChanged,
   });
 
   /// KPSS A Grubu 9 resmî alan bilgisi testi listesi.
@@ -209,6 +218,73 @@ class _ExamTargetPickerViewState extends State<ExamTargetPickerView> {
           borderColor: colorScheme.outlineVariant,
           child: _buildFamilyOptions(context, selection),
         ),
+        if (selection.family == KpssExamFamily.ekpss &&
+            widget.onEkpssConsentChanged != null) ...[
+          const SizedBox(height: 12),
+          Container(
+            key: const ValueKey('ekpss_kvkk_consent_card'),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: widget.ekpssConsentGranted
+                  ? colorScheme.secondaryContainer.withAlpha(90)
+                  : colorScheme.tertiaryContainer.withAlpha(110),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: widget.ekpssConsentGranted
+                    ? colorScheme.secondary
+                    : colorScheme.tertiary,
+                width: 1.4,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Material(
+                  type: MaterialType.transparency,
+                  child: CheckboxListTile(
+                    key: const ValueKey('ekpss_kvkk_consent_checkbox'),
+                    contentPadding: EdgeInsets.zero,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    value: widget.ekpssConsentGranted,
+                    onChanged: (checked) =>
+                        widget.onEkpssConsentChanged?.call(checked ?? false),
+                    title: Text(
+                      'Engel grubu bilgisinin işlenmesine açık rıza veriyorum',
+                      style: textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: colorScheme.onSurface,
+                      ),
+                    ),
+                    subtitle: Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(
+                        'E-KPSS\'de uygun soru kitapçığını ve ek süreyi sunabilmek için seçtiğin engel grubu (KVKK m.6 kapsamında sağlık verisi) profilinde saklanır ve cihazların arasında eşitlenir. Rıza vermezsen engel grubu sunucuya gönderilmez; verdiğin rızayı Profil > Hukuki & Gizlilik bölümünden dilediğin zaman geri alabilirsin.',
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                          height: 1.35,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: () =>
+                        LegalDocumentViewerScreen.showPrivacyPolicy(context),
+                    icon: const PhosphorIcon(
+                      PhosphorIconsRegular.shieldCheck,
+                      size: 15,
+                    ),
+                    label: const Text(
+                      'Gizlilik Politikası ve KVKK Aydınlatma Metni',
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: 12),
 
         // 3. Aktif Seçim Özet Bandı

@@ -6,6 +6,7 @@ import 'package:kadro/core/theme/app_spacing.dart';
 import 'package:kadro/core/utils/responsive_layout.dart';
 import 'package:kadro/features/auth/data/auth_notifier.dart';
 import 'package:kadro/features/auth/presentation/auth_screen.dart';
+import 'package:kadro/features/exams/data/models/exam_selection.dart';
 import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
 import 'package:kadro/features/profile/presentation/paywall_screen.dart';
 import 'package:kadro/features/profile/presentation/widgets/achievement_showcase.dart';
@@ -434,6 +435,25 @@ class ProfileScreen extends ConsumerWidget {
             ),
             onTap: () => _reportInappropriateAd(context),
           ),
+          if (prefs.ekpssHealthDataConsent ||
+              prefs.examSelection.family == KpssExamFamily.ekpss)
+            ListTile(
+              key: const ValueKey('profile_revoke_ekpss_consent_tile'),
+              leading: PhosphorIcon(
+                PhosphorIconsRegular.shieldSlash,
+                size: 20,
+                color: colorScheme.tertiary,
+              ),
+              title: const Text('E-KPSS engel grubu rızasını geri al'),
+              subtitle: const Text(
+                'Engel grubu bilgisini siler ve hedefi KPSS B Grubu\'na döndürür',
+              ),
+              trailing: const PhosphorIcon(
+                PhosphorIconsRegular.caretRight,
+                size: 16,
+              ),
+              onTap: () => _showRevokeEkpssConsentDialog(context, ref),
+            ),
           ListTile(
             leading: const PhosphorIcon(
               PhosphorIconsRegular.certificate,
@@ -569,6 +589,31 @@ class ProfileScreen extends ConsumerWidget {
         ),
       );
     }
+  }
+
+  /// KVKK m.6 (`TASK-208`): E-KPSS engel grubu açık rızasını geri alma onay penceresi.
+  Future<void> _showRevokeEkpssConsentDialog(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    final confirmed = await KadroConfirmDialog.confirm(
+      context,
+      title: 'E-KPSS Engel Grubu Rızasını Geri Al',
+      message: 'Engel grubu tercihin profilinden ve sunucudan derhal silinecek, sınav hedefin genel KPSS B Grubu\'na dönecektir. İstediğin zaman tekrar E-KPSS seçip açık rıza verebilirsin.',
+      confirmLabel: 'Rızayı Geri Al',
+      cancelLabel: 'Vazgeç',
+      isDestructive: true,
+    );
+    if (!confirmed || !context.mounted) return;
+    ref.read(userPreferencesProvider.notifier).revokeEkpssHealthDataConsent();
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+          'E-KPSS engel grubu rızan geri alındı ve engel grubu bilgisi silindi.',
+        ),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 }
 

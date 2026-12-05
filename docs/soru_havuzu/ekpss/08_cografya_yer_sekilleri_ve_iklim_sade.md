@@ -150,7 +150,7 @@ Bu çalı topluluğuna maki denir. Maki yaz kuraklığına dayanıklıdır.
 - dogru: C
 
 **Soru:**
-Türkiye’nin kuzeyinde doğu batı yönünde uzanan büyük deprem hattı hangisidir?
+Türkiye’nin kuzeyinde doğu-batı yönünde uzanan büyük deprem hattı hangisidir?
 
 **Şıklar:**
 A) Doğu Anadolu Fayı

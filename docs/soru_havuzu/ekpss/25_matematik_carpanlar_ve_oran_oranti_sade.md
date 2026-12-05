@@ -45,7 +45,7 @@ E) 6
 Pirinç üç katına çıkınca su da üç katına çıkar. 2 ile 3 çarpılır ve 6 bulunur.
 
 **Çeldirici Tuzağı:**
-"5" sonucu sayılar toplanınca bulunur. Oran korunmak için çarpma yapılır.
+"5" sonucu 2 ile 3 toplanınca bulunur. Oranı korumak için çarpma yapılır.
 
 ### ekpss-oro-sd-003
 - zorluk: 2

@@ -200,7 +200,7 @@ E) 12
 - dogrulama: lcm(6, 8)
 
 **Soru:**
-İki zil 6 ve 8 dakikada bir çalıyor. Birlikte çaldıktan kaç dakika sonra yine birlikte çalarlar?
+İki zil 6 ve 8 dakikada bir çalıyor. Birlikte çaldıktan en az kaç dakika sonra yine birlikte çalarlar?
 
 **Şıklar:**
 A) 14

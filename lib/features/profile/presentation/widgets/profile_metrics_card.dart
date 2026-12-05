@@ -82,7 +82,9 @@ class ProfileMetricsCard extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            '${stats.leagueTier} Kadro Ligi',
+                            stats.leagueTier.contains('Kadro')
+                                ? '${stats.leagueTier} Ligi'
+                                : '${stats.leagueTier} Kadro Ligi',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: textTheme.labelLarge?.copyWith(

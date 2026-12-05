@@ -245,10 +245,14 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-201** | **E-KPSS Erişilebilirlik Kontrolü** | Görme engelli aday uygulamayı ekran okuyucuyla kullanabilir | 🔄 **Devam Ediyor** (kod hazır; cihazda ekran okuyucu denemesi bekliyor) | ❌ | ❌ |
 | **TASK-202** | **E-KPSS İçerik Kontrolü** | Yayına girecek sorular örneklemle okunur, hatalılar düzeltilir | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-203** | **E-KPSS Kilidinin Açılması (İlk Yayın)** | E-KPSS ilk yayında seçilebilir olur | 🔄 **Devam Ediyor** (kod hazır; deneme bitirme / puan akışı elle denenecek) | ❌ | ❌ |
-| **TASK-204** | **E-KPSS İşitme-1 ve Zihinsel İçeriğini Güçlendirme** | Bu iki kitapçık için Tarih, Güncel ve sınav düzeyi içerik artırılır | ⏳ **Planlandı** | ❌ | ❌ |
+| **TASK-204** | **E-KPSS İşitme-1 ve Zihinsel İçeriğini Güçlendirme** | Bu iki kitapçık için Tarih, Güncel ve sınav düzeyi içerik artırılır | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-205** | **Tarih, Coğrafya ve Vatandaşlık Doğru Şık Dağılımı** | B Grubu'nda doğru şık harfi yığılması giderilir | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-206** | **Tarih Soruları Okuması & Kaynak Atfı Temizliği** | Paylaşılan İnkılap sorularının kalanı okunur; olgu hataları ve kişi eseri atıfları düzeltilir | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-207** | **KPSS B Tarih Soruları Okuması** | E-KPSS'ye paylaşılmayan Tarih soruları okunur ve hatalar düzeltilir | ✅ **Tamamlandı** | ✅ | ✅ |
+| **TASK-208** | **E-KPSS Engel Grubu İçin KVKK: Açık Rıza & Gizlilik Metni** | Sağlık verisi sayılan engel grubu seçimi açık rızayla alınır; hukuki metinler tamamlanır | 🔄 **Devam Ediyor** (kod & taslak metin iki platformda hazır; `legal-config.json` veri sorumlusu alanları ve hukukçu onayı bekliyor) | ✅ | ✅ |
+| **TASK-209** | **E-KPSS Vatandaşlık Tam Okuması & Güncel Tarih Kontrolü** | Yayından önce Vatandaşlık soruları okunur, eskimiş Güncel soruları ayıklanır | ✅ **Tamamlandı** | ✅ | ✅ |
+| **TASK-210** | **Kişi Eseri Notlarla Benzerlik Taraması** | Soruların telifli ders notlarından kopyalanmadığı denetlenir | ⏳ **Planlandı** (PDF'ler kullanıcıdan gerekli) | ❌ | ❌ |
+| **TASK-211** | **E-KPSS Açılışı Sonrası Küçük Düzeltmeler** | Planlayıcı tarihi, lig adı, deneme listesi ve test uyarıları düzeltilir | 🟢 **Tamamlandı (Eşlenik)** *(not: web canlı tarayıcı erişilebilirlik turu TASK-201 ile birlikte)* | ✅ | ✅ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
 ### 📊 Aktif Mobil & Web Eşleniklik Özeti
@@ -8165,22 +8169,25 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 ### 📦 TASK-204: E-KPSS İşitme-1 ve Zihinsel İçeriğini Güçlendirme
 
-- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Durum:** 🟢 Tamamlandı (Eşlenik) · 🌐 Web ✅ · 📱 Mobil ✅
 - **Amaç:** Bu iki kitapçık için Tarih, Güncel ve sınav düzeyi içerik artırılır.
 - **Bağımlılık:** TASK-196
 
 #### 🔗 Ortak Sözleşme
-- Tarih (paylaşılan 19) ve Güncel öncelikli; gerçek kitapçık düzeyine yakın yeni sorular. Pasif 300 sade soru kontrol edilip yayına alınır.
+- Pasif 300 sade sorunun tamamı (`03`–`25`, 23 dosya) okundu; 15 hata düzeltildi (`docs/soru_havuzu/ekpss/OKUMA_TASK204.md`).
+- Tarih için 40 yeni sade soru yazıldı (+10 Türk Kültür ve Medeniyetleri, +20 Atatürk İlke ve İnkılapları, +10 Kurtuluş Savaşı) ve derleyiciyle doğrulandı (`400` soru, 0 hata, 10/10 test).
+- Migration: `docs/supabase_migrations/34_task204_ekpss_sade_activate_and_tarih.sql` canlı Supabase'de çalıştırılıp doğrulandı: 360 aktif sade + 938 ortak (`NULL`) = 1.298 soru; her derste ≥10 tekrarsız deneme (Türkçe 399, Matematik 389, Güncel 170, Vatandaşlık 122, Coğrafya 87, Tarih 131).
 
 #### 📱 Mobil Kapsamı
-- Yayın sonrası doğrulama.
+- `docs/parity_fixtures/ekpss_exam.json` ve `lib/features/exams/data/models/exam_selection.dart` üzerinde İşitme-1, Zihinsel ve Zihinsel (Okuyucu ile) gruplarının kilidi açıldı; `exam_selection_test`, `exam_target_picker_test`, `parity_fixtures_test`, `ekpss_question_leak_test` (251/251) geçti.
 
 #### 🌐 Web Kapsamı
-- Yayın sonrası doğrulama.
+- `src/domain/exam-selection.ts` üzerinde `isDisabilityGroupActive` tüm grupları açacak şekilde güncellendi; `npm run test:parity` (316/316) ve `tsc --noEmit` (0 hata) geçti.
 
 #### ✅ Kabul Kriterleri
-- [ ] Her derste en az 10 tekrarsız denemelik soru
-- [ ] Açılıp açılmayacağı kararı verildi
+- [x] Pasif 300 sade soru okundu (`OKUMA_TASK204.md`), 40 yeni sade Tarih sorusu eklendi ve `34` SQL hazırlandı (her derste ≥10 tekrarsız deneme)
+- [x] `34_task204_ekpss_sade_activate_and_tarih.sql` canlı Supabase'de çalıştırılıp doğrulandı (360 aktif sade, 0 pasif)
+- [x] İşitme-1 / Zihinsel / Zihinsel (Okuyucu ile) grupları mobil ve webde açıldı (kullanıcı kararıyla)
 
 ### 📦 TASK-205: Tarih, Coğrafya ve Vatandaşlık Doğru Şık Dağılımı
 
@@ -8242,3 +8249,109 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 #### ✅ Kabul Kriterleri
 - [x] 522 soru okundu, bulgular kayıt altında (alan uzmanı okuması değil)
 - [x] Migration canlıda çalıştırıldı ve doğrulandı (salt okuma dökümü 3.201 soruda yerel beklenen sonuçla aynı)
+
+
+---
+
+## 🔚 Devir Notu: E-KPSS Yayınına Kalan İşler (2026-12-06)
+
+> Claude oturumu burada durdu; devamını Gemini yapacak. Bu bölüm kalan işlerin tek listesidir. Ayrıntılar ilgili görev paketlerindedir.
+
+### Depo durumu
+- `kadro`: `06f62fd` push edildi. Bu devir notu sonradan eklendi.
+- `kadro-web`: `1d9c578` (`TASK-203` web) **yalnız yerelde; push edilmedi.** Push otomatik yayın tetikliyorsa E-KPSS herkese açılır; `TASK-208` çözülmeden push edilmemesi önerildi (karar kullanıcınındır).
+- Canlı Supabase: `27`–`32` migration'ları ve güncel `26` çalıştırıldı, salt okuma ile doğrulandı. Bekleyen migration yok.
+
+### Önerilen sıra
+| # | İş | Görev | Kim |
+|---|---|---|---|
+| 1 | Engel grubu için açık rıza + gizlilik metni (hukukçu görüşü) | `TASK-208` | Ajan taslak, kullanıcı / hukukçu onay |
+| 2 | Telefonda VoiceOver / TalkBack denemesi | `TASK-201` | Kullanıcı (insan kontrolü) |
+| 3 | E-KPSS denemesini bitirme, sonuç ekranı, puan hesaplayıcıyı iki platformda elle deneme; mağaza metni | `TASK-203` | Ajan + kullanıcı |
+| 4 | Vatandaşlık tam okuması, Güncel tarih kontrolü | `TASK-209` | Ajan |
+| 5 | Kişi eseri notlarla benzerlik taraması | `TASK-210` | Kullanıcı PDF verir, ajan tarar |
+| 6 | Küçük düzeltmeler | `TASK-211` | Ajan |
+| 7 | İşitme-1 / Zihinsel içeriği (yayın sonrası) | `TASK-204` | Ajan |
+
+### Bilinmesi gereken tuzaklar
+- `flutter test`, `docs/supabase_migrations/01_interactive_learning_seed.sql` dosyasının "Oluşturulma" satırını değiştirir; commit'e alınmamalı.
+- Migration'ları kullanıcı Supabase SQL Editor'e yapıştırarak çalıştırır: editör sona `enable row level security` satırı ekleyebilir (geçici tablolar `on commit preserve rows`), yapıştırma CRLF'yi LF yapar (metin karşılaştırmasında `chr(13)` yok sayılır). Örnek: `32_task207_tarih_b_content_fixes.sql`.
+- `docs/soru_havuzu/` altındaki eski içerik SQL'leri ve `scripts/*_generator` güncel değildir; yeniden çalıştırılırsa kopya soru, eski şık sırası ve giderilen hatalar geri gelir.
+- Arada `SharedPreferences MissingPluginException` ile tek bir test kararsız düşebiliyor; yeniden çalıştırınca geçiyor.
+- Android deneme paketi: `flutter build apk --profile` (eski `EKPSS_PREVIEW` bayrağı kaldırıldı; daha önce üretilen APK güncel değildir). iPhone için Xcode'da imzalama ekibi seçilmeli.
+
+### 📦 TASK-208: E-KPSS Engel Grubu İçin KVKK: Açık Rıza & Gizlilik Metni
+
+- **Durum:** 🔄 Devam Ediyor · 🌐 Web ✅ · 📱 Mobil ✅ (kod & taslak metin hazır; veri sorumlusu alanları ve hukukçu onayı bekliyor)
+- **Amaç:** Engel grubu (KVKK m.6 özel nitelikli sağlık verisi) hukuka uygun işlenir.
+- **Bağımlılık:** `TASK-203`
+
+#### 🔗 Ortak Sözleşme
+- E-KPSS ve engel grubu seçilirken ayrı, önceden işaretlenmemiş açık rıza; rıza yoksa grup buluta / çereze yazılmaz.
+- Veri yerleri: `profiles.exam_selection`, `profiles.sub_exam_branch`, `user_metadata`; web misafirinde `sinavist_guest_exam` çerezi ve `localStorage`; mobilde yerel depolama; soru sorgularında `disability_variant` süzgeci.
+- `docs/legal/*.md` güncellenir (`node tools/legal/build_legal_texts.mjs`). `docs/legal/legal-config.json` içindeki veri sorumlusu adı ve adresi boş (`[DOLDURULACAK]`).
+
+#### 📱 Mobil Kapsamı
+- Rıza adımı, rızayı geri alma, mağaza veri güvenliği beyanları.
+
+#### 🌐 Web Kapsamı
+- Aynı rıza adımı; çerez yalnız rıza sonrası.
+
+#### ✅ Kabul Kriterleri
+- [ ] Metinler hukukçu tarafından onaylandı (`docs/legal/legal-config.json` içinde `controllerName` ve `controllerAddress` doldurulup `node tools/legal/build_legal_texts.mjs` yeniden çalıştırılacak)
+- [x] Rızasız durumda engel grubu sunucuya ve çereze gitmiyor (iki platformda kodlandı ve test edildi)
+
+### 📦 TASK-209: E-KPSS Vatandaşlık Tam Okuması & Güncel Tarih Kontrolü
+
+- **Durum:** ✅ Tamamlandı · 🌐 Web ✅ (kod değişikliği yok) · 📱 Mobil ✅ (`sample_questions.json` güncellendi)
+- **Amaç:** Mevzuata ve zamana bağlı hatalar yayından önce giderilir.
+- **Bağımlılık:** —
+
+#### 🔗 Ortak Sözleşme
+- E-KPSS'ye açık Vatandaşlık sorularının tamamı (278) okundu; Güncel Bilgiler (236) tarih ve güncellik açısından tarandı (toplam 514 soru).
+- Okuma kaydı: `docs/soru_havuzu/ekpss/OKUMA_TASK209.md`.
+- Düzeltme migration'ı: `docs/supabase_migrations/33_task209_vatandaslik_guncel_fixes.sql` (23 Vatandaşlık + 34 Güncel = 57 soru; yalnızca `14603b84` sorusunda `correctIndex` `0 -> 2` değişti; canlı DB'de çalıştırılıp doğrulandı).
+- Şimdiye kadar Tarih, Vatandaşlık ve Güncel Bilgiler tamamen okundu; Türkçe, Matematik, Coğrafya örneklemle okundu (`OKUMA_TASK202.md`), tam okumaları yayın sonrasına bırakıldı.
+
+#### 📱 Mobil Kapsamı
+- Yedek `assets/data/questions/sample_questions.json` aynı düzeltmeleri aldı (56 eşleşen soru güncellendi).
+
+#### 🌐 Web Kapsamı
+- Kod değişikliği yok.
+
+#### ✅ Kabul Kriterleri
+- [x] Okuma kaydı (`OKUMA_TASK209.md`), `33_task209_vatandaslik_guncel_fixes.sql` ve `sample_questions.json` güncellemesi hazır
+- [x] `33_task209_vatandaslik_guncel_fixes.sql` Supabase SQL Editor'de çalıştırılıp (`duzeltilmis = 57`) canlı DB'de doğrulandı
+
+### 📦 TASK-210: Kişi Eseri Notlarla Benzerlik Taraması
+
+- **Durum:** ⏳ Planlandı · 🌐 Web 🚫 · 📱 Mobil 🚫 (içerik işi)
+- **Amaç:** Telif riski ticari yayından önce ölçülür.
+- **Bağımlılık:** `docs/soru_kaynaklari/README.md` içinde "Kişi eseri" işaretli PDF'ler (depoda yok)
+
+#### 🔗 Ortak Sözleşme
+- Metin benzerliği taranır; kopya görünen sorular yeniden yazılır veya pasife alınır. `docs/soru_havuzu/tarih/` altındaki eski dosyalarda kalan kişi adlı atıflar da ele alınır.
+
+#### ✅ Kabul Kriterleri
+- [ ] Tarama raporu ve karar kaydı var
+
+### 📦 TASK-211: E-KPSS Açılışı Sonrası Küçük Düzeltmeler
+
+- **Durum:** 🟢 Tamamlandı (Eşlenik) · 🌐 Web ✅ · 📱 Mobil ✅
+- **Amaç:** `TASK-203` sırasında görülen küçük açıklar kapatılır.
+- **Bağımlılık:** `TASK-203`
+
+#### 📱 Mobil Kapsamı
+- Planlayıcının "yetişir mi" hesabı (`pace.evaluateSchedule`) eski `targetExam` anahtarı yerine seçili sınavın tarihini kullanmalı.
+- Profilde "Bronz Kadro Kadro Ligi" tekrarı.
+- `test/general_culture_mock_exam_test.dart:11` kullanılmayan değişken uyarısı.
+
+#### 🌐 Web Kapsamı
+- E-KPSS deneme listesinde "Ortak KPSS Genel Kültür Provası" görünmesi uygun mu, karar verilmeli.
+- `docs/soru_havuzu/ekpss/ERISILEBILIRLIK.md` içindeki web denetimi E-KPSS ekranlarıyla yinelenmeli.
+
+#### Yayın sonrasına bırakılanlar
+- Konu anlatımı şekillerinin sözlü açıklaması; tartışmaya açık Tarih notları (`OKUMA_TASK207.md` sonu); Güncel sorularının düzenli yenilenmesi.
+
+#### ✅ Kabul Kriterleri
+- [x] Maddeler giderildi; iki depoda testler temiz (planlayıcı `evaluateScheduleForSelection`, profil `"Bronz Kadro Ligi"`, kullanılmayan test değişkeni ve web E-KPSS deneme listesi mobil ile eşitlendi)

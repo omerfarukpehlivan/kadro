@@ -810,7 +810,10 @@ class _AutoStudyProgramBanner extends StatelessWidget {
     final pace = prefs.studyProgramPace;
     final selection = prefs.examSelection;
     final remaining = selection.detailedRemaining();
-    final advisory = pace.evaluateSchedule(target, curriculum: curriculum);
+    final advisory = pace.evaluateScheduleForSelection(
+      selection,
+      curriculum: curriculum,
+    );
     final accent = advisory.canFinishInTime
         ? colorScheme.primary
         : colorScheme.tertiary;

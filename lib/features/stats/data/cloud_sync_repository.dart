@@ -1259,6 +1259,10 @@ class CloudSyncRepository {
   Future<void> syncUserPreferences({
     String? targetExam,
     Map<String, dynamic>? examSelection,
+    String? subExamBranch,
+    bool clearSubExamBranch = false,
+    bool? ekpssHealthDataConsent,
+    String? ekpssHealthDataConsentAt,
     String? studyPace,
     int? targetKpssScore,
     String? focusLesson,
@@ -1274,6 +1278,17 @@ class CloudSyncRepository {
     final prefMap = <String, dynamic>{};
     if (targetExam != null) prefMap['target_exam'] = targetExam;
     if (examSelection != null) prefMap['exam_selection'] = examSelection;
+    if (clearSubExamBranch) {
+      prefMap['sub_exam_branch'] = null;
+    } else if (subExamBranch != null) {
+      prefMap['sub_exam_branch'] = subExamBranch;
+    }
+    if (ekpssHealthDataConsent != null) {
+      prefMap['ekpss_health_data_consent'] = ekpssHealthDataConsent;
+      prefMap['ekpss_health_data_consent_at'] = ekpssHealthDataConsent
+          ? ekpssHealthDataConsentAt
+          : null;
+    }
     if (studyPace != null) prefMap['study_pace'] = studyPace;
     if (targetKpssScore != null) prefMap['target_kpss_score'] = targetKpssScore;
     if (focusLesson != null) prefMap['focus_lesson'] = focusLesson;
@@ -1302,7 +1317,9 @@ class CloudSyncRepository {
     // 2. profiles tablosuna güncelleme dene (var olan kolonlar için)
     final profilePayload = Map<String, dynamic>.from(prefMap)
       ..remove('has_completed_onboarding')
-      ..remove('daily_quota_date');
+      ..remove('daily_quota_date')
+      ..remove('ekpss_health_data_consent')
+      ..remove('ekpss_health_data_consent_at');
     if (dailyQuotaDate != null) {
       profilePayload['last_study_date'] = dailyQuotaDate;
     }

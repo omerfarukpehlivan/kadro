@@ -80,7 +80,7 @@ D) Virgül
 E) Kesme işareti
 
 **Açıklama:**
-Art arda sayılan eşya adları virgülle ayrılır. Elma ile armut arasına virgül gelir.
+Art arda sayılan meyve adları virgülle ayrılır. Elma ile armut arasına virgül gelir.
 
 **Çeldirici Tuzağı:**
 "İki nokta" bir açıklama veya liste başlamadan önce kullanılır. Sayılan sözcükler arasına virgül konur.

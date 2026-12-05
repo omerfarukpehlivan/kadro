@@ -241,9 +241,9 @@ enum DisabilityGroup {
   bool get usesSimplifiedBooklet =>
       bookletKey == 'isitme1' || bookletKey == 'zihinsel';
 
-  /// Seçilebilir grup mu? Sade metinli kitapçıklar içerikleri güçlenene kadar
-  /// (`TASK-204`) "Çok yakında" kalır (`TASK-203`).
-  bool get isActiveForStudy => !usesSimplifiedBooklet;
+  /// Seçilebilir grup mu? `TASK-204` ile İşitme-1 ve Zihinsel sade havuzu
+  /// tamamlanarak tüm E-KPSS engel grupları açılmıştır.
+  bool get isActiveForStudy => true;
 
   static DisabilityGroup fromKey(String? rawKey) => _enumFromKey(
     DisabilityGroup.values,

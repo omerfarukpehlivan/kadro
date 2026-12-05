@@ -26,7 +26,7 @@ insert into public.questions (
  '1 bardak pirince 2 bardak su konuyor. 3 bardak pirince kaç bardak su konur?',
  '{"options":["5","4","3","9","6"],"correctIndex":4}'::jsonb,
  'Pirinç üç katına çıkınca su da üç katına çıkar. 2 ile 3 çarpılır ve 6 bulunur.',
- '"5" sonucu sayılar toplanınca bulunur. Oran korunmak için çarpma yapılır.',
+ '"5" sonucu 2 ile 3 toplanınca bulunur. Oranı korumak için çarpma yapılır.',
  array['ekpss_common']::text[], 'simplified', 2, false),
 -- ekpss-oro-sd-003
 ('6bc668dd-7795-5bb2-8237-c6ec64c53451', 'Matematik & Geometri', 'Çarpanlara Ayırma ve Oran-Orantı', 'multiple_choice', 2,

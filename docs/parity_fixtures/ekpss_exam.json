@@ -44,7 +44,7 @@
     },
     {
       "key": "isitme1",
-      "open": false,
+      "open": true,
       "booklet": "isitme1",
       "extraMinutes": 20,
       "durationWithExtraTime": 80,
@@ -52,7 +52,7 @@
     },
     {
       "key": "zihinsel",
-      "open": false,
+      "open": true,
       "booklet": "zihinsel",
       "extraMinutes": 20,
       "durationWithExtraTime": 80,
@@ -60,7 +60,7 @@
     },
     {
       "key": "zihinsel_okuyuculu",
-      "open": false,
+      "open": true,
       "booklet": "zihinsel",
       "extraMinutes": 40,
       "durationWithExtraTime": 100,

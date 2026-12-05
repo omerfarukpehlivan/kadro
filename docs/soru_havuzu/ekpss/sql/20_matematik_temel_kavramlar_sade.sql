@@ -137,7 +137,7 @@ insert into public.questions (
 ('7b047162-fdbc-5fa9-bff5-b226d6ad7b5b', 'Matematik & Geometri', 'Temel Kavramlar ve Sayı Basamakları', 'multiple_choice', 2,
  'Dört basamaklı en küçük doğal sayı kaçtır?',
  '{"options":["9999","100","1111","1000","1001"],"correctIndex":3}'::jsonb,
- 'Dört basamaklı sayılar 1000 ile başlar. Bundan küçük sayılar üç basamaklıdır.',
+ 'Dört basamaklı doğal sayılar 1000 ile başlar. Bir önceki sayı olan 999 üç basamaklıdır.',
  '"1111" dört basamaklıdır ama en küçüğü sayılmaz. 1000 sayısı ondan daha küçüktür.',
  array['ekpss_common']::text[], 'simplified', 18, false),
 -- ekpss-tks-sd-019

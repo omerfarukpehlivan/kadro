@@ -195,7 +195,7 @@ Hangi cümlede “ağır” sözcüğü gerçek anlamıyla kullanılmıştır?
 **Şıklar:**
 A) Sözleri çok ağırdı.
 B) Ağır bir suçlama yaptı.
-C) Ağır başlı biridir.
+C) Ağır bir görev üstlendi.
 D) Bu koli çok ağır.
 E) Ağır sözler söyledi.
 

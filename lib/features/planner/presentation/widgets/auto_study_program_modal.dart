@@ -39,6 +39,7 @@ class _AutoStudyProgramModalState extends ConsumerState<AutoStudyProgramModal> {
   late ExamSelection _selectedSelection;
   late List<int> _weeklyStudyDays;
   late bool _isSprintMode;
+  late bool _ekpssConsent;
 
   @override
   void initState() {
@@ -47,6 +48,9 @@ class _AutoStudyProgramModalState extends ConsumerState<AutoStudyProgramModal> {
     final planner = ref.read(studyPlannerProvider);
     _selectedPace = prefs.studyProgramPace;
     _selectedSelection = prefs.examSelection;
+    _ekpssConsent =
+        prefs.examSelection.family == KpssExamFamily.ekpss &&
+        prefs.ekpssHealthDataConsent;
     _weeklyStudyDays = List<int>.from(planner.weeklyStudyDays);
     _isSprintMode =
         planner.isSprintModeActive ||
@@ -89,9 +93,14 @@ class _AutoStudyProgramModalState extends ConsumerState<AutoStudyProgramModal> {
           null;
     }
 
+    final isEkpss = _selectedSelection.family == KpssExamFamily.ekpss;
+    if (isEkpss && !_ekpssConsent) return;
     ref
         .read(userPreferencesProvider.notifier)
-        .setExamSelection(_selectedSelection);
+        .setExamSelection(
+          _selectedSelection,
+          ekpssHealthDataConsent: isEkpss ? _ekpssConsent : null,
+        );
     ref
         .read(userPreferencesProvider.notifier)
         .setStudyProgramPace(_selectedPace);
@@ -254,8 +263,16 @@ class _AutoStudyProgramModalState extends ConsumerState<AutoStudyProgramModal> {
                 children: [
                   ExamTargetPickerView(
                     value: _selectedSelection,
-                    onChanged: (next) =>
-                        setState(() => _selectedSelection = next),
+                    ekpssConsentGranted: _ekpssConsent,
+                    onEkpssConsentChanged: (v) =>
+                        setState(() => _ekpssConsent = v),
+                    onChanged: (next) => setState(() {
+                      if (next.family == KpssExamFamily.ekpss &&
+                          _selectedSelection.family != KpssExamFamily.ekpss) {
+                        _ekpssConsent = false;
+                      }
+                      _selectedSelection = next;
+                    }),
                   ),
                   const SizedBox(height: 10),
 
@@ -520,7 +537,11 @@ class _AutoStudyProgramModalState extends ConsumerState<AutoStudyProgramModal> {
           ),
 
           FilledButton.icon(
-            onPressed: () => _applyProgram(prefs),
+            onPressed:
+                (_selectedSelection.family == KpssExamFamily.ekpss &&
+                    !_ekpssConsent)
+                ? null
+                : () => _applyProgram(prefs),
             icon: const PhosphorIcon(PhosphorIconsBold.play, size: 16),
             label: Text('${_selectedPace.label} Programını Başlat'),
           ),

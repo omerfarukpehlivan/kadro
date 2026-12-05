@@ -17,7 +17,7 @@ A) Kanun
 B) Anayasa
 C) Yönetmelik
 D) Genelge
-E) Tüzük
+E) Yönerge
 
 **Açıklama:**
 En üstün yazılı hukuk kuralı Anayasa’dır. Diğer kurallar Anayasaya uygun olmalıdır.

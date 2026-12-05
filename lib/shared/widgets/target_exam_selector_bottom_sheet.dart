@@ -59,9 +59,18 @@ class TargetExamSelectorBottomSheet extends ConsumerStatefulWidget {
 
   /// Seçilen çok boyutlu [ExamSelection] değerini tercih ve çalışma
   /// planlayıcısı arasında kayıpsız senkronize eder.
-  static void applySelection(WidgetRef ref, ExamSelection selection) {
+  static void applySelection(
+    WidgetRef ref,
+    ExamSelection selection, {
+    bool? ekpssHealthDataConsent,
+  }) {
     final prevPrefs = ref.read(userPreferencesProvider);
-    ref.read(userPreferencesProvider.notifier).setExamSelection(selection);
+    ref
+        .read(userPreferencesProvider.notifier)
+        .setExamSelection(
+          selection,
+          ekpssHealthDataConsent: ekpssHealthDataConsent,
+        );
 
     if (prevPrefs.hasActiveStudyProgram &&
         selection.scopeKey != prevPrefs.examSelection.scopeKey) {
@@ -84,6 +93,7 @@ class TargetExamSelectorBottomSheet extends ConsumerStatefulWidget {
 class _TargetExamSelectorBottomSheetState
     extends ConsumerState<TargetExamSelectorBottomSheet> {
   late ExamSelection _draftSelection;
+  late bool _ekpssConsent;
 
   @override
   void initState() {
@@ -94,10 +104,20 @@ class _TargetExamSelectorBottomSheetState
         (widget.selectedTarget != null
             ? ExamSelection.fromLegacyTarget(widget.selectedTarget!)
             : prefs.examSelection);
+    // KVKK m.6: yalnızca daha önce açık rıza verilmişse işaretli başlar; yeni seçimde asla ön işaretli değildir.
+    _ekpssConsent =
+        prefs.examSelection.family == KpssExamFamily.ekpss &&
+        prefs.ekpssHealthDataConsent;
   }
 
   void _applyAndClose(ExamSelection selection) {
-    TargetExamSelectorBottomSheet.applySelection(ref, selection);
+    final isEkpss = selection.family == KpssExamFamily.ekpss;
+    if (isEkpss && !_ekpssConsent) return;
+    TargetExamSelectorBottomSheet.applySelection(
+      ref,
+      selection,
+      ekpssHealthDataConsent: isEkpss ? _ekpssConsent : null,
+    );
     final legacy = selection.toLegacyTarget();
 
     Navigator.of(context)
@@ -170,8 +190,16 @@ class _TargetExamSelectorBottomSheetState
                   children: [
                     ExamTargetPickerView(
                       value: _draftSelection,
-                      onChanged: (next) =>
-                          setState(() => _draftSelection = next),
+                      ekpssConsentGranted: _ekpssConsent,
+                      onEkpssConsentChanged: (granted) =>
+                          setState(() => _ekpssConsent = granted),
+                      onChanged: (next) => setState(() {
+                        if (next.family == KpssExamFamily.ekpss &&
+                            _draftSelection.family != KpssExamFamily.ekpss) {
+                          _ekpssConsent = false;
+                        }
+                        _draftSelection = next;
+                      }),
                     ),
                     const SizedBox(height: 6),
 
@@ -211,7 +239,11 @@ class _TargetExamSelectorBottomSheetState
             const SizedBox(height: 12),
             FilledButton.icon(
               key: const ValueKey('exam_selector_confirm_button'),
-              onPressed: () => _applyAndClose(_draftSelection),
+              onPressed:
+                  (_draftSelection.family == KpssExamFamily.ekpss &&
+                      !_ekpssConsent)
+                  ? null
+                  : () => _applyAndClose(_draftSelection),
               icon: const PhosphorIcon(PhosphorIconsFill.checkCircle, size: 18),
               label: const Text('Seçili Sınav Hedefini Uygula'),
             ),

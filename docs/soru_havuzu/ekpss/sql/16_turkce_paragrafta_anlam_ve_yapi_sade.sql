@@ -79,8 +79,8 @@ insert into public.questions (
  array['ekpss_common']::text[], 'simplified', 9, false),
 -- ekpss-pay-sd-010
 ('2dd4784f-c96f-5e16-b1c5-8e0b7ee09ce6', 'Türkçe', 'Paragrafta Anlam ve Yapı', 'multiple_choice', 1,
- 'Gökyüzü karardı, rüzgar hızlandı ve uzaktan gök gürledi. Birazdan ne olması beklenir?',
- '{"options":["Güneş açması","Havanın ısınması","Çiçeklerin solması","Rüzgarın durması","Yağmur yağması"],"correctIndex":4}'::jsonb,
+ 'Gökyüzü karardı, rüzgâr hızlandı ve uzaktan gök gürledi. Birazdan ne olması beklenir?',
+ '{"options":["Güneş açması","Havanın ısınması","Çiçeklerin solması","Rüzgârın durması","Yağmur yağması"],"correctIndex":4}'::jsonb,
  'Kararan gökyüzü ve gök gürültüsü yağışın habercisidir. Birazdan yağmur beklenir.',
  '"Güneş açması" bu belirtilerle uyuşmaz. Anlatılanlar yaklaşan yağmuru gösterir.',
  array['ekpss_common']::text[], 'simplified', 10, false)

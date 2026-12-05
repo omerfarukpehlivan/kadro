@@ -23,7 +23,7 @@ insert into public.questions (
  array['ekpss_common']::text[], 'simplified', 1, false),
 -- ekpss-idr-sd-002
 ('05f37c45-c2b7-5506-9bf1-9bb204532b67', 'Vatandaşlık', 'İdare Hukuku', 'multiple_choice', 1,
- 'İlçede devleti temsil eden yönetici kimdir?',
+ 'İlçenin en büyük yönetim amiri kimdir?',
  '{"options":["Vali","Muhtar","Kaymakam","Zabıta","Hakim"],"correctIndex":2}'::jsonb,
  'İlçenin yönetim amiri kaymakamdır. Kaymakam valiye bağlı çalışır.',
  '"Vali" de bir yönetim amiridir. Ama vali ilçenin değil, ilin başındadır.',

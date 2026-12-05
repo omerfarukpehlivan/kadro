@@ -190,13 +190,13 @@ Sıraya girmek ve öncelik vermek saygılı davranışlardır. İnsanlar birbiri
 - dogru: E
 
 **Soru:**
-Gökyüzü karardı, rüzgar hızlandı ve uzaktan gök gürledi. Birazdan ne olması beklenir?
+Gökyüzü karardı, rüzgâr hızlandı ve uzaktan gök gürledi. Birazdan ne olması beklenir?
 
 **Şıklar:**
 A) Güneş açması
 B) Havanın ısınması
 C) Çiçeklerin solması
-D) Rüzgarın durması
+D) Rüzgârın durması
 E) Yağmur yağması
 
 **Açıklama:**

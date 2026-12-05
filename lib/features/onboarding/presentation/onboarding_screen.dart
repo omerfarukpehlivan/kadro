@@ -42,6 +42,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   bool get _isExpressMode => widget.isMandatory && !_useDetailedThreeStep;
 
+  bool _ekpssConsent = false;
+
+  bool get _ekpssConsentMissing =>
+      _selectedExam.family == KpssExamFamily.ekpss && !_ekpssConsent;
+
   @override
   void initState() {
     super.initState();
@@ -50,12 +55,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     _selectedPace = prefs.studyProgramPace;
     _selectedScore = prefs.targetKpssScore;
     _selectedLesson = prefs.focusLesson;
+    _ekpssConsent =
+        prefs.examSelection.family == KpssExamFamily.ekpss &&
+        prefs.ekpssHealthDataConsent;
   }
 
   void _onExamSelectionChanged(ExamSelection next) {
     final nextCurriculum = CurriculumRegistry.resolve(next);
     final validLessons = nextCurriculum.primaryLessonNames;
     setState(() {
+      if (next.family == KpssExamFamily.ekpss &&
+          _selectedExam.family != KpssExamFamily.ekpss) {
+        _ekpssConsent = false;
+      }
       _selectedExam = next;
       if (validLessons.isNotEmpty && !validLessons.contains(_selectedLesson)) {
         _selectedLesson = validLessons.first;
@@ -64,8 +76,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   void _completeOnboarding() {
+    final effectiveExam = _ekpssConsentMissing
+        ? ExamSelection.initial
+        : _selectedExam;
     final dailyQuestions = _selectedPace.dailyGoalQuestions;
-    final legacyTarget = _selectedExam.toLegacyTarget();
+    final legacyTarget = effectiveExam.toLegacyTarget();
 
     ref
         .read(userPreferencesProvider.notifier)
@@ -73,8 +88,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           targetKpssScore: _selectedScore,
           focusLesson: _selectedLesson,
           dailyGoalQuestions: dailyQuestions,
-          examSelection: _selectedExam,
+          examSelection: effectiveExam,
           studyProgramPace: _selectedPace,
+          ekpssHealthDataConsent: effectiveExam.family == KpssExamFamily.ekpss
+              ? _ekpssConsent
+              : null,
         );
 
     ref.read(studyStatsProvider.notifier).updateDailyGoal(dailyQuestions);
@@ -85,8 +103,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           examTarget: legacyTarget,
           pace: _selectedPace,
           focusLesson: _selectedLesson,
-          curriculum: CurriculumRegistry.resolve(_selectedExam),
-          examScope: _selectedExam.scopeKey,
+          curriculum: CurriculumRegistry.resolve(effectiveExam),
+          examScope: effectiveExam.scopeKey,
           cycleDay: 1,
         );
 
@@ -318,10 +336,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
                 key: const ValueKey('onboarding_customize_button'),
-                onPressed: () => setState(() {
-                  _useDetailedThreeStep = true;
-                  _step = 1;
-                }),
+                onPressed: _ekpssConsentMissing
+                    ? null
+                    : () => setState(() {
+                        _useDetailedThreeStep = true;
+                        _step = 1;
+                      }),
                 icon: const PhosphorIcon(
                   PhosphorIconsRegular.slidersHorizontal,
                   size: 16,
@@ -337,7 +357,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           const SizedBox(width: 12),
           FilledButton.icon(
             key: const ValueKey('onboarding_start_button'),
-            onPressed: _completeOnboarding,
+            onPressed: _ekpssConsentMissing ? null : _completeOnboarding,
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
             ),
@@ -549,7 +569,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         width: double.infinity,
                         child: FilledButton.icon(
                           key: const ValueKey('onboarding_start_button'),
-                          onPressed: _completeOnboarding,
+                          onPressed: _ekpssConsentMissing
+                              ? null
+                              : _completeOnboarding,
                           icon: const PhosphorIcon(
                             PhosphorIconsFill.rocketLaunch,
                             size: 18,
@@ -580,7 +602,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                             flex: 2,
                             child: _step < 2
                                 ? FilledButton(
-                                    onPressed: () => setState(() => _step++),
+                                    onPressed:
+                                        (_step == 0 && _ekpssConsentMissing)
+                                        ? null
+                                        : () => setState(() => _step++),
                                     child: const Text('Devam Et'),
                                   )
                                 : FilledButton.icon(
@@ -670,6 +695,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       case 0:
         return ExamTargetPickerView(
           value: _selectedExam,
+          ekpssConsentGranted: _ekpssConsent,
+          onEkpssConsentChanged: (v) => setState(() => _ekpssConsent = v),
           onChanged: _onExamSelectionChanged,
         );
 

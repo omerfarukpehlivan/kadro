@@ -1,5 +1,5 @@
 -- =============================================================================
--- E-KPSS · Tarih · Kurtuluş Savaşı Hazırlık ve Cepheler · sade · 20 soru
+-- E-KPSS · Tarih · Kurtuluş Savaşı Hazırlık ve Cepheler · sade · 30 soru
 -- Kaynak: docs/soru_havuzu/ekpss/04_tarih_kurtulus_savasi_hazirlik_ve_cepheler_sade.md (elle düzenlemeyin; derleyici üretir)
 --
 -- Sorular PASİF yüklenir (is_active = false): istemcilerde kapsam süzmeyen sorgu
@@ -153,7 +153,77 @@ insert into public.questions (
  '{"options":["Yeniçeri Ocağı","Hilafet Ordusu","Nizam-ı Cedid","Kuvayımilliye","Redif Birlikleri"],"correctIndex":3}'::jsonb,
  'Halkın kurduğu direniş birliklerine Kuvayımilliye denir. Bu birlikler düzenli ordu kurulana kadar savaştı.',
  '"Hilafet Ordusu" da aynı yıllarda kurulmuştur. Ama o ordu milli mücadeleye karşı kurulmuştur.',
- array['ekpss_common']::text[], 'simplified', 20, false)
+ array['ekpss_common']::text[], 'simplified', 20, false),
+-- ekpss-ksv-sd-021
+('6865e5a9-124a-5a5b-94de-81d836437272', 'Tarih', 'Kurtuluş Savaşı Hazırlık ve Cepheler', 'multiple_choice', 1,
+ 'Kurtuluş Savaşı''nda Güney Cephesi''nde hangi devletle savaşıldı?',
+ '{"options":["Fransa","Yunanistan","Ermenistan","Rusya","Bulgaristan"],"correctIndex":0}'::jsonb,
+ 'Güney Cephesi''nde bölge halkı Fransa ve iş birlikçilerine karşı direndi. Düzenli ordu olmadan büyük başarı kazanıldı.',
+ '"Yunanistan" ile Batı Cephesi''nde savaşıldı. Güney Cephesi''nde karşılaşılan işgalci devlet ise Fransa''dır.',
+ array['ekpss_common']::text[], 'simplified', 21, false),
+-- ekpss-ksv-sd-022
+('52e59524-e506-530c-bb8f-bf5d70cbff72', 'Tarih', 'Kurtuluş Savaşı Hazırlık ve Cepheler', 'multiple_choice', 1,
+ 'Güney Cephesi''ndeki direnişi nedeniyle "Kahraman" unvanı alan şehir hangisidir?',
+ '{"options":["Antep","Maraş","Urfa","Adana","Mersin"],"correctIndex":1}'::jsonb,
+ 'Maraş halkı işgale karşı büyük bir direniş gösterdi. Bu nedenle şehre 1973 yılında "Kahraman" unvanı verildi.',
+ '"Antep" şehri direnişi nedeniyle "Gazi" unvanını aldı. "Kahraman" unvanı ise Maraş şehrine verilmiştir.',
+ array['ekpss_common']::text[], 'simplified', 22, false),
+-- ekpss-ksv-sd-023
+('3f6d4f2b-a1d9-569f-8a68-dde4b2c3d8cc', 'Tarih', 'Kurtuluş Savaşı Hazırlık ve Cepheler', 'multiple_choice', 1,
+ 'Güney Cephesi''ndeki direnişi nedeniyle "Şanlı" unvanı alan şehir hangisidir?',
+ '{"options":["Maraş","Antep","Urfa","Hatay","Kilis"],"correctIndex":2}'::jsonb,
+ 'Urfa halkı kendi gücüyle işgalcileri şehirden çıkardı. Bu kahramanlık nedeniyle şehre 1984 yılında "Şanlı" unvanı verildi.',
+ '"Maraş" şehrine "Kahraman" unvanı verilmiştir. "Şanlı" unvanını alan Güney Cephesi şehri ise Urfa''dır.',
+ array['ekpss_common']::text[], 'simplified', 23, false),
+-- ekpss-ksv-sd-024
+('cabdc468-d7f6-5aa4-b4ad-dbfa9c67421e', 'Tarih', 'Kurtuluş Savaşı Hazırlık ve Cepheler', 'multiple_choice', 1,
+ 'İstiklal Marşı Türkiye Büyük Millet Meclisi''nde hangi yıl kabul edildi?',
+ '{"options":["1919","1920","1922","1921","1923"],"correctIndex":3}'::jsonb,
+ 'İstiklal Marşı 12 Mart 1921 tarihinde Meclis tarafından kabul edildi. Sözlerini Mehmet Akif Ersoy yazdı.',
+ '"1920" Türkiye Büyük Millet Meclisi''nin açıldığı yıldır. İstiklal Marşı ise bir yıl sonra, 1921''de kabul edildi.',
+ array['ekpss_common']::text[], 'simplified', 24, false),
+-- ekpss-ksv-sd-025
+('065f8bde-0b7f-5d0f-93b3-403062e0384a', 'Tarih', 'Kurtuluş Savaşı Hazırlık ve Cepheler', 'multiple_choice', 2,
+ 'İstiklal Marşı''nın günümüzde okunan bestesini kim yaptı?',
+ '{"options":["Mehmet Akif Ersoy","Ali Rıfat Çağatay","Cemal Reşit Rey","Ahmet Adnan Saygun","Osman Zeki Üngör"],"correctIndex":4}'::jsonb,
+ 'İstiklal Marşı''nın günümüzde çalınan bestesini Osman Zeki Üngör yaptı. Bu beste 1930 yılından beri kullanılıyor.',
+ '"Mehmet Akif Ersoy" İstiklal Marşı''nın sözlerini yazan şairdir. Günümüzdeki besteyi yapan sanatçı ise Osman Zeki Üngör''dür.',
+ array['ekpss_common']::text[], 'simplified', 25, false),
+-- ekpss-ksv-sd-026
+('1fc6b555-c465-5aa2-93bf-698ccb264ffa', 'Tarih', 'Kurtuluş Savaşı Hazırlık ve Cepheler', 'multiple_choice', 2,
+ 'Kurtuluş Savaşı''nda Sovyet Rusya ile imzalanan dostluk antlaşması hangisidir?',
+ '{"options":["Moskova Antlaşması","Gümrü Antlaşması","Ankara Antlaşması","Mudanya Ateşkesi","Sevr Antlaşması"],"correctIndex":0}'::jsonb,
+ 'Moskova Antlaşması, 16 Mart 1921 tarihinde Sovyet Rusya ile imzalandı. Böylece doğu güvenliği ve diplomatik destek güçlendi.',
+ '"Gümrü Antlaşması" Doğu Cephesi''nde Ermenistan ile imzalandı. Sovyet Rusya ile imzalanan antlaşma Moskova Antlaşması''dır.',
+ array['ekpss_common']::text[], 'simplified', 26, false),
+-- ekpss-ksv-sd-027
+('e061b00f-2bfd-567a-9cba-b214ed300a65', 'Tarih', 'Kurtuluş Savaşı Hazırlık ve Cepheler', 'multiple_choice', 2,
+ 'Türkiye''nin doğu sınırını kesin olarak belirleyen 1921 antlaşması hangisidir?',
+ '{"options":["Gümrü Antlaşması","Kars Antlaşması","Ankara Antlaşması","Lozan Antlaşması","Mudanya Ateşkesi"],"correctIndex":1}'::jsonb,
+ 'Kars Antlaşması, Sakarya Zaferi''nden sonra 13 Ekim 1921''de imzalandı. Bu antlaşma ile doğu sınırımız kesinleşti.',
+ '"Gümrü Antlaşması" doğuda imzalanan ilk antlaşmadır. Doğu sınırını kesin olarak çizen ise Kars Antlaşması''dır.',
+ array['ekpss_common']::text[], 'simplified', 27, false),
+-- ekpss-ksv-sd-028
+('dc8e4704-ada7-5d1b-b7da-b64c05a30220', 'Tarih', 'Kurtuluş Savaşı Hazırlık ve Cepheler', 'multiple_choice', 2,
+ 'Güney Cephesi''ndeki savaşı bitiren 1921 tarihli antlaşma hangisidir?',
+ '{"options":["Moskova Antlaşması","Kars Antlaşması","Ankara Antlaşması","Gümrü Antlaşması","Lozan Antlaşması"],"correctIndex":2}'::jsonb,
+ '1921 Ankara Antlaşması Fransa ile imzalandı. Bu antlaşma ile Güney Cephesi''ndeki savaş sona erdi.',
+ '"Kars Antlaşması" doğu sınırını kesinleştiren antlaşmadır. Güney Cephesi''ni kapatan ise Fransa ile yapılan Ankara Antlaşması''dır.',
+ array['ekpss_common']::text[], 'simplified', 28, false),
+-- ekpss-ksv-sd-029
+('c4d7ffec-ca7b-5520-99dd-8c2f5fa3ec2f', 'Tarih', 'Kurtuluş Savaşı Hazırlık ve Cepheler', 'multiple_choice', 1,
+ 'Kurtuluş Savaşı''nda dünyaya doğru haber vermek için kurulan ajans hangisidir?',
+ '{"options":["İrade-i Milliye","Hakimiyet-i Milliye","Ceride-i Resmiye","Anadolu Ajansı","Albayrak Gazetesi"],"correctIndex":3}'::jsonb,
+ 'Anadolu Ajansı, Mustafa Kemal''in öncülüğünde 6 Nisan 1920''de kuruldu. Kurtuluş mücadelesinin sesini dünyaya duyurdu.',
+ '"Hakimiyet-i Milliye" Ankara''da çıkarılan bir gazetedir. Haber ajansı olarak kurulan kurum ise Anadolu Ajansı''dır.',
+ array['ekpss_common']::text[], 'simplified', 29, false),
+-- ekpss-ksv-sd-030
+('f1e13d88-f9f5-54ad-8b41-d4aebf48ce22', 'Tarih', 'Kurtuluş Savaşı Hazırlık ve Cepheler', 'multiple_choice', 1,
+ 'Büyük Taarruz''da 9 Eylül 1922 günü düşmandan kurtarılan şehir hangisidir?',
+ '{"options":["Ankara","Samsun","Erzurum","Sivas","İzmir"],"correctIndex":4}'::jsonb,
+ 'Türk ordusu Büyük Taarruz''da hızla ilerledi. 9 Eylül 1922 günü İzmir düşman işgalinden kurtarıldı.',
+ '"Samsun" Kurtuluş Savaşı''nın başladığı 19 Mayıs 1919 ile anılır. 9 Eylül 1922 günü kurtarılan şehir ise İzmir''dir.',
+ array['ekpss_common']::text[], 'simplified', 30, false)
 on conflict (id) do update set
   lesson = excluded.lesson, topic = excluded.topic, question_type = excluded.question_type,
   difficulty = excluded.difficulty, prompt_text = excluded.prompt_text,
@@ -184,5 +254,15 @@ commit;
 --   '603d946b-8f3c-5055-a2be-93c28e1e14b2',
 --   '3e352332-0bf9-5721-a185-ab79d48a21ca',
 --   'a08fd62f-e6ac-5690-b0e2-b23a341d3c46',
---   'e2f5dc16-3406-5858-9ae6-5ef022516a7b'
+--   'e2f5dc16-3406-5858-9ae6-5ef022516a7b',
+--   '6865e5a9-124a-5a5b-94de-81d836437272',
+--   '52e59524-e506-530c-bb8f-bf5d70cbff72',
+--   '3f6d4f2b-a1d9-569f-8a68-dde4b2c3d8cc',
+--   'cabdc468-d7f6-5aa4-b4ad-dbfa9c67421e',
+--   '065f8bde-0b7f-5d0f-93b3-403062e0384a',
+--   '1fc6b555-c465-5aa2-93bf-698ccb264ffa',
+--   'e061b00f-2bfd-567a-9cba-b214ed300a65',
+--   'dc8e4704-ada7-5d1b-b7da-b64c05a30220',
+--   'c4d7ffec-ca7b-5520-99dd-8c2f5fa3ec2f',
+--   'f1e13d88-f9f5-54ad-8b41-d4aebf48ce22'
 -- );

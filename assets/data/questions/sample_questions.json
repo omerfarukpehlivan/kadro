@@ -21114,7 +21114,7 @@
       "Ahmet derhal hapis cezası ile cezalandırılır."
     ],
     "correctIndex": 2,
-    "explanation": "Ahmet ayırt etme gücüne sahip küçük olduğundan 'sınırlı ehliyetsiz'dir. Sınırlı ehliyetlilerin kendilerini borç altına sokan işlemleri 'askıda hükümsüz' (tek taraflı bağlamazlık) niteliğindedir. Yasal temsilci icazet (onay) verirse sözleşme geçerli olur, vermezse geçersiz kalır.",
+    "explanation": "Ahmet ayırt etme gücüne sahip küçük olduğundan 'sınırlı ehliyetsiz'dir. Sınırlı ehliyetsizlerin kendilerini borç altına sokan işlemleri 'askıda hükümsüz' (tek taraflı bağlamazlık) niteliğindedir. Yasal temsilci icazet (onay) verirse sözleşme geçerli olur, vermezse geçersiz kalır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "Sınırlı ehliyetsizler kendi başlarına borç altına giremezler; ancak bu işlem batıl veya yok değil, askıda hükümsüzdür.",
@@ -21131,7 +21131,7 @@
     "prompt": "Sınırlı ehliyetsizler (ayırt etme gücü olan küçükler ve kısıtlılar), yasal temsilcilerinin (veli veya vasi) rızası ve onayı olsa dahi kanunen bazı işlemleri kesinlikle yapamazlar.\n\nAşağıdakilerden hangisi veli veya vasinin onayı olsa bile sınırlı ehliyetsizin kesinlikle yapamayacağı yasak işlemlerden biridir?",
     "options": [
       "Karşılıksız bir bağışı kabul etmek",
-      "Miras sözleşmesi yapmak",
+      "Kira veya taşıt alım sözleşmesi yapmak",
       "Ayırt etme gücüne dayanarak vasiyetname düzenlemek (15 yaşını doldurmuşsa)",
       "Kişiye sıkı sıkıya bağlı hakları kullanmak",
       "Kefil olmak, vakıf kurmak veya önemli bağışta bulunmak"
@@ -21156,11 +21156,11 @@
       "Küçüğün 15 yaşını doldurmuş olması",
       "Küçüğün kendi menfaatinin bulunması",
       "Küçüğün kendi talebinin ve velisinin rızasının bulunması",
-      "Görevli Asliye Hukuk Mahkemesi'nin karar vermesi",
+      "Görevli Sulh Hukuk Mahkemesi'nin karar vermesi",
       "Küçüğün bir iş yeri açmış veya evlenmiş olması"
     ],
     "correctIndex": 4,
-    "explanation": "Kazai rüşt (TMK m. 12) için şartlar: 15 yaşın doldurulması, küçüğün istemi, velinin muvafakati (vesayet altındaysa vesayet makamının izni), küçüğün menfaati ve Asliye Hukuk Mahkemesi kararıdır. İş yeri açmış olma zorunluluğu yoktur; evlenme ise zaten başlı başına doğrudan ergin kılar.",
+    "explanation": "Kazai rüşt (TMK m. 12) için şartlar: 15 yaşın doldurulması, küçüğün istemi, velinin muvafakati (vesayet altındaysa vesayet makamının izni), küçüğün menfaati ve Sulh Hukuk Mahkemesi kararıdır. İş yeri açmış olma zorunluluğu yoktur; evlenme ise zaten başlı başına doğrudan ergin kılar.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "Kazai rüşt yaşı 15'tir; evlenme yoluyla erginlikte ise olağan yaş 17, olağanüstü yaş 16'dır. Yaşları karıştırmayınız.",
@@ -21413,7 +21413,7 @@
       "Yarım kan hısımlığı"
     ],
     "correctIndex": 1,
-    "explanation": "Evlat edinme mahkeme kararıyla kurulan yapay (akdi/hukuki) bir hısımlıktır. Evlatlık ile evlat edinen ve altsoyu arasında birinci derece altsoy-üstsoy ilişkisi gibi haklar ve mirasçılık doğar.",
+    "explanation": "Evlat edinme mahkeme kararıyla kurulan yapay (akdi/hukuki) bir hısımlıktır. TMK m. 500 uyarınca evlatlık ve evlatlığın altsoyu, evlat edinene birinci derece kan hısımı gibi mirasçı olur; ancak evlatlık ile evlat edinenin diğer hısımları (altsoyu dâhil) arasında hısımlık ve mirasçılık doğmaz.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "Evlatlık ilişkisi sadece evlat edinen ile evlatlık arasında kurulur; evlat edinenin diğer akrabalarıyla evlatlık arasında hısımlık kurulmaz.",
@@ -21498,14 +21498,14 @@
     "prompt_text": "Türkiye'de 2004 yılında yapılan Anayasa değişiklikleri ile ceza hukuku alanında aşağıdakilerden hangisi tamamen kaldırılmıştır?",
     "prompt": "Türkiye'de 2004 yılında yapılan Anayasa değişiklikleri ile ceza hukuku alanında aşağıdakilerden hangisi tamamen kaldırılmıştır?",
     "options": [
-      "Ölüm (İdam) Cezası ve Genel Müsadere",
+      "Ölüm (İdam) Cezası",
       "Adli Para Cezası",
       "Süreli Hapis Cezası",
       "Hükmün Açıklanmasının Geri Bırakılması",
       "Ağırlaştırılmış Müebbet Hapis"
     ],
     "correctIndex": 0,
-    "explanation": "2004 Anayasa değişikliği ile Ölüm (İdam) cezası her türlü durum için anayasadan tamamen çıkarılmıştır. Ayrıca suçlunun tüm malvarlığına toptan el konulması anlamına gelen 'Genel Müsadere' cezası da yasaklanmıştır (sadece suça konu eşya veya kazanç müsadere edilebilir).",
+    "explanation": "2004 Anayasa değişikliği (5170 sayılı Kanun) ile Ölüm (İdam) cezası her türlü durum için anayasadan tamamen kaldırılmıştır. Genel müsadere cezası ise 1982 Anayasası'nın başından beri m. 38'de yasaklanmış olup 2004 değişikliğiyle ölüm cezası da aynı fıkraya eklenmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "Genel müsadere yasaktır; ancak suçta kullanılan silah veya suçtan elde edilen kara paranın müsaderesi (özel müsadere) serbesttir.",
@@ -21609,7 +21609,7 @@
     "id": "vat_035",
     "lesson": "Vatandaşlık",
     "topic": "Temel Hukuk Kavramları",
-    "text": "Bir kimsenin başkasına ait taşınmaz bir malı tapu kütüğünde kendi adına tescil ettirebilmesi için dürüstlük ve iyiniyet kuralları çerçevesinde aranan 'olağan zamanaşımı ile gayrimenkul iktisabı' süresi kaç yıldır?",
+    "text": "Geçerli bir hukuki sebep olmaksızın tapu kütüğüne malik olarak yazılan bir kimsenin, taşınmazı davasız, aralıksız ve iyiniyetle zilyetliğinde bulundurarak mülkiyet hakkını kazanabilmesi için aranan 'olağan zamanaşımı' süresi kaç yıldır?",
     "prompt_text": "Bir kimsenin başkasına ait taşınmaz bir malı tapu kütüğünde kendi adına tescil ettirebilmesi için dürüstlük ve iyiniyet kuralları çerçevesinde aranan 'olağan zamanaşımı ile gayrimenkul iktisabı' süresi kaç yıldır?",
     "prompt": "Bir kimsenin başkasına ait taşınmaz bir malı tapu kütüğünde kendi adına tescil ettirebilmesi için dürüstlük ve iyiniyet kuralları çerçevesinde aranan 'olağan zamanaşımı ile gayrimenkul iktisabı' süresi kaç yıldır?",
     "options": [
@@ -21816,7 +21816,7 @@
     "id": "vat_044",
     "lesson": "Vatandaşlık",
     "topic": "Temel Hukuk Kavramları",
-    "text": "Borçlar Hukukunda mevcut bir borcun tarafların anlaşmasıyla sona erdirilip yerine yepyeni bir borcun ikame edilmesine (borcun yenilenmesine) ne ad verilir?",
+    "text": "Borçlar Hukukunda mevcut bir borcun tarafların anlaşmasıyla sona erdirilip yerine yepyeni bir borcun ikame edilmesine ne ad verilir?",
     "prompt_text": "Borçlar Hukukunda mevcut bir borcun tarafların anlaşmasıyla sona erdirilip yerine yepyeni bir borcun ikame edilmesine (borcun yenilenmesine) ne ad verilir?",
     "prompt": "Borçlar Hukukunda mevcut bir borcun tarafların anlaşmasıyla sona erdirilip yerine yepyeni bir borcun ikame edilmesine (borcun yenilenmesine) ne ad verilir?",
     "options": [
@@ -22398,11 +22398,11 @@
       "Başbakanlık ve Bakanlar Kurulu",
       "Askeri Yargıtay ve Askeri Yüksek İdare Mahkemesi (AYİM)",
       "Sıkıyönetim rejimi",
-      "Devlet Güvenlik Mahkemeleri (DGM)",
+      "Kanun Hükmünde Kararname (KHK) ve Tüzük",
       "Yüksek Seçim Kurulu (YSK)"
     ],
     "correctIndex": 4,
-    "explanation": "Başbakanlık, Bakanlar Kurulu, Askeri Yargı (disiplin mahkemeleri hariç) ve Sıkıyönetim 2017 anayasa değişikliği ile tamamen kaldırılmıştır (DGM ise 2004'te kaldırılmıştı). Ancak Yüksek Seçim Kurulu (YSK) dimdik ayaktadır ve anayasal görevini sürdürmektedir.",
+    "explanation": "Başbakanlık, Bakanlar Kurulu, Askeri Yargı (disiplin mahkemeleri hariç), KHK, Tüzük ve Sıkıyönetim 2017 anayasa değişikliği ile tamamen kaldırılmıştır. Ancak Yüksek Seçim Kurulu (YSK) anayasal görevini sürdürmektedir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "Sıkıyönetim 2017'de kaldırılmıştır, artık sadece OHAL (Olağanüstü Hal) vardır. YSK ise hiçbir zaman kaldırılmamıştır.",
@@ -22705,7 +22705,7 @@
     "difficulty": "hard",
     "difficultyLevel": 3,
     "distractor_trap": "Normal kanunlarda dava süresi 60 gündür; Anayasa değişikliklerinde şekil davası süresi İSE YALNIZCA 10 GÜNDÜR!",
-    "distractorTrap": "Normal kanunlarda dava süresi 60 gündür; Anayasa değişikliklerinde şekil davası süresi İSE YALNIZCA 10 GÜNDÜR!",
+    "distractorTrap": "Normal kanunlarda esas yönünden iptal davası süresi 60 gündür; hem kanunların hem de anayasa değişikliklerinin şekil yönünden iptal davası süresi ise yalnızca 10 GÜNDÜR!",
     "order_index": 32,
     "orderIndex": 32
   },
@@ -22858,7 +22858,7 @@
       "Bir yasama döneminde kural olarak yalnızca bir defa ara seçim yapılabilir.",
       "Bir ilin veya seçim çevresinin TBMM'de hiç üyesinin kalmaması halinde dahi genel seçime 1 yıl kala ara seçim yapılamaz.",
       "Genel seçimden 30 ay geçmedikçe ara seçime gidilemez.",
-      "Genel seçimlere 1 yıl kala hiçbir şekilde ara seçim yapılamaz.",
+      "Genel seçimlere 1 yıl kala kural olarak ara seçim yapılamaz.",
       "TBMM üye tamsayısının yüzde beşlik (%5 = 30 milletvekili) kısmı boşalırsa ara seçim yapılmasına 3 ay içinde karar verilmesi zorunludur."
     ],
     "correctIndex": 1,
@@ -23196,7 +23196,7 @@
     "id": "vat_104",
     "lesson": "Vatandaşlık",
     "topic": "Temel Hak ve Ödevler",
-    "text": "1982 Anayasası'na göre bir derneğin kurulabilmesi için fiil ehliyetine sahip en az kaç gerçek veya tüzel kişinin bir araya gelmesi kanunen şarttır?",
+    "text": "5253 sayılı Dernekler Kanunu ve Türk Medeni Kanunu'na göre bir derneğin kurulabilmesi için fiil ehliyetine sahip en az kaç gerçek veya tüzel kişinin bir araya gelmesi kanunen şarttır?",
     "prompt_text": "1982 Anayasası'na göre bir derneğin kurulabilmesi için fiil ehliyetine sahip en az kaç gerçek veya tüzel kişinin bir araya gelmesi kanunen şarttır?",
     "prompt": "1982 Anayasası'na göre bir derneğin kurulabilmesi için fiil ehliyetine sahip en az kaç gerçek veya tüzel kişinin bir araya gelmesi kanunen şarttır?",
     "options": [
@@ -23234,7 +23234,7 @@
     "difficulty": "easy",
     "difficultyLevel": 1,
     "distractor_trap": "Grev hakkı siyasi değil, sosyal ve ekonomik haktır! Memurların grev hakkı anayasada yasaktır.",
-    "distractorTrap": "Grev hakkı siyasi değil, sosyal ve ekonomik haktır! Memurların grev hakkı anayasada yasaktır.",
+    "distractorTrap": "Grev hakkı siyasi değil, sosyal ve ekonomik haktır! Memurların grev yapması ise 657 sayılı Kanun'la yasaklanmıştır.",
     "order_index": 5,
     "orderIndex": 5
   },
@@ -23598,7 +23598,7 @@
       "Basımevi kurmak için önceden izin alma ve mali teminat yatırma şartı konulamaz."
     ],
     "correctIndex": 4,
-    "explanation": "Anayasa m. 29 uyarınca basımevi kurmak, izin alma ve mali teminat yatırma şartına bağlanamaz. Ayrıca kanuna uygun kurulmuş bir basımevi ve eklentileri suç aleti olduğu gerekçesiyle zapt ve müsadere edilemez.",
+    "explanation": "Anayasa m. 28/2 uyarınca basımevi kurmak, izin alma ve mali teminat yatırma şartına bağlanamaz. Ayrıca Anayasa m. 30 gereğince kanuna uygun kurulmuş bir basımevi ve eklentileri suç aleti olduğu gerekçesiyle zapt ve müsadere edilemez.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "Basımevi kurmak için izin alma şartı da mali teminat yatırma şartı da anayasa ile kesin olarak yasaklanmıştır.",
@@ -23684,7 +23684,7 @@
     "prompt": "Devlet memurları ve kamu görevlilerinin grev yapma hakkı anayasal olarak nasıl düzenlenmiştir?",
     "options": [
       "Memurlar da işçiler gibi serbestçe grev yapabilirler.",
-      "Anayasa m. 54 uyarınca memurların grev yapması kesin olarak yasaklanmıştır; memurlara sadece toplu sözleşme hakkı tanınmıştır.",
+      "Anayasa m. 54 grev hakkını yalnızca işçilere tanımış olup, memurların grev yapması 657 sayılı Kanun'la yasaklanmıştır; memurlara sadece toplu sözleşme hakkı tanınmıştır.",
       "Sadece amirlerinin izin verdiği günlerde grev yapabilirler.",
       "Yılda en fazla 3 gün grev yapabilirler.",
       "Grev hakkı yalnızca sağlık memurlarına tanınmıştır."
@@ -23817,7 +23817,7 @@
     "id": "vat_131",
     "lesson": "Vatandaşlık",
     "topic": "Temel Hak ve Ödevler",
-    "text": "Temel hak ve hürriyetlerin sınırlandırılmasında uygulanan 'Ölçülülük İlkesi' kendi içinde üç alt ilkeden oluşur.\n\nAşağıdakilerden hangisi ölçülülük ilkesinin bu üç alt unsurundan biri DEĞİLDİR?",
+    "text": "1982 Anayasası m. 13 çerçevesinde temel hak ve hürriyetlerin sınırlandırılmasında ölçülülük ilkesi (elverişlilik, gereklilik, orantılılık) ve hakkın özüne dokunma yasağı temel ölçütlerdir.\n\nAşağıdakilerden hangisi bu sınırlandırma ölçütleri kapsamında yer ALMAZ?",
     "prompt_text": "Temel hak ve hürriyetlerin sınırlandırılmasında uygulanan 'Ölçülülük İlkesi' kendi içinde üç alt ilkeden oluşur.\n\nAşağıdakilerden hangisi ölçülülük ilkesinin bu üç alt unsurundan biri DEĞİLDİR?",
     "prompt": "Temel hak ve hürriyetlerin sınırlandırılmasında uygulanan 'Ölçülülük İlkesi' kendi içinde üç alt ilkeden oluşur.\n\nAşağıdakilerden hangisi ölçülülük ilkesinin bu üç alt unsurundan biri DEĞİLDİR?",
     "options": [
@@ -23828,7 +23828,7 @@
       "Hakkın özünü zedelemeyecek asgari düzeyde kalınması"
     ],
     "correctIndex": 0,
-    "explanation": "Ölçülülük ilkesi üç alt ilkeden oluşur: 1) Elverişlilik, 2) Gereklilik (zorunluluk) ve 3) Orantılılık. 'Geriye yürümezlik' ölçülülüğün bir unsuru değil, ceza hukukunun ayrı bir güvence ilkesidir.",
+    "explanation": "Anayasa m. 13'e göre ölçülülük ilkesinin üç alt unsuru elverişlilik, gereklilik ve orantılılıktır; hakkın özüne dokunmama da aynı maddede yer alan bir sınırlandırma ölçütüdür. 'Geriye yürümezlik' ise ceza hukukunun ayrı bir güvence ilkesidir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
     "distractor_trap": "Ölçülülüğün üç sacayağı: Elverişlilik, Gereklilik ve Orantılılıktır. Bu üçlü Anayasa Mahkemesi kararlarının ana denetim kriteridir.",
@@ -24127,7 +24127,7 @@
       "Davayı HSK açar — Kararı Yargıtay Ceza Genel Kurulu verir."
     ],
     "correctIndex": 1,
-    "explanation": "Anayasa m. 69: Siyasi partilerin kapatılması, YARGITAY CUMHURİYET BAŞSAVCISININ açacağı dava üzerine ANAYASA MAHKEMESİ tarafından karara bağlanır (kapatma kararı için 15 üyeden 10 üyenin oyu = 2/3 çoğunluk şarttır).",
+    "explanation": "Anayasa m. 69 ve m. 149/3: Siyasi partilerin kapatılması, YARGITAY CUMHURİYET BAŞSAVCISININ açacağı dava üzerine ANAYASA MAHKEMESİ tarafından karara bağlanır (kapatma kararı için toplantıya katılan üyelerin 2/3 oy çokluğu şarttır).",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "Davayı açan = Yargıtay Cumhuriyet Başsavcısı; Kapatma kararını veren = Anayasa Mahkemesi'dir.",
@@ -24162,7 +24162,7 @@
     "id": "vat_146",
     "lesson": "Vatandaşlık",
     "topic": "Temel Hak ve Ödevler",
-    "text": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun'a göre TBMM'ye veya yetkili idari makamlara verilen dilekçelere en geç kaç gün içinde gerekçeli olarak cevap verilmesi zorunludur?",
+    "text": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun'a göre yetkili idari makamlara verilen dilekçelere en geç kaç gün içinde gerekçeli olarak cevap verilmesi zorunludur?",
     "prompt_text": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun'a göre TBMM'ye veya yetkili idari makamlara verilen dilekçelere en geç kaç gün içinde gerekçeli olarak cevap verilmesi zorunludur?",
     "prompt": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun'a göre TBMM'ye veya yetkili idari makamlara verilen dilekçelere en geç kaç gün içinde gerekçeli olarak cevap verilmesi zorunludur?",
     "options": [
@@ -24426,11 +24426,11 @@
       "Merkez Bankası Başkanı"
     ],
     "correctIndex": 3,
-    "explanation": "Anayasa m. 161 uyarınca Bütçe Kanun Teklifi yürütmenin başı olan Cumhurbaşkanı tarafından hazırlanır ve mali yılbaşından en az 75 gün önce TBMM'ye sunulur. Kanun teklif etme yetkisi vekillerde olmasına rağmen Bütçe Teklifi sadece Cumhurbaşkanı tarafından sunulan tek kanundur.",
+    "explanation": "Anayasa m. 161 uyarınca Bütçe ve Kesinhesap Kanun Teklifleri yürütmenin başı olan Cumhurbaşkanı tarafından hazırlanır ve Bütçe Teklifi mali yılbaşından en az 75 gün önce TBMM'ye sunulur. Normal kanunları milletvekilleri teklif ederken, Bütçe ve Kesinhesap kanun tekliflerini yalnızca Cumhurbaşkanı sunabilir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
     "distractor_trap": "Normal kanunları sadece milletvekilleri teklif edebilir; Cumhurbaşkanı'nın teklif edebildiği YEGÂNE kanun Bütçe Kanunu'dur.",
-    "distractorTrap": "Normal kanunları sadece milletvekilleri teklif edebilir; Cumhurbaşkanı'nın teklif edebildiği YEGÂNE kanun Bütçe Kanunu'dur.",
+    "distractorTrap": "Normal kanunları sadece milletvekilleri teklif edebilir; Cumhurbaşkanı'nın TBMM'ye sunabildiği kanun teklifleri yalnızca Bütçe ve Kesinhesap kanun teklifleridir.",
     "order_index": 7,
     "orderIndex": 7
   },
@@ -25105,7 +25105,7 @@
     "id": "vat_187",
     "lesson": "Vatandaşlık",
     "topic": "Yasama, Yürütme ve Yargı",
-    "text": "TBMM seçimleri devam ederken Cumhurbaşkanlığı makamının herhangi bir nedenle (ölüm, istifa vb.) boşalması halinde genel seçimlere 1 yıldan FAZLA süre kalmışsa ne yapılır?",
+    "text": "TBMM yasama dönemi devam ederken Cumhurbaşkanlığı makamının herhangi bir nedenle (ölüm, istifa vb.) boşalması halinde genel seçimlere 1 yıldan FAZLA süre kalmışsa ne yapılır?",
     "prompt_text": "TBMM seçimleri devam ederken Cumhurbaşkanlığı makamının herhangi bir nedenle (ölüm, istifa vb.) boşalması halinde genel seçimlere 1 yıldan FAZLA süre kalmışsa ne yapılır?",
     "prompt": "TBMM seçimleri devam ederken Cumhurbaşkanlığı makamının herhangi bir nedenle (ölüm, istifa vb.) boşalması halinde genel seçimlere 1 yıldan FAZLA süre kalmışsa ne yapılır?",
     "options": [
@@ -25116,11 +25116,11 @@
       "Genelkurmay Başkanı görevi devralır."
     ],
     "correctIndex": 1,
-    "explanation": "Genel seçime 1 yıldan FAZLA süre varken makam boşalırsa 45 gün içinde SADECE Cumhurbaşkanı seçimi yapılır ve seçilen kişi TBMM'nin görev süresini tamamlar. Eğer genel seçime 1 yıldan AZ süre kalmışsa 60 gün içinde TBMM ve Cumhurbaşkanı seçimi BİRLİKTE yenilenir.",
+    "explanation": "Anayasa m. 106/2 uyarınca genel seçime 1 yıldan FAZLA süre varken makam boşalırsa 45 gün içinde SADECE Cumhurbaşkanı seçimi yapılır ve seçilen kişi TBMM'nin görev süresini tamamlar. Genel seçime 1 yıl veya daha az süre kalmışsa makamın boşaldığı günü takip eden 60. günden sonraki ilk pazar günü TBMM ve Cumhurbaşkanı seçimi BİRLİKTE yenilenir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
     "distractor_trap": "1 yıldan çok varsa = 45 günde sadece CB seçimi; 1 yıldan az varsa = 60 günde TBMM + CB seçimi birlikte!",
-    "distractorTrap": "1 yıldan çok varsa = 45 günde sadece CB seçimi; 1 yıldan az varsa = 60 günde TBMM + CB seçimi birlikte!",
+    "distractorTrap": "1 yıldan çok varsa = 45 gün içindeki son pazar sadece CB seçimi; 1 yıl veya daha az varsa = 60. günden sonraki ilk pazar TBMM + CB seçimi birlikte!",
     "order_index": 37,
     "orderIndex": 37
   },
@@ -25381,7 +25381,7 @@
     "id": "vat_199",
     "lesson": "Vatandaşlık",
     "topic": "Yasama, Yürütme ve Yargı",
-    "text": "Cumhurbaşkanının tek başına imzaladığı veya anayasada özel olarak yargı denetimi dışına çıkarılan işlemler düşünüldüğünde aşağıdakilerden hangisine karşı YARGI YOLU AÇIKTIR?",
+    "text": "1982 Anayasası'nda yargı denetimine ilişkin istisnalar dikkate alındığında aşağıdakilerden hangisine karşı YARGI YOLU AÇIKTIR?",
     "prompt_text": "Cumhurbaşkanının tek başına imzaladığı veya anayasada özel olarak yargı denetimi dışına çıkarılan işlemler düşünüldüğünde aşağıdakilerden hangisine karşı YARGI YOLU AÇIKTIR?",
     "prompt": "Cumhurbaşkanının tek başına imzaladığı veya anayasada özel olarak yargı denetimi dışına çıkarılan işlemler düşünüldüğünde aşağıdakilerden hangisine karşı YARGI YOLU AÇIKTIR?",
     "options": [
@@ -25576,7 +25576,7 @@
       "Özerklik"
     ],
     "correctIndex": 0,
-    "explanation": "Aynı tüzel kişilik içerisindeki ast-üst denetimine 'hiyerarşi' denir (örneğin Bakanın Müsteşara/Valiye, Valinin Kaymakama, Rektörün Dekana, Emniyet Müdürünün polise emretmesi).",
+    "explanation": "Aynı tüzel kişilik içerisindeki ast-üst denetimine 'hiyerarşi' denir (örneğin Bakanın Bakan Yardımcısına/Valiye, Valinin Kaymakama, Rektörün Dekana, Emniyet Müdürünün polise emretmesi).",
     "difficulty": "easy",
     "difficultyLevel": 1,
     "distractor_trap": "Aynı çatı altındaki ast-üst ilişkisi = Hiyerarşi; İki farklı tüzel kişilik arasındaki dış denetim (Vali - Belediye) = İdari Vesayet.",
@@ -25841,7 +25841,7 @@
     "id": "vat_219",
     "lesson": "Vatandaşlık",
     "topic": "İdare Hukuku",
-    "text": "İçişleri Bakanlığı, Cumhurbaşkanlığı Kararnameleri ve Yönetmelikler çıkarabilen idari düzenleyici işlemler tesis eder.\n\nCumhurbaşkanı, bakanlıklar ve kamu tüzel kişilerinin kendi görev alanlarını ilgilendiren kanun ve Cumhurbaşkanlığı kararnamelerinin uygulanmasını sağlamak üzere çıkardıkları düzenleyici işlem hangisidir?",
+    "text": "Cumhurbaşkanı, bakanlıklar ve kamu tüzel kişilerinin kendi görev alanlarını ilgilendiren kanun ve Cumhurbaşkanlığı kararnamelerinin uygulanmasını sağlamak üzere çıkardıkları düzenleyici işlem hangisidir?",
     "prompt_text": "İçişleri Bakanlığı, Cumhurbaşkanlığı Kararnameleri ve Yönetmelikler çıkarabilen idari düzenleyici işlemler tesis eder.\n\nCumhurbaşkanı, bakanlıklar ve kamu tüzel kişilerinin kendi görev alanlarını ilgilendiren kanun ve Cumhurbaşkanlığı kararnamelerinin uygulanmasını sağlamak üzere çıkardıkları düzenleyici işlem hangisidir?",
     "prompt": "İçişleri Bakanlığı, Cumhurbaşkanlığı Kararnameleri ve Yönetmelikler çıkarabilen idari düzenleyici işlemler tesis eder.\n\nCumhurbaşkanı, bakanlıklar ve kamu tüzel kişilerinin kendi görev alanlarını ilgilendiren kanun ve Cumhurbaşkanlığı kararnamelerinin uygulanmasını sağlamak üzere çıkardıkları düzenleyici işlem hangisidir?",
     "options": [
@@ -27949,7 +27949,7 @@
     "difficulty": "easy",
     "difficultyLevel": 1,
     "distractor_trap": "Nawaf Salam Uluslararası Adalet Divanı (UAD) Başkanıdır; UCM Başkanı ise Tomoko Akane'dir.",
-    "distractorTrap": "Nawaf Salam Uluslararası Adalet Divanı (UAD) Başkanıdır; UCM Başkanı ise Tomoko Akane'dir.",
+    "distractorTrap": "Nawaf Salam 2024'te Uluslararası Adalet Divanı (UAD) Başkanı seçilmiştir (Ocak 2025'te Lübnan Başbakanı olmak üzere görevinden ayrılmıştır); UCM Başkanı ise Tomoko Akane'dir.",
     "order_index": 10,
     "orderIndex": 10
   },
@@ -27968,11 +27968,11 @@
       "Slovakya"
     ],
     "correctIndex": 0,
-    "explanation": "2024 yılının ilk 6 ayında AB Dönem Başkanlığı Belçika'da idi; 1 Temmuz - 31 Aralık 2024 tarihleri arasındaki ikinci 6 aylık dönem başkanlığını MACARİSTAN yürütmüştür. 2025 ilk yarısında ise Polonya devralacaktır.",
+    "explanation": "2024 yılının ilk 6 ayında AB Dönem Başkanlığı Belçika'da idi; 1 Temmuz - 31 Aralık 2024 tarihleri arasındaki ikinci 6 aylık dönem başkanlığını MACARİSTAN yürütmüştür. 2025 ilk yarısında ise Polonya yürütmüştür.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "2024 ikinci dönem başkanı Macaristan'dır; Polonya ise 1 Ocak 2025'te görevi devralacaktır.",
-    "distractorTrap": "2024 ikinci dönem başkanı Macaristan'dır; Polonya ise 1 Ocak 2025'te görevi devralacaktır.",
+    "distractorTrap": "2024 ikinci dönem başkanı Macaristan'dır; Polonya ise 1 Ocak 2025'te görevi devralmıştır.",
     "order_index": 11,
     "orderIndex": 11
   },
@@ -27980,7 +27980,7 @@
     "id": "gun_012",
     "lesson": "Güncel Bilgiler",
     "topic": "Türkiye ve Dünya Gündemi",
-    "text": "2025 yılı G20 Liderler Zirvesi Dönem Başkanlığını üstlenerek zirveye ev sahipliği yapacak olan Afrika kıtası ülkesi aşağıdakilerden hangisidir?",
+    "text": "2025 yılı G20 Liderler Zirvesi Dönem Başkanlığını üstlenerek zirveye ev sahipliği yapan Afrika kıtası ülkesi aşağıdakilerden hangisidir?",
     "prompt_text": "2025 yılı G20 Liderler Zirvesi Dönem Başkanlığını üstlenerek zirveye ev sahipliği yapacak olan Afrika kıtası ülkesi aşağıdakilerden hangisidir?",
     "prompt": "2025 yılı G20 Liderler Zirvesi Dönem Başkanlığını üstlenerek zirveye ev sahipliği yapacak olan Afrika kıtası ülkesi aşağıdakilerden hangisidir?",
     "options": [
@@ -28014,11 +28014,11 @@
       "Katar / Doha"
     ],
     "correctIndex": 2,
-    "explanation": "COP29 İklim Zirvesi 11-22 Kasım 2024 tarihlerinde kardeş ülke AZERBAYCAN'ın başkenti BAKÜ'de düzenlenmiştir. COP30 ise 2025 yılında Brezilya'da (Belém) yapılacaktır.",
+    "explanation": "COP29 İklim Zirvesi 11-22 Kasım 2024 tarihlerinde kardeş ülke AZERBAYCAN'ın başkenti BAKÜ'de düzenlenmiştir. COP30 ise 2025 yılında Brezilya'da (Belém) düzenlenmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "COP28 Dubai'de yapıldı; COP29 BAKÜ'de yapıldı; COP30 ise Brezilya'da yapılacaktır. Sıralamaya dikkat edilmelidir.",
-    "distractorTrap": "COP28 Dubai'de yapıldı; COP29 BAKÜ'de yapıldı; COP30 ise Brezilya'da yapılacaktır. Sıralamaya dikkat edilmelidir.",
+    "distractorTrap": "COP28 Dubai'de yapıldı; COP29 BAKÜ'de yapıldı; COP30 ise Brezilya'da yapılmıştır. Sıralamaya dikkat edilmelidir.",
     "order_index": 13,
     "orderIndex": 13
   },
@@ -28123,7 +28123,7 @@
     "prompt": "Gelişmekte olan sekiz ülkenin ekonomik işbirliğini hedefleyen D-8 Teşkilatı'nın daimi sekretaryası hangi şehirde bulunmaktadır?",
     "options": [
       "Cakarta",
-      "Kahir e",
+      "Kahire",
       "Tahran",
       "İslamabad",
       "İstanbul"
@@ -28152,11 +28152,11 @@
       "Fouad Siniora"
     ],
     "correctIndex": 0,
-    "explanation": "Uluslararası Adalet Divanı'nın (UAD) yeni başkanı Lübnanlı Yargıç NAWAF SALAM olmuştur.",
+    "explanation": "Şubat 2024'te Uluslararası Adalet Divanı (UAD) Başkanlığına Lübnanlı Yargıç NAWAF SALAM seçilmiştir (Ocak 2025'te Lübnan Başbakanı olmak üzere bu görevden ayrılmıştır).",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "Karim Khan UCM Başsavcısıdır; Nawaf Salam ise BM'nin ana yargı organı olan Uluslararası Adalet Divanı'nın Başkanıdır.",
-    "distractorTrap": "Karim Khan UCM Başsavcısıdır; Nawaf Salam ise BM'nin ana yargı organı olan Uluslararası Adalet Divanı'nın Başkanıdır.",
+    "distractorTrap": "Karim Khan UCM Başsavcısıdır; Nawaf Salam ise 2024'te BM'nin ana yargı organı olan Uluslararası Adalet Divanı'nın Başkanı seçilmiştir.",
     "order_index": 19,
     "orderIndex": 19
   },
@@ -28164,7 +28164,7 @@
     "id": "gun_020",
     "lesson": "Güncel Bilgiler",
     "topic": "Türkiye ve Dünya Gündemi",
-    "text": "Nisan 2025 - Ekim 2025 tarihleri arasında 'Geleceğin Toplumunu Tasarlamak, Hayatlarımızı Güçlendirmek' temasıyla düzenlenecek olan EXPO 2025 dünya sergisi hangi Asya şehrinde gerçekleşecektir?",
+    "text": "Nisan 2025 - Ekim 2025 tarihleri arasında 'Geleceğin Toplumunu Tasarlamak, Hayatlarımızı Güçlendirmek' temasıyla düzenlenen EXPO 2025 dünya sergisi hangi Asya şehrinde gerçekleştirilmiştir?",
     "prompt_text": "Nisan 2025 - Ekim 2025 tarihleri arasında 'Geleceğin Toplumunu Tasarlamak, Hayatlarımızı Güçlendirmek' temasıyla düzenlenecek olan EXPO 2025 dünya sergisi hangi Asya şehrinde gerçekleşecektir?",
     "prompt": "Nisan 2025 - Ekim 2025 tarihleri arasında 'Geleceğin Toplumunu Tasarlamak, Hayatlarımızı Güçlendirmek' temasıyla düzenlenecek olan EXPO 2025 dünya sergisi hangi Asya şehrinde gerçekleşecektir?",
     "options": [
@@ -28175,7 +28175,7 @@
       "Doha (Katar)"
     ],
     "correctIndex": 1,
-    "explanation": "EXPO 2025 dünya sergisi Japonya'nın OSAKA şehrinde (Yumeshima yapay adasında) düzenlenecektir. EXPO 2030 ise Suudi Arabistan'ın Riyad kentinde yapılacaktır.",
+    "explanation": "EXPO 2025 dünya sergisi Japonya'nın OSAKA şehrinde (Yumeshima yapay adasında) düzenlenmiştir. EXPO 2030 ise Suudi Arabistan'ın Riyad kentinde yapılacaktır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "EXPO 2025 Osaka'dadır; EXPO 2030 Riyad'dadır. Sınavda bu iki ev sahibi şehir sıkça karıştırılır.",
@@ -28279,7 +28279,7 @@
     "id": "gun_025",
     "lesson": "Güncel Bilgiler",
     "topic": "Türkiye ve Dünya Gündemi",
-    "text": "2024 yılında Avrupa Birliği'nin ortak para birimi Euro bölgesine (Eurozone) ve Şengen Alanı'na tam üye olan son Balkan ülkesi Hırvatistan'ın ardından, 2025 başında Euro'ya geçiş hazırlığı yapan komşu ülke hangisidir?",
+    "text": "2023 yılında Avrupa Birliği'nin ortak para birimi Euro Bölgesi'ne (Eurozone) ve Şengen Alanı'na tam üye olan Hırvatistan'ın ardından, 1 Ocak 2026'da Euro'ya geçerek Euro Bölgesi'nin 21. üyesi olan komşu ülke hangisidir?",
     "prompt_text": "2024 yılında Avrupa Birliği'nin ortak para birimi Euro bölgesine (Eurozone) ve Şengen Alanı'na tam üye olan son Balkan ülkesi Hırvatistan'ın ardından, 2025 başında Euro'ya geçiş hazırlığı yapan komşu ülke hangisidir?",
     "prompt": "2024 yılında Avrupa Birliği'nin ortak para birimi Euro bölgesine (Eurozone) ve Şengen Alanı'na tam üye olan son Balkan ülkesi Hırvatistan'ın ardından, 2025 başında Euro'ya geçiş hazırlığı yapan komşu ülke hangisidir?",
     "options": [
@@ -28290,11 +28290,11 @@
       "Bosna-Hersek"
     ],
     "correctIndex": 3,
-    "explanation": "Hırvatistan 1 Ocak 2023'te Euro ve Şengen'e girmişti. Şengen'e hava ve deniz yoluyla Mart 2024'te dahil edilen ve 2025 hedefiyle Euro bölgesine girmeyi planlayan komşumuz BULGARİSTAN'dır.",
+    "explanation": "Hırvatistan 1 Ocak 2023'te Euro ve Şengen'e girmişti. Şengen'e Mart 2024'te hava ve deniz yoluyla, Ocak 2025'te kara sınırlarıyla tam dahil olan komşumuz BULGARİSTAN, 1 Ocak 2026'da Euro'ya geçerek Euro Bölgesi'nin 21. üyesi olmuştur.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "Bulgaristan AB üyesidir ve Euro bölgesine girmek üzeredir; Sırbistan ve Kuzey Makedonya ise henüz AB üyesi bile değildir.",
-    "distractorTrap": "Bulgaristan AB üyesidir ve Euro bölgesine girmek üzeredir; Sırbistan ve Kuzey Makedonya ise henüz AB üyesi bile değildir.",
+    "distractorTrap": "Bulgaristan AB üyesidir ve 1 Ocak 2026'da Euro'ya geçmiştir; Sırbistan ve Kuzey Makedonya ise henüz AB üyesi değildir.",
     "order_index": 25,
     "orderIndex": 25
   },
@@ -28313,7 +28313,7 @@
       "Peru"
     ],
     "correctIndex": 4,
-    "explanation": "APEC 2024 Zirvesi Kasım 2024'te PERU'nun başkenti Lima'da yapılmıştır. 2025 APEC Zirvesi ise Güney Kore'de yapılacaktır.",
+    "explanation": "APEC 2024 Zirvesi Kasım 2024'te PERU'nun başkenti Lima'da yapılmıştır. 2025 APEC Zirvesi ise Güney Kore'de yapılmıştır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "Brezilya G20 Zirvesi'ne ev sahipliği yaptı; APEC Zirvesi ise Peru'nun başkenti Lima'da yapıldı.",
@@ -28440,22 +28440,22 @@
     "id": "gun_032",
     "lesson": "Güncel Bilgiler",
     "topic": "Türkiye ve Dünya Gündemi",
-    "text": "Türkiye'nin 2024 yılında resmen üyelik başvurusunda bulunduğu, Güneydoğu Asya ve Asya-Pasifik'te geniş etki alanı olan ve merkezi Pekin'de bulunan çok taraflı kalkınma bankası hangisidir?",
+    "text": "BRICS ülkeleri tarafından kurulan, gelişmekte olan ülkelerde altyapı ve sürdürülebilir kalkınma projelerini finanse eden ve merkezi Şanghay'da bulunan çok taraflı kalkınma bankası hangisidir?",
     "prompt_text": "Türkiye'nin 2024 yılında resmen üyelik başvurusunda bulunduğu, Güneydoğu Asya ve Asya-Pasifik'te geniş etki alanı olan ve merkezi Pekin'de bulunan çok taraflı kalkınma bankası hangisidir?",
     "prompt": "Türkiye'nin 2024 yılında resmen üyelik başvurusunda bulunduğu, Güneydoğu Asya ve Asya-Pasifik'te geniş etki alanı olan ve merkezi Pekin'de bulunan çok taraflı kalkınma bankası hangisidir?",
     "options": [
-      "Asya Altyapı Yatırım Bankası (AIIB) — Türkiye kurucu üyedir",
+      "Asya Altyapı Yatırım Bankası (AIIB)",
       "İslam Kalkınma Bankası (İsKB)",
       "Avrupa İmar ve Kalkınma Bankası (EBRD)",
       "Yeni Kalkınma Bankası (NDB - BRICS Bankası)",
       "Karadeniz Ticaret ve Kalkınma Bankası (BSTDB)"
     ],
     "correctIndex": 3,
-    "explanation": "Türkiye, Asya Altyapı Yatırım Bankası'nın (AIIB) zaten kurucu üyesidir. 2024 yılında Şanghay merkezli BRICS Yeni Kalkınma Bankası'na (NDB) katılım iradesi ve resmi başvurusu gündeme gelmiştir.",
+    "explanation": "Merkezi Çin'in Şanghay kentinde bulunan ve BRICS ülkeleri tarafından kurulan çok taraflı kalkınma bankası Yeni Kalkınma Bankası'dır (NDB - BRICS Bankası). Asya Altyapı Yatırım Bankası'nın (AIIB) merkezi ise Pekin'dedir ve Türkiye AIIB'nin kurucu üyesidir.",
     "difficulty": "hard",
     "difficultyLevel": 3,
     "distractor_trap": "AIIB'ye Türkiye 2015'te kurucu üye olmuştur; BRICS'in Yeni Kalkınma Bankası (NDB) ise Şanghay merkezli olup son katılım sürecindedir.",
-    "distractorTrap": "AIIB'ye Türkiye 2015'te kurucu üye olmuştur; BRICS'in Yeni Kalkınma Bankası (NDB) ise Şanghay merkezli olup son katılım sürecindedir.",
+    "distractorTrap": "AIIB'nin merkezi Pekin'dedir (Türkiye 2015'te kurucu üye olmuştur); BRICS'in Yeni Kalkınma Bankası'nın (NDB) merkezi ise Şanghay'dadır.",
     "order_index": 32,
     "orderIndex": 32
   },
@@ -28624,7 +28624,7 @@
     "id": "gun_040",
     "lesson": "Güncel Bilgiler",
     "topic": "Türkiye ve Dünya Gündemi",
-    "text": "Türkiye'nin kurucu üyesi olduğu, merkezi İstanbul'da bulunan Karadeniz Ekonomik İşbirliği Teşkilatı'nın (KEİ) Karadeniz'e kıyısı OLMADIĞI halde kurucu üyesi olan ülkeler hangi seçenekte doğru verilmiştir?",
+    "text": "Türkiye'nin kurucu üyesi olduğu, merkezi İstanbul'da bulunan Karadeniz Ekonomik İşbirliği Teşkilatı'nın (KEİ) Karadeniz'e kıyısı OLMADIĞI halde üyesi olan ülkeler hangi seçenekte doğru verilmiştir?",
     "prompt_text": "Türkiye'nin kurucu üyesi olduğu, merkezi İstanbul'da bulunan Karadeniz Ekonomik İşbirliği Teşkilatı'nın (KEİ) Karadeniz'e kıyısı OLMADIĞI halde kurucu üyesi olan ülkeler hangi seçenekte doğru verilmiştir?",
     "prompt": "Türkiye'nin kurucu üyesi olduğu, merkezi İstanbul'da bulunan Karadeniz Ekonomik İşbirliği Teşkilatı'nın (KEİ) Karadeniz'e kıyısı OLMADIĞI halde kurucu üyesi olan ülkeler hangi seçenekte doğru verilmiştir?",
     "options": [
@@ -28946,7 +28946,7 @@
     "id": "gun_054",
     "lesson": "Güncel Bilgiler",
     "topic": "Kültür, Sanat ve Edebiyat",
-    "text": "Edebiyatta 'İnce Memed', 'Yer Demir Gök Bakır' ve 'Yaşar Ne Yaşar Ne Yaşamaz' gibi başyapıtlarıyla tanınan, Türkiye'den Nobel Edebiyat Ödülü'ne ilk aday gösterilen büyük yazar kimdir?",
+    "text": "Edebiyatta 'İnce Memed', 'Yer Demir Gök Bakır' ve 'Yılanı Öldürseler' gibi başyapıtlarıyla tanınan, Türkiye'den Nobel Edebiyat Ödülü'ne ilk aday gösterilen büyük yazar kimdir?",
     "prompt_text": "Edebiyatta 'İnce Memed', 'Yer Demir Gök Bakır' ve 'Yaşar Ne Yaşar Ne Yaşamaz' gibi başyapıtlarıyla tanınan, Türkiye'den Nobel Edebiyat Ödülü'ne ilk aday gösterilen büyük yazar kimdir?",
     "prompt": "Edebiyatta 'İnce Memed', 'Yer Demir Gök Bakır' ve 'Yaşar Ne Yaşar Ne Yaşamaz' gibi başyapıtlarıyla tanınan, Türkiye'den Nobel Edebiyat Ödülü'ne ilk aday gösterilen büyük yazar kimdir?",
     "options": [
@@ -29084,7 +29084,7 @@
     "id": "gun_060",
     "lesson": "Güncel Bilgiler",
     "topic": "Kültür, Sanat ve Edebiyat",
-    "text": "Osmanlı Devleti'nde ilk modern Türk tiyatrosunu (Güllü Agop Tiyatrosu / Osmanlı Tiyatrosu) kuran ve ilk yerli tiyatro eseri olan Şinasi'nin 'Şair Evlenmesi'ni sahneleyen tiyatro öncüsü kimdir?",
+    "text": "Osmanlı Devleti'nde ilk modern Türk tiyatrosunu (Gedikpaşa Tiyatrosu / Osmanlı Tiyatrosu) kuran ve Namık Kemal'in 'Vatan yahut Silistre' oyununu sahneleyen tiyatro öncüsü kimdir?",
     "prompt_text": "Osmanlı Devleti'nde ilk modern Türk tiyatrosunu (Güllü Agop Tiyatrosu / Osmanlı Tiyatrosu) kuran ve ilk yerli tiyatro eseri olan Şinasi'nin 'Şair Evlenmesi'ni sahneleyen tiyatro öncüsü kimdir?",
     "prompt": "Osmanlı Devleti'nde ilk modern Türk tiyatrosunu (Güllü Agop Tiyatrosu / Osmanlı Tiyatrosu) kuran ve ilk yerli tiyatro eseri olan Şinasi'nin 'Şair Evlenmesi'ni sahneleyen tiyatro öncüsü kimdir?",
     "options": [
@@ -29095,11 +29095,11 @@
       "Haldun Taner"
     ],
     "correctIndex": 2,
-    "explanation": "Gediktepe'de ilk düzenli Türkçe tiyatro oyunlarını sahneleyen ve Şinasi'nin Şair Evlenmesi piyesini oynayan tiyatro kurucusu GÜLLÜ AGOP'tur.",
+    "explanation": "Gedikpaşa'da ilk düzenli Türkçe tiyatro oyunlarını sahneleyen ve Namık Kemal'in 'Vatan yahut Silistre' piyesini oynayan tiyatro kurucusu GÜLLÜ AGOP'tur.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "Şair Evlenmesi'ni YAZAN Şinasi'dir; sahneleyen ve tiyatro topluluğunu kuran ise GÜLLÜ AGOP'tur.",
-    "distractorTrap": "Şair Evlenmesi'ni YAZAN Şinasi'dir; sahneleyen ve tiyatro topluluğunu kuran ise GÜLLÜ AGOP'tur.",
+    "distractorTrap": "Vatan yahut Silistre'yi YAZAN Namık Kemal'dir; Gedikpaşa'da sahneleyen ve Osmanlı Tiyatrosu'nu kuran ise GÜLLÜ AGOP'tur.",
     "order_index": 20,
     "orderIndex": 20
   },
@@ -29291,7 +29291,7 @@
     "id": "gun_069",
     "lesson": "Güncel Bilgiler",
     "topic": "Kültür, Sanat ve Edebiyat",
-    "text": "Türkiye'nin İLK KADIN SERAMİK SANATÇISI olan, Koret Seramik Atölyesi'ni kuran ve eserleri binaların duvar panolarında yer alan usta isim kimdir?",
+    "text": "Türkiye'nin İLK KADIN SERAMİK SANATÇISI olan, Türkiye'de ilk özel seramik atölyesini kuran ve eserleri binaların duvar panolarında yer alan usta isim kimdir?",
     "prompt_text": "Türkiye'nin İLK KADIN SERAMİK SANATÇISI olan, Koret Seramik Atölyesi'ni kuran ve eserleri binaların duvar panolarında yer alan usta isim kimdir?",
     "prompt": "Türkiye'nin İLK KADIN SERAMİK SANATÇISI olan, Koret Seramik Atölyesi'ni kuran ve eserleri binaların duvar panolarında yer alan usta isim kimdir?",
     "options": [
@@ -29314,7 +29314,7 @@
     "id": "gun_070",
     "lesson": "Güncel Bilgiler",
     "topic": "Kültür, Sanat ve Edebiyat",
-    "text": "Edebiyatımızda 'Yedi Meşaleciler' topluluğunun kurucuları arasında yer alan, 'Geçtiğim Yol' şiir kitabı ve edebi araştırmalarıyla tanınan akademisyen kimdir?",
+    "text": "Edebiyatımızda Milli Edebiyat akımının ve 'Genç Kalemler' dergisinin kurucuları arasında yer alan, 'Geçtiğim Yol' şiir kitabı ve edebi araştırmalarıyla tanınan akademisyen kimdir?",
     "prompt_text": "Edebiyatımızda 'Yedi Meşaleciler' topluluğunun kurucuları arasında yer alan, 'Geçtiğim Yol' şiir kitabı ve edebi araştırmalarıyla tanınan akademisyen kimdir?",
     "prompt": "Edebiyatımızda 'Yedi Meşaleciler' topluluğunun kurucuları arasında yer alan, 'Geçtiğim Yol' şiir kitabı ve edebi araştırmalarıyla tanınan akademisyen kimdir?",
     "options": [
@@ -29521,7 +29521,7 @@
     "id": "gun_079",
     "lesson": "Güncel Bilgiler",
     "topic": "Kültür, Sanat ve Edebiyat",
-    "text": "Cumhurbaşkanlığı Kültür ve Sanat Büyük Ödülleri'nde 'Edebiyat' alanında ödüllendirilen, 'Bozkırın Tezenesi' lakaplı büyük halk ozanı Neşet Ertaş'ın babası ve ustası olan halk ozanı kimdir?",
+    "text": "Orta Anadolu bozlak geleneğinin en büyük temsilcilerinden biri olan, 'Bozkırın Tezenesi' lakaplı büyük halk ozanı Neşet Ertaş'ın babası ve ustası olan halk ozanı kimdir?",
     "prompt_text": "Cumhurbaşkanlığı Kültür ve Sanat Büyük Ödülleri'nde 'Edebiyat' alanında ödüllendirilen, 'Bozkırın Tezenesi' lakaplı büyük halk ozanı Neşet Ertaş'ın babası ve ustası olan halk ozanı kimdir?",
     "prompt": "Cumhurbaşkanlığı Kültür ve Sanat Büyük Ödülleri'nde 'Edebiyat' alanında ödüllendirilen, 'Bozkırın Tezenesi' lakaplı büyük halk ozanı Neşet Ertaş'ın babası ve ustası olan halk ozanı kimdir?",
     "options": [
@@ -29544,7 +29544,7 @@
     "id": "gun_080",
     "lesson": "Güncel Bilgiler",
     "topic": "Kültür, Sanat ve Edebiyat",
-    "text": "2024 yılında hayatını kaybeden, 'Mihriban', 'Hak Yol İslam Yazacağız' ve 'Hasan'a Mektuplar' gibi unutulmaz şiirlerin şairi olan Türk edebiyatının usta hiciv ve halk şairi kimdir?",
+    "text": "2012 yılında hayatını kaybeden, 'Mihriban', 'Hak Yol İslam Yazacağız' ve 'Hasan'a Mektuplar' gibi unutulmaz şiirlerin şairi olan Türk edebiyatının usta hiciv ve halk şairi kimdir?",
     "prompt_text": "2024 yılında hayatını kaybeden, 'Mihriban', 'Hak Yol İslam Yazacağız' ve 'Hasan'a Mektuplar' gibi unutulmaz şiirlerin şairi olan Türk edebiyatının usta hiciv ve halk şairi kimdir?",
     "prompt": "2024 yılında hayatını kaybeden, 'Mihriban', 'Hak Yol İslam Yazacağız' ve 'Hasan'a Mektuplar' gibi unutulmaz şiirlerin şairi olan Türk edebiyatının usta hiciv ve halk şairi kimdir?",
     "options": [
@@ -29981,7 +29981,7 @@
     "id": "gun_099",
     "lesson": "Güncel Bilgiler",
     "topic": "Bilim ve Teknoloji Gelişmeleri",
-    "text": "Yale Üniversitesi'nde 26 yaşında profesör olarak 'dünyanın en genç profesörü' unvanını alan, moleküler biyoloji ve kimya alanındaki çalışmaları ile Türkçe üzerine yazdığı 'Bye Bye Türkçe' kitabıyla tanınan Türk bilgini kimdir?",
+    "text": "Yale Üniversitesi'nde 28 yaşında tam profesör olarak 20. yüzyılda Yale'in en genç tam profesörü unvanını alan, moleküler biyoloji ve kimya alanındaki çalışmaları ile Türkçe üzerine yazdığı 'Bye Bye Türkçe' kitabıyla tanınan Türk bilgini kimdir?",
     "prompt_text": "Yale Üniversitesi'nde 26 yaşında profesör olarak 'dünyanın en genç profesörü' unvanını alan, moleküler biyoloji ve kimya alanındaki çalışmaları ile Türkçe üzerine yazdığı 'Bye Bye Türkçe' kitabıyla tanınan Türk bilgini kimdir?",
     "prompt": "Yale Üniversitesi'nde 26 yaşında profesör olarak 'dünyanın en genç profesörü' unvanını alan, moleküler biyoloji ve kimya alanındaki çalışmaları ile Türkçe üzerine yazdığı 'Bye Bye Türkçe' kitabıyla tanınan Türk bilgini kimdir?",
     "options": [
@@ -29992,7 +29992,7 @@
       "Behram Kurşunoğlu"
     ],
     "correctIndex": 2,
-    "explanation": "'Türk Aynştaynı' olarak anılan ve Yale Üniversitesi'nde 26 yaşında tam profesörlüğe yükselen deha PROF. DR. OKTAY SİNANOĞLU'dur.",
+    "explanation": "'Türk Aynştaynı' olarak anılan ve Yale Üniversitesi'nde 28 yaşında tam profesörlüğe yükselen deha PROF. DR. OKTAY SİNANOĞLU'dur.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "Aziz Sancar Nobel ödüllüdür; Yale'de en genç yaşta profesör olan isim ise OKTAY SİNANOĞLU'dur.",
@@ -30096,7 +30096,7 @@
     "id": "gun_104",
     "lesson": "Güncel Bilgiler",
     "topic": "Bilim ve Teknoloji Gelişmeleri",
-    "text": "İlk Türk kadın astronomu unvanına sahip olan, Apollo projesinde görev alarak Güneş'in evrimini ve Ay atmosferini araştıran ve NASA'dan 'Apollo Başarı Ödülü' alan bilim insanımız kimdir?",
+    "text": "NASA'da görev yapan ilk Türk bilim kadını olan, Apollo projesinde görev alarak Güneş'in evrimini ve Ay atmosferini araştıran ve NASA'dan 'Apollo Başarı Ödülü' alan bilim insanımız kimdir?",
     "prompt_text": "İlk Türk kadın astronomu unvanına sahip olan, Apollo projesinde görev alarak Güneş'in evrimini ve Ay atmosferini araştıran ve NASA'dan 'Apollo Başarı Ödülü' alan bilim insanımız kimdir?",
     "prompt": "İlk Türk kadın astronomu unvanına sahip olan, Apollo projesinde görev alarak Güneş'in evrimini ve Ay atmosferini araştıran ve NASA'dan 'Apollo Başarı Ödülü' alan bilim insanımız kimdir?",
     "options": [
@@ -30464,7 +30464,7 @@
     "id": "gun_120",
     "lesson": "Güncel Bilgiler",
     "topic": "Bilim ve Teknoloji Gelişmeleri",
-    "text": "Cumhuriyet tarihinin ilk uçak fabrikasını (TOMTAŞ) Kayseri'de kuran, ilk yerli Türk yolcu ve eğitim uçağını (Nu.D-36 ve Nu.D-38) üreten ve ilk yerli paraşütü yapan cumhuriyet dönemi havacılık ve demiryolu öncüsü kimdir?",
+    "text": "Cumhuriyet tarihinin ilk özel uçak fabrikasını 1936'da İstanbul Beşiktaş'ta kuran, ilk yerli Türk yolcu ve eğitim uçağını (Nu.D-36 ve Nu.D-38) üreten ve ilk yerli paraşütü yapan cumhuriyet dönemi havacılık ve demiryolu öncüsü kimdir?",
     "prompt_text": "Cumhuriyet tarihinin ilk uçak fabrikasını (TOMTAŞ) Kayseri'de kuran, ilk yerli Türk yolcu ve eğitim uçağını (Nu.D-36 ve Nu.D-38) üreten ve ilk yerli paraşütü yapan cumhuriyet dönemi havacılık ve demiryolu öncüsü kimdir?",
     "prompt": "Cumhuriyet tarihinin ilk uçak fabrikasını (TOMTAŞ) Kayseri'de kuran, ilk yerli Türk yolcu ve eğitim uçağını (Nu.D-36 ve Nu.D-38) üreten ve ilk yerli paraşütü yapan cumhuriyet dönemi havacılık ve demiryolu öncüsü kimdir?",
     "options": [
@@ -30740,7 +30740,7 @@
     "id": "gun_132",
     "lesson": "Güncel Bilgiler",
     "topic": "Spor ve Olimpiyatlar",
-    "text": "2026 FIFA Dünya Kupası, tarihte ilk kez 48 takımın katılımıyla hangi üç ülkenin ortak ev sahipliğinde düzenlenecektir?",
+    "text": "2026 FIFA Dünya Kupası, tarihte ilk kez 48 takımın katılımıyla hangi üç ülkenin ortak ev sahipliğinde düzenlenmiştir?",
     "prompt_text": "2026 FIFA Dünya Kupası, tarihte ilk kez 48 takımın katılımıyla hangi üç ülkenin ortak ev sahipliğinde düzenlenecektir?",
     "prompt": "2026 FIFA Dünya Kupası, tarihte ilk kez 48 takımın katılımıyla hangi üç ülkenin ortak ev sahipliğinde düzenlenecektir?",
     "options": [
@@ -30751,7 +30751,7 @@
       "Suudi Arabistan — Katar — BAE"
     ],
     "correctIndex": 0,
-    "explanation": "2026 Dünya Kupası Kuzey Amerika kıtasında ABD, KANADA ve MEKSİKA ortaklığında gerçekleştirilecektir. (Meksika 3. kez ev sahipliği yapan ilk ülke olacaktır).",
+    "explanation": "2026 Dünya Kupası Kuzey Amerika kıtasında ABD, KANADA ve MEKSİKA ortaklığında gerçekleştirilmiştir (Meksika 3. kez ev sahipliği yapan ilk ülke olmuştur).",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "2030 Dünya Kupası İspanya-Portekiz-Fas; 2034 Suudi Arabistan; 2026 ise ABD-Kanada-Meksika'dır.",
@@ -30878,7 +30878,7 @@
     "id": "gun_138",
     "lesson": "Güncel Bilgiler",
     "topic": "Spor ve Olimpiyatlar",
-    "text": "2024 Paris Paralimpik Oyunları'nda Para Okçuluk Makaralı Yay Karma Takım kategorisinde Sadık Savaş ile birlikte altın madalya kazanan dünya rekortmeni kadın okçumuz kimdir?",
+    "text": "2024 Paris Paralimpik Oyunları'nda Para Okçuluk kadınlar bireysel makaralı yay açık kategorisinde dünya ve paralimpik rekoru kırarak altın madalya kazanan kadın okçumuz kimdir?",
     "prompt_text": "2024 Paris Paralimpik Oyunları'nda Para Okçuluk Makaralı Yay Karma Takım kategorisinde Sadık Savaş ile birlikte altın madalya kazanan dünya rekortmeni kadın okçumuz kimdir?",
     "prompt": "2024 Paris Paralimpik Oyunları'nda Para Okçuluk Makaralı Yay Karma Takım kategorisinde Sadık Savaş ile birlikte altın madalya kazanan dünya rekortmeni kadın okçumuz kimdir?",
     "options": [
@@ -31154,18 +31154,18 @@
     "id": "gun_150",
     "lesson": "Güncel Bilgiler",
     "topic": "Spor ve Olimpiyatlar",
-    "text": "2024 Paris Paralimpik Oyunları'nda Para Tekvando kadınlar 47 kiloda ALTIN MADALYA kazanan milli sporcumuz kimdir?",
+    "text": "2024 Paris Paralimpik Oyunları'nda Para Tekvando erkekler K44 63 kiloda ALTIN MADALYA kazanan milli sporcumuz kimdir?",
     "prompt_text": "2024 Paris Paralimpik Oyunları'nda Para Tekvando kadınlar 47 kiloda ALTIN MADALYA kazanan milli sporcumuz kimdir?",
     "prompt": "2024 Paris Paralimpik Oyunları'nda Para Tekvando kadınlar 47 kiloda ALTIN MADALYA kazanan milli sporcumuz kimdir?",
     "options": [
       "Mahmut Bozteke",
       "Gamze Gürdal",
       "Meryem Betül Çavdar",
-      "Feryal Özel",
+      "Ali Can Özcan",
       "Şeyma Nur Emeksiz"
     ],
     "correctIndex": 0,
-    "explanation": "Para tekvandoda Mahmut Bozteke erkeklerde altın madalya kazanırken, kadınlar K44 57 kg'da Feryal/Gamze mücadele etmiş; MAHMUT BOZTEKE tarihi altın madalyayı boynuna takmıştır.",
+    "explanation": "2024 Paris Paralimpik Oyunları'nda Para Tekvando erkekler K44 63 kg kategorisinde MAHMUT BOZTEKE Türkiye'ye bu branştaki ilk paralimpik altın madalyasını kazandırmıştır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "Para tekvandoda Türkiye ilk kez olimpiyat altını kazanmıştır; erkeklerde Mahmut Bozteke şampiyon olmuştur.",
@@ -31464,7 +31464,7 @@
       "Çatalhöyük — Göbeklitepe"
     ],
     "correctIndex": 1,
-    "explanation": "Türkiye'nin 21 dünya mirasından 19'u kültürel mirastır; yalnızca 2 tanesi hem doğal güzelliği hem tarihi uygarlığı barındıran 'KARMA MİRAS'tır: 1) Göreme Milli Parkı ve Kapadokya (Nevşehir), 2) Pamukkale ve Hierapolis (Denizli).",
+    "explanation": "Türkiye'nin 22 dünya mirasından 20'si kültürel mirastır; yalnızca 2 tanesi hem doğal güzelliği hem tarihi uygarlığı barındıran 'KARMA MİRAS'tır: 1) Göreme Milli Parkı ve Kapadokya (Nevşehir), 2) Pamukkale ve Hierapolis (Denizli).",
     "difficulty": "easy",
     "difficultyLevel": 1,
     "distractor_trap": "Türkiye'de saf doğal miras yoktur; sadece iki adet KARMA miras vardır: Kapadokya ve Pamukkale.",
@@ -31660,7 +31660,7 @@
     "id": "gun_172",
     "lesson": "Güncel Bilgiler",
     "topic": "UNESCO Miras Listesi",
-    "text": "2023 yılında UNESCO Yaratıcı Şehirler Ağı'na 'EDEBİYAT' alanında Türkiye'den dahil edilen ilk kentimiz hangisidir?",
+    "text": "2025 yılında UNESCO Yaratıcı Şehirler Ağı'na 'EDEBİYAT' alanında Türkiye'den dahil edilen ilk kentimiz hangisidir?",
     "prompt_text": "2023 yılında UNESCO Yaratıcı Şehirler Ağı'na 'EDEBİYAT' alanında Türkiye'den dahil edilen ilk kentimiz hangisidir?",
     "prompt": "2023 yılında UNESCO Yaratıcı Şehirler Ağı'na 'EDEBİYAT' alanında Türkiye'den dahil edilen ilk kentimiz hangisidir?",
     "options": [
@@ -31671,7 +31671,7 @@
       "Kahramanmaraş"
     ],
     "correctIndex": 4,
-    "explanation": "'Yedi Güzel Adam'ın şehri, şiir ve edebiyatın başkenti olarak anılan KAHRAMANMARAŞ, 2023'te Edebiyat alanında UNESCO Yaratıcı Şehir unvanını almıştır.",
+    "explanation": "'Yedi Güzel Adam'ın şehri, şiir ve edebiyatın başkenti olarak anılan KAHRAMANMARAŞ, Ekim 2025'te Edebiyat alanında UNESCO Yaratıcı Şehir unvanını almıştır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "Edebiyat alanındaki tek UNESCO yaratıcı şehrimiz KAHRAMANMARAŞ'tır.",
@@ -32130,12 +32130,12 @@
       "10",
       "12"
     ],
-    "correctIndex": 0,
-    "explanation": "Türkiye'nin UNESCO Yaratıcı Şehirler Ağı'nda tescilli 7 şehri vardır: Gaziantep (Gastronomi), Hatay (Gastronomi), Afyonkarahisar (Gastronomi), Kütahya (Zanaat), Bursa (Zanaat), İstanbul (Tasarım), Kırşehir (Müzik). (Şanlıurfa ve Maraş ile ilgili genişleme süreçleri devam etmektedir).",
+    "correctIndex": 2,
+    "explanation": "Türkiye'nin UNESCO Yaratıcı Şehirler Ağı'nda tescilli 9 şehri vardır: Gaziantep, Hatay ve Afyonkarahisar (Gastronomi), Kütahya ve Bursa (Zanaat ve Halk Sanatları), İstanbul (Tasarım), Kırşehir ve Şanlıurfa (Müzik) ile Ekim 2025'te katılan Kahramanmaraş (Edebiyat).",
     "difficulty": "hard",
     "difficultyLevel": 3,
     "distractor_trap": "Gastronomi (3), Zanaat (2), Tasarım (1), Müzik (1) olmak üzere ana listede 7 tescilli şehir öne çıkar.",
-    "distractorTrap": "Gastronomi (3), Zanaat (2), Tasarım (1), Müzik (1) olmak üzere ana listede 7 tescilli şehir öne çıkar.",
+    "distractorTrap": "2023'te Şanlıurfa (Müzik) ve Ekim 2025'te Kahramanmaraş'ın (Edebiyat) katılımıyla Türkiye'nin toplam yaratıcı şehir sayısı 9'a ulaşmıştır.",
     "order_index": 32,
     "orderIndex": 32
   },
@@ -32327,7 +32327,7 @@
     "id": "gun_201",
     "lesson": "Güncel Bilgiler",
     "topic": "Önemli Günler ve Zirveler",
-    "text": "NATO liderlerinin 2024 Washington Zirvesi'nde aldığı tarihi kararla, 2026 yılı NATO Devlet ve Hükümet Başkanları Zirvesi hangi ülkede ve şehirde düzenlenecektir?",
+    "text": "NATO liderlerinin 2024 Washington Zirvesi'nde aldığı kararla, 2026 yılı NATO Devlet ve Hükümet Başkanları Zirvesi hangi ülkede ve şehirde düzenlenmiştir?",
     "prompt_text": "NATO liderlerinin 2024 Washington Zirvesi'nde aldığı tarihi kararla, 2026 yılı NATO Devlet ve Hükümet Başkanları Zirvesi hangi ülkede ve şehirde düzenlenecektir?",
     "prompt": "NATO liderlerinin 2024 Washington Zirvesi'nde aldığı tarihi kararla, 2026 yılı NATO Devlet ve Hükümet Başkanları Zirvesi hangi ülkede ve şehirde düzenlenecektir?",
     "options": [
@@ -32338,7 +32338,7 @@
       "İngiltere / Londra"
     ],
     "correctIndex": 0,
-    "explanation": "NATO'nun 75. yıl zirvesinde alınan kararla, 2025 Zirvesi Hollanda'nın Lahey kentinde; 2026 NATO Zirvesi ise TÜRKİYE'nin başkenti ANKARA'da gerçekleştirilecektir.",
+    "explanation": "NATO'nun 75. yıl zirvesinde alınan kararla, 2025 Zirvesi Hollanda'nın Lahey kentinde; 2026 NATO Zirvesi ise TÜRKİYE'nin başkenti ANKARA'da gerçekleştirilmiştir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
     "distractor_trap": "2025 = Lahey (Hollanda); 2026 = ANKARA (Türkiye). Bu iki ev sahibi ÖSYM'nin en garanti soru adayıdır.",
@@ -32350,7 +32350,7 @@
     "id": "gun_202",
     "lesson": "Güncel Bilgiler",
     "topic": "Önemli Günler ve Zirveler",
-    "text": "2025 yılı G20 Liderler Zirvesi Dönem Başkanlığı hangi ülkededir?",
+    "text": "2025 yılı G20 Liderler Zirvesi Dönem Başkanlığı hangi ülke tarafından yürütülmüştür?",
     "prompt_text": "2025 yılı G20 Liderler Zirvesi Dönem Başkanlığı hangi ülkededir?",
     "prompt": "2025 yılı G20 Liderler Zirvesi Dönem Başkanlığı hangi ülkededir?",
     "options": [
@@ -32396,7 +32396,7 @@
     "id": "gun_204",
     "lesson": "Güncel Bilgiler",
     "topic": "Önemli Günler ve Zirveler",
-    "text": "2025 yılında düzenlenecek olan Birleşmiş Milletler İklim Değişikliği 30. Taraflar Konferansı (COP30) Amazon ormanlarının kapısı sayılan hangi şehirde yapılacaktır?",
+    "text": "2025 yılında düzenlenen Birleşmiş Milletler İklim Değişikliği 30. Taraflar Konferansı (COP30) Amazon ormanlarının kapısı sayılan hangi şehirde yapılmıştır?",
     "prompt_text": "2025 yılında düzenlenecek olan Birleşmiş Milletler İklim Değişikliği 30. Taraflar Konferansı (COP30) Amazon ormanlarının kapısı sayılan hangi şehirde yapılacaktır?",
     "prompt": "2025 yılında düzenlenecek olan Birleşmiş Milletler İklim Değişikliği 30. Taraflar Konferansı (COP30) Amazon ormanlarının kapısı sayılan hangi şehirde yapılacaktır?",
     "options": [
@@ -32407,7 +32407,7 @@
       "Belém (Brezilya)"
     ],
     "correctIndex": 4,
-    "explanation": "2025 COP30 İklim Zirvesi, yağmur ormanlarının korunmasına dikkat çekmek amacıyla Brezilya'nın BELÉM kentinde düzenlenecektir.",
+    "explanation": "2025 COP30 İklim Zirvesi, yağmur ormanlarının korunmasına dikkat çekmek amacıyla Brezilya'nın BELÉM kentinde düzenlenmiştir.",
     "difficulty": "easy",
     "difficultyLevel": 1,
     "distractor_trap": "COP30 Brezilya'nın Belém kentindedir; Rio de Janeiro ile karıştırılmamalıdır.",
@@ -32526,7 +32526,7 @@
     "difficulty": "easy",
     "difficultyLevel": 1,
     "distractor_trap": "2024 G7 İtalya'da yapılmıştır; 2025 G7 Zirvesi ise Kanada'da yapılacaktır.",
-    "distractorTrap": "2024 G7 İtalya'da yapılmıştır; 2025 G7 Zirvesi ise Kanada'da yapılacaktır.",
+    "distractorTrap": "2024 G7 İtalya'da yapılmıştır; 2025 G7 Zirvesi ise Kanada'da yapılmıştır.",
     "order_index": 9,
     "orderIndex": 9
   },
@@ -32626,7 +32626,7 @@
     "id": "gun_214",
     "lesson": "Güncel Bilgiler",
     "topic": "Önemli Günler ve Zirveler",
-    "text": "Türk Devletleri Teşkilatı (TDT) tarihinde İLK KEZ bir gözlemci üyenin ev sahipliğinde düzenlenecek olan 2025 Gayriresmi Liderler Zirvesi hangi ülkede yapılacaktır?",
+    "text": "Türk Devletleri Teşkilatı (TDT) tarihinde İLK KEZ bir gözlemci üyenin ev sahipliğinde düzenlenen 2025 Gayriresmi Liderler Zirvesi hangi ülkede yapılmıştır?",
     "prompt_text": "Türk Devletleri Teşkilatı (TDT) tarihinde İLK KEZ bir gözlemci üyenin ev sahipliğinde düzenlenecek olan 2025 Gayriresmi Liderler Zirvesi hangi ülkede yapılacaktır?",
     "prompt": "Türk Devletleri Teşkilatı (TDT) tarihinde İLK KEZ bir gözlemci üyenin ev sahipliğinde düzenlenecek olan 2025 Gayriresmi Liderler Zirvesi hangi ülkede yapılacaktır?",
     "options": [
@@ -32637,11 +32637,11 @@
       "Özbekistan (Taşkent)"
     ],
     "correctIndex": 3,
-    "explanation": "TDT liderleri, 2025 yılı gayriresmi zirvesinin gözlemci üye olan MACARİSTAN'ın başkenti Budapeşte'de toplanmasını kararlaştırmıştır.",
+    "explanation": "TDT liderleri, Mayıs 2025 gayriresmi zirvesini gözlemci üye olan MACARİSTAN'ın başkenti Budapeşte'de toplamıştır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "TDT tarihinde ilk kez bir Avrupa ve gözlemci ülkesinde zirve yapılacaktır; o ülke MACARİSTAN'dır.",
-    "distractorTrap": "TDT tarihinde ilk kez bir Avrupa ve gözlemci ülkesinde zirve yapılacaktır; o ülke MACARİSTAN'dır.",
+    "distractorTrap": "TDT tarihinde ilk kez bir Avrupa ve gözlemci ülkesinde zirve yapılmıştır; o ülke MACARİSTAN'dır.",
     "order_index": 14,
     "orderIndex": 14
   },
@@ -32821,7 +32821,7 @@
       "Dünya Mimarlık Günü"
     ],
     "correctIndex": 3,
-    "explanation": "Türk heykeltıraş Bedri Baykam'ın önerisiyle kabul edilen 15 NİSAN, Leonardo da Vinci'nin doğum günü vesilesiyle DÜNYA SANAT GÜNÜ olarak kutlanır.",
+    "explanation": "Türk ressam Bedri Baykam'ın önerisiyle kabul edilen 15 NİSAN, Leonardo da Vinci'nin doğum günü vesilesiyle DÜNYA SANAT GÜNÜ olarak kutlanır.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "Dünya Sanat Günü önerisini bir Türk sanatçı (Bedri Baykam) vermiştir ve tarih 15 Nisan'dır.",
@@ -32925,7 +32925,7 @@
     "id": "gun_227",
     "lesson": "Güncel Bilgiler",
     "topic": "Önemli Günler ve Zirveler",
-    "text": "2025 yılında Avrupa Birliği Dönem Başkanlıklarını sırasıyla üstlenecek iki ülke hangileridir?",
+    "text": "2025 yılında Avrupa Birliği Dönem Başkanlıklarını sırasıyla üstlenen iki ülke hangileridir?",
     "prompt_text": "2025 yılında Avrupa Birliği Dönem Başkanlıklarını sırasıyla üstlenecek iki ülke hangileridir?",
     "prompt": "2025 yılında Avrupa Birliği Dönem Başkanlıklarını sırasıyla üstlenecek iki ülke hangileridir?",
     "options": [
@@ -32936,7 +32936,7 @@
       "İtalya — Letonya"
     ],
     "correctIndex": 0,
-    "explanation": "1 Ocak - 30 Haziran 2025 arasında POLONYA, 1 Temmuz - 31 Aralık 2025 arasında ise DANİMARKA AB dönem başkanlığını yürütecektir.",
+    "explanation": "1 Ocak - 30 Haziran 2025 arasında POLONYA, 1 Temmuz - 31 Aralık 2025 arasında ise DANİMARKA AB dönem başkanlığını yürütmüştür.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "2025 = Polonya & Danimarka; 2026 = Kıbrıs Rum Kesimi & İrlanda.",
@@ -32948,7 +32948,7 @@
     "id": "gun_228",
     "lesson": "Güncel Bilgiler",
     "topic": "Önemli Günler ve Zirveler",
-    "text": "2026 yılında Avrupa Birliği Dönem Başkanlıklarını sırasıyla devralacak ülkeler hangileridir?",
+    "text": "2026 yılında Avrupa Birliği Dönem Başkanlıklarını sırasıyla üstlenen ülkeler hangileridir?",
     "prompt_text": "2026 yılında Avrupa Birliği Dönem Başkanlıklarını sırasıyla devralacak ülkeler hangileridir?",
     "prompt": "2026 yılında Avrupa Birliği Dönem Başkanlıklarını sırasıyla devralacak ülkeler hangileridir?",
     "options": [
@@ -32959,7 +32959,7 @@
       "İspanya — Portekiz"
     ],
     "correctIndex": 0,
-    "explanation": "2026'nın ilk yarısında KIBRIS RUM KESİMİ, ikinci yarısında İRLANDA AB dönem başkanı olacaktır.",
+    "explanation": "2026'nın ilk yarısında KIBRIS RUM KESİMİ, ikinci yarısında İRLANDA AB dönem başkanlığını üstlenmiştir.",
     "difficulty": "medium",
     "difficultyLevel": 2,
     "distractor_trap": "2026 AB başkanlık ikilisi Kıbrıs Rum Kesimi ve İrlanda'dır.",

@@ -68,7 +68,7 @@ insert into public.questions (
  '200 liranın yüzde 10’u kaç liradır?',
  '{"options":["10","20","190","2","40"],"correctIndex":1}'::jsonb,
  'Yüzde 10, sayının onda biri demektir. 200’ün onda biri 20 eder.',
- '"190" lira indirimden sonra kalan paradır. Soruda yüzde 10’luk kısım soruluyor.',
+ '"190" sayısı 200’den doğrudan 10 çıkarılınca bulunur. Soruda yüzde 10 hesaplanır.',
  array['ekpss_common']::text[], 'simplified', 8, false),
 -- ekpss-yih-sd-009
 ('8f429913-d0c7-5e8c-a7fd-b94398098cd2', 'Matematik & Geometri', 'Yaş, İşçi, Hareket, Yüzde ve Karışım Problemleri', 'multiple_choice', 2,

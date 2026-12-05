@@ -109,12 +109,12 @@ void main() {
         await tester.ensureVisible(groupDropdown);
         await tester.tap(groupDropdown);
         await tester.pumpAndSettle();
-        expect(find.text('Çok Yakında'), findsNWidgets(3));
-        final locked = find.byKey(const ValueKey('ekpss_group_isitme1')).last;
-        await tester.ensureVisible(locked);
-        await tester.tap(locked);
+        expect(find.text('Çok Yakında'), findsNothing);
+        final isitme1Item = find.byKey(const ValueKey('ekpss_group_isitme1')).last;
+        await tester.ensureVisible(isitme1Item);
+        await tester.tap(isitme1Item);
         await tester.pumpAndSettle();
-        expect(current.disabilityGroup, DisabilityGroup.genel);
+        expect(current.disabilityGroup, DisabilityGroup.isitme1);
       },
     );
 

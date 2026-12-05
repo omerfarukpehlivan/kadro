@@ -30,6 +30,10 @@ class UserPreferencesState {
   final String? dailyQuotaDate;
   final bool highReadabilityMode;
 
+  /// KVKK m.6: E-KPSS engel grubu (sağlık verisi) işleme açık rızası (`TASK-208`).
+  final bool ekpssHealthDataConsent;
+  final String? ekpssHealthDataConsentAt;
+
   const UserPreferencesState({
     this.isPro = false,
     this.dailyFreeQuestionLimit = 30,
@@ -46,6 +50,8 @@ class UserPreferencesState {
     this.hasActiveStudyProgram = false,
     this.dailyQuotaDate,
     this.highReadabilityMode = false,
+    this.ekpssHealthDataConsent = false,
+    this.ekpssHealthDataConsentAt,
   });
 
   /// Verilen an için `YYYY-MM-DD` formatında günlük kota tarih anahtarı üretir.
@@ -89,6 +95,9 @@ class UserPreferencesState {
     bool? hasActiveStudyProgram,
     String? dailyQuotaDate,
     bool? highReadabilityMode,
+    bool? ekpssHealthDataConsent,
+    String? ekpssHealthDataConsentAt,
+    bool clearEkpssHealthDataConsentAt = false,
   }) {
     return UserPreferencesState(
       isPro: isPro ?? this.isPro,
@@ -110,6 +119,11 @@ class UserPreferencesState {
           hasActiveStudyProgram ?? this.hasActiveStudyProgram,
       dailyQuotaDate: dailyQuotaDate ?? this.dailyQuotaDate,
       highReadabilityMode: highReadabilityMode ?? this.highReadabilityMode,
+      ekpssHealthDataConsent:
+          ekpssHealthDataConsent ?? this.ekpssHealthDataConsent,
+      ekpssHealthDataConsentAt: clearEkpssHealthDataConsentAt
+          ? null
+          : (ekpssHealthDataConsentAt ?? this.ekpssHealthDataConsentAt),
     );
   }
 
@@ -131,6 +145,8 @@ class UserPreferencesState {
       'hasActiveStudyProgram': hasActiveStudyProgram,
       'dailyQuotaDate': dailyQuotaDate,
       'highReadabilityMode': highReadabilityMode,
+      'ekpssHealthDataConsent': ekpssHealthDataConsent,
+      'ekpssHealthDataConsentAt': ekpssHealthDataConsentAt,
     };
   }
 
@@ -173,6 +189,9 @@ class UserPreferencesState {
       hasActiveStudyProgram: (json['hasActiveStudyProgram'] as bool?) ?? false,
       dailyQuotaDate: json['dailyQuotaDate'] as String?,
       highReadabilityMode: (json['highReadabilityMode'] as bool?) ?? false,
+      ekpssHealthDataConsent:
+          (json['ekpssHealthDataConsent'] as bool?) ?? false,
+      ekpssHealthDataConsentAt: json['ekpssHealthDataConsentAt'] as String?,
     );
   }
 }
@@ -327,13 +346,62 @@ class UserPreferencesNotifier extends Notifier<UserPreferencesState> {
   }
 
   /// Kullanıcının çok boyutlu sınav seçimini ([ExamSelection]) ve uyumlu hedef anahtarını günceller.
-  void setExamSelection(ExamSelection selection) {
+  ///
+  /// KVKK m.6 (`TASK-208`): E-KPSS seçiliyse ve açık rıza ([ekpssHealthDataConsent])
+  /// verilmemişse engel grubu buluta (`profiles.exam_selection`, `sub_exam_branch`,
+  /// `user_metadata`) gönderilmez.
+  void setExamSelection(
+    ExamSelection selection, {
+    bool? ekpssHealthDataConsent,
+  }) {
     final activeSelection = selection.normalizeForActiveStudy();
     final legacyTarget = activeSelection.toLegacyTarget();
+    final isEkpss = activeSelection.family == KpssExamFamily.ekpss;
+    final nextConsent = ekpssHealthDataConsent ?? state.ekpssHealthDataConsent;
+    final nextConsentAt = ekpssHealthDataConsent == true
+        ? DateTime.now().toUtc().toIso8601String()
+        : (ekpssHealthDataConsent == false
+              ? null
+              : state.ekpssHealthDataConsentAt);
+
     state = state.copyWith(
       examSelection: activeSelection,
       targetExamKey: legacyTarget.name,
       hasSelectedTargetExam: true,
+      ekpssHealthDataConsent: nextConsent,
+      ekpssHealthDataConsentAt: nextConsentAt,
+      clearEkpssHealthDataConsentAt: ekpssHealthDataConsent == false,
+    );
+    unawaited(_storage.saveUserPreferences(state));
+    if (_accountKey != null) {
+      unawaited(_storage.saveAccountUserPreferences(_accountKey!, state));
+    }
+    if (isEkpss && !nextConsent) {
+      // KVKK m.6: Açık rıza olmadan engel grubu sunucuya yazılmaz.
+      return;
+    }
+    unawaited(
+      _cloudSync.syncUserPreferences(
+        targetExam: legacyTarget.name,
+        examSelection: activeSelection.toJson(),
+        subExamBranch: isEkpss ? activeSelection.disabilityGroup.key : null,
+        clearSubExamBranch: !isEkpss,
+        ekpssHealthDataConsent: isEkpss ? nextConsent : null,
+        ekpssHealthDataConsentAt: isEkpss ? nextConsentAt : null,
+      ),
+    );
+  }
+
+  /// KVKK m.6 (`TASK-208`): E-KPSS engel grubu açık rızasını geri alır,
+  /// engel grubu verisini yerel ve bulut profilinden silip KPSS B Grubu'na döner.
+  void revokeEkpssHealthDataConsent() {
+    const fallback = ExamSelection.initial;
+    final legacyTarget = fallback.toLegacyTarget();
+    state = state.copyWith(
+      examSelection: fallback,
+      targetExamKey: legacyTarget.name,
+      ekpssHealthDataConsent: false,
+      clearEkpssHealthDataConsentAt: true,
     );
     unawaited(_storage.saveUserPreferences(state));
     if (_accountKey != null) {
@@ -342,7 +410,9 @@ class UserPreferencesNotifier extends Notifier<UserPreferencesState> {
     unawaited(
       _cloudSync.syncUserPreferences(
         targetExam: legacyTarget.name,
-        examSelection: activeSelection.toJson(),
+        examSelection: fallback.toJson(),
+        clearSubExamBranch: true,
+        ekpssHealthDataConsent: false,
       ),
     );
   }
@@ -388,6 +458,7 @@ class UserPreferencesNotifier extends Notifier<UserPreferencesState> {
     KpssExamTarget? targetExam,
     ExamSelection? examSelection,
     StudyProgramPace? studyProgramPace,
+    bool? ekpssHealthDataConsent,
   }) {
     final rawSelection =
         examSelection ??
@@ -399,6 +470,13 @@ class UserPreferencesNotifier extends Notifier<UserPreferencesState> {
         (examSelection != null || !rawSelection.isActiveForStudy)
         ? resolvedSelection.toLegacyTarget().name
         : (targetExam?.name ?? state.targetExamKey);
+    final isEkpss = resolvedSelection.family == KpssExamFamily.ekpss;
+    final nextConsent = ekpssHealthDataConsent ?? state.ekpssHealthDataConsent;
+    final nextConsentAt = ekpssHealthDataConsent == true
+        ? DateTime.now().toUtc().toIso8601String()
+        : (ekpssHealthDataConsent == false
+              ? null
+              : state.ekpssHealthDataConsentAt);
 
     state = state.copyWith(
       targetKpssScore: targetKpssScore,
@@ -414,15 +492,29 @@ class UserPreferencesNotifier extends Notifier<UserPreferencesState> {
       hasActiveStudyProgram:
           studyProgramPace != null || state.hasActiveStudyProgram,
       hasCompletedOnboarding: true,
+      ekpssHealthDataConsent: nextConsent,
+      ekpssHealthDataConsentAt: nextConsentAt,
+      clearEkpssHealthDataConsentAt: ekpssHealthDataConsent == false,
     );
     unawaited(_storage.saveUserPreferences(state));
     if (_accountKey != null) {
       unawaited(_storage.saveAccountUserPreferences(_accountKey!, state));
     }
+    final canSyncExamSelection = !isEkpss || nextConsent;
     unawaited(
       _cloudSync.syncUserPreferences(
-        targetExam: state.targetExamKey,
-        examSelection: state.examSelection.toJson(),
+        targetExam: canSyncExamSelection ? state.targetExamKey : null,
+        examSelection: canSyncExamSelection
+            ? state.examSelection.toJson()
+            : null,
+        subExamBranch: (isEkpss && nextConsent)
+            ? resolvedSelection.disabilityGroup.key
+            : null,
+        clearSubExamBranch: !isEkpss,
+        ekpssHealthDataConsent: (isEkpss && nextConsent) ? true : null,
+        ekpssHealthDataConsentAt: (isEkpss && nextConsent)
+            ? nextConsentAt
+            : null,
         studyPace: state.studyProgramPaceKey,
         targetKpssScore: targetKpssScore,
         focusLesson: focusLesson,

@@ -17,7 +17,7 @@ insert into public.questions (
 -- ekpss-thk-sd-001
 ('3c0874ee-0354-5c0d-a6ec-8a87f5a2bba7', 'Vatandaşlık', 'Temel Hukuk Kavramları', 'multiple_choice', 1,
  'Türkiye’de en üstün yazılı hukuk kuralı hangisidir?',
- '{"options":["Kanun","Anayasa","Yönetmelik","Genelge","Tüzük"],"correctIndex":1}'::jsonb,
+ '{"options":["Kanun","Anayasa","Yönetmelik","Genelge","Yönerge"],"correctIndex":1}'::jsonb,
  'En üstün yazılı hukuk kuralı Anayasa’dır. Diğer kurallar Anayasaya uygun olmalıdır.',
  '"Kanun" da çok önemli bir yazılı kuraldır. Ama kanunlar Anayasaya aykırı olamaz.',
  array['ekpss_common']::text[], 'simplified', 1, false),

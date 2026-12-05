@@ -8,8 +8,6 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('TASK-87/189: Sabit Deneme Okuyucusu & Net Karnesi', () {
-    const repository = QuestionRepository();
-
     Map<String, dynamic> row(
       int position,
       String lesson, {

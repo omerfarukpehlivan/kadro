@@ -70,7 +70,7 @@ Otobüse yetişmek erken kalkma şartına bağlanmıştır. Bu bir koşul cümle
 - dogru: D
 
 **Soru:**
-“Keşke dün seninle gelseydim.” cümlesinde hangi duygu vardır?
+“Keşke dün o kadar geç yatmasaydım.” cümlesinde hangi duygu vardır?
 
 **Şıklar:**
 A) Sevinç
@@ -80,10 +80,10 @@ D) Pişmanlık
 E) Öfke
 
 **Açıklama:**
-Kişi dün gelmediği için üzülüyor. “Keşke” sözcüğü pişmanlığı gösterir.
+Kişi dün geç yattığı için üzülüyor. “Keşke” sözcüğü pişmanlığı gösterir.
 
 **Çeldirici Tuzağı:**
-"Sevinç" mutlu bir olay karşısında duyulur. Bu cümlede kaçırılan bir şeye üzülme vardır.
+"Sevinç" mutlu bir olay karşısında duyulur. Bu cümlede yapılan bir şeye üzülme vardır.
 
 ### ekpss-cma-sd-005
 - zorluk: 1
@@ -157,7 +157,7 @@ A) Pişmanlık
 B) Tahmin
 C) Rica
 D) Övgü
-E) Şikayet
+E) Şikâyet
 
 **Açıklama:**
 “Lütfen” sözcüğüyle kibarca bir istekte bulunuluyor. Bu cümle rica bildirir.
@@ -263,7 +263,7 @@ E) Övgü
 Konuşan kişi resmi beğendiğini söylüyor. Bu cümle övgü bildirir.
 
 **Çeldirici Tuzağı:**
-"Yakınma" bir durumdan şikayet etmektir. Bu cümlede ise beğeni anlatılır.
+"Yakınma" bir durumdan şikâyet etmektir. Bu cümlede ise beğeni anlatılır.
 
 ### ekpss-cma-sd-014
 - zorluk: 1
@@ -303,7 +303,7 @@ E) Özür diliyor
 “Yine” sözcüğü aynı durumun tekrarlandığını gösterir. Kişi bundan yakınıyor.
 
 **Çeldirici Tuzağı:**
-"Kutluyor" sözü sevinçli olaylar için kullanılır. Bu cümlede bir şikayet vardır.
+"Kutluyor" sözü sevinçli olaylar için kullanılır. Bu cümlede bir şikâyet vardır.
 
 ### ekpss-cma-sd-016
 - zorluk: 1

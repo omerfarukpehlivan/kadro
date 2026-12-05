@@ -54,7 +54,7 @@ insert into public.questions (
  '2,4 sayısının 10 katı kaçtır?',
  '{"options":["240","0,24","12,4","2,5","24"],"correctIndex":4}'::jsonb,
  '10 ile çarpınca virgül bir basamak sağa kayar. Böylece 24 bulunur.',
- '"0,24" sonucu virgül sola kaydırılınca çıkar. Çarpmada sayı büyümelidir.',
+ '"0,24" sonucu virgül sola kaydırılınca çıkar. 10 ile çarpınca sayı büyür.',
  array['ekpss_common']::text[], 'simplified', 6, false),
 -- ekpss-ras-sd-007
 ('14e7229a-45b0-5e28-9dd4-e60a95a7374d', 'Matematik & Geometri', 'Rasyonel ve Ondalık Sayılar', 'multiple_choice', 1,

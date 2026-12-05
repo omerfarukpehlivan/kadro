@@ -37,10 +37,10 @@ insert into public.questions (
  array['ekpss_common']::text[], 'simplified', 3, false),
 -- ekpss-cma-sd-004
 ('e1dddd84-baca-5737-8231-d9cc98a081f8', 'Türkçe', 'Cümlede Anlam', 'multiple_choice', 1,
- '“Keşke dün seninle gelseydim.” cümlesinde hangi duygu vardır?',
+ '“Keşke dün o kadar geç yatmasaydım.” cümlesinde hangi duygu vardır?',
  '{"options":["Sevinç","Korku","Gurur","Pişmanlık","Öfke"],"correctIndex":3}'::jsonb,
- 'Kişi dün gelmediği için üzülüyor. “Keşke” sözcüğü pişmanlığı gösterir.',
- '"Sevinç" mutlu bir olay karşısında duyulur. Bu cümlede kaçırılan bir şeye üzülme vardır.',
+ 'Kişi dün geç yattığı için üzülüyor. “Keşke” sözcüğü pişmanlığı gösterir.',
+ '"Sevinç" mutlu bir olay karşısında duyulur. Bu cümlede yapılan bir şeye üzülme vardır.',
  array['ekpss_common']::text[], 'simplified', 4, false),
 -- ekpss-cma-sd-005
 ('789f7e1a-8ad0-5351-a681-bab636bdfe39', 'Türkçe', 'Cümlede Anlam', 'multiple_choice', 1,
@@ -66,7 +66,7 @@ insert into public.questions (
 -- ekpss-cma-sd-008
 ('6ee14c81-4230-5449-8876-2635b84d3de6', 'Türkçe', 'Cümlede Anlam', 'multiple_choice', 1,
  '“Lütfen kapıyı yavaşça kapatır mısın?” cümlesi ne bildirir?',
- '{"options":["Pişmanlık","Tahmin","Rica","Övgü","Şikayet"],"correctIndex":2}'::jsonb,
+ '{"options":["Pişmanlık","Tahmin","Rica","Övgü","Şikâyet"],"correctIndex":2}'::jsonb,
  '“Lütfen” sözcüğüyle kibarca bir istekte bulunuluyor. Bu cümle rica bildirir.',
  '"Tahmin" ileride olacak bir şeyi kestirmektir. Bu cümlede kibar bir istek vardır.',
  array['ekpss_common']::text[], 'simplified', 8, false),
@@ -103,7 +103,7 @@ insert into public.questions (
  '“Resmin gerçekten çok güzel olmuş.” cümlesi ne bildirir?',
  '{"options":["Yakınma","Korku","Yasak","Pişmanlık","Övgü"],"correctIndex":4}'::jsonb,
  'Konuşan kişi resmi beğendiğini söylüyor. Bu cümle övgü bildirir.',
- '"Yakınma" bir durumdan şikayet etmektir. Bu cümlede ise beğeni anlatılır.',
+ '"Yakınma" bir durumdan şikâyet etmektir. Bu cümlede ise beğeni anlatılır.',
  array['ekpss_common']::text[], 'simplified', 13, false),
 -- ekpss-cma-sd-014
 ('703a2ed8-d463-585c-952f-bfe2e0829fdf', 'Türkçe', 'Cümlede Anlam', 'multiple_choice', 1,
@@ -117,7 +117,7 @@ insert into public.questions (
  '“Yine odanı toplamamışsın.” diyen kişi ne yapıyor?',
  '{"options":["Kutluyor","Teşekkür ediyor","İzin istiyor","Yakınıyor","Özür diliyor"],"correctIndex":3}'::jsonb,
  '“Yine” sözcüğü aynı durumun tekrarlandığını gösterir. Kişi bundan yakınıyor.',
- '"Kutluyor" sözü sevinçli olaylar için kullanılır. Bu cümlede bir şikayet vardır.',
+ '"Kutluyor" sözü sevinçli olaylar için kullanılır. Bu cümlede bir şikâyet vardır.',
  array['ekpss_common']::text[], 'simplified', 15, false),
 -- ekpss-cma-sd-016
 ('fe6d4160-3022-5e64-9406-4e92e9aab2b9', 'Türkçe', 'Cümlede Anlam', 'multiple_choice', 1,
