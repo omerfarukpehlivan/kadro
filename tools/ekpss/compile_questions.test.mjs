@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { buildSql, compileAll, parseQuestionFile, scopesFor, toRow } from "./compile_questions.mjs";
+import { buildSql, compileAll, numericValue, parseQuestionFile, scopesFor, toRow } from "./compile_questions.mjs";
 
 const file = (variant, { prompt = "Eski Türklerde meclisin adı nedir?", trap = 'Aday "Töre" diyebilir. Töre ise hukuk kuralıdır.', difficulty = 1 } = {}) => `---
 ders: Tarih
@@ -73,6 +73,48 @@ test("SQL pasif yükler ve tekrar yüklemede is_active değerine dokunmaz", () =
   assert.match(sql, /'standard', 1, false\)/);
   const update = sql.slice(sql.indexOf("on conflict"), sql.indexOf("commit;"));
   assert.doesNotMatch(update, /is_active/);
+});
+
+test("matematikte cevap anahtarı hesapla doğrulanır", () => {
+  const math = (check, correct = "A") => `---
+ders: Matematik & Geometri
+konu: Temel Kavramlar ve Sayı Basamakları
+kod: tks
+varyant: sade
+---
+
+### ekpss-tks-sd-001
+- zorluk: 1
+- dogru: ${correct}
+${check ? `- dogrulama: ${check}\n` : ""}
+**Soru:**
+Sepette 3 elma ve 4 armut kaç meyve eder?
+
+**Şıklar:**
+A) 7
+B) 12
+C) 1
+D) 8
+E) 6
+
+**Açıklama:**
+Elma ve armut sayıları toplanır. Toplam meyve sayısı yedi olur.
+
+**Çeldirici Tuzağı:**
+Aday sayıları çarparsa "12" bulur. Oysa burada toplama gerekir.
+`;
+  const errors = (...args) => parseQuestionFile(math(...args), { fileName: "01_m.md" }).errors.join("\n");
+  assert.equal(errors("3 + 4"), "");
+  assert.match(errors("3 * 4"), /CEVAP ANAHTARI HATALI/);
+  assert.match(errors(""), /dogrulama:" alanı eksik/);
+  assert.match(errors("yok"), /yazılamaz/);
+});
+
+test("düz yazılan kesir sayı olarak okunur", () => {
+  assert.equal(numericValue("3/4"), 0.75);
+  assert.equal(numericValue("7,5"), 7.5);
+  assert.equal(numericValue("1/0"), null);
+  assert.equal(numericValue("Kurultay"), null);
 });
 
 test("iki dosyada aynı kimlik reddedilir", () => {

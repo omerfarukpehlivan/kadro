@@ -48,6 +48,10 @@ Kimlik sırayla gider ve `order_index` olur. Bir kez verilen kimlik değiştiril
 | Kökte şekil, grafik, harita, tablo, görsel atfı yok | olumsuz kök ve öncül yok | |
 | Dosyada her doğru şık harfi %15–25 (10+ soruda) | | |
 
+## Matematik: cevap doğrulaması
+
+`ders: Matematik & Geometri` dosyalarında her soruda `- dogru:` satırının altına `- dogrulama:` yazılır. İfade cevabı sorudaki verilerden hesaplar (ifade dili: `docs/soru_havuzu/matematik/FORMAT.md` §5). Beş şık sayı olmalı, ikisi eşit olmamalı ve doğru şık sonuca eşit olmalıdır. Sözel cevapta `yok` yazılır. E-KPSS sorularında LaTeX kullanılmaz; işlemler düz metinle yazılır (`×`, `÷`, `3/4`).
+
 Derleyicinin denetlemedikleri, yazarın sorumluluğu: olgu doğruluğu, tek doğru cevap, günlük sözcük kullanımı, özgünlük.
 
 ## Veritabanı eşlemesi

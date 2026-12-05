@@ -16,6 +16,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { loadCanonicalCurriculum, parseFrontmatter } from "../konu_anlatimi_to_sql.mjs";
 import { uuidV5 } from "../math/compile_questions.mjs";
+import { evalExpr, nearlyEqual } from "../math/expr.mjs";
+import { optionValue } from "../math/option_value.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DEFAULT_DIR = join(ROOT, "docs", "soru_havuzu", "ekpss");
@@ -61,7 +63,7 @@ function parseSections(block) {
       continue;
     }
     if (current === null) {
-      const field = /^-\s*(zorluk|dogru)\s*:\s*(.*)$/.exec(line.trim());
+      const field = /^-\s*(zorluk|dogru|dogrulama)\s*:\s*(.*)$/.exec(line.trim());
       if (field) fields[field[1]] = field[2].trim();
       else if (line.trim()) sections.__unknown = line.trim();
       continue;
@@ -72,7 +74,37 @@ function parseSections(block) {
   return { fields, sections };
 }
 
-function validateQuestion(q, variant) {
+/** E-KPSS'de LaTeX yoktur; düz yazılan `3/4` kesri de sayı sayılır. */
+export function numericValue(option) {
+  const fraction = /^(-?\d+)\/(\d+)$/.exec(option.trim());
+  if (fraction) return Number(fraction[2]) === 0 ? null : Number(fraction[1]) / Number(fraction[2]);
+  return optionValue(option);
+}
+
+/**
+ * Matematikte yanlış cevap anahtarını yayından önce yakalar: `dogrulama` ifadesi
+ * sorudaki verilerden hesaplanır ve yalnızca doğru şıkkın değerine eşit olmalıdır.
+ */
+function verifyAnswer(q, E) {
+  const values = q.options.map(numericValue);
+  const allNumeric = values.length === 5 && values.every((v) => v !== null);
+  if (!q.check) return E('"- dogrulama:" alanı eksik (sayısal cevapta ifade, sözel cevapta "yok")');
+  if (q.check === "yok") {
+    if (allNumeric) E('şıkların hepsi sayı; "dogrulama: yok" yazılamaz');
+    return;
+  }
+  if (!allNumeric) return E("doğrulanan soruda beş şık da sayı olmalı");
+  if (values.some((v, i) => values.findIndex((w) => nearlyEqual(v, w, 1e-9)) !== i)) E("iki şık sayısal olarak eşit");
+  let expected;
+  try {
+    expected = evalExpr(q.check);
+  } catch (error) {
+    return E(`dogrulama ifadesi hesaplanamadı → ${error.message}`);
+  }
+  if (!nearlyEqual(values[q.correctIndex], expected, 1e-9)) E(`CEVAP ANAHTARI HATALI: dogrulama ${expected}, doğru şık "${q.options[q.correctIndex]}"`);
+}
+
+function validateQuestion(q, variant, lesson) {
   const errors = [];
   const E = (m) => errors.push(`${q.key}: ${m}`);
 
@@ -83,6 +115,8 @@ function validateQuestion(q, variant) {
   if (new Set(q.options.map(lower)).size !== q.options.length) E("şıklar birbirinden farklı olmalı");
   if (q.explanation.length < 60) E("açıklama en az 60 karakter olmalı");
   if (q.trap.length < 40) E("çeldirici tuzağı en az 40 karakter olmalı");
+
+  if (lesson === "Matematik & Geometri") verifyAnswer(q, E);
 
   const all = [q.prompt, ...q.options, q.explanation, q.trap].join("\n");
   if (/\$|\*\*|->|<\/?[a-z]|\p{Extended_Pictographic}/u.test(all)) E("LaTeX, Markdown, HTML, ok veya emoji kullanılamaz");
@@ -138,6 +172,7 @@ export function parseQuestionFile(content, { fileName, curriculum }) {
         key,
         sequence: index + 1,
         difficulty: Number(fields.zorluk),
+        check: fields.dogrulama,
         correctIndex: LETTERS.indexOf(fields.dogru),
         prompt: sections["Soru"] ?? "",
         options: options.filter(Boolean),
@@ -148,7 +183,7 @@ export function parseQuestionFile(content, { fileName, curriculum }) {
       if (key !== `${prefix}${String(index + 1).padStart(3, "0")}`) errors.push(`${fileName} › ${key}: kimlik ${prefix}NNN biçiminde ve sıralı olmalı`);
       if (sections.__unknown) errors.push(`${fileName} › ${key}: tanınmayan satır → "${sections.__unknown}"`);
       if (optionLines.length !== q.options.length) errors.push(`${fileName} › ${key}: şık satırları "A) …"–"E) …" olmalı`);
-      errors.push(...validateQuestion(q, variant).map((m) => `${fileName} › ${m}`));
+      errors.push(...validateQuestion(q, variant, lesson).map((m) => `${fileName} › ${m}`));
       return q;
     });
 
