@@ -31,20 +31,37 @@ class SupabaseConfig {
   static bool get isReady =>
       !_isFlutterTest && _initialized && url.isNotEmpty && anonKey.isNotEmpty;
 
+  /// Süren (veya biten) tek başlatma işi. `Supabase.initialize` ikinci kez
+  /// çağrılamaz; bu yüzden zaman aşımından sonra da aynı iş beklenir.
+  static Future<void>? _initFuture;
+
   /// Uygulama açılışında (`main.dart`) güvenli şekilde Supabase'i başlatır.
-  /// Test ortamında veya ağ/depolama gecikmelerinde zaman aşımıyla yerel modda devam eder.
+  ///
+  /// Açılışı en fazla 4 sn bekletir; süre dolarsa uygulama yerel modda açılmaya
+  /// devam eder. Ancak başlatma arka planda bittiğinde [isReady] kendiliğinden
+  /// `true` olur; böylece yavaş cihazda bulut özellikleri kalıcı olarak kapanmaz.
+  ///
+  /// Angular/Web Karşılığı: `APP_INITIALIZER` zaman aşımına uğrasa da servisin
+  /// arka planda hazır olunca kendini "ready" işaretlemesi.
   static Future<void> initializeSafely() async {
     if (_isFlutterTest || url.isEmpty || anonKey.isEmpty || _initialized) {
       return;
     }
+    _initFuture ??= _startInitialization();
     try {
-      await Supabase.initialize(
-        url: url,
-        publishableKey: anonKey,
-      ).timeout(const Duration(seconds: 4));
-      _initialized = true;
+      await _initFuture!.timeout(const Duration(seconds: 4));
     } catch (_) {
-      _initialized = false;
+      // Zaman aşımı: başlatma sürüyor, bitince bayrak kendisi açılır.
+    }
+  }
+
+  static Future<void> _startInitialization() async {
+    try {
+      await Supabase.initialize(url: url, publishableKey: anonKey);
+      _initialized = true;
+    } catch (e) {
+      debugPrint('[SupabaseConfig] Başlatma başarısız, yerel modda: $e');
+      _initFuture = null; // Sonraki çağrıda yeniden denenebilsin.
     }
   }
 
