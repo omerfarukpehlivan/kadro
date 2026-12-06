@@ -8382,6 +8382,7 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
   - Gerekirse 7"/10" tablet veya iPad ekran görüntüleri
 
 #### ✅ Kabul Kriterleri
-- [ ] Play Store ve App Store metinleri (`docs/store/`) hazır ve karakter sınırları doğrulanmış
-- [ ] `512×512` ikon, `1024×500` özellik grafiği ve mağaza ekran görüntüleri üretilmiş / onaylanmış
+- [x] Play Store ve App Store metinleri (`docs/store/google_play.md`, `app_store.md`) hazır ve karakter sınırları doğrulanmış (ad: `Sınavist: KPSS & E-KPSS`, 32 karakterlik `KPSS & E-KPSS Hazırlık` kalıbı 30 sınırını aşar)
+- [x] `512×512` ikon ve `1024×500` özellik grafiği üretildi (`docs/store/`)
+- [ ] Telefon / iPhone / iPad ekran görüntüleri cihazdan alınacak (`docs/store/gorseller.md`)
 - [ ] Play Console ve App Store Connect vitrin alanlarına yüklemeye hazır
