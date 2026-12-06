@@ -8364,3 +8364,24 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 #### ✅ Kabul Kriterleri
 - [x] Maddeler giderildi; iki depoda testler temiz (planlayıcı `evaluateScheduleForSelection`, profil `"Bronz Kadro Ligi"`, kullanılmayan test değişkeni ve web E-KPSS deneme listesi mobil ile eşitlendi)
+
+### 📦 TASK-212: Mağaza Vitrini (Google Play & App Store Metinleri, Ekran Görüntüleri ve Özellik Grafiği)
+
+- **Durum:** ⏳ Planlandı · 🌐 Web 🚫 · 📱 Mobil 🔄 (mağaza hazırlığı)
+- **Amaç:** Google Play (`com.sinavist.app`) ve App Store incelemeleri için eksiksiz, kurallara uygun mağaza vitrini metinleri, görselleri ve ekran görüntüleri hazırlanır.
+- **Bağımlılık:** `TASK-164`
+
+#### 🔗 Kapsam (Google Play + App Store)
+- **Metinler (`docs/store/`):**
+  - Uygulama adı: `Sınavist: KPSS & E-KPSS Hazırlık` (karakter sınırlarına uygun Play/App Store başlıkları + alt başlık)
+  - Google Play kısa açıklama (≤80 karakter) ve uzun açıklama (≤4000 karakter)
+  - App Store tanıtım metni (Promotional Text), açıklama, anahtar kelimeler (≤100 karakter), yenilikler notu, destek URL (`https://sinavist.com.tr`), gizlilik URL (`https://sinavist.com.tr/gizlilik`), iletişim (`destek@sinavist.com.tr`)
+- **Görseller:**
+  - Google Play uygulama simgesi (`512×512` PNG) ve Özellik Grafiği (`1024×500` PNG/JPG)
+  - Telefon ekran görüntüleri (minimum 4–6 ekran: Ana Sayfa / Günlük Hedef, Soru Çözüm Stüdyosu, E-KPSS & Müfredat, Deneme Sınavı & Puan Hesaplayıcı, Analiz / Hata Defteri, Sınavist PRO) — Play Store (1080×1920 / 9:16) ve App Store (`6.9"` / `6.5"` iPhone boyutları)
+  - Gerekirse 7"/10" tablet veya iPad ekran görüntüleri
+
+#### ✅ Kabul Kriterleri
+- [ ] Play Store ve App Store metinleri (`docs/store/`) hazır ve karakter sınırları doğrulanmış
+- [ ] `512×512` ikon, `1024×500` özellik grafiği ve mağaza ekran görüntüleri üretilmiş / onaylanmış
+- [ ] Play Console ve App Store Connect vitrin alanlarına yüklemeye hazır
