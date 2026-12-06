@@ -206,7 +206,7 @@ void main() {
       },
     );
     testWidgets(
-      'TopicTestsScreen konu anlatımı varsa testlerin en üstünde "Konu Anlatımı" girişini gösterir, yoksa gizler',
+      'TopicTestsScreen konu anlatımı varsa testlerin en üstünde "Konu Anlatımı" girişini içerik beklemeden hemen gösterir',
       (tester) async {
         tester.view.physicalSize = const Size(800, 1600);
         tester.view.devicePixelRatio = 1.0;
@@ -249,9 +249,6 @@ void main() {
           );
           await tester.pumpAndSettle();
         }
-
-        await pumpFor('İlk Türk-İslam Devletleri');
-        expect(find.byKey(const ValueKey('open_topic_lesson')), findsNothing);
 
         await pumpFor('İslamiyet Öncesi Türk Tarihi');
         final entry = find.byKey(const ValueKey('open_topic_lesson'));

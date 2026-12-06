@@ -13,8 +13,6 @@ import 'package:kadro/features/quiz/data/models/test_difficulty_tier.dart';
 import 'package:kadro/features/quiz/data/question_repository.dart';
 import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
-import 'package:kadro/features/topic_lessons/data/models/topic_lesson_models.dart';
-import 'package:kadro/features/topic_lessons/data/topic_lesson_repository.dart';
 import 'package:kadro/features/topic_lessons/presentation/topic_lesson_screen.dart';
 import 'package:kadro/shared/widgets/empty_state_view.dart';
 import 'package:kadro/shared/widgets/kadro_skeleton.dart';
@@ -368,12 +366,14 @@ class _TopicTestsScreenState extends ConsumerState<TopicTestsScreen> {
   }
 }
 
-/// Konunun yayınlanmış bir anlatımı varsa test listesinin en üstünde gösterilen
-/// sade "Konu Anlatımı" girişi (`TASK-168`). İçerik yoksa hiç yer kaplamaz.
+/// Test listesinin en üstünde HER ZAMAN anında gösterilen "Konu Anlatımı"
+/// girişi (`TASK-168`). İçerik isteği kart çizilirken değil, kart tıklanıp
+/// okuyucu ekran açılınca atılır; anlatımı olmayan konuda okuyucu ekran boş
+/// durumu gösterir. Böylece kart sonradan "zıplayarak" belirmez.
 ///
-/// Angular/Web Karşılığı: `*ngIf="units.length"` ile koşullu gösterilen,
-/// tıklanınca okuyucu sayfasına `routerLink` veren kart bileşeni.
-class _TopicLessonEntryCard extends ConsumerWidget {
+/// Angular/Web Karşılığı: veriyi beklemeden çizilen, tıklanınca `routerLink`
+/// ile açılan sayfanın kendi `resolver`ında veri çeken kart bileşeni.
+class _TopicLessonEntryCard extends StatelessWidget {
   final String lessonName;
   final String topic;
   final ExamSelection selection;
@@ -385,22 +385,7 @@ class _TopicLessonEntryCard extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final units =
-        ref
-            .watch(
-              topicLessonUnitsProvider(
-                TopicLessonQueryKey(
-                  scopeKey: selection.scopeKey,
-                  lessonName: lessonName,
-                  topic: topic,
-                ),
-              ),
-            )
-            .value ??
-        const <TopicLessonUnit>[];
-    if (units.isEmpty) return const SizedBox.shrink();
-
+  Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 

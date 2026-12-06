@@ -264,6 +264,7 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
           .recordAnswer(
             lesson: card.lesson,
             isCorrect: true,
+            excludeFromLessonMastery: true,
             topic: card.topic,
             questionText: card.frontText,
             examScope: scopeKey,

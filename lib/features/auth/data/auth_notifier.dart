@@ -19,6 +19,7 @@ import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:kadro/features/stats/data/sync_bundle_store.dart';
 import 'package:kadro/features/topic_lessons/data/topic_lesson_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Girilen e-posta veya kullanıcı adını Supabase auth ile uyumlu e-posta formatına dönüştürür.
@@ -517,12 +518,87 @@ class AuthNotifier extends Notifier<AuthUserState> {
   ///
   /// Web/Angular Karşılığı:
   /// `authService.loginWithGoogle()` — Supabase OAuth 2.0 flow.
-  Future<bool> signInWithGoogle() => _signInWithOAuth(
-    provider: OAuthProvider.google,
-    providerLabel: 'Google',
-    demoUserId: 'google_demo_user',
-    demoEmail: 'demo_kpss@gmail.com',
+  Future<bool> signInWithGoogle() async {
+    // Web istemci kimliği tanımlıysa yerel hesap seçici (uygulamadan çıkmadan);
+    // tanımlı değilse (test/demo) eski tarayıcı tabanlı OAuth akışı.
+    if (SupabaseConfig.clientOrNull != null && _googleWebClientId.isNotEmpty) {
+      return _signInWithGoogleNative();
+    }
+    return _signInWithOAuth(
+      provider: OAuthProvider.google,
+      providerLabel: 'Google',
+      demoUserId: 'google_demo_user',
+      demoEmail: 'demo_kpss@gmail.com',
+    );
+  }
+
+  /// Google Cloud "Web application" istemci kimliği (`serverClientId`). Google'ın
+  /// verdiği kimlik jetonunun hedef kitlesi budur; Supabase aynı kimliği Google
+  /// sağlayıcı ayarında "Client ID" olarak tanır.
+  static const String _googleWebClientId = String.fromEnvironment(
+    'GOOGLE_WEB_CLIENT_ID',
   );
+
+  /// iOS OAuth istemci kimliği (Android'de gerekmez).
+  static const String _googleIosClientId = String.fromEnvironment(
+    'GOOGLE_IOS_CLIENT_ID',
+  );
+
+  static Future<void>? _googleInit;
+
+  /// Yerel Google hesap seçicisi + Supabase `signInWithIdToken`.
+  /// Tarayıcıya çıkılmaz, yönlendirme olmaz; kullanıcı uygulamada kalır.
+  ///
+  /// Web/Angular Karşılığı: Google Identity Services "One Tap" ile alınan
+  /// `credential` jetonunu backend'e `signInWithIdToken` olarak vermek.
+  Future<bool> _signInWithGoogleNative() async {
+    state = state.copyWith(isLoading: true, errorMessage: null);
+    final client = SupabaseConfig.clientOrNull;
+    if (client == null) {
+      state = state.copyWith(isLoading: false);
+      return false;
+    }
+    try {
+      final signIn = GoogleSignIn.instance;
+      _googleInit ??= signIn.initialize(
+        serverClientId: _googleWebClientId,
+        clientId: _googleIosClientId.isEmpty ? null : _googleIosClientId,
+      );
+      await _googleInit;
+      final account = await signIn.authenticate();
+      final idToken = account.authentication.idToken;
+      if (idToken == null) {
+        throw const AuthException('Google kimlik jetonu alınamadı.');
+      }
+      await client.auth.signInWithIdToken(
+        provider: OAuthProvider.google,
+        idToken: idToken,
+      );
+      if (!ref.mounted) return true;
+      state = state.copyWith(isLoading: false);
+      return true;
+    } on GoogleSignInException catch (e) {
+      if (!ref.mounted) return false;
+      // Kullanıcı pencereyi kapattıysa hata göstermeyiz.
+      final cancelled =
+          e.code == GoogleSignInExceptionCode.canceled ||
+          e.code == GoogleSignInExceptionCode.interrupted;
+      state = state.copyWith(
+        isLoading: false,
+        errorMessage: cancelled
+            ? null
+            : 'Google ile giriş hatası: ${e.description ?? e.code.name}',
+      );
+      return false;
+    } catch (e) {
+      if (!ref.mounted) return false;
+      state = state.copyWith(
+        isLoading: false,
+        errorMessage: 'Google ile giriş hatası: ${e.toString()}',
+      );
+      return false;
+    }
+  }
 
   /// Apple ile oturum açar (TASK-188).
   ///

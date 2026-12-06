@@ -591,17 +591,24 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
     String? questionText,
     String examScope = 'lisans_gk',
     bool deferCloudSync = false,
+    bool excludeFromLessonMastery = false,
   }) {
+    // Bilgi kartı "öğrendim" ve eşleştirme çifti gerçek soru değildir; ders
+    // başarısına/ustalık ısı haritasına (yerel + bulut) yalnızca testler girer.
+    // XP, seri ve günlük sayaç yine işler.
+    final countsForLesson = !excludeFromLessonMastery;
     final newWrongByLesson = Map<String, int>.from(state.wrongByLesson);
-    if (!isCorrect) {
+    if (countsForLesson && !isCorrect) {
       newWrongByLesson[lesson] = (newWrongByLesson[lesson] ?? 0) + 1;
     }
 
     final newSolvedByLesson = Map<String, int>.from(state.solvedByLesson);
-    newSolvedByLesson[lesson] = (newSolvedByLesson[lesson] ?? 0) + 1;
+    if (countsForLesson) {
+      newSolvedByLesson[lesson] = (newSolvedByLesson[lesson] ?? 0) + 1;
+    }
 
     final newCorrectByLesson = Map<String, int>.from(state.correctByLesson);
-    if (isCorrect) {
+    if (countsForLesson && isCorrect) {
       newCorrectByLesson[lesson] = (newCorrectByLesson[lesson] ?? 0) + 1;
     }
 
@@ -610,13 +617,15 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
         e.key: Map<String, int>.from(e.value),
     };
     final scopeSolved = newSolvedByScope.putIfAbsent(examScope, () => {});
-    scopeSolved[lesson] = (scopeSolved[lesson] ?? 0) + 1;
+    if (countsForLesson) {
+      scopeSolved[lesson] = (scopeSolved[lesson] ?? 0) + 1;
+    }
 
     final newCorrectByScope = <String, Map<String, int>>{
       for (final e in state.correctByScopeLesson.entries)
         e.key: Map<String, int>.from(e.value),
     };
-    if (isCorrect) {
+    if (countsForLesson && isCorrect) {
       final scopeCorrect = newCorrectByScope.putIfAbsent(examScope, () => {});
       scopeCorrect[lesson] = (scopeCorrect[lesson] ?? 0) + 1;
     }
@@ -625,7 +634,7 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
       for (final e in state.wrongByScopeLesson.entries)
         e.key: Map<String, int>.from(e.value),
     };
-    if (!isCorrect) {
+    if (countsForLesson && !isCorrect) {
       final scopeWrong = newWrongByScope.putIfAbsent(examScope, () => {});
       scopeWrong[lesson] = (scopeWrong[lesson] ?? 0) + 1;
     }
@@ -697,6 +706,18 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
     if (deferCloudSync) return;
 
     // Supabase arka plan senkronizasyonu
+    if (!countsForLesson) {
+      // Ders ustalığına girmeyen etkileşim: soru kaydı ve konu ustalığı yazılmaz.
+      _cloudSync.syncProfileStats(
+        totalXp: state.totalXp,
+        leagueTier: state.leagueTier,
+        dailyGoalQuestions: state.dailyGoal,
+        currentStreakDays: state.streakDays,
+        dailySolvedCount: newDailySolved,
+        force: false,
+      );
+      return;
+    }
     final effectiveTopic = (topic == null || topic.isEmpty) ? 'Genel' : topic;
     _cloudSync.saveQuestionAttempt(
       questionText: questionText ?? '$lesson Sorusu',

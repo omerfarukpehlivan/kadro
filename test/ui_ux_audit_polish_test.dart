@@ -319,10 +319,14 @@ void main() {
 
         final barChart = tester.widget<BarChart>(find.byType(BarChart));
         expect(barChart.data.barTouchData.enabled, isTrue);
+        // Y ekseni kaydırılan grafiğin dışında, sabit sütun olarak durur.
         expect(
           barChart.data.titlesData.leftTitles.sideTitles.showTitles,
-          isTrue,
+          isFalse,
         );
+        for (final v in const ['0', '50', '100']) {
+          expect(find.text(v), findsWidgets);
+        }
         expect(tester.takeException(), isNull);
       },
     );

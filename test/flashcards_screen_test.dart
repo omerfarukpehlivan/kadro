@@ -302,7 +302,9 @@ void main() {
         expect(stats.totalSolved, equals(1));
         expect(stats.totalCorrect, equals(1));
         expect(stats.totalXp, equals(15));
-        expect(stats.correctByLesson['Tarih'], equals(1));
+        // Bilgi kartı ders ustalığına (ısı haritası) girmez; yalnızca testler girer.
+        expect(stats.correctByLesson['Tarih'], isNull);
+        expect(stats.solvedByLesson['Tarih'], isNull);
       },
     );
   });

@@ -111,6 +111,7 @@ class _ConceptMatchScreenState extends ConsumerState<ConceptMatchScreen> {
             .recordAnswer(
               lesson: _currentSet.lesson,
               isCorrect: true,
+              excludeFromLessonMastery: true,
               examScope: scopeKey,
             );
 
