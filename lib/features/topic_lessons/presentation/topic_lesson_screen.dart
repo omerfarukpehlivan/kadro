@@ -15,6 +15,7 @@ import 'package:kadro/shared/widgets/kadro_skeleton.dart';
 import 'package:kadro/shared/widgets/tactile_card.dart';
 import 'package:kadro/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:kadro/shared/widgets/math_text.dart';
 
 /// Bir konunun yayınlanmış konu anlatımı bölümlerini (`TopicLessonUnit`),
 /// toplam okuma süresini ve tamamlanma yüzdesini listeyip okuyucuya veya
@@ -374,7 +375,7 @@ class _TopicLessonUnitCard extends StatelessWidget {
                 if (unit.summary != null &&
                     unit.summary!.trim().isNotEmpty) ...[
                   const SizedBox(height: 4),
-                  Text(
+                  MathText(
                     unit.summary!,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,

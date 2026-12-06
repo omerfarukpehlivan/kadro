@@ -11,6 +11,7 @@ import 'package:kadro/features/topic_lessons/presentation/widgets/topic_lesson_b
 import 'package:kadro/shared/widgets/kadro_badge.dart';
 import 'package:kadro/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:kadro/shared/widgets/math_text.dart';
 
 /// Tek bir konu anlatımı bölümünün (`TopicLessonUnit`) bloklarını sırayla
 /// okunaklı kitapçık düzeninde (`maxWidth: 720`, `line-height >= 1.5`) çizen ekran (`TASK-168`).
@@ -223,7 +224,7 @@ class _TopicLessonUnitScreenState extends ConsumerState<TopicLessonUnitScreen> {
                     if (unit.summary != null &&
                         unit.summary!.trim().isNotEmpty) ...[
                       const SizedBox(height: 6),
-                      Text(
+                      MathText(
                         unit.summary!,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: colorScheme.onSurfaceVariant,

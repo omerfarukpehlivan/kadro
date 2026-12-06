@@ -11,6 +11,7 @@ import 'package:kadro/features/quiz/presentation/quiz_result_screen.dart';
 import 'package:kadro/features/topic_lessons/data/models/topic_lesson_models.dart';
 import 'package:kadro/features/topic_lessons/data/topic_lesson_repository.dart';
 import 'package:kadro/features/topic_lessons/presentation/topic_lesson_unit_screen.dart';
+import 'package:kadro/shared/widgets/math_text.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -285,6 +286,48 @@ void main() {
           find.byKey(const ValueKey('go_to_topic_tests_from_unit_button')),
           findsOneWidget,
         );
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'TopicLessonUnitScreen özet kartında LaTeX ham "\$" işaretleriyle değil formül olarak çizilir',
+      (tester) async {
+        tester.view.physicalSize = const Size(800, 1400);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        final mathUnit = TopicLessonUnit.fromJson({
+          'id': 'matematik.temel_kavramlar.test_03',
+          'lesson': 'Matematik & Geometri',
+          'topic': 'Temel Kavramlar ve Sayı Basamakları',
+          'unit_order': 3,
+          'title': 'Bölüm 3: Asal Sayılar',
+          'summary':
+              r'Sadece $1$ ve kendisine bölünebilen $2, 3, 5, \ldots$ asaldır.',
+          'estimated_minutes': 4,
+          'blocks': [
+            {'type': 'paragraph', 'text': 'Kısa paragraf.'},
+          ],
+        });
+
+        await tester.pumpWidget(
+          ProviderScope(
+            child: MaterialApp(
+              theme: AppTheme.light,
+              home: TopicLessonUnitScreen(unit: mathUnit, allUnits: [mathUnit]),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // Ham LaTeX metni (dolar işaretli) hiçbir Text widget'ında görünmemeli.
+        expect(find.textContaining(r'$1$'), findsNothing);
+        expect(find.textContaining(r'\ldots'), findsNothing);
+        expect(find.byType(MathText), findsWidgets);
         expect(tester.takeException(), isNull);
       },
     );
