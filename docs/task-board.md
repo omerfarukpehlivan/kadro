@@ -8367,13 +8367,13 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 ### 📦 TASK-212: Mağaza Vitrini (Google Play & App Store Metinleri, Ekran Görüntüleri ve Özellik Grafiği)
 
-- **Durum:** ⏳ Planlandı · 🌐 Web 🚫 · 📱 Mobil 🔄 (mağaza hazırlığı)
+- **Durum:** 🔄 Devam Ediyor (2026-12-06) · 🌐 Web 🚫 · 📱 Mobil 🔄 (metinler, ikon, özellik grafiği ve App Store boyutunda iPhone/iPad görüntüleri hazır; Play 9:16 kırpma, E-KPSS ve dolu İstatistik ekranı ile PRO fiyat doğrulaması bekliyor)
 - **Amaç:** Google Play (`com.sinavist.app`) ve App Store incelemeleri için eksiksiz, kurallara uygun mağaza vitrini metinleri, görselleri ve ekran görüntüleri hazırlanır.
 - **Bağımlılık:** `TASK-164`
 
 #### 🔗 Kapsam (Google Play + App Store)
 - **Metinler (`docs/store/`):**
-  - Uygulama adı: `Sınavist: KPSS & E-KPSS Hazırlık` (karakter sınırlarına uygun Play/App Store başlıkları + alt başlık)
+  - Uygulama adı: `Sınavist: KPSS & E-KPSS` (30 karakter sınırı nedeniyle "Hazırlık" yazılmadı; karakter sınırlarına uygun Play/App Store başlıkları + alt başlık)
   - Google Play kısa açıklama (≤80 karakter) ve uzun açıklama (≤4000 karakter)
   - App Store tanıtım metni (Promotional Text), açıklama, anahtar kelimeler (≤100 karakter), yenilikler notu, destek URL (`https://sinavist.com.tr`), gizlilik URL (`https://sinavist.com.tr/gizlilik`), iletişim (`destek@sinavist.com.tr`)
 - **Görseller:**
@@ -8386,3 +8386,9 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 - [x] `512×512` ikon ve `1024×500` özellik grafiği üretildi (`docs/store/`)
 - [ ] Telefon / iPhone / iPad ekran görüntüleri cihazdan alınacak (`docs/store/gorseller.md`)
 - [ ] Play Console ve App Store Connect vitrin alanlarına yüklemeye hazır
+
+#### 📝 Uygulama Notu (2026-12-06)
+- Tek kaynak `docs/store/` (`google_play.md`, `app_store.md`, `gorseller.md`); eski `docs/store_listing.md` geçersiz.
+- Ekran görüntüleri: `ekran_iphone_69/` (1320×2868, 10 adet), `ekran_ipad_13/` (2064×2752, 3 adet). PRO ekranındaki fiyatlar simülatör değeridir, mağaza fiyatıyla doğrulanmadı.
+- Bu çalışma sırasında bulunan ve düzeltilen hatalar: `SupabaseConfig.initializeSafely` 4 sn zaman aşımında bulut bağlantısını kalıcı kapatıyordu (konu anlatımı girişi, senkron ve giriş sessizce kapanıyordu) → `7031356`; konu anlatımı bölüm özetlerinde ham LaTeX görünüyordu → `3b8a5de` (web'de sorun yok).
+- Açık gözlem: Supabase hazır olmadan girilen konuda "Konu Anlatımı" kartı ilk girişte görünmeyebiliyor (ikinci girişte görünür); sağlayıcı hazır olunca yenilenmiyor.
