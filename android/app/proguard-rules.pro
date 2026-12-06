@@ -48,3 +48,10 @@
     java.lang.Object writeReplace();
     java.lang.Object readResolve();
 }
+
+# ------------------------------------------------------------------------------
+# 5. Flutter Play Store Deferred Components (R8 dontwarn)
+# ------------------------------------------------------------------------------
+-dontwarn com.google.android.play.core.splitcompat.**
+-dontwarn com.google.android.play.core.splitinstall.**
+-dontwarn com.google.android.play.core.tasks.**
