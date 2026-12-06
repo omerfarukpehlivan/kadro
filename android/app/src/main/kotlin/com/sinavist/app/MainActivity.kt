@@ -1,4 +1,4 @@
-package com.omer.kadro
+package com.sinavist.app
 
 import io.flutter.embedding.android.FlutterActivity
 

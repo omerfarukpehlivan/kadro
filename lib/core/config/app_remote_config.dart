@@ -20,7 +20,7 @@ class AppRemoteConfig {
     this.isMaintenanceMode = false,
     this.maintenanceMessage = 'Sınavist bakımda! KPSS soru havuzumuzu güncelliyoruz. Çok yakında tekrar yayındayız.',
     this.storeUrl =
-        'https://play.google.com/store/apps/details?id=com.omer.kadro',
+        'https://play.google.com/store/apps/details?id=com.sinavist.app',
     this.examDateOverrides = const {},
   });
 
@@ -38,7 +38,7 @@ class AppRemoteConfig {
               .toString(),
       storeUrl:
           (map['store_url'] ??
-                  'https://play.google.com/store/apps/details?id=com.omer.kadro')
+                  'https://play.google.com/store/apps/details?id=com.sinavist.app')
               .toString(),
       examDateOverrides: _parseExamDateOverrides(map['exam_date_overrides']),
     );

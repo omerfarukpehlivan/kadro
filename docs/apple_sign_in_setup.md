@@ -5,20 +5,20 @@ Kod tarafı hazır: mobil (`AuthNotifier.signInWithApple`, giriş ekranındaki "
 > Neden yerel (native) Apple sayfası değil de OAuth? Yerel akış `com.apple.developer.applesignin` yetkisi ister; ücretli Apple Developer hesabı ve bu yetkiyle imzalanmış profil olmadan iOS derlemesi cihazda imzalanamaz. OAuth akışı yetki istemez ve üç platformda aynı çalışır. App Store incelemesinde yerel akış istenirse `sign_in_with_apple` paketiyle `signInWithIdToken` yoluna geçilir (ayrı görev).
 
 ## 1. Apple Developer (developer.apple.com → Certificates, Identifiers & Profiles)
-1. **App ID** (`com.omer.kadro`): Capabilities'te **Sign In with Apple**'ı işaretle.
-2. **Services ID** oluştur (ör. `com.omer.kadro.signin`). Bu kimlik, web/OAuth akışının "client ID"sidir.
+1. **App ID** (`com.sinavist.app`): Capabilities'te **Sign In with Apple**'ı işaretle.
+2. **Services ID** oluştur (ör. `com.sinavist.app.signin`). Bu kimlik, web/OAuth akışının "client ID"sidir.
    - Sign In with Apple'ı aç → **Configure**:
-     - Primary App ID: `com.omer.kadro`
+     - Primary App ID: `com.sinavist.app`
      - Domains: `axfxciyuvcdbavhzsfwu.supabase.co` (ve web yayına girince `sinavist.com.tr`)
      - Return URLs: `https://axfxciyuvcdbavhzsfwu.supabase.co/auth/v1/callback`
-3. **Keys** → yeni anahtar → **Sign In with Apple** → Primary App ID `com.omer.kadro` → `.p8` dosyasını indir (bir kez indirilebilir). **Key ID** ve hesabın **Team ID**'sini not et.
+3. **Keys** → yeni anahtar → **Sign In with Apple** → Primary App ID `com.sinavist.app` → `.p8` dosyasını indir (bir kez indirilebilir). **Key ID** ve hesabın **Team ID**'sini not et.
 
 ## 2. Supabase Dashboard (Authentication → Providers → Apple)
 1. Apple sağlayıcısını **Enable** et.
-2. **Client IDs**: Services ID (`com.omer.kadro.signin`) ve App ID (`com.omer.kadro`), virgülle.
+2. **Client IDs**: Services ID (`com.sinavist.app.signin`) ve App ID (`com.sinavist.app`), virgülle.
 3. **Secret Key**: Supabase'in Apple sayfasındaki araçla Team ID + Key ID + `.p8` içeriğinden üretilen JWT'yi yapıştır. Bu anahtar en fazla 6 ay geçerlidir; süresi dolmadan yenilenmeli (takvime not düş).
 4. **Authentication → URL Configuration → Redirect URLs** listesinde şunlar olmalı (Google için eklenenler yeterli):
-   - `com.omer.kadro://login-callback`
+   - `com.sinavist.app://login-callback`
    - `https://sinavist.com.tr/auth/callback` (web yayına girince) ve yerel geliştirme için `http://localhost:3000/auth/callback`
 
 ## 3. Doğrulama
@@ -39,5 +39,5 @@ Kod hazır: girişte Apple refresh token'ı saklanır, hesap silinmeden önce `r
    - `APPLE_TEAM_ID`: Team ID
    - `APPLE_KEY_ID`: §1.3'teki anahtarın Key ID'si
    - `APPLE_PRIVATE_KEY`: `.p8` dosyasının tam içeriği (BEGIN/END satırları dahil)
-   - `APPLE_CLIENT_ID`: Services ID (`com.omer.kadro.signin`), yani Supabase Apple sağlayıcısındaki ilk Client ID
+   - `APPLE_CLIENT_ID`: Services ID (`com.sinavist.app.signin`), yani Supabase Apple sağlayıcısındaki ilk Client ID
 4. **Doğrulama:** Apple ile giriş yapılmış bir deneme hesabını sil → Edge Function günlüğünde hata olmamalı ve appleid.apple.com → *Apple ile Giriş Yap* listesinde Sınavist görünmemeli.

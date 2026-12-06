@@ -567,7 +567,7 @@ class AuthNotifier extends Notifier<AuthUserState> {
     try {
       final res = await client.auth.signInWithOAuth(
         provider,
-        redirectTo: 'com.omer.kadro://login-callback',
+        redirectTo: 'com.sinavist.app://login-callback',
         queryParams: provider == OAuthProvider.google
             ? const {'prompt': 'select_account'}
             : null,

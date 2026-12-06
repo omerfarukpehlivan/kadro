@@ -51,7 +51,7 @@ Xcode ve Apple Developer hesabı gerekir. Kodda hazır olanlar (TASK-164):
   reklam verisi [`user_ad_state` sayaçları + AdMob]). App Store Connect'teki
   gizlilik etiketleri bununla aynı doldurulur.
 - `Info.plist`: `GADApplicationIdentifier`, Google'ın SKAdNetwork listesi,
-  Google / Apple girişi dönüşü için `com.omer.kadro` URL şeması,
+  Google / Apple girişi dönüşü için `com.sinavist.app` URL şeması,
   `ITSAppUsesNonExemptEncryption = NO`.
 - Sign in with Apple (`TASK-188` / `TASK-192`): OAuth girişi ve hesap silmede
   `revoke-apple-token` akışı kodda hazırdır; Apple Developer + Supabase panel

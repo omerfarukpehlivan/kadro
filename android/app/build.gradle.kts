@@ -58,7 +58,7 @@ if (isStoreBundleBuild) {
 }
 
 android {
-    namespace = "com.omer.kadro"
+    namespace = "com.sinavist.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -69,7 +69,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.omer.kadro"
+        applicationId = "com.sinavist.app"
         minSdk = 26
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

@@ -12,7 +12,7 @@ class ScreenSecurityService {
   ScreenSecurityService._();
 
   static const MethodChannel _channel = MethodChannel(
-    'com.omer.kadro/security',
+    'com.sinavist.app/security',
   );
 
   static bool _isSecureModeEnabled = false;
