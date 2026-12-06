@@ -8291,7 +8291,7 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 ### 📦 TASK-208: E-KPSS Engel Grubu İçin KVKK: Açık Rıza & Gizlilik Metni
 
-- **Durum:** 🔄 Devam Ediyor · 🌐 Web ✅ · 📱 Mobil ✅ (kod & taslak metin hazır; veri sorumlusu alanları ve hukukçu onayı bekliyor)
+- **Durum:** ✅ Tamamlandı · 🌐 Web ✅ · 📱 Mobil ✅ (`legal-config.json`: `Sınavist Geliştirme Ekibi`, `Başakşehir, İstanbul, Türkiye`, `destek@sinavist.com.tr` ile metinler üretildi ve yayınlandı)
 - **Amaç:** Engel grubu (KVKK m.6 özel nitelikli sağlık verisi) hukuka uygun işlenir.
 - **Bağımlılık:** `TASK-203`
 
