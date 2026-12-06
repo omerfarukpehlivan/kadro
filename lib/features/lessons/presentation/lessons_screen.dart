@@ -316,7 +316,7 @@ class _ComingSoonLessonCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 3),
                       Text(
-                        'Tuğrul Hazırlıyor! · ${lesson.questionCount} Soru',
+                        'Hazırlanıyor · ${lesson.questionCount} Soru',
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: colorScheme.onSurfaceVariant,
                           fontWeight: FontWeight.w600,

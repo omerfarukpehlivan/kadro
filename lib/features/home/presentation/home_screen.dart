@@ -307,7 +307,7 @@ class _HomeHeroStage extends StatelessWidget {
                 ringColor: isGoalMet
                     ? colorScheme.secondary
                     : colorScheme.primary,
-                tooltip: 'Tuğrul Çalışma Özeti',
+                tooltip: 'Çalışma Özeti',
                 onTap: () => TugrulTipsSheet.show(context, mood: mood),
               ),
             ],

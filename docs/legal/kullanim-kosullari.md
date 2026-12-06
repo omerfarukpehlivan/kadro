@@ -46,7 +46,7 @@ Bu kurallara aykırılık hâlinde hesabınızı askıya alabilir veya kapatabil
 
 ## 7. Fikri mülkiyet
 
-Sınavist'teki sorular, konu anlatımları, açıklamalar, tasarımlar, Tuğrul maskotu ve yazılım Sınavist'e aittir ve yasalarla korunur. Size yalnızca kişisel ve ticari olmayan çalışma amacıyla, devredilemez bir kullanım hakkı tanınır. App Store'dan indirilen uygulama için Apple'ın Standart Lisans Sözleşmesi (EULA) de geçerlidir.
+Sınavist'teki sorular, konu anlatımları, açıklamalar, maskot ve arayüz tasarımları ile yazılım Sınavist'e aittir ve yasalarla korunur. Size yalnızca kişisel ve ticari olmayan çalışma amacıyla, devredilemez bir kullanım hakkı tanınır. App Store'dan indirilen uygulama için Apple'ın Standart Lisans Sözleşmesi (EULA) de geçerlidir.
 
 ## 8. İçerik hataları ve sorumluluk
 

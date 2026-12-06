@@ -273,7 +273,7 @@ class _InteractiveTugrulAvatarState extends State<_InteractiveTugrulAvatar> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final accessibleLabel = widget.tooltip ?? 'Tuğrul çalışma ipuçlarını aç';
+    final accessibleLabel = widget.tooltip ?? 'Çalışma ipuçlarını aç';
 
     Widget medallion = Container(
       width: widget.size,
@@ -360,7 +360,7 @@ class TugrulTipsSheet {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Tuğrul ile KPSS Çalışma Özeti',
+                          'KPSS Çalışma Özeti',
                           style: theme.textTheme.titleSmall?.copyWith(
                             color: colorScheme.onSurface,
                             fontWeight: FontWeight.w700,

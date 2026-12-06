@@ -752,7 +752,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         Expanded(
                           child: Text(
                             advisory.canFinishInTime
-                                ? 'Tuğrul Planı Onayladı'
+                                ? 'Çalışma Planı Hazır'
                                 : 'Sınav Yakınlık Tavsiyesi',
                             style: textTheme.titleSmall?.copyWith(
                               color: colorScheme.onSurface,
@@ -1101,7 +1101,7 @@ class _DesktopSetupSidebar extends StatelessWidget {
                     Expanded(
                       child: Text(
                         canFinishInTime
-                            ? 'Tuğrul Planı Onayladı'
+                            ? 'Çalışma Planı Hazır'
                             : 'Sınav Yakınlık Tavsiyesi',
                         style: textTheme.labelLarge?.copyWith(
                           color: colorScheme.onSurface,

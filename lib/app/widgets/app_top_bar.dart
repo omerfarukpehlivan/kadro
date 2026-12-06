@@ -46,7 +46,7 @@ class AppTopBar extends ConsumerWidget implements PreferredSizeWidget {
             size: isCompact ? 32 : 36,
             ringWidth: 2,
             hasShadow: false,
-            tooltip: 'Tuğrul Çalışma İpuçları',
+            tooltip: 'Çalışma İpuçları',
             onTap: () => TugrulTipsSheet.show(context, mood: TugrulMood.coach),
           ),
           SizedBox(width: isCompact ? 8 : 10),

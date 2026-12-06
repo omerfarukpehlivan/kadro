@@ -114,7 +114,7 @@ Sınavist'i kullanırken şunları yapamazsınız:
 Bu kurallara aykırılık hâlinde hesabınızı askıya alabilir veya kapatabiliriz.
 
 7. FİKRİ MÜLKİYET
-Sınavist'teki sorular, konu anlatımları, açıklamalar, tasarımlar, Tuğrul maskotu ve yazılım Sınavist'e aittir ve yasalarla korunur. Size yalnızca kişisel ve ticari olmayan çalışma amacıyla, devredilemez bir kullanım hakkı tanınır. App Store'dan indirilen uygulama için Apple'ın Standart Lisans Sözleşmesi (EULA) de geçerlidir.
+Sınavist'teki sorular, konu anlatımları, açıklamalar, maskot ve arayüz tasarımları ile yazılım Sınavist'e aittir ve yasalarla korunur. Size yalnızca kişisel ve ticari olmayan çalışma amacıyla, devredilemez bir kullanım hakkı tanınır. App Store'dan indirilen uygulama için Apple'ın Standart Lisans Sözleşmesi (EULA) de geçerlidir.
 
 8. İÇERİK HATALARI VE SORUMLULUK
 İçeriklerin doğru olması için özen gösteririz; ancak hata bulunabilir. Gördüğünüz hataları uygulamadaki "Hata Bildir" seçeneğiyle iletebilirsiniz. Kanunun izin verdiği ölçüde, içerik hatalarından veya hizmetin geçici olarak kesintiye uğramasından doğan dolaylı zararlardan sorumlu değiliz. Tüketici olarak kanundan doğan haklarınız saklıdır.
