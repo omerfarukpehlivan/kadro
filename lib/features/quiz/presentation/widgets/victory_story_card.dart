@@ -168,7 +168,7 @@ class VictoryStoryCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'sinavist.app · KPSS Hazırlık',
+                  'sinavist.com.tr · KPSS Hazırlık',
                   textAlign: TextAlign.center,
                   style: textTheme.labelSmall?.copyWith(
                     color: colorScheme.outline,

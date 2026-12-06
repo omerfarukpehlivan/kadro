@@ -43,9 +43,10 @@ class ProfileScreen extends ConsumerWidget {
           'Hesabınızı ve tüm verilerinizi kalıcı olarak silmek istediğinizden emin misiniz?\n\n'
           'Bu işlem geri alınamaz:\n'
           '• Çözdüğünüz tüm testler ve net geçmişiniz\n'
-          '• Yanlış Defteri havuzunuz\n'
-          '• Günlük çalışma seriniz (streak) ve XP puanlarınız\n'
-          '• Varsa bulut hesabınız kalıcı olarak silinecektir.',
+          '• Yanlış Defteri havuzunuz ve çalışma planınız\n'
+          '• Günlük çalışma seriniz (streak), XP puanlarınız ve reklam sayaçlarınız\n'
+          '• Varsa E-KPSS engel grubu tercihiniz ve bulut hesabınız kalıcı olarak silinir.\n\n'
+          'Not: Aktif bir Sınavist PRO aboneliğiniz varsa hesap silme aboneliği otomatik iptal etmez; mağaza abonelik ayarlarından ayrıca iptal etmelisiniz.',
       cancelLabel: 'Vazgeç',
       confirmLabel: 'Kalıcı Olarak Sil',
       isDestructive: true,
@@ -428,7 +429,7 @@ class ProfileScreen extends ConsumerWidget {
             key: const ValueKey('profile_report_ad_tile'),
             leading: const PhosphorIcon(PhosphorIconsRegular.flag, size: 20),
             title: const Text('Uygunsuz bir reklam bildir'),
-            subtitle: const Text('destek@sinavist.app'),
+            subtitle: const Text('destek@sinavist.com.tr'),
             trailing: const PhosphorIcon(
               PhosphorIconsRegular.caretRight,
               size: 16,
@@ -487,7 +488,7 @@ class ProfileScreen extends ConsumerWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
-            subtitle: const Text('Google Play & KVKK veri tasfiyesi'),
+            subtitle: const Text('KVKK kapsamında kalıcı hesap ve veri silme'),
             onTap: () => _showDeleteAccountDialog(context, ref),
           ),
         ],
@@ -565,7 +566,7 @@ class ProfileScreen extends ConsumerWidget {
   Future<void> _reportInappropriateAd(BuildContext context) async {
     final uri = Uri(
       scheme: 'mailto',
-      path: 'destek@sinavist.app',
+      path: 'destek@sinavist.com.tr',
       queryParameters: const {
         'subject': 'Uygunsuz Reklam Bildirimi (Sınavist)',
       },
@@ -578,12 +579,12 @@ class ProfileScreen extends ConsumerWidget {
     }
     if (!context.mounted) return;
     if (!launched) {
-      await Clipboard.setData(const ClipboardData(text: 'destek@sinavist.app'));
+      await Clipboard.setData(const ClipboardData(text: 'destek@sinavist.com.tr'));
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'E-posta uygulaması açılamadı; destek@sinavist.app panoya kopyalandı.',
+            'E-posta uygulaması açılamadı; destek@sinavist.com.tr panoya kopyalandı.',
           ),
           behavior: SnackBarBehavior.floating,
         ),

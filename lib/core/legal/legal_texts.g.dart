@@ -10,12 +10,12 @@ class LegalTexts {
   static const String privacyTitle =
       'Gizlilik Politikası ve KVKK Aydınlatma Metni';
   static const String privacyBody = r'''
-Bu metin, Sınavist mobil uygulamasını (Android ve iOS) ve sinavist.app web sitesini kullanırken kişisel verilerinizin nasıl işlendiğini 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. maddesi kapsamında açıklar.
+Bu metin, Sınavist mobil uygulamasını (Android ve iOS) ve sinavist.com.tr web sitesini kullanırken kişisel verilerinizin nasıl işlendiğini 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. maddesi kapsamında açıklar.
 
 1. VERİ SORUMLUSU
 Kişisel verileriniz veri sorumlusu sıfatıyla [DOLDURULACAK: veri sorumlusunun adı soyadı veya unvanı] tarafından işlenir.
 • Adres: [DOLDURULACAK: veri sorumlusunun açık adresi]
-• E-posta: destek@sinavist.app
+• E-posta: destek@sinavist.com.tr
 
 2. İŞLEDİĞİMİZ KİŞİSEL VERİLER
 • Hesap bilgileri: e-posta adresi, kullanıcı adı, görünen ad ve şifreniz (şifre şifrelenmiş olarak saklanır, biz göremeyiz). Google ile giriş yaparsanız Google'ın bizimle paylaştığı ad ve e-posta adresi. Apple ile giriş yaparsanız Apple'ın bizimle paylaştığı ad ve e-posta adresi; "E-postamı Gizle" seçeneğini kullanırsanız gerçek adresiniz yerine Apple'ın oluşturduğu yönlendirme adresi.
@@ -60,13 +60,13 @@ Yukarıdaki hizmet sağlayıcıların sunucuları Türkiye dışında (Avrupa Bi
 
 8. HAKLARINIZ
 KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini isteme, silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz.
-Hesabınızı ve verilerinizi dilediğiniz an uygulamadaki Profil > Hukuki & Gizlilik > Hesabımı ve Verilerimi Sil adımından veya sinavist.app/hesap-silme sayfasından kendiniz silebilirsiniz.
+Hesabınızı ve verilerinizi dilediğiniz an uygulamadaki Profil > Hukuki & Gizlilik > Hesabımı ve Verilerimi Sil adımından veya sinavist.com.tr/hesap-silme sayfasından kendiniz silebilirsiniz.
 
 9. BAŞVURU
-Haklarınızla ilgili taleplerinizi, hesabınıza kayıtlı e-posta adresinizden destek@sinavist.app adresine veya yukarıdaki posta adresine yazılı olarak iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır. Başvurunuz reddedilir veya yanıtı yetersiz bulursanız Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.
+Haklarınızla ilgili taleplerinizi, hesabınıza kayıtlı e-posta adresinizden destek@sinavist.com.tr adresine veya yukarıdaki posta adresine yazılı olarak iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır. Başvurunuz reddedilir veya yanıtı yetersiz bulursanız Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.
 
 10. ÇEREZLER
-Web sitemizde yalnızca sitenin çalışması için gerekli çerezler kullanılır; ayrıntılar sinavist.app/cerez-politikasi sayfasındadır. E-KPSS engel grubu tercihi misafir çerezine ("sinavist_guest_exam") yalnızca açık rızanızla yazılır. Mobil uygulama çerez kullanmaz; tercihlerinizi cihazınızda saklar ve engel grubu bilgisini yalnızca açık rızanızla buluta eşitler.
+Web sitemizde yalnızca sitenin çalışması için gerekli çerezler kullanılır; ayrıntılar sinavist.com.tr/cerez-politikasi sayfasındadır. E-KPSS engel grubu tercihi misafir çerezine ("sinavist_guest_exam") yalnızca açık rızanızla yazılır. Mobil uygulama çerez kullanmaz; tercihlerinizi cihazınızda saklar ve engel grubu bilgisini yalnızca açık rızanızla buluta eşitler.
 
 11. YAŞ SINIRI
 Sınavist, KPSS'ye hazırlanan yetişkin adaylar için tasarlanmıştır. 18 yaşından küçükseniz Sınavist'i veli veya vasinizin onayıyla kullanmalısınız.
@@ -77,10 +77,10 @@ Bu metni güncellediğimizde yeni sürümü uygulamada ve web sitesinde yayınla
 
   static const String termsTitle = 'Kullanım Koşulları';
   static const String termsBody = r'''
-Bu koşullar, Sınavist mobil uygulamasının (Android ve iOS) ve sinavist.app web sitesinin ("Sınavist") kullanımını düzenler. Sınavist'i kullanarak bu koşulları kabul etmiş olursunuz. Kişisel verilerinizin nasıl işlendiği ayrı olarak Gizlilik Politikası ve KVKK Aydınlatma Metni'nde açıklanmıştır.
+Bu koşullar, Sınavist mobil uygulamasının (Android ve iOS) ve sinavist.com.tr web sitesinin ("Sınavist") kullanımını düzenler. Sınavist'i kullanarak bu koşulları kabul etmiş olursunuz. Kişisel verilerinizin nasıl işlendiği ayrı olarak Gizlilik Politikası ve KVKK Aydınlatma Metni'nde açıklanmıştır.
 
 1. HİZMET SAĞLAYICI
-Sınavist, [DOLDURULACAK: veri sorumlusunun adı soyadı veya unvanı] ([DOLDURULACAK: veri sorumlusunun açık adresi]) tarafından sunulur. İletişim: destek@sinavist.app.
+Sınavist, [DOLDURULACAK: veri sorumlusunun adı soyadı veya unvanı] ([DOLDURULACAK: veri sorumlusunun açık adresi]) tarafından sunulur. İletişim: destek@sinavist.com.tr.
 
 2. HİZMETİN KAPSAMI
 Sınavist, KPSS'ye hazırlanan adaylar için konu anlatımı, soru bankası, deneme sınavları ve çalışma araçları sunan bir eğitim hizmetidir.
@@ -120,7 +120,7 @@ Sınavist'teki sorular, konu anlatımları, açıklamalar, tasarımlar, Tuğrul 
 İçeriklerin doğru olması için özen gösteririz; ancak hata bulunabilir. Gördüğünüz hataları uygulamadaki "Hata Bildir" seçeneğiyle iletebilirsiniz. Kanunun izin verdiği ölçüde, içerik hatalarından veya hizmetin geçici olarak kesintiye uğramasından doğan dolaylı zararlardan sorumlu değiliz. Tüketici olarak kanundan doğan haklarınız saklıdır.
 
 9. HİZMETTE DEĞİŞİKLİK VE HESABIN KAPATILMASI
-Sınavist'in özelliklerini geliştirebilir, değiştirebilir veya bazı özellikleri sonlandırabiliriz. Hesabınızı dilediğiniz an uygulamadaki Profil > Hukuki & Gizlilik > Hesabımı ve Verilerimi Sil adımından veya sinavist.app/hesap-silme sayfasından silebilirsiniz.
+Sınavist'in özelliklerini geliştirebilir, değiştirebilir veya bazı özellikleri sonlandırabiliriz. Hesabınızı dilediğiniz an uygulamadaki Profil > Hukuki & Gizlilik > Hesabımı ve Verilerimi Sil adımından veya sinavist.com.tr/hesap-silme sayfasından silebilirsiniz.
 
 10. KOŞULLARDAKİ DEĞİŞİKLİKLER
 Bu koşulları güncelleyebiliriz. Yeni sürüm uygulamada ve web sitesinde yayınlandığı tarihte yürürlüğe girer; önemli değişiklikleri ayrıca bildiririz.

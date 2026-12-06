@@ -472,7 +472,7 @@ Elde tutma ve etkileşim, yeni bir analitik SDK'sı eklenmeden Supabase verisind
 |---|---|---|
 | Google Play — Better Ads Experiences | Kullanıcı başka bir şey yapmayı seçmişken beklenmedik tam ekran reklam yasak; 15 sn sonra kapatılamayan tam ekran reklam yasak; doğal molalar serbest; kullanıcının seçtiği ödüllü reklam muaf | §7.1 tek doğal mola, §7.2 yasaklar, §7.4 kapatılabilir statik biçimle başlangıç |
 | AdMob geçiş reklamı yönergeleri | Uygulama açılışında/kapanışında ve her kullanıcı eyleminden sonra geçiş reklamı gösterilmez | §7.2 + günlük tavan ve "her N testte bir" kuralı |
-| Apple App Review 2.5.18 | Reklam yalnızca ana uygulamada; yaş derecelendirmesine uygun; hedefleme bilgisine uygulamadan çıkmadan erişim; **uygunsuz reklamı bildirme imkânı** | Widget veya bildirimde reklam yok. **Eklenecek:** Profil > Hukuki & Gizlilik altında "Uygunsuz bir reklam bildir" (`destek@sinavist.app`). |
+| Apple App Review 2.5.18 | Reklam yalnızca ana uygulamada; yaş derecelendirmesine uygun; hedefleme bilgisine uygulamadan çıkmadan erişim; **uygunsuz reklamı bildirme imkânı** | Widget veya bildirimde reklam yok. **Eklenecek:** Profil > Hukuki & Gizlilik altında "Uygunsuz bir reklam bildir" (`destek@sinavist.com.tr`). |
 | KVKK / UMP / ATT | Kişiselleştirme yalnızca açık rızayla | Mevcut `AdService` kuralları korunur (§8.7). Web reklamından önce çerez onayı (§9.2). |
 | Kullanıcı metinleri | — | Webde reklam gelince `legal_texts` içindeki "yalnızca mobil uygulamada" ifadeleri ve web çerez bildirimi ("reklam çerezi kullanmıyoruz") güncellenir. Hoş geldin hediyesi Kullanım Koşulları'nın kota maddesine eklenebilir. |
 

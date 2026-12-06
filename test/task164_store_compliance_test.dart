@@ -77,6 +77,17 @@ void main() {
         isIos: false,
       );
       expect(text, contains('otomatik yenilenmez'));
+      expect(text, contains('349 ₺'));
+    });
+
+    test('Mağazadan gelen yerelleştirilmiş fiyat verilirse metinde o gösterilir', () {
+      final iosUsd = SubscriptionTermsNotice.termsText(
+        SubscriptionPlan.yearly,
+        isIos: true,
+        localizedPrice: r'$14.99',
+      );
+      expect(iosUsd, contains(r'her yıl $14.99'));
+      expect(iosUsd, isNot(contains('499 ₺')));
     });
 
     testWidgets(

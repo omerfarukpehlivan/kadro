@@ -685,6 +685,7 @@ class AuthNotifier extends Notifier<AuthUserState> {
       ref.read(studyStatsProvider.notifier).reset();
       ref.read(userPreferencesProvider.notifier).reset();
       ref.read(studyPlannerProvider.notifier).reset();
+      ref.read(adPolicyProvider.notifier).resetForSignOut();
       const MistakeRepository().clearLocal();
       const FlashcardReviewRepository().clearLocal();
       const TopicLessonProgressRepository().clearLocal();

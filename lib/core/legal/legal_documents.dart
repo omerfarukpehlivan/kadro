@@ -10,16 +10,16 @@ class LegalDocuments {
   LegalDocuments._();
 
   /// Destek ve KVKK başvuru e-postası.
-  static const String contactEmail = 'destek@sinavist.app';
+  static const String contactEmail = 'destek@sinavist.com.tr';
 
   /// Mağazalara girilen gizlilik politikası adresi.
-  static const String privacyPolicyUrl = 'https://sinavist.app/gizlilik';
+  static const String privacyPolicyUrl = 'https://sinavist.com.tr/gizlilik';
 
   /// Kullanım koşulları adresi.
-  static const String termsUrl = 'https://sinavist.app/kullanim-kosullari';
+  static const String termsUrl = 'https://sinavist.com.tr/kullanim-kosullari';
 
   /// Google Play "hesap silme" kuralı için uygulama dışı silme adresi.
-  static const String accountDeletionUrl = 'https://sinavist.app/hesap-silme';
+  static const String accountDeletionUrl = 'https://sinavist.com.tr/hesap-silme';
 
   /// Metinlerin son güncellenme tarihi.
   static const String lastUpdated = LegalTexts.lastUpdated;

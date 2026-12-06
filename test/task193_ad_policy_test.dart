@@ -223,7 +223,7 @@ void main() {
     });
 
     testWidgets(
-      'Profil > Hukuki & Gizlilik altında "Uygunsuz bir reklam bildir" (destek@sinavist.app) görünür',
+      'Profil > Hukuki & Gizlilik altında "Uygunsuz bir reklam bildir" (destek@sinavist.com.tr) görünür',
       (tester) async {
         tester.view.physicalSize = const Size(412, 915);
         tester.view.devicePixelRatio = 1.0;
@@ -242,7 +242,7 @@ void main() {
         );
         expect(tile, findsOneWidget);
         expect(find.text('Uygunsuz bir reklam bildir'), findsOneWidget);
-        expect(find.text('destek@sinavist.app'), findsOneWidget);
+        expect(find.text('destek@sinavist.com.tr'), findsOneWidget);
       },
     );
   });

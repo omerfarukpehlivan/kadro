@@ -61,7 +61,7 @@ Yanlış yaptığın ve boş bıraktığın sorular otomatik olarak Yanlış Def
 Sınav hedefine ve seçtiğin tempoya göre günlük çalışma programı ve isteğe bağlı günlük hatırlatma.
 
 📊 İSTATİSTİK
-Ders ve konu bazlı başarı oranı, en zayıf konular, günlük hedef ve seri takibi. Hesabınla giriş yaparsan ilerlemen web sürümüyle (sinavist.app) eşitlenir.
+Ders ve konu bazlı başarı oranı, en zayıf konular, günlük hedef ve seri takibi. Hesabınla giriş yaparsan ilerlemen web sürümüyle (sinavist.com.tr) eşitlenir.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 💎 ÜCRETSİZ VE KADRO PRO
@@ -73,8 +73,8 @@ Günde 30 soru ücretsizdir; kısa bir reklam izleyerek +20 soru hakkı kazanabi
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 Sınavist bağımsız bir KPSS hazırlık uygulamasıdır. ÖSYM, MEB veya herhangi bir resmî kurum ile bağlantısı yoktur. Sorular ÖSYM'nin çıkmış soruları değil, sınav formatına uygun hazırlanmış özgün sorulardır. Uygulama belirli bir puan veya atama garantisi vermez.
 
-Gizlilik Politikası: https://sinavist.app/gizlilik
-Hesap silme: https://sinavist.app/hesap-silme
+Gizlilik Politikası: https://sinavist.com.tr/gizlilik
+Hesap silme: https://sinavist.com.tr/hesap-silme
 ```
 
 ---
@@ -103,8 +103,8 @@ Hesap silme: https://sinavist.app/hesap-silme
 
 ## 🔒 4. Gizlilik ve İletişim Bilgileri
 
-- **Gizlilik Politikası URL'si:** `https://sinavist.app/gizlilik`
-- **Hesap Silme URL'si (Veri güvenliği > Veri silme):** `https://sinavist.app/hesap-silme`
-- **Geliştirici İletişim E-Postası:** `destek@sinavist.app`
-- **Web sitesi:** `https://sinavist.app` (`/app-ads.txt` AdMob yayıncı kimliğiyle yayında olmalı)
+- **Gizlilik Politikası URL'si:** `https://sinavist.com.tr/gizlilik`
+- **Hesap Silme URL'si (Veri güvenliği > Veri silme):** `https://sinavist.com.tr/hesap-silme`
+- **Geliştirici İletişim E-Postası:** `destek@sinavist.com.tr`
+- **Web sitesi:** `https://sinavist.com.tr` (`/app-ads.txt` AdMob yayıncı kimliğiyle yayında olmalı)
 - **Telif Hakları:** © 2026 Sınavist. Tüm hakları saklıdır.

@@ -10,27 +10,43 @@ import 'package:kadro/shared/widgets/legal_document_viewer_screen.dart';
 class SubscriptionTermsNotice extends StatelessWidget {
   final SubscriptionPlan plan;
 
-  const SubscriptionTermsNotice({super.key, required this.plan});
+  /// Mağazadan (StoreKit / Play Billing) gelen yerelleştirilmiş fiyat metni.
+  /// Boşsa [SubscriptionPlan.priceText] varsayılanına düşer.
+  final String? localizedPrice;
+
+  const SubscriptionTermsNotice({
+    super.key,
+    required this.plan,
+    this.localizedPrice,
+  });
 
   /// Seçili plan için gösterilecek bilgilendirme metni.
   ///
   /// [isIos] mağaza adını ve iptal yolunu belirler.
-  static String termsText(SubscriptionPlan plan, {required bool isIos}) {
+  static String termsText(
+    SubscriptionPlan plan, {
+    required bool isIos,
+    String? localizedPrice,
+  }) {
     final store = isIos ? 'App Store' : 'Google Play';
     final cancelPath = isIos
         ? 'Ayarlar > Apple Kimliği > Abonelikler'
         : 'Google Play Store > Ödemeler ve abonelikler > Abonelikler';
+    final effectivePrice =
+        (localizedPrice != null && localizedPrice.trim().isNotEmpty)
+            ? localizedPrice.trim()
+            : plan.priceText.split(' /').first;
     switch (plan) {
       case SubscriptionPlan.monthly:
       case SubscriptionPlan.yearly:
         final period = plan == SubscriptionPlan.monthly ? 'ay' : 'yıl';
         return 'Ödeme, satın alma onayıyla $store hesabınızdan alınır. '
-            'Abonelik her $period ${plan.priceText.split(' /').first} olarak '
+            'Abonelik her $period $effectivePrice olarak '
             'otomatik yenilenir; dönem bitiminden en az 24 saat önce iptal '
             'edilmezse yeni dönem ücretlendirilir. İstediğin zaman '
             '$cancelPath menüsünden iptal edebilirsin.';
       case SubscriptionPlan.lifetime:
-        return 'Tek seferlik ödemedir ve otomatik yenilenmez. Ödeme, satın '
+        return 'Tek seferlik ödemedir ($effectivePrice) ve otomatik yenilenmez. Ödeme, satın '
             'alma onayıyla $store hesabınızdan alınır; PRO erişimi hedef '
             'sınav gününe kadar geçerlidir.';
     }
@@ -53,7 +69,7 @@ class SubscriptionTermsNotice extends StatelessWidget {
       key: const ValueKey('paywall_subscription_terms'),
       children: [
         Text(
-          termsText(plan, isIos: isIos),
+          termsText(plan, isIos: isIos, localizedPrice: localizedPrice),
           textAlign: TextAlign.center,
           style: theme.textTheme.labelSmall?.copyWith(
             color: colorScheme.onSurfaceVariant,

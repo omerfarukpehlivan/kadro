@@ -129,6 +129,41 @@ class PurchaseService {
     }
   }
 
+  /// RevenueCat üzerinden aktif mağaza (App Store / Google Play) fiyatlarını
+  /// yerelleştirilmiş metin olarak çeker (Apple 3.1.2 — fiyat tutarlılığı).
+  ///
+  /// SDK yapılandırılmamışsa veya ağ hatası olursa boş harita döner; arayüz
+  /// varsayılan [SubscriptionPlan.priceText] metnine güvenli biçimde düşer.
+  static Future<Map<SubscriptionPlan, String>> fetchLocalizedPrices() async {
+    if (_mockMode || _isFlutterTest || !_isConfigured) {
+      return const <SubscriptionPlan, String>{};
+    }
+    try {
+      final offerings = await Purchases.getOfferings().timeout(
+        const Duration(seconds: 5),
+      );
+      final current = offerings.current;
+      if (current == null) return const <SubscriptionPlan, String>{};
+      final prices = <SubscriptionPlan, String>{};
+      if (current.monthly != null) {
+        prices[SubscriptionPlan.monthly] =
+            current.monthly!.storeProduct.priceString;
+      }
+      if (current.annual != null) {
+        prices[SubscriptionPlan.yearly] =
+            current.annual!.storeProduct.priceString;
+      }
+      if (current.lifetime != null) {
+        prices[SubscriptionPlan.lifetime] =
+            current.lifetime!.storeProduct.priceString;
+      }
+      return prices;
+    } catch (e) {
+      debugPrint('Purchases fetchLocalizedPrices hatası (fallback): $e');
+      return const <SubscriptionPlan, String>{};
+    }
+  }
+
   /// Seçilen plan için mağaza içi satın alma akışını başlatır.
   static Future<PurchaseAttemptResult> initiatePurchase(
     SubscriptionPlan plan, {

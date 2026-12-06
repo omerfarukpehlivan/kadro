@@ -194,7 +194,7 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
                     await Clipboard.setData(
                       ClipboardData(
                         text:
-                            'Sınavist\'te KPSS testinde ${result.net} net yaptım (%${result.successRate} başarı). https://sinavist.app',
+                            'Sınavist\'te KPSS testinde ${result.net} net yaptım (%${result.successRate} başarı). https://sinavist.com.tr',
                       ),
                     );
                     if (context.mounted) {

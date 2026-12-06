@@ -640,7 +640,7 @@ class TestPdfExportService {
             mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
             children: [
               pw.Text(
-                'sinavist.app  ·  $clippedFooterTitle',
+                'sinavist.com.tr  ·  $clippedFooterTitle',
                 style: const pw.TextStyle(fontSize: 7.5, color: _colorMuted),
               ),
               pw.Text(

@@ -23,6 +23,7 @@ Play Console'da **Play App Signing** açık olmalı.
 |---|---|
 | `ADMOB_ANDROID_APP_ID` | AdMob > Uygulamalar > Uygulama ayarları (`ca-app-pub-…~…`) |
 | `ADMOB_ANDROID_REWARDED_ID` | AdMob > Reklam birimleri > Ödüllü (`ca-app-pub-…/…`) |
+| `ADMOB_ANDROID_INTERSTITIAL_ID` | AdMob > Reklam birimleri > Geçiş reklamı (`ca-app-pub-…/…`, `interstitials_enabled` açıldığında gerekli) |
 | `REVENUECAT_ANDROID_KEY` | RevenueCat > Project settings > API keys > Google Play (`goog_…`) |
 | `SENTRY_DSN` | Sentry > Project settings > Client Keys (isteğe bağlı) |
 
@@ -46,10 +47,15 @@ Xcode ve Apple Developer hesabı gerekir. Kodda hazır olanlar (TASK-164):
 
 - `ios/Runner/PrivacyInfo.xcprivacy` — uygulamanın gizlilik manifesti (takip yok;
   e-posta, ad, kullanıcı kimliği, satın alma geçmişi, uygulama etkileşimi,
-  çökme verisi, reklam verisi). App Store Connect'teki gizlilik etiketleri bununla aynı doldurulur.
+  çökme verisi, hassas bilgi [E-KPSS engel grubu — yalnızca açık rızayla],
+  reklam verisi [`user_ad_state` sayaçları + AdMob]). App Store Connect'teki
+  gizlilik etiketleri bununla aynı doldurulur.
 - `Info.plist`: `GADApplicationIdentifier`, Google'ın SKAdNetwork listesi,
-  Google girişi dönüşü için `com.omer.kadro` URL şeması,
+  Google / Apple girişi dönüşü için `com.omer.kadro` URL şeması,
   `ITSAppUsesNonExemptEncryption = NO`.
+- Sign in with Apple (`TASK-188` / `TASK-192`): OAuth girişi ve hesap silmede
+  `revoke-apple-token` akışı kodda hazırdır; Apple Developer + Supabase panel
+  kurulumu için `docs/apple_sign_in_setup.md` rehberine bakın.
 - iOS'ta reklamlar kişiselleştirilmemiştir; bu yüzden ATT izin penceresi yoktur.
 - Android'de kişiselleştirilmiş reklam yalnızca UMP rıza formunda rıza verilirse
   istenir; rıza formu çıkmayan bölgelerde (ör. Türkiye) kişiselleştirilmemiş reklam
@@ -57,8 +63,9 @@ Xcode ve Apple Developer hesabı gerekir. Kodda hazır olanlar (TASK-164):
 
 AdMob iOS uygulama kimliği: `ios/Flutter/Secrets.xcconfig.example` dosyasını
 `ios/Flutter/Secrets.xcconfig` olarak kopyalayıp gerçek kimliği gir (git'e girmez).
-Reklam birimi ve RevenueCat anahtarı `config/release.json` içindeki
-`ADMOB_IOS_REWARDED_ID` ve `REVENUECAT_IOS_KEY` alanlarından gelir:
+Reklam birimleri ve RevenueCat anahtarı `config/release.json` içindeki
+`ADMOB_IOS_REWARDED_ID`, `ADMOB_IOS_INTERSTITIAL_ID` (isteğe bağlı) ve
+`REVENUECAT_IOS_KEY` alanlarından gelir:
 
 ```bash
 flutter build ipa --release --dart-define-from-file=config/release.json

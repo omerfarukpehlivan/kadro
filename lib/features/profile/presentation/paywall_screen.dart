@@ -41,6 +41,32 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   bool _isClaimingQuota = false;
   bool _showWarmupNoticeInSession = false;
   bool _warmupNoticeChecked = false;
+  Map<SubscriptionPlan, String> _localizedPrices = const {};
+
+  @override
+  void initState() {
+    super.initState();
+    _loadLocalizedPrices();
+  }
+
+  Future<void> _loadLocalizedPrices() async {
+    final prices = await PurchaseService.fetchLocalizedPrices();
+    if (!mounted || prices.isEmpty) return;
+    setState(() => _localizedPrices = prices);
+  }
+
+  String _displayPriceText(SubscriptionPlan plan) {
+    final livePrice = _localizedPrices[plan];
+    if (livePrice == null || livePrice.isEmpty) return plan.priceText;
+    switch (plan) {
+      case SubscriptionPlan.monthly:
+        return '$livePrice / Ay';
+      case SubscriptionPlan.yearly:
+        return '$livePrice / Yıl';
+      case SubscriptionPlan.lifetime:
+        return livePrice;
+    }
+  }
 
   Future<void> _handleClaimWelcomeGift() async {
     if (_isClaimingQuota) return;
@@ -324,7 +350,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    plan.priceText,
+                    _displayPriceText(plan),
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: isSelected
                           ? colorScheme.primary
@@ -358,8 +384,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 description: 'Günlük 30 soru limitine ve bekleme sürelerine takılmadan kesintisiz çalış.',
               ),
               const _ProFeatureRow(
-                title: 'Tüm Türkiye Geneli Deneme Arşivi',
-                description: 'Tüm çoklu KPSS, MEB-AGS, DHBT, E-KPSS ve A Grubu deneme simülasyonları.',
+                title: 'Tüm Deneme Sınavı Arşivi',
+                description:
+                    'KPSS B Grubu (Lisans, Ön Lisans, Ortaöğretim) ve E-KPSS deneme simülasyonları.',
               ),
               const _ProFeatureRow(
                 title: 'Çevrimdışı Soru & Deneme İndirme',
@@ -390,11 +417,14 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           label: Text(
             _isLoading
                 ? 'İşlem yapılıyor...'
-                : "Sınavist PRO'ya Geç (${_selectedPlan.priceText})",
+                : "Sınavist PRO'ya Geç (${_displayPriceText(_selectedPlan)})",
           ),
         ),
         const SizedBox(height: 8),
-        SubscriptionTermsNotice(plan: _selectedPlan),
+        SubscriptionTermsNotice(
+          plan: _selectedPlan,
+          localizedPrice: _localizedPrices[_selectedPlan],
+        ),
         TextButton(
           onPressed: _isLoading ? null : _handleRestore,
           child: const Text('Satın Almaları Geri Yükle'),
