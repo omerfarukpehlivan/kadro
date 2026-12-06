@@ -568,6 +568,9 @@ class AuthNotifier extends Notifier<AuthUserState> {
       final res = await client.auth.signInWithOAuth(
         provider,
         redirectTo: 'com.omer.kadro://login-callback',
+        queryParams: provider == OAuthProvider.google
+            ? const {'prompt': 'select_account'}
+            : null,
       );
       if (!ref.mounted) return res;
       state = state.copyWith(isLoading: false);
