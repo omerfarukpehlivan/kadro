@@ -6709,7 +6709,7 @@ ADIM 4: Doğrulama & Testler
 
 ### 📦 TASK-164: Yayın Öncesi Mağaza Uyumluluk Kapısı (`app-store-compliance` skill denetimi)
 
-- **Durum:** ⏳ Planlandı · 🌐 Web ❌ · 📱 Mobil ❌
+- **Durum:** 🔄 Devam Ediyor · 🌐 Web ✅ · 📱 Mobil ❌
 - **Mobil ilerleme (Claude, 2026-11-29):** Kod adımları 1–5 uygulandı; `flutter analyze` 0 hata/uyarı, `flutter test` 600 + 2 yeni test yeşil, yeniden denetimde Android CRITICAL = 0 (kalan tek CRITICAL iOS `PrivacyInfo.xcprivacy`). Mobil kolonu, gerçek Android 13+ cihazda bildirim izni/hatırlatıcı, AB kullanıcısında UMP formu ve `flutter build appbundle` doğrulanınca ✅ yapılacak (geliştirme Mac'inde Android SDK/Java yok). Derleme talimatı: `docs/release_build.md`.
   - ADIM 1: `deleteAccountAndData()` RPC hatasında oturumu/yerel veriyi korur, hata mesajı döner (`accountDeletionRemoteProvider` test seam'i + 2 test).
   - ADIM 2: `AdService` UMP rızası toplar, `canRequestAds()` false ise SDK başlatılmaz; Profil > Hukuki & Gizlilik'e "Reklam tercihlerini değiştir" (yalnızca UMP gerekli dediğinde).
