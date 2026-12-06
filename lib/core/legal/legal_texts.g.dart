@@ -13,8 +13,8 @@ class LegalTexts {
 Bu metin, Sınavist mobil uygulamasını (Android ve iOS) ve sinavist.com.tr web sitesini kullanırken kişisel verilerinizin nasıl işlendiğini 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. maddesi kapsamında açıklar.
 
 1. VERİ SORUMLUSU
-Kişisel verileriniz veri sorumlusu sıfatıyla [DOLDURULACAK: veri sorumlusunun adı soyadı veya unvanı] tarafından işlenir.
-• Adres: [DOLDURULACAK: veri sorumlusunun açık adresi]
+Kişisel verileriniz veri sorumlusu sıfatıyla Sınavist Geliştirme Ekibi tarafından işlenir.
+• Adres: Başakşehir, İstanbul, Türkiye
 • E-posta: destek@sinavist.com.tr
 
 2. İŞLEDİĞİMİZ KİŞİSEL VERİLER
@@ -80,7 +80,7 @@ Bu metni güncellediğimizde yeni sürümü uygulamada ve web sitesinde yayınla
 Bu koşullar, Sınavist mobil uygulamasının (Android ve iOS) ve sinavist.com.tr web sitesinin ("Sınavist") kullanımını düzenler. Sınavist'i kullanarak bu koşulları kabul etmiş olursunuz. Kişisel verilerinizin nasıl işlendiği ayrı olarak Gizlilik Politikası ve KVKK Aydınlatma Metni'nde açıklanmıştır.
 
 1. HİZMET SAĞLAYICI
-Sınavist, [DOLDURULACAK: veri sorumlusunun adı soyadı veya unvanı] ([DOLDURULACAK: veri sorumlusunun açık adresi]) tarafından sunulur. İletişim: destek@sinavist.com.tr.
+Sınavist, Sınavist Geliştirme Ekibi (Başakşehir, İstanbul, Türkiye) tarafından sunulur. İletişim: destek@sinavist.com.tr.
 
 2. HİZMETİN KAPSAMI
 Sınavist, KPSS'ye hazırlanan adaylar için konu anlatımı, soru bankası, deneme sınavları ve çalışma araçları sunan bir eğitim hizmetidir.

@@ -1,8 +1,8 @@
 {
   "$comment": "Hukuki metinlerdeki {{...}} alanları buradan doldurulur. Boş bırakılan alan metinde [DOLDURULACAK: ...] olarak görünür; yayından önce doldurulmalıdır. Değişiklikten sonra: node tools/legal/build_legal_texts.mjs",
   "lastUpdated": "6 Aralık 2026",
-  "controllerName": "",
-  "controllerAddress": "",
+  "controllerName": "Sınavist Geliştirme Ekibi",
+  "controllerAddress": "Başakşehir, İstanbul, Türkiye",
   "contactEmail": "destek@sinavist.com.tr",
   "website": "sinavist.com.tr"
 }
