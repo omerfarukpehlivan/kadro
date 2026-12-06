@@ -15,7 +15,8 @@ import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:kadro/features/topic_lessons/presentation/topic_lesson_screen.dart';
 import 'package:kadro/shared/widgets/empty_state_view.dart';
-import 'package:kadro/shared/widgets/kadro_skeleton.dart';
+import 'package:kadro/features/lessons/presentation/widgets/topic_test_card_layout.dart';
+import 'package:kadro/features/lessons/presentation/widgets/topic_tests_skeleton.dart';
 import 'package:kadro/shared/widgets/tactile_card.dart';
 import 'package:kadro/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -154,7 +155,7 @@ class _TopicTestsScreenState extends ConsumerState<TopicTestsScreen> {
     final accent = mood.accentColor(colorScheme);
 
     final content = _isLoading
-        ? const KadroSkeletonList(itemCount: 5)
+        ? TopicTestsSkeleton(isEmbedded: widget.isEmbedded)
         : _testChunks.isEmpty
         ? _TopicTestsEmptyState(
             lessonName: widget.lessonName,
@@ -246,7 +247,9 @@ class _TopicTestsScreenState extends ConsumerState<TopicTestsScreen> {
               style: textTheme.titleSmall,
             ),
             Text(
-              '${widget.lessonName} · ${_testChunks.length} Test (${_allQuestions.length} Soru)',
+              _isLoading
+                  ? widget.lessonName
+                  : '${widget.lessonName} · ${_testChunks.length} Test (${_allQuestions.length} Soru)',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: textTheme.labelSmall?.copyWith(
@@ -297,69 +300,58 @@ class _TopicTestsScreenState extends ConsumerState<TopicTestsScreen> {
         lipColor: solvedSession != null
             ? colorScheme.secondary.withAlpha(170)
             : colorScheme.outlineVariant,
-        child: _TestCardLayout(
-          badges: Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 8,
-            runSpacing: 6,
+        child: TopicTestCardLayout(
+          badges: Row(
             children: [
               KadroBadge(label: 'TEST ${index + 1}'),
-              KadroBadge(
-                label: tier.title,
-                icon: tier.icon,
-                backgroundColor: badgeBg,
-                foregroundColor: badgeFg,
-              ),
-              if (solvedSession != null)
-                KadroBadge(
-                  label:
-                      'Çözüldü · ${solvedSession.correctCount}D ${solvedSession.wrongCount}Y (${solvedSession.netScore.toStringAsFixed(1)} Net)',
-                  icon: PhosphorIconsFill.checkCircle,
-                  tone: KadroBadgeTone.secondary,
+              const SizedBox(width: 8),
+              Flexible(
+                child: KadroBadge(
+                  label: tier.title,
+                  icon: tier.icon,
+                  backgroundColor: badgeBg,
+                  foregroundColor: badgeFg,
                 ),
+              ),
             ],
           ),
-          actions: [
-            const SizedBox(width: 8),
-            IconButton(
-              key: ValueKey('topic_test_pdf_${index + 1}'),
-              tooltip: 'PDF İndir',
-              onPressed: () {
-                bool isPro = false;
-                try {
-                  isPro = ref.read(userPreferencesProvider).isPro;
-                } catch (_) {}
-                TestPdfExportSheet.openOrShowPaywall(
-                  context: context,
-                  isPro: isPro,
-                  questions: chunk,
-                  title: '${widget.topic} — Test ${index + 1}',
-                  examScopeLabel: _effectiveSelection.displayTitle,
-                  paywallReasonMessage: 'Konu testlerini yazdırılabilir A4 PDF ve optik formla indirmek Sınavist PRO üyelerine özeldir.',
-                );
-              },
-              visualDensity: VisualDensity.compact,
-              constraints: const BoxConstraints(minWidth: 38, minHeight: 38),
-              icon: PhosphorIcon(
-                PhosphorIconsRegular.filePdf,
-                size: 20,
-                color: colorScheme.primary,
-              ),
-            ),
-            const SizedBox(width: 4),
-            FilledButton.tonal(
-              onPressed: () => _startTest(index, chunk, tier),
-              style: FilledButton.styleFrom(
-                minimumSize: const Size(0, 38),
-                visualDensity: VisualDensity.compact,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 6,
+          actions: TopicTestCardActions(
+            pdfKey: ValueKey('topic_test_pdf_${index + 1}'),
+            startLabel: solvedSession != null ? 'Tekrar Çöz' : 'Test Çöz',
+            onStart: () => _startTest(index, chunk, tier),
+            onPdf: () {
+              bool isPro = false;
+              try {
+                isPro = ref.read(userPreferencesProvider).isPro;
+              } catch (_) {}
+              TestPdfExportSheet.openOrShowPaywall(
+                context: context,
+                isPro: isPro,
+                questions: chunk,
+                title: '${widget.topic} — Test ${index + 1}',
+                examScopeLabel: _effectiveSelection.displayTitle,
+                paywallReasonMessage: 'Konu testlerini yazdırılabilir A4 PDF ve optik formla indirmek Sınavist PRO üyelerine özeldir.',
+              );
+            },
+          ),
+          // Her kartta aynı yükseklikte durum satırı (sabit kart yüksekliği).
+          statusLine: solvedSession != null
+              ? Align(
+                  alignment: Alignment.centerLeft,
+                  child: KadroBadge(
+                    label:
+                        'Çözüldü · ${solvedSession.correctCount}D ${solvedSession.wrongCount}Y (${solvedSession.netScore.toStringAsFixed(1)} Net)',
+                    icon: PhosphorIconsFill.checkCircle,
+                    tone: KadroBadgeTone.secondary,
+                  ),
+                )
+              : Align(
+                  alignment: Alignment.centerLeft,
+                  child: KadroBadge(
+                    label: 'Henüz çözülmedi',
+                    tone: KadroBadgeTone.neutral,
+                  ),
                 ),
-              ),
-              child: Text(solvedSession != null ? 'Tekrar Çöz' : 'Test Çöz'),
-            ),
-          ],
         ),
       ),
     );
@@ -459,33 +451,3 @@ class _TopicTestsEmptyState extends StatelessWidget {
 
 /// Test kartı yerleşimi: büyük yazı boyutunda düğmeler rozetlerin altına iner,
 /// yatayda taşma olmaz (`TASK-201`).
-class _TestCardLayout extends StatelessWidget {
-  final Widget badges;
-  final List<Widget> actions;
-
-  const _TestCardLayout({required this.badges, required this.actions});
-
-  @override
-  Widget build(BuildContext context) {
-    final largeText = MediaQuery.textScalerOf(context).scale(10) > 13;
-    if (largeText) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          badges,
-          Wrap(
-            alignment: WrapAlignment.end,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: actions,
-          ),
-        ],
-      );
-    }
-    return Row(
-      children: [
-        Expanded(child: badges),
-        ...actions,
-      ],
-    );
-  }
-}

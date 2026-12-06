@@ -11,6 +11,8 @@ import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:kadro/features/topic_lessons/data/topic_lesson_repository.dart';
 import 'package:kadro/features/topic_lessons/presentation/topic_lesson_screen.dart';
+import 'package:kadro/shared/widgets/kadro_skeleton.dart';
+import 'package:kadro/shared/widgets/tactile_card.dart';
 
 class MockQuestionRepository extends QuestionRepository {
   final List<Question> mockQuestions;
@@ -263,6 +265,57 @@ void main() {
         await tester.tap(entry);
         await tester.pumpAndSettle();
         expect(find.byType(TopicLessonScreen), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'Yükleme iskeleti gerçek kartlarla aynı konum ve yükseklikte durur (zıplama olmaz)',
+      (WidgetTester tester) async {
+        tester.view.physicalSize = const Size(1080, 2200);
+        tester.view.devicePixelRatio = 2.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              questionRepositoryProvider.overrideWithValue(
+                MockQuestionRepository(sampleQuestions),
+              ),
+            ],
+            child: MaterialApp(
+              home: TopicTestsScreen(lessonName: 'Tarih', topic: 'Test Konu'),
+            ),
+          ),
+        );
+        // İlk kare: veri henüz gelmedi, iskelet çizilir.
+        Rect rectOf(Element e) {
+          final box = e.renderObject! as RenderBox;
+          return box.localToGlobal(Offset.zero) & box.size;
+        }
+
+        final skeletonRects = tester
+            .elementList(find.byType(KadroSkeletonCard))
+            .map(rectOf)
+            .take(3)
+            .toList();
+        expect(skeletonRects.length, 3);
+
+        await tester.pumpAndSettle();
+        expect(find.byType(KadroSkeletonCard), findsNothing);
+        final realRects = tester
+            .elementList(find.byType(TactileCard))
+            .map(rectOf)
+            .take(3)
+            .toList();
+
+        // Başlık kartı, Konu Anlatımı kartı ve ilk test kartı: aynı üst
+        // konum ve yükseklik.
+        for (var i = 0; i < 3; i++) {
+          expect(realRects[i].top, closeTo(skeletonRects[i].top, 0.5));
+          expect(realRects[i].height, closeTo(skeletonRects[i].height, 0.5));
+        }
       },
     );
   });

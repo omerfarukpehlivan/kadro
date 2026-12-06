@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kadro/shared/widgets/responsive_grid.dart';
+import 'package:kadro/shared/widgets/tactile_card.dart';
 
 /// İçerik yüklenirken kullanılan, Flutter'ın yerleşik animasyonuyla yumuşak
 /// opaklık nabzı üreten tekil iskelet kutusu (`TASK-181`).
@@ -9,7 +10,9 @@ import 'package:kadro/shared/widgets/responsive_grid.dart';
 /// Angular/Web Karşılığı: CSS `@keyframes pulse` kullanan `<Skeleton />` bileşeni.
 class KadroSkeletonBox extends StatefulWidget {
   final double? width;
-  final double height;
+
+  /// `null` verilirse kutu, sıkı kısıt aldığı alanı (ör. `Positioned.fill`) doldurur.
+  final double? height;
   final double borderRadius;
 
   const KadroSkeletonBox({
@@ -237,5 +240,105 @@ class KadroSkeletonCardGrid extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// Gerçek bir metin satırıyla BİREBİR aynı yüksekliği kaplayan iskelet satırı.
+///
+/// Yükseklik sabit bir sayı değil, verilen [style]'ın gerçek satır kutusudur
+/// (yazı boyutu ve erişilebilirlik ölçeği dahil). Böylece içerik geldiğinde
+/// sayfa zıplamaz. [lines] > 1 ise o kadar satır alt alta dizilir.
+///
+/// Angular/Web Karşılığı: Metnin `line-height`'ını miras alan, gri `<span>`
+/// yer tutucu (`display:block; height:1lh`).
+class KadroSkeletonLine extends StatelessWidget {
+  final TextStyle? style;
+  final double? width;
+  final int lines;
+  final double lineGap;
+
+  /// Verilirse yükseklik bu metnin (taşıp birden çok satıra bölünmesi dahil)
+  /// gerçek yüksekliğinden alınır; [lines] yok sayılır. Gerçek ekranda
+  /// görünecek metinle birebir aynı verilmelidir.
+  final String? sampleText;
+
+  const KadroSkeletonLine({
+    super.key,
+    this.style,
+    this.width,
+    this.lines = 1,
+    this.lineGap = 4,
+    this.sampleText,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final resolved = style ?? Theme.of(context).textTheme.bodyMedium;
+    Widget line() => SizedBox(
+      width: width,
+      child: Stack(
+        children: [
+          // Görünmez gerçek metin: satır yüksekliğini tam olarak belirler.
+          Opacity(
+            opacity: 0,
+            child: Text(sampleText ?? '\u00A0', style: resolved),
+          ),
+          const Positioned.fill(
+            top: 2,
+            bottom: 2,
+            child: KadroSkeletonBox(height: null, borderRadius: 6),
+          ),
+        ],
+      ),
+    );
+    if (sampleText != null || lines <= 1) return line();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < lines; i++) ...[
+          if (i > 0) SizedBox(height: lineGap),
+          i == lines - 1 && lines > 1
+              ? FractionallySizedBox(widthFactor: 0.6, child: line())
+              : line(),
+        ],
+      ],
+    );
+  }
+}
+
+/// Gerçek kartlarla aynı `TactileCard` kenarlığını/dudağını/dolgusunu kullanan
+/// genel iskelet kartı. [height] verilirse kart o yükseklikte sabitlenir;
+/// verilmezse içeriğine ([child]) göre boyutlanır.
+///
+/// Angular/Web Karşılığı: `<app-skeleton-card [height]="96">` bileşeni.
+class KadroSkeletonCard extends StatelessWidget {
+  final Widget child;
+  final double? height;
+  final EdgeInsetsGeometry padding;
+  final Color? backgroundColor;
+  final Color? borderColor;
+  final Color? lipColor;
+
+  const KadroSkeletonCard({
+    super.key,
+    required this.child,
+    this.height,
+    this.padding = const EdgeInsets.all(16),
+    this.backgroundColor,
+    this.borderColor,
+    this.lipColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final card = TactileCard(
+      padding: padding,
+      backgroundColor: backgroundColor,
+      borderColor: borderColor,
+      lipColor: lipColor,
+      child: child,
+    );
+    return height == null ? card : SizedBox(height: height, child: card);
   }
 }

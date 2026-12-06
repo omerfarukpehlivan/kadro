@@ -9,6 +9,7 @@ import 'package:kadro/core/theme/app_spacing.dart';
 import 'package:kadro/core/utils/responsive_layout.dart';
 import 'package:kadro/features/auth/data/auth_notifier.dart';
 import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
+import 'package:kadro/features/profile/presentation/widgets/paywall_plan_card.dart';
 import 'package:kadro/features/profile/presentation/widgets/subscription_terms_notice.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:kadro/shared/widgets/tactile_card.dart';
@@ -288,78 +289,16 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         Text('Abonelik Paketini Seç', style: theme.textTheme.titleMedium),
         AppSpacing.gapXs,
         ...SubscriptionPlan.values.map((plan) {
-          final isSelected = _selectedPlan == plan;
           return Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: TactileCard(
+            child: PaywallPlanCard(
+              title: plan.title,
+              priceText: _displayPriceText(plan),
+              subText: plan.subText,
+              badge: plan.badge,
+              isSelected: _selectedPlan == plan,
+              isRecommended: plan == SubscriptionPlan.yearly,
               onTap: () => setState(() => _selectedPlan = plan),
-              padding: const EdgeInsets.all(14),
-              backgroundColor: isSelected
-                  ? Color.alphaBlend(
-                      colorScheme.primaryContainer.withAlpha(110),
-                      colorScheme.surface,
-                    )
-                  : colorScheme.surface,
-              borderColor: isSelected
-                  ? colorScheme.primary
-                  : colorScheme.outlineVariant,
-              lipColor: isSelected ? colorScheme.primary : null,
-              child: Row(
-                children: [
-                  PhosphorIcon(
-                    isSelected
-                        ? PhosphorIconsFill.checkCircle
-                        : PhosphorIconsRegular.circle,
-                    color: isSelected
-                        ? colorScheme.primary
-                        : colorScheme.outline,
-                    size: 20,
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Wrap(
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          spacing: 6,
-                          runSpacing: 4,
-                          children: [
-                            Text(
-                              plan.title,
-                              style: theme.textTheme.titleSmall?.copyWith(
-                                color: colorScheme.onSurface,
-                              ),
-                            ),
-                            if (plan.badge != null)
-                              KadroBadge(
-                                label: plan.badge!,
-                                tone: KadroBadgeTone.tertiary,
-                              ),
-                          ],
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          plan.subText,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    _displayPriceText(plan),
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: isSelected
-                          ? colorScheme.primary
-                          : colorScheme.onSurface,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
-                  ),
-                ],
-              ),
             ),
           );
         }),
@@ -385,8 +324,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
               ),
               const _ProFeatureRow(
                 title: 'Tüm Deneme Sınavı Arşivi',
-                description:
-                    'KPSS B Grubu (Lisans, Ön Lisans, Ortaöğretim) ve E-KPSS deneme simülasyonları.',
+                description: 'KPSS B Grubu (Lisans, Ön Lisans, Ortaöğretim) ve E-KPSS deneme simülasyonları.',
               ),
               const _ProFeatureRow(
                 title: 'Çevrimdışı Soru & Deneme İndirme',
