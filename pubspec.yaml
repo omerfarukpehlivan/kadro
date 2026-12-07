@@ -128,9 +128,9 @@ flutter_launcher_icons:
 
 flutter_native_splash:
   color: "#0F172A"
-  image: design-system/kadro/source/tugrul_coach_1024.png
+  image: design-system/kadro/source/splash_avatar_1152.png
   color_dark: "#0F172A"
-  image_dark: design-system/kadro/source/tugrul_coach_1024.png
+  image_dark: design-system/kadro/source/splash_avatar_1152.png
   android_12:
     color: "#0F172A"
-    image: design-system/kadro/source/tugrul_coach_1024.png
+    image: design-system/kadro/source/splash_avatar_1152.png
