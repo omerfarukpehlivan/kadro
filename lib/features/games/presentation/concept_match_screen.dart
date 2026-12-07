@@ -124,7 +124,7 @@ class _ConceptMatchScreenState extends ConsumerState<ConceptMatchScreen> {
               .recordQuizSession(
                 QuizSessionRecord(
                   id: DateTime.now().microsecondsSinceEpoch.toString(),
-                  title: 'Kavram Eşleştir · ${_currentSet.title}',
+                  title: 'Kavram Eşleştirme · ${_currentSet.title}',
                   lesson: _currentSet.lesson,
                   examScope: scopeKey,
                   totalQuestions: _currentSet.pairs.length,
@@ -200,7 +200,7 @@ class _ConceptMatchScreenState extends ConsumerState<ConceptMatchScreen> {
     if (sets.isEmpty) {
       return Scaffold(
         appBar: AppBar(
-          title: const Text('Kavram Eşleştir'),
+          title: const Text('Kavram Eşleştirme'),
           centerTitle: false,
         ),
         body: const EmptyStateView(
@@ -222,7 +222,7 @@ class _ConceptMatchScreenState extends ConsumerState<ConceptMatchScreen> {
     final isFinished = _matchedIds.length == activeSet.pairs.length;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Kavram Eşleştir'), centerTitle: false),
+      appBar: AppBar(title: const Text('Kavram Eşleştirme'), centerTitle: false),
       body: SafeArea(
         child: ResponsiveContentWrapper(
           maxWidth: 920,

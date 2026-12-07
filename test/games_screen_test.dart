@@ -218,7 +218,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text('Kavram Eşleştir'), findsOneWidget);
+        expect(find.text('Kavram Eşleştirme'), findsOneWidget);
         expect(find.text('0 / 4 Eşleşti'), findsOneWidget);
         expect(find.text('Hamle: 0'), findsOneWidget);
 
@@ -256,8 +256,8 @@ void main() {
         await tester.tap(find.text('Pratik'));
         await tester.pumpAndSettle();
 
-        // Kavram Eşleştir kartını kontrol et ve aşağı kaydırıp hızlı tekrar araçlarını doğrula
-        expect(find.text('Kavram Eşleştir'), findsOneWidget);
+        // Kavram Eşleştirme kartını kontrol et ve aşağı kaydırıp hızlı tekrar araçlarını doğrula
+        expect(find.text('Kavram Eşleştirme'), findsOneWidget);
         await tester.scrollUntilVisible(
           find.text('60 Saniyede Doğru / Yanlış'),
           200,

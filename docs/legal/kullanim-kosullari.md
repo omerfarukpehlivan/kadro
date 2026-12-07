@@ -29,7 +29,7 @@ Sınavist, KPSS'ye hazırlanan adaylar için konu anlatımı, soru bankası, den
 - Sınavist PRO; sınırsız soru, tüm deneme setleri ve çevrimdışı çalışma gibi ek özellikler sunar. Güncel fiyatlar ve paket içerikleri satın alma ekranında gösterilir.
 - Mobil uygulamadaki satın almalar Google Play veya App Store üzerinden yapılır ve ilgili mağazanın koşullarına tabidir.
 - Aylık ve yıllık abonelikler, dönem bitiminden en az 24 saat önce iptal edilmezse aynı süre için otomatik olarak yenilenir. Aboneliğinizi mağaza hesabınızın abonelik ayarlarından dilediğiniz an iptal edebilirsiniz; iptal, içinde bulunulan dönemin sonunda geçerli olur.
-- "Sınava Kadar" paketi tek seferlik ödemedir ve otomatik yenilenmez.
+- "Sınav Dönemi" paketi tek seferlik ödemedir ve otomatik yenilenmez.
 - İade talepleri ilgili mağazanın iade politikasına göre değerlendirilir. Tüketici mevzuatından doğan haklarınız saklıdır.
 - Hesabınızı silmek aboneliğinizi otomatik olarak iptal etmez; aboneliği ayrıca mağazadan iptal etmelisiniz.
 

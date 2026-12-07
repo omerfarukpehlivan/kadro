@@ -114,13 +114,13 @@ void main() {
         expect(find.text('Sınırsız KPSS Hazırlığı'), findsOneWidget);
 
         // 3 Paket seçeneğinin render edildiğini doğrula
-        expect(find.text('Aylık Abonelik'), findsOneWidget);
-        expect(find.text('Yıllık Abonelik'), findsOneWidget);
-        expect(find.text('Sınava Kadar'), findsOneWidget);
+        expect(find.text('Aylık Plan'), findsOneWidget);
+        expect(find.text('Yıllık Plan'), findsOneWidget);
+        expect(find.text('Sınav Dönemi'), findsOneWidget);
         expect(find.text('En Çok Tercih Edilen'), findsOneWidget);
 
-        // 'Aylık Abonelik' seç
-        await tester.tap(find.text('Aylık Abonelik'));
+        // 'Aylık Plan' seç
+        await tester.tap(find.text('Aylık Plan'));
         await tester.pumpAndSettle();
 
         // CTA butonu seçilen pakete göre güncellenmeli

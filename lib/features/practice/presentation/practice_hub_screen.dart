@@ -174,7 +174,7 @@ class PracticeHubScreen extends ConsumerWidget {
           _PracticeListRow(
             icon: PhosphorIconsFill.puzzlePiece,
             accentColor: colorScheme.secondary,
-            title: 'Kavram Eşleştir',
+            title: 'Kavram Eşleştirme',
             subtitle: 'Tarih, Coğrafya ve Vatandaşlık terimlerini eşleştir.',
             onTap: () {
               Navigator.of(context, rootNavigator: true).push(

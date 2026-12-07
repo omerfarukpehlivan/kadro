@@ -49,7 +49,7 @@ void main() {
         // 4. Araçlar & Hızlı Tekrar
         expect(find.text('Araçlar & Hızlı Tekrar'), findsOneWidget);
         expect(find.text('60 Saniyede Doğru / Yanlış'), findsOneWidget);
-        expect(find.text('Kavram Eşleştir'), findsOneWidget);
+        expect(find.text('Kavram Eşleştirme'), findsOneWidget);
         expect(find.text('Harita Atölyesi'), findsOneWidget);
       },
     );

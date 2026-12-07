@@ -26,24 +26,24 @@ class PurchaseAttemptResult {
 enum SubscriptionPlan {
   monthly(
     id: 'kadro_pro_monthly',
-    title: 'Aylık Abonelik',
+    title: 'Aylık Plan',
     priceText: '89 ₺ / Ay',
-    subText: 'İstediğin zaman iptal et',
+    subText: 'Dilediğiniz zaman iptal edebilirsiniz',
     badge: null,
   ),
   yearly(
     id: 'kadro_pro_yearly',
-    title: 'Yıllık Abonelik',
+    title: 'Yıllık Plan',
     priceText: '499 ₺ / Yıl',
-    subText: 'Aylık ~41 ₺ (%53 Tasarruf)',
+    subText: 'Aylık ~41 ₺ (%53 Avantaj)',
     badge: 'En Çok Tercih Edilen',
   ),
   lifetime(
     id: 'kadro_pro_lifetime',
-    title: 'Sınava Kadar',
+    title: 'Sınav Dönemi',
     priceText: '349 ₺',
-    subText: 'Hedef sınav gününe kadar tek seferlik',
-    badge: 'Öğrenci Dostu',
+    subText: 'Sınav tarihine kadar tek ödeme',
+    badge: 'Dönem Paketi',
   );
 
   final String id;
