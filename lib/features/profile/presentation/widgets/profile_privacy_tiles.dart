@@ -76,7 +76,7 @@ class _DailyReminderTileState extends State<DailyReminderTile> {
   }
 }
 
-/// Profil > Hukuki & Gizlilik: "Reklam tercihlerini değiştir" girişi.
+/// Profil > Hukuki & Gizlilik: "Reklam tercihlerinizi değiştirin" girişi.
 ///
 /// Google UMP, kullanıcının bölgesinde gizlilik seçenekleri zorunluysa
 /// [AdService.privacyOptionsRequired] değerini `true` yapar; yalnızca o
@@ -98,7 +98,7 @@ class AdPrivacyOptionsTile extends StatelessWidget {
             PhosphorIconsRegular.slidersHorizontal,
             size: 20,
           ),
-          title: Text('Reklam tercihlerini değiştir'),
+          title: Text('Reklam tercihlerinizi değiştirin'),
           subtitle: Text('Kişiselleştirilmiş reklam rızası'),
           trailing: PhosphorIcon(PhosphorIconsRegular.caretRight, size: 16),
           onTap: AdService.showPrivacyOptionsForm,

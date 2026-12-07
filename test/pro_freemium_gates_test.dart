@@ -288,7 +288,7 @@ void main() {
         expect(find.byType(PaywallScreen), findsOneWidget);
         expect(
           find.text(
-            'Akıllı Yanlış Defteri Test Üretici: Yanlış yaptığın sorulardan özel testler üretip çözmek Sınavist PRO üyelerine özeldir.',
+            'Akıllı Yanlış Defteri Test Üretici: Yanlış yaptığınız sorulardan özel testler üretip çözmek Sınavist PRO üyelerine özeldir.',
           ),
           findsOneWidget,
         );

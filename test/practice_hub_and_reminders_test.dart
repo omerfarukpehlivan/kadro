@@ -192,19 +192,21 @@ void main() {
 
         // 1. Çalışma Planı satırı
         expect(find.text('Çalışma Planı'), findsOneWidget);
-        expect(find.textContaining('çalışma görevin var'), findsOneWidget);
+        expect(find.textContaining('çalışma göreviniz var'), findsOneWidget);
 
         // 2. Seri & Hedef satırı
         expect(find.text('Seri & Hedef'), findsOneWidget);
         expect(
-          find.textContaining('serini korumak için kalan'),
+          find.textContaining('serinizi korumak için kalan'),
           findsOneWidget,
         );
 
         // 3. Hızlı Pratik satırı
         expect(find.text('Hızlı Pratik'), findsOneWidget);
         expect(
-          find.text('Yanlış defteri ve tekrar modlarıyla eksiklerini kapat'),
+          find.text(
+            'Yanlış defteri ve tekrar modlarıyla eksiklerinizi kapatın',
+          ),
           findsOneWidget,
         );
 

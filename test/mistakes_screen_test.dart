@@ -50,7 +50,7 @@ void main() {
       expect(find.text('Yanlış defterinde bekleyen soru yok'), findsOneWidget);
       expect(
         find.text(
-          'Testlerde yanlış yaptığın sorular otomatik olarak burada birikir.',
+          'Testlerde yanlış yaptığınız sorular otomatik olarak burada birikir.',
         ),
         findsOneWidget,
       );
@@ -195,7 +195,7 @@ void main() {
         // Artık sadece Coğrafya sorusu görünmeli
         expect(find.text('Coğrafya: 1 Yanlış'), findsOneWidget);
         expect(
-          find.text('Coğrafya Yanlışlarından Test Üret (PRO)'),
+          find.text('Coğrafya Yanlışlarınızdan Test Üretin (PRO)'),
           findsOneWidget,
         );
         expect(find.text('Coğrafya yanlış sorusu'), findsOneWidget);
@@ -206,7 +206,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(
-          find.text('Vatandaşlık dersinden yanlışın bulunmuyor.'),
+          find.text('Vatandaşlık dersinden yanlışınız bulunmuyor.'),
           findsOneWidget,
         );
       },
@@ -233,7 +233,7 @@ void main() {
         expect(find.byType(PaywallScreen), findsOneWidget);
         expect(
           find.text(
-            'Akıllı Yanlış Defteri Test Üretici: Yanlış yaptığın sorulardan özel testler üretip çözmek Sınavist PRO üyelerine özeldir.',
+            'Akıllı Yanlış Defteri Test Üretici: Yanlış yaptığınız sorulardan özel testler üretip çözmek Sınavist PRO üyelerine özeldir.',
           ),
           findsOneWidget,
         );

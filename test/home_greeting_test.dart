@@ -6,22 +6,19 @@ import 'package:kadro/features/home/data/home_greeting.dart';
 
 void main() {
   group('HomeGreeting saate göre selam', () {
-    test(
-      '05:00–11:59 Günaydın, 12:00–17:59 Hoş geldin, 18:00–04:59 İyi akşamlar',
-      () {
-        String at(int hour, [int minute = 0]) =>
-            HomeGreeting.salutationFor(DateTime(2026, 12, 3, hour, minute));
+    test('05:00–11:59 Günaydın, 12:00–17:59 Hoş geldiniz, 18:00–04:59 İyi akşamlar', () {
+      String at(int hour, [int minute = 0]) =>
+          HomeGreeting.salutationFor(DateTime(2026, 12, 3, hour, minute));
 
-        expect(at(5), 'Günaydın');
-        expect(at(11, 59), 'Günaydın');
-        expect(at(12), 'Hoş geldin');
-        expect(at(17, 59), 'Hoş geldin');
-        expect(at(18), 'İyi akşamlar');
-        expect(at(23, 30), 'İyi akşamlar');
-        expect(at(0), 'İyi akşamlar');
-        expect(at(4, 59), 'İyi akşamlar');
-      },
-    );
+      expect(at(5), 'Günaydın');
+      expect(at(11, 59), 'Günaydın');
+      expect(at(12), 'Hoş geldiniz');
+      expect(at(17, 59), 'Hoş geldiniz');
+      expect(at(18), 'İyi akşamlar');
+      expect(at(23, 30), 'İyi akşamlar');
+      expect(at(0), 'İyi akşamlar');
+      expect(at(4, 59), 'İyi akşamlar');
+    });
   });
 
   group('HomeGreeting hitap adı', () {

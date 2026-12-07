@@ -263,8 +263,8 @@ void main() {
         );
         expect(tester.takeException(), isNull);
 
-        // Konu anlatımında artık kontrol soruları (Kendini Yokla) gösterilmemeli
-        expect(find.textContaining('Kendini Yokla'), findsNothing);
+        // Konu anlatımında artık kontrol soruları (Kendinizi Yoklayın) gösterilmemeli
+        expect(find.textContaining('Kendinizi Yoklayın'), findsNothing);
         expect(find.text('Karasuk'), findsNothing);
 
         // En alttaki Bölümü Bitir butonuna kaydırıp bas -> tamamlanır ve son bölüm olduğu için 'Konu Testine Geç →' görünür

@@ -75,13 +75,13 @@ class StudyPlannerScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Bugünkü Görevlerin',
+                'Bugünkü Görevleriniz',
                 style: Theme.of(context).textTheme.headlineSmall
                     ?.copyWith(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 2),
               Text(
-                'Planlanan çalışma görevlerini sırayla tamamla ve süreni takip et.',
+                'Planlanan çalışma görevlerini sırayla tamamlayın ve sürenizi takip edin.',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
@@ -118,7 +118,7 @@ class StudyPlannerScreen extends ConsumerWidget {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                'Sonraki güne geçmek için bugünün tüm görevlerini tamamlamalısın! (Kalan: ${planner.remainingCount} görev)',
+                'Sonraki güne geçmek için bugünün tüm görevlerini tamamlamalısınız! (Kalan: ${planner.remainingCount} görev)',
               ),
               behavior: SnackBarBehavior.floating,
             ),
@@ -200,7 +200,7 @@ class StudyPlannerScreen extends ConsumerWidget {
             child: EmptyStateView(
               icon: PhosphorIconsRegular.calendarCheck,
               title: 'Planlanmış görev yok',
-              description: 'Sıradaki görevlerden veya Görev Ekle butonundan yeni hedef ekleyebilirsin.',
+              description: 'Sıradaki görevlerden veya Görev Ekle butonundan yeni hedef ekleyebilirsiniz.',
             ),
           )
         else
@@ -437,7 +437,7 @@ class _PlannerSummaryCard extends StatelessWidget {
               label: Text(
                 planner.isViewingPastDay
                     ? 'Sıradaki Güne Dön (Gün ${planner.cycleDay + 1}) →'
-                    : 'Günü Tamamladın! Sonraki Güne Geç (Gün ${planner.cycleDay + 1}) →',
+                    : 'Günü Tamamladınız! Sonraki Güne Geç (Gün ${planner.cycleDay + 1}) →',
                 softWrap: true,
                 textAlign: TextAlign.center,
               ),
@@ -939,7 +939,7 @@ class _CatchUpPlannerBanner extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Yığılmayı önlemek için kalan görevleri önümüzdeki günlere dengeli yayabilirsin.',
+                      'Yığılmayı önlemek için kalan görevleri önümüzdeki günlere dengeli yayabilirsiniz.',
                       style: textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),
@@ -1021,7 +1021,7 @@ class _SprintModeBanner extends StatelessWidget {
                     Text(
                       isActive
                           ? 'Deneme simülasyonu ve yanlış tekrar ağırlığı otomatik artırıldı.'
-                          : 'Son düzlüğe özel deneme ve çeldirici tekrar yoğunluğunu aktifleştir.',
+                          : 'Son düzlüğe özel deneme ve çeldirici tekrar yoğunluğunu aktifleştirin.',
                       style: textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),

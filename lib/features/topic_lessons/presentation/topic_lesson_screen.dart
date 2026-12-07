@@ -102,7 +102,7 @@ class TopicLessonScreen extends ConsumerWidget {
         loading: () => const KadroSkeletonList(itemCount: 4),
         error: (_, _) => KadroErrorState.network(
           title: 'Konu anlatımı yüklenemedi',
-          description: 'Bağlantını kontrol edip tekrar deneyebilir veya doğrudan bu konunun testlerine geçebilirsin.',
+          description: 'Bağlantınızı kontrol edip tekrar deneyebilir veya doğrudan bu konunun testlerine geçebilirsiniz.',
           onRetry: () => ref.invalidate(topicLessonUnitsProvider(queryKey)),
           secondaryActionLabel: 'Konu Testlerine Geç',
           onSecondaryAction: () => _openTopicTests(context, activeSelection),
@@ -113,7 +113,7 @@ class TopicLessonScreen extends ConsumerWidget {
               icon: PhosphorIconsRegular.bookOpenText,
               title: 'Bu konu için anlatım hazırlanıyor',
               description:
-                  '$lessonName · $topic konu anlatımı bölümleri yakında eklenecek. Şimdilik konu testleriyle pratik yapabilirsin.',
+                  '$lessonName · $topic konu anlatımı bölümleri yakında eklenecek. Şimdilik konu testleriyle pratik yapabilirsiniz.',
               actionLabel: 'Konu Testlerine Geç',
               onAction: () => _openTopicTests(context, activeSelection),
             );
@@ -184,7 +184,7 @@ class TopicLessonScreen extends ConsumerWidget {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  'Önce bölümleri sırayla oku; ardından konu testlerine geç.',
+                                  'Önce bölümleri sırayla okuyun; ardından konu testlerine geçin.',
                                   style: theme.textTheme.bodySmall?.copyWith(
                                     color: colorScheme.onSurfaceVariant,
                                     height: 1.45,

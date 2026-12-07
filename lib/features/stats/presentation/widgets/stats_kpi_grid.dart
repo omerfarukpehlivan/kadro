@@ -402,7 +402,7 @@ class _PaceStreakKpiCard extends StatelessWidget {
                 ? 'Hedef ≤ $kpssTargetSecondsPerQuestion sn'
                 : (analytics.isOnExamPace
                       ? 'Sınav temposunda'
-                      : 'Hızlanmalısın'),
+                      : 'Hızlanmalısınız'),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: textTheme.labelSmall?.copyWith(

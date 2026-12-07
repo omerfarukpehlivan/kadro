@@ -381,7 +381,7 @@ class _BulletinBody extends StatelessWidget {
                 child: EmptyStateView(
                   icon: PhosphorIconsRegular.funnel,
                   title: 'Bu filtrede bülten maddesi yok',
-                  description: 'Seçtiğin kategori veya kaydedilenler filtresiyle eşleşen içerik bulunamadı.',
+                  description: 'Seçtiğiniz kategori veya kaydedilenler filtresiyle eşleşen içerik bulunamadı.',
                   actionLabel: 'Tümünü Göster',
                   onAction: onResetFilters,
                 ),
@@ -465,7 +465,7 @@ class _PracticeCalloutCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'Okuduğun güncel başlıkları ÖSYM tarzı sorularla ve aralıklı tekrar bilgi kartlarıyla hafızana sabitle.',
+            'Okuduğunuz güncel başlıkları ÖSYM tarzı sorularla ve aralıklı tekrar bilgi kartlarıyla hafızanıza sabitleyin.',
             style: textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),

@@ -132,7 +132,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const ValueKey('home_greeting')), findsOneWidget);
-      expect(find.text('Bugünkü hedefin'), findsOneWidget);
+      expect(find.text('Bugünkü hedefiniz'), findsOneWidget);
 
       // Aşağı kaydırarak hatırlatıcıları görüntüle
       await tester.scrollUntilVisible(

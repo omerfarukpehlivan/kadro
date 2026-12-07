@@ -1022,7 +1022,7 @@ class _StepAdjustmentRow extends StatelessWidget {
   }
 }
 
-/// "Son 3 KPSS'de Kaç Puan Alırdın?" sade karşılaştırma bölümü.
+/// "Son 3 KPSS'de Kaç Puan Alırdınız?" sade karşılaştırma bölümü.
 ///
 /// Angular/Web karşılığı: Geçmiş sınav puanlarını listeleyen `HistoricalComparisonCard`.
 class _HistoricalComparisonSection extends StatelessWidget {
@@ -1037,7 +1037,7 @@ class _HistoricalComparisonSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SectionTitle("Son 3 KPSS'de Kaç Puan Alırdın?"),
+        const SectionTitle("Son 3 KPSS'de Kaç Puan Alırdınız?"),
         TactileCard(
           isElevated: false,
           backgroundColor: colorScheme.surface,

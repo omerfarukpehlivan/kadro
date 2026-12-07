@@ -70,8 +70,8 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
 
           if (snapshot.hasError) {
             return KadroErrorState.network(
-              title: 'Bildirdiğin sorular yüklenemedi',
-              description: 'Bağlantını kontrol edip tekrar deneyebilirsin.',
+              title: 'Bildirdiğiniz sorular yüklenemedi',
+              description: 'Bağlantınızı kontrol edip tekrar deneyebilirsiniz.',
               onRetry: _loadReports,
             );
           }
@@ -83,7 +83,7 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
               mascotMood: TugrulMood.detective,
               icon: PhosphorIconsRegular.shieldCheck,
               title: 'Henüz raporladığınız soru bulunmamaktadır.',
-              description: 'Testte hatalı bir soru görürsen bayrak simgesine dokunarak bildirebilirsin.',
+              description: 'Testte hatalı bir soru görürseniz bayrak simgesine dokunarak bildirebilirsiniz.',
             );
           }
 
@@ -155,7 +155,7 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                         report.userNote!.isNotEmpty) ...[
                       const SizedBox(height: 8),
                       Text(
-                        'Notun: "${report.userNote}"',
+                        'Notunuz: "${report.userNote}"',
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontStyle: FontStyle.italic,
                           color: colorScheme.onSurfaceVariant,
@@ -186,8 +186,8 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
             padding: const EdgeInsets.only(bottom: 16),
             child: PageHeader(
               icon: PhosphorIconsRegular.warningCircle,
-              title: 'Bildirdiğin Sorular',
-              subtitle: '${reports.length} soruyu hatalı diye bildirdin.',
+              title: 'Bildirdiğiniz Sorular',
+              subtitle: '${reports.length} soruyu hatalı diye bildirdiniz.',
             ),
           );
 

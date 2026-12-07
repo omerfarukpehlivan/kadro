@@ -81,7 +81,7 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'Sınavist PRO ile yanlış yaptığın sorulardan dilediğin an özel testler üretebilirsin.',
+            'Sınavist PRO ile yanlış yaptığınız sorulardan dilediğiniz an özel testler üretebilirsiniz.',
           ),
           behavior: SnackBarBehavior.floating,
         ),
@@ -89,7 +89,7 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
       await Navigator.of(context, rootNavigator: true).push(
         MaterialPageRoute(
           builder: (_) => const PaywallScreen(
-            reasonMessage: 'Akıllı Yanlış Defteri Test Üretici: Yanlış yaptığın sorulardan özel testler üretip çözmek Sınavist PRO üyelerine özeldir.',
+            reasonMessage: 'Akıllı Yanlış Defteri Test Üretici: Yanlış yaptığınız sorulardan özel testler üretip çözmek Sınavist PRO üyelerine özeldir.',
           ),
         ),
       );
@@ -132,7 +132,7 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
       questions: mistakes,
       title: title,
       examScopeLabel: examScopeLabel,
-      paywallReasonMessage: 'Yanlışlarından yazdırılabilir A4 kitapçık ve optik form PDF üretmek Sınavist PRO üyelerine özeldir.',
+      paywallReasonMessage: 'Yanlışlarınızdan yazdırılabilir A4 kitapçık ve optik form PDF üretmek Sınavist PRO üyelerine özeldir.',
     );
   }
 
@@ -330,7 +330,7 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
                             padding: const EdgeInsets.symmetric(vertical: 32),
                             child: Center(
                               child: Text(
-                                '$effectiveSelected dersinden yanlışın bulunmuyor.',
+                                '$effectiveSelected dersinden yanlışınız bulunmuyor.',
                                 style: Theme.of(context).textTheme.bodyMedium
                                     ?.copyWith(
                                       color: Theme.of(context)
@@ -465,7 +465,7 @@ class _EmptyMistakesView extends StatelessWidget {
           mascotMood: TugrulMood.detective,
           icon: PhosphorIconsRegular.checkCircle,
           title: 'Yanlış defterinde bekleyen soru yok',
-          description: 'Testlerde yanlış yaptığın sorular otomatik olarak burada birikir.',
+          description: 'Testlerde yanlış yaptığınız sorular otomatik olarak burada birikir.',
         ),
         if (nextTask != null && onNextTask != null) ...[
           Padding(
@@ -558,7 +558,7 @@ class _LeitnerDueReviewBanner extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Bugün Tekrar Etmen Gereken $dueCount Soru',
+                'Bugün Tekrar Etmeniz Gereken $dueCount Soru',
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w700,
                   color: colorScheme.onSurface,
@@ -636,14 +636,14 @@ class _MistakeHeaderCard extends StatelessWidget {
     final buttonText = isPro
         ? (lessonName == 'Tümü'
               ? 'Tüm Yanlışları Tekrar Çöz'
-              : '$lessonName Yanlışlarını Çöz ($mistakeCount)')
+              : '$lessonName Yanlışlarınızı Çözün ($mistakeCount)')
         : (lessonName == 'Tümü'
               ? 'Yanlışlarımdan Özel Test Üret (PRO)'
-              : '$lessonName Yanlışlarından Test Üret (PRO)');
+              : '$lessonName Yanlışlarınızdan Test Üretin (PRO)');
 
     final subtitleText = isPro
-        ? 'Tekrar çözerek doğrula, defterden otomatik çıksın.'
-        : 'Sınavist PRO: Yanlışlarından tek tıkla özel tekrar testleri üret.';
+        ? 'Tekrar çözerek doğrulayın, defterden otomatik çıksın.'
+        : 'Sınavist PRO: Yanlışlarınızdan tek tıkla özel tekrar testleri üretin.';
 
     return TactileCard(
       backgroundColor: Color.alphaBlend(

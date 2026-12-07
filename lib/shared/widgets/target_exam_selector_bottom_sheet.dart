@@ -157,14 +157,14 @@ class _TargetExamSelectorBottomSheetState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'KPSS Sınav Hedefini Seç',
+                        'KPSS Sınav Hedefini Seçin',
                         style: textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Müfredatın, geri sayım sayacın ve çalışma planın bu seçime göre kurulur.',
+                        'Müfredatınız, geri sayım sayacınız ve çalışma planınız bu seçime göre kurulur.',
                         style: textTheme.bodySmall?.copyWith(
                           color: colorScheme.onSurfaceVariant,
                         ),

@@ -1139,7 +1139,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             title: 'Soru Havuzu Hazırlanıyor',
             description:
                 'Bu testte henüz soru yok. '
-                'Başka bir konuyla devam edebilirsin.',
+                'Başka bir konuyla devam edebilirsiniz.',
             actionLabel: 'Geri Dön',
             onAction: () => Navigator.of(context).maybePop(),
           ),
@@ -1564,8 +1564,8 @@ class _QuestionMetaBar extends StatelessWidget {
                   button: true,
                   toggled: isFlagged,
                   label: isFlagged
-                      ? 'Sorunun işaretini kaldır'
-                      : 'Soruyu tekrar için işaretle',
+                      ? 'Sorunun işaretini kaldırın'
+                      : 'Soruyu tekrar için işaretleyin',
                   child: Tooltip(
                     message: isFlagged
                         ? 'İşareti Kaldır'
@@ -1992,7 +1992,7 @@ class _MistakeNoticeCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  'Bu soru Ana Sayfa > Yanlış Defteri\'ne eklendi. Eksiklerini kapatmak için dilediğin zaman oradan tekrar çözebilirsin.',
+                  'Bu soru Ana Sayfa > Yanlış Defteri\'ne eklendi. Eksiklerinizi kapatmak için dilediğiniz zaman oradan tekrar çözebilirsiniz.',
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                     height: 1.4,

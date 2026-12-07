@@ -145,7 +145,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                _isLogin ? 'Hesabına Giriş Yap' : 'Çalışma Geçmişini Eşitle',
+                _isLogin
+                    ? 'Hesabınıza Giriş Yapın'
+                    : 'Çalışma Geçmişini Eşitle',
                 style: textTheme.headlineSmall?.copyWith(
                   color: colorScheme.onSurface,
                   fontWeight: FontWeight.w700,
@@ -153,7 +155,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                'Çözdüğün testler, analizlerin ve çalışma planın hesabında güvenle saklanır.',
+                'Çözdüğünüz testler, analizleriniz ve çalışma planınız hesabınızda güvenle saklanır.',
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
@@ -362,8 +364,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               },
               child: Text(
                 _isLogin
-                    ? 'Hesabın yok mu? Kayıt Ol'
-                    : 'Zaten hesabın var mı? Giriş Yap',
+                    ? 'Hesabınız yok mu? Kayıt Olun'
+                    : 'Zaten hesabınız var mı? Giriş Yapın',
               ),
             ),
           ],

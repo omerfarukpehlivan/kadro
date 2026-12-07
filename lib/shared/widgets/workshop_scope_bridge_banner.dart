@@ -87,7 +87,7 @@ class WorkshopScopeBridgeBanner extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                '$examTitle için özel atölye havuzu hazırlanıyor; ortak Genel Kültür / Tarih-Coğrafya atölyesiyle pratik yapabilirsin.',
+                '$examTitle için özel atölye havuzu hazırlanıyor; ortak Genel Kültür / Tarih-Coğrafya atölyesiyle pratik yapabilirsiniz.',
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onTertiaryContainer,
                   fontWeight: FontWeight.w600,

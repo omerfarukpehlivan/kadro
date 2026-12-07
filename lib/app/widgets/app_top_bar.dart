@@ -65,7 +65,7 @@ class AppTopBar extends ConsumerWidget implements PreferredSizeWidget {
       actions: [
         // Günlük hedef sayacı (günlük çözülen soru / hedef, tabular rakamlar)
         Tooltip(
-          message: 'Bugünkü soru hedefin (${stats.dailySolvedCount}/$goal)',
+          message: 'Bugünkü soru hedefiniz (${stats.dailySolvedCount}/$goal)',
           child: Semantics(
             label: 'Bugünkü soru hedefi ${stats.dailySolvedCount} bölü $goal',
             child: Container(

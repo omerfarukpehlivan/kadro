@@ -16,12 +16,12 @@ class HomeGreeting {
   /// (ör. `pehlivan.omer`, `aday_2027`).
   static final RegExp _handleLike = RegExp(r'[@._\d]');
 
-  /// Saate göre selam: 05:00–11:59 "Günaydın", 12:00–17:59 "Hoş geldin",
+  /// Saate göre selam: 05:00–11:59 "Günaydın", 12:00–17:59 "Hoş geldiniz",
   /// 18:00–04:59 "İyi akşamlar".
   static String salutationFor(DateTime time) {
     final hour = time.hour;
     if (hour >= 5 && hour < 12) return 'Günaydın';
-    if (hour >= 12 && hour < 18) return 'Hoş geldin';
+    if (hour >= 12 && hour < 18) return 'Hoş geldiniz';
     return 'İyi akşamlar';
   }
 

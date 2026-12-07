@@ -126,17 +126,17 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   };
 
   String get _stepTitle => switch (_step) {
-    0 => 'Hangi KPSS Sınavına Gireceksin?',
-    1 => 'Günde Kaç Dakika Ayırabilirsin?',
-    _ => 'Hedef Puan & Öncelikli Dersin',
+    0 => 'Hangi KPSS Sınavına Gireceksiniz?',
+    1 => 'Günde Kaç Dakika Ayırabilirsiniz?',
+    _ => 'Hedef Puan & Öncelikli Dersiniz',
   };
 
   String get _stepSubtitle => _isExpressMode
-      ? 'Sınavını seçip hemen başlayabilirsin. Çalışma süreni ve öncelikli dersini istediğin zaman Plan veya Profil sekmesinden değiştirebilirsin.'
+      ? 'Sınavınızı seçip hemen başlayabilirsiniz. Çalışma sürenizi ve öncelikli dersinizi istediğiniz zaman Plan veya Profil sekmesinden değiştirebilirsiniz.'
       : switch (_step) {
-          0 => 'Sınavına kalan güne göre tüm test, bilgi kartı ve çalışma planını otomatik kuracağız.',
-          1 => '5 sabit tempodan birini seç; sınav tarihine göre yetişme durumunu sol panelden canlı takip et.',
-          _ => 'Günlük görev listeni oluştururken öncelik vereceğimiz dersi ve puan hedefini belirle.',
+          0 => 'Sınavınıza kalan güne göre tüm test, bilgi kartı ve çalışma planınızı otomatik kuracağız.',
+          1 => '5 sabit tempodan birini seçin; sınav tarihine göre yetişme durumunuzu sol panelden canlı takip edin.',
+          _ => 'Günlük görev listenizi oluştururken öncelik vereceğimiz dersi ve puan hedefinizi belirleyin.',
         };
 
   @override
@@ -526,7 +526,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                               const SizedBox(width: 10),
                               Expanded(
                                 child: Text(
-                                  'Varsayılan tempo: ${_selectedPace.estimatedMinutesPerDay} Dk / gün (${_selectedPace.dailyGoalQuestions} soru). İstersen özelleştirebilirsin.',
+                                  'Varsayılan tempo: ${_selectedPace.estimatedMinutesPerDay} Dk / gün (${_selectedPace.dailyGoalQuestions} soru). İsterseniz özelleştirebilirsiniz.',
                                   style: textTheme.bodySmall?.copyWith(
                                     color: colorScheme.onSurfaceVariant,
                                   ),
@@ -829,7 +829,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Hedef KPSS Puanın',
+              'Hedef KPSS Puanınız',
               style: textTheme.titleSmall?.copyWith(
                 color: colorScheme.onSurface,
                 fontWeight: FontWeight.w700,
@@ -887,7 +887,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             ),
             const SizedBox(height: 20),
             Text(
-              'Öncelikli Odak Dersin',
+              'Öncelikli Odak Dersiniz',
               style: textTheme.titleSmall?.copyWith(
                 color: colorScheme.onSurface,
                 fontWeight: FontWeight.w700,

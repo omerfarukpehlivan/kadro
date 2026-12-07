@@ -155,7 +155,7 @@ class _StatsTrendChartCardState extends State<StatsTrendChartCard> {
           ),
           const SizedBox(height: 8),
           Text(
-            hasAnySession ? 'Bu aralıkta tamamlanan oturum bulunmuyor.' : 'İlk testini çözdüğünde net ve doğruluk trendin burada çizilecek.',
+            hasAnySession ? 'Bu aralıkta tamamlanan oturum bulunmuyor.' : 'İlk testinizi çözdüğünüzde net ve doğruluk trendiniz burada çizilecek.',
             textAlign: TextAlign.center,
             style: textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurfaceVariant,

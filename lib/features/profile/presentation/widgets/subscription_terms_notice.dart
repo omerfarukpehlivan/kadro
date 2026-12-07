@@ -34,8 +34,8 @@ class SubscriptionTermsNotice extends StatelessWidget {
         : 'Google Play Store > Ödemeler ve abonelikler > Abonelikler';
     final effectivePrice =
         (localizedPrice != null && localizedPrice.trim().isNotEmpty)
-            ? localizedPrice.trim()
-            : plan.priceText.split(' /').first;
+        ? localizedPrice.trim()
+        : plan.priceText.split(' /').first;
     switch (plan) {
       case SubscriptionPlan.monthly:
       case SubscriptionPlan.yearly:
@@ -43,8 +43,8 @@ class SubscriptionTermsNotice extends StatelessWidget {
         return 'Ödeme, satın alma onayıyla $store hesabınızdan alınır. '
             'Abonelik her $period $effectivePrice olarak '
             'otomatik yenilenir; dönem bitiminden en az 24 saat önce iptal '
-            'edilmezse yeni dönem ücretlendirilir. İstediğin zaman '
-            '$cancelPath menüsünden iptal edebilirsin.';
+            'edilmezse yeni dönem ücretlendirilir. İstediğiniz zaman '
+            '$cancelPath menüsünden iptal edebilirsiniz.';
       case SubscriptionPlan.lifetime:
         return 'Tek seferlik ödemedir ($effectivePrice) ve otomatik yenilenmez. Ödeme, satın '
             'alma onayıyla $store hesabınızdan alınır; PRO erişimi hedef '

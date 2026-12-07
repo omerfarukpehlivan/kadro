@@ -107,7 +107,7 @@ class PracticeHubScreen extends ConsumerWidget {
             child: _PrimaryPracticeTile(
               meta: '10–20 SORU',
               title: 'Konu testi',
-              description: 'Bir konu seç, açıklamalı test çöz.',
+              description: 'Bir konu seçin, açıklamalı test çözün.',
               isHighlighted: true,
               onTap: () => _showLessonSelectorSheet(context),
             ),
@@ -162,7 +162,7 @@ class PracticeHubScreen extends ConsumerWidget {
             icon: PhosphorIconsFill.bookmarks,
             accentColor: colorScheme.error,
             title: 'Yanlış defteri',
-            subtitle: 'Hata yaptığın soruları tekrar çöz.',
+            subtitle: 'Hata yaptığınız soruları tekrar çözün.',
             onTap: () {
               Navigator.of(
                 context,
@@ -175,7 +175,7 @@ class PracticeHubScreen extends ConsumerWidget {
             icon: PhosphorIconsFill.puzzlePiece,
             accentColor: colorScheme.secondary,
             title: 'Kavram Eşleştirme',
-            subtitle: 'Tarih, Coğrafya ve Vatandaşlık terimlerini eşleştir.',
+            subtitle: 'Tarih, Coğrafya ve Vatandaşlık terimlerini eşleştirin.',
             onTap: () {
               Navigator.of(context, rootNavigator: true).push(
                 MaterialPageRoute(builder: (_) => const ConceptMatchScreen()),
@@ -192,7 +192,7 @@ class PracticeHubScreen extends ConsumerWidget {
         accentColor: colorScheme.secondary,
         title: 'Harita Atölyesi',
         meta: '81 İl & Havzalar',
-        description: 'İlleri, maden havzalarını ve tarım bölgelerini haritada dokunarak bul.',
+        description: 'İlleri, maden havzalarını ve tarım bölgelerini haritada dokunarak bulun.',
         onTap: () {
           Navigator.of(context, rootNavigator: true).push(
             MaterialPageRoute(builder: (_) => const MapPracticeHubScreen()),
@@ -216,7 +216,7 @@ class PracticeHubScreen extends ConsumerWidget {
         accentColor: colorScheme.primary,
         title: 'Puan Hesapla',
         meta: 'P3 · P93 · P94 & Son 3 Yıl',
-        description: 'Netlerini gir; P3, P93, P94 puanını ve son 3 KPSS sınavında kaç puan alacağını karşılaştır.',
+        description: 'Netlerinizi girin; P3, P93, P94 puanınızı ve son 3 KPSS sınavında kaç puan alacağınızı karşılaştırın.',
         onTap: () {
           Navigator.of(context, rootNavigator: true).push(
             MaterialPageRoute(
@@ -230,7 +230,7 @@ class PracticeHubScreen extends ConsumerWidget {
         accentColor: colorScheme.error,
         title: 'Aylık Güncel Bülten',
         meta: 'Mayıs · Haziran · Temmuz',
-        description: 'Ay ay güncel gelişmeleri, ÖSYM soru ipuçlarını oku ve 10 soruluk mini testle pekiştir.',
+        description: 'Ay ay güncel gelişmeleri, ÖSYM soru ipuçlarını okuyun ve 10 soruluk mini testle pekiştirin.',
         onTap: () {
           Navigator.of(context, rootNavigator: true).push(
             MaterialPageRoute(builder: (_) => const CurrentAffairsScreen()),

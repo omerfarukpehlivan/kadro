@@ -30,7 +30,7 @@ void main() {
 
         // 1. Hero sahnesi doğrulaması
         expect(find.byKey(const ValueKey('home_greeting')), findsOneWidget);
-        expect(find.text('Bugünkü hedefin'), findsOneWidget);
+        expect(find.text('Bugünkü hedefiniz'), findsOneWidget);
 
         // Ana sayfada hero alanında TuğrulAvatar bulunur
         expect(find.byType(TugrulAvatar), findsOneWidget);

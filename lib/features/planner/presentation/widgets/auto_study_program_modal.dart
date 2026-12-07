@@ -147,8 +147,8 @@ class _AutoStudyProgramModalState extends ConsumerState<AutoStudyProgramModal> {
 
     final isPaceChanged = hasActive && oldPace != _selectedPace;
     final snackText = isPaceChanged
-        ? '${_selectedPace.label} temposuna uyarlandı. İlerlemen korundu!'
-        : '${_selectedSelection.shortTitle} için ${_selectedPace.label} programın kuruldu.';
+        ? '${_selectedPace.label} temposuna uyarlandı. İlerlemeniz korundu!'
+        : '${_selectedSelection.shortTitle} için ${_selectedPace.label} programınız kuruldu.';
 
     messenger?.showSnackBar(
       SnackBar(
@@ -238,7 +238,7 @@ class _AutoStudyProgramModalState extends ConsumerState<AutoStudyProgramModal> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Sınavına ve günlük ayırdığın süreye göre gerçek içerik planı.',
+                      'Sınavınıza ve günlük ayırdığınız süreye göre gerçek içerik planı.',
                       style: textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),

@@ -201,7 +201,7 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text(
-                            'Sonuç metni panoya kopyalandı. İstediğin yerde paylaşabilirsin.',
+                            'Sonuç metni panoya kopyalandı. İstediğiniz yerde paylaşabilirsiniz.',
                           ),
                         ),
                       );
@@ -395,8 +395,8 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
               const SizedBox(height: 2),
               Text(
                 result.successRate >= 70
-                    ? 'Güçlü bir performans çıkardın; yanlışlarını inceleyebilirsin.'
-                    : 'Yanlış yaptığın sorular Yanlış Defteri listesine eklendi.',
+                    ? 'Güçlü bir performans çıkardınız; yanlışlarınızı inceleyebilirsiniz.'
+                    : 'Yanlış yaptığınız sorular Yanlış Defteri listesine eklendi.',
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
@@ -550,7 +550,7 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
               padding: const EdgeInsets.symmetric(vertical: 14),
             ),
             icon: const PhosphorIcon(PhosphorIconsBold.house, size: 18),
-            label: const Text('Günü Tamamladın! Ana Sayfaya Dön'),
+            label: const Text('Günü Tamamladınız! Ana Sayfaya Dön'),
           ),
           const SizedBox(height: 8),
           if (result.wrongCount > 0) ...[
@@ -750,8 +750,8 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
                                     const SizedBox(height: 10),
                                     Text(
                                       result.wrongCount > 0
-                                          ? 'Bu oturumda ${result.wrongCount} yanlış ve ${result.emptyCount} boş soru oluştu. Yanlış Defteri üzerinden hatalı sorularını hemen tekrar çözerek net kaybını kalıcı kazanca çevirebilirsin.'
-                                          : 'Harika gidiyorsun! Sıfır hatayla tamamladığın bu oturumu Bilgi Kartları ile pekiştirerek kalıcılığı artırabilirsin.',
+                                          ? 'Bu oturumda ${result.wrongCount} yanlış ve ${result.emptyCount} boş soru oluştu. Yanlış Defteri üzerinden hatalı sorularınızı hemen tekrar çözerek net kaybını kalıcı kazanca çevirebilirsiniz.'
+                                          : 'Harika gidiyorsunuz! Sıfır hatayla tamamladığınız bu oturumu Bilgi Kartları ile pekiştirerek kalıcılığı artırabilirsiniz.',
                                       style: textTheme.bodySmall?.copyWith(
                                         color: colorScheme.onSurfaceVariant,
                                         height: 1.45,
@@ -849,7 +849,7 @@ class _NetScoreCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Net Puanın',
+                  'Net Puanınız',
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: colorScheme.onPrimaryContainer,
                   ),
@@ -1341,8 +1341,8 @@ class _DailyFlowBanner extends StatelessWidget {
                     const SizedBox(height: 3),
                     Text(
                       hasNext
-                          ? 'Sırada ${nextTask!.title} görevi seni bekliyor.'
-                          : 'Gün $cycleDay için planlanan tüm görevleri tamamladın!',
+                          ? 'Sırada ${nextTask!.title} görevi sizi bekliyor.'
+                          : 'Gün $cycleDay için planlanan tüm görevleri tamamladınız!',
                       style: textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                         height: 1.35,

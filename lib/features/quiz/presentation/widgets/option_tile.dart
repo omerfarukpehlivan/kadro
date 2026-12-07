@@ -201,7 +201,7 @@ class OptionTile extends StatelessWidget {
                             maxHeight: 48,
                             child: IconButton(
                               tooltip: isEliminated
-                                  ? '$label şıkkının elemesini kaldır'
+                                  ? '$label şıkkının elemesini kaldırın'
                                   : '$label şıkkını ele (üstü çiz)',
                               key: ValueKey('option_eliminate_$label'),
                               onPressed: onToggleEliminate,

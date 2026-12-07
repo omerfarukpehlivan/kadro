@@ -34,7 +34,7 @@ void main() {
         // 2. Başlangıçta Gün 1'deyiz ve sonraki güne geçiş alanı henüz görünmemeli
         expect(find.text('Gün 1'), findsOneWidget);
         expect(
-          find.textContaining('Günü Tamamladın! Sonraki Güne Geç'),
+          find.textContaining('Günü Tamamladınız! Sonraki Güne Geç'),
           findsNothing,
         );
         expect(
@@ -62,12 +62,12 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(
-          find.textContaining('Günü Tamamladın! Sonraki Güne Geç (Gün 2)'),
+          find.textContaining('Günü Tamamladınız! Sonraki Güne Geç (Gün 2)'),
           findsOneWidget,
         );
 
         await tester.tap(
-          find.textContaining('Günü Tamamladın! Sonraki Güne Geç (Gün 2)'),
+          find.textContaining('Günü Tamamladınız! Sonraki Güne Geç (Gün 2)'),
         );
         await tester.pumpAndSettle();
 

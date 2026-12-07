@@ -88,7 +88,7 @@ class WeeklyPlannerCalendarGrid extends StatelessWidget {
               ),
               if (onToggleWeekday != null)
                 Text(
-                  'Güne dokunarak dinlenme günü seçebilirsin',
+                  'Güne dokunarak dinlenme günü seçebilirsiniz',
                   style: textTheme.labelSmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),

@@ -44,11 +44,11 @@ void main() {
     'Reklam tercihleri girişi yalnızca UMP gerekli dediğinde görünür',
     (tester) async {
       await tester.pumpWidget(host(const AdPrivacyOptionsTile()));
-      expect(find.text('Reklam tercihlerini değiştir'), findsNothing);
+      expect(find.text('Reklam tercihlerinizi değiştirin'), findsNothing);
 
       AdService.privacyOptionsRequired.value = true;
       await tester.pump();
-      expect(find.text('Reklam tercihlerini değiştir'), findsOneWidget);
+      expect(find.text('Reklam tercihlerinizi değiştirin'), findsOneWidget);
     },
   );
 

@@ -113,7 +113,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(AuthScreen), findsOneWidget);
-        expect(find.text('Hesabına Giriş Yap'), findsOneWidget);
+        expect(find.text('Hesabınıza Giriş Yapın'), findsOneWidget);
         expect(find.text('E-posta veya Kullanıcı Adı'), findsOneWidget);
         expect(find.text('Şifre (En az 6 karakter)'), findsOneWidget);
 

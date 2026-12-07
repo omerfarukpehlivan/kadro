@@ -154,7 +154,7 @@ void main() {
           // Alt sayfa kapandı mı ve teşekkür mesajı çıktı mı?
           expect(find.byType(ReportQuestionBottomSheet), findsNothing);
           expect(
-            find.text('Bildirimin için teşekkürler. Soru incelemeye alındı.'),
+            find.text('Bildiriminiz için teşekkürler. Soru incelemeye alındı.'),
             findsOneWidget,
           );
         },
@@ -205,10 +205,10 @@ void main() {
           );
           await tester.pumpAndSettle();
 
-          expect(find.text('Bildirdiğin Sorular'), findsOneWidget);
+          expect(find.text('Bildirdiğiniz Sorular'), findsOneWidget);
           expect(find.text('Coğrafya · Türkiye Dağları'), findsOneWidget);
           expect(find.text('Cevap anahtarı hatalı'), findsOneWidget);
-          expect(find.text('Notun: "Şıklar karışmış."'), findsOneWidget);
+          expect(find.text('Notunuz: "Şıklar karışmış."'), findsOneWidget);
         },
       );
     },

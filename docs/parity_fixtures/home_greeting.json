@@ -3,8 +3,8 @@
   "salutations": [
     { "hour": 5, "minute": 0, "expected": "Günaydın" },
     { "hour": 11, "minute": 59, "expected": "Günaydın" },
-    { "hour": 12, "minute": 0, "expected": "Hoş geldin" },
-    { "hour": 17, "minute": 59, "expected": "Hoş geldin" },
+    { "hour": 12, "minute": 0, "expected": "Hoş geldiniz" },
+    { "hour": 17, "minute": 59, "expected": "Hoş geldiniz" },
     { "hour": 18, "minute": 0, "expected": "İyi akşamlar" },
     { "hour": 23, "minute": 30, "expected": "İyi akşamlar" },
     { "hour": 0, "minute": 0, "expected": "İyi akşamlar" },
@@ -29,6 +29,6 @@
   "greetings": [
     { "hour": 21, "minute": 15, "displayName": "Ömer Faruk", "expected": "İyi akşamlar, Ömer" },
     { "hour": 8, "minute": 0, "displayName": "Memur Adayı", "expected": "Günaydın" },
-    { "hour": 14, "minute": 0, "displayName": null, "expected": "Hoş geldin" }
+    { "hour": 14, "minute": 0, "displayName": null, "expected": "Hoş geldiniz" }
   ]
 }

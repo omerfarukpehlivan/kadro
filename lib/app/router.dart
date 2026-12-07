@@ -232,8 +232,8 @@ GoRouter createAppRouter({String initialLocation = '/'}) {
       body: EmptyStateView(
         icon: PhosphorIconsRegular.compass,
         mascotMood: TugrulMood.notFound,
-        title: 'Aradığın sayfa burada değil',
-        description: 'Bağlantı değişmiş veya kaldırılmış olabilir. Ana sayfaya dönerek çalışmana devam edebilirsin.',
+        title: 'Aradığınız sayfa burada değil',
+        description: 'Bağlantı değişmiş veya kaldırılmış olabilir. Ana sayfaya dönerek çalışmanıza devam edebilirsiniz.',
         actionLabel: 'Ana sayfaya dön',
         onAction: () => context.go('/'),
       ),

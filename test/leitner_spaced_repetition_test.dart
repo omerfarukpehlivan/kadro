@@ -232,7 +232,7 @@ void main() {
           await tester.pumpAndSettle();
 
           expect(
-            find.text('Bugün Tekrar Etmen Gereken 1 Soru'),
+            find.text('Bugün Tekrar Etmeniz Gereken 1 Soru'),
             findsOneWidget,
           );
           expect(find.textContaining('Kutu 1 · 1g'), findsOneWidget);
@@ -324,7 +324,7 @@ void main() {
     );
 
     testWidgets(
-      'HomeScreen üzerinde vadesi gelen soru/kart varsa Bugün Tekrar Etmen Gereken banner görünür',
+      'HomeScreen üzerinde vadesi gelen soru/kart varsa Bugün Tekrar Etmeniz Gereken banner görünür',
       (WidgetTester tester) async {
         tester.view.physicalSize = const Size(1280, 800);
         tester.view.devicePixelRatio = 1.0;
@@ -360,7 +360,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text('Bugün Tekrar Etmen Gereken 2 Öğe'), findsOneWidget);
+        expect(find.text('Bugün Tekrar Etmeniz Gereken 2 Öğe'), findsOneWidget);
         expect(find.text('Sorular (1)'), findsOneWidget);
         expect(find.text('Kartlar (1)'), findsOneWidget);
         expect(tester.takeException(), isNull);

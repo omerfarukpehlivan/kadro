@@ -52,30 +52,30 @@ extension StudyTipCategoryExtension on StudyTipCategory {
       case StudyTipCategory.home:
         return const [
           'KPSS Genel Kültür testinde toplam 60 soru sorulur (Tarih 27, Coğrafya 18, Vatandaşlık 9, Güncel Bilgiler 6) ve 65 dakika süre verilir.',
-          'Net hesabında 4 yanlış 1 doğruyu götürür. Emin olmadığın soruları boş bırakmak toplam netini korur.',
-          'Ana sayfadaki çalışma planlayıcısı ve hedef sınav geri sayımıyla günlük soru hedeflerini takip edebilirsin.',
-          'Pratik sekmesinden konu testi, bilgi kartları, yanlış defteri ve hızlı doğru/yanlış alıştırmalarına erişebilirsin.',
+          'Net hesabında 4 yanlış 1 doğruyu götürür. Emin olmadığınız soruları boş bırakmak toplam netinizi korur.',
+          'Ana sayfadaki çalışma planlayıcısı ve hedef sınav geri sayımıyla günlük soru hedeflerinizi takip edebilirsiniz.',
+          'Pratik sekmesinden konu testi, bilgi kartları, yanlış defteri ve hızlı doğru/yanlış alıştırmalarına erişebilirsiniz.',
         ];
       case StudyTipCategory.victory:
         return const [
-          'Bu ekranda çözdüğün testin doğru, yanlış, boş sayılarını ve 4 yanlış 1 doğru kuralına göre hesaplanan netini görürsün.',
-          'Testte yanlış yaptığın sorular otomatik olarak Yanlış Defteri listesine eklenir; dilediğinde oradan tekrar çözebilirsin.',
-          'Paylaş butonu ile sonucunu sade özet kartı biçiminde kopyalayıp paylaşabilirsin.',
-          'Tamamladığın her test çalışma istatistiklerine ve haftalık sıralamaya işlenir.',
+          'Bu ekranda çözdüğünüz testin doğru, yanlış, boş sayılarını ve 4 yanlış 1 doğru kuralına göre hesaplanan netinizi görürsünüz.',
+          'Testte yanlış yaptığınız sorular otomatik olarak Yanlış Defteri listesine eklenir; dilediğinizde oradan tekrar çözebilirsiniz.',
+          'Paylaş butonu ile sonucunuzu sade özet kartı biçiminde kopyalayıp paylaşabilirsiniz.',
+          'Tamamladığınız her test çalışma istatistiklerine ve haftalık sıralamaya işlenir.',
         ];
       case StudyTipCategory.mistakes:
         return const [
-          'Testlerde yanlış işaretlediğin her soru otomatik olarak bu havuza kaydedilir.',
-          'Yanlış defterindeki bir soruyu tekrar çözdüğünde doğru yaparsan soru listeden otomatik olarak çıkar.',
-          'Üstteki ders filtrelerinden yalnızca Tarih, Coğrafya, Vatandaşlık veya Güncel Bilgiler yanlışlarını ayırıp çözebilirsin.',
+          'Testlerde yanlış işaretlediğiniz her soru otomatik olarak bu havuza kaydedilir.',
+          'Yanlış defterindeki bir soruyu tekrar çözdüğünüzde doğru yaparsanız soru listeden otomatik olarak çıkar.',
+          'Üstteki ders filtrelerinden yalnızca Tarih, Coğrafya, Vatandaşlık veya Güncel Bilgiler yanlışlarını ayırıp çözebilirsiniz.',
           'Çözüm açıklamalarındaki ÖSYM Çeldirici Tuzağı bölümü, adayların en sık düştüğü yanıltıcı şıkkı gösterir.',
         ];
       case StudyTipCategory.pro:
         return const [
           'Sınavist PRO günlük 30 soru sınırını kaldırarak tüm ders ve denemelerde sınırsız çözüm imkânı sunar.',
-          'Çevrimdışı indirme ile konu testlerini ve denemeleri internetsiz ortamlarda çözebilirsin.',
+          'Çevrimdışı indirme ile konu testlerini ve denemeleri internetsiz ortamlarda çözebilirsiniz.',
           'Reklamsız akışta kesintisiz odaklanma ve detaylı çeldirici analizleri açılır.',
-          'Bulut eşitleme ile tüm test geçmişin ve yanlış defterin hesabınla güvende kalır.',
+          'Bulut eşitleme ile tüm test geçmişiniz ve yanlış defteriniz hesabınızla güvende kalır.',
         ];
       case StudyTipCategory.history:
         return const [
@@ -89,49 +89,49 @@ extension StudyTipCategoryExtension on StudyTipCategory {
           'Genel Kültür testindeki 60 sorunun 18\'i (%30) Coğrafya dersinden sorulur.',
           'Türkiye\'nin Coğrafi Konumu, Yer Şekilleri, İklimi ve Su-Toprak-Bitki varlığı (~7-8 soru) fiziki bölümü oluşturur.',
           'Türkiye\'de Nüfus ve Yerleşme (~3 soru) ile Tarım, Hayvancılık, Madenler, Sanayi ve Ulaşım (~7-8 soru) beşeri-ekonomik konuları kapsar.',
-          'Tüm konulardaki testleri tamamladığında ders ilerlemen eksiksiz olarak işaretlenir.',
+          'Tüm konulardaki testleri tamamladığınızda ders ilerlemeniz eksiksiz olarak işaretlenir.',
         ];
       case StudyTipCategory.citizenship:
         return const [
           'Genel Kültür testindeki 60 sorunun 9\'u (%15) Vatandaşlık ve Anayasa bilgisinden gelir.',
           'Temel Hukuk Kavramları (2-3 soru), 1982 Anayasası, Temel Haklar, Yasama, Yürütme ve Yargı (4-5 soru) ana başlıklardır.',
           'Son 2-3 soru İdare Hukuku (Merkezi/Yerinden Yönetim ve Devlet Memurluğu) konularından çıkar.',
-          'Karıştırdığın hukuki kavramları Pratik sekmesindeki bilgi kartlarıyla hızlıca tekrar edebilirsin.',
+          'Karıştırdığınız hukuki kavramları Pratik sekmesindeki bilgi kartlarıyla hızlıca tekrar edebilirsiniz.',
         ];
       case StudyTipCategory.current:
         return const [
           'Genel Kültür testinin son 6 sorusu (%10) Güncel Bilgiler ve sosyoekonomik gelişmelerden oluşur.',
           'Türkiye ve dünya gündemi, uluslararası kuruluşlar (BM, NATO, Türk Devletleri Teşkilatı) ve önemli zirveler sorulur.',
           'Kültür, sanat, edebiyat, bilim-teknoloji hamleleri, UNESCO Miras Listesi ve spor başarıları da kapsam içindedir.',
-          'Güncel Bilgiler 6 alt başlığa ayrılır; hızlı tekrar için bilgi kartlarını kullanabilirsin.',
+          'Güncel Bilgiler 6 alt başlığa ayrılır; hızlı tekrar için bilgi kartlarını kullanabilirsiniz.',
         ];
       case StudyTipCategory.practice:
         return const [
-          'Bu ekranda klasik test dışında bilgi kartları, kavram eşleştirme, harita atölyesi ve hızlı tekrar modlarına ulaşabilirsin.',
+          'Bu ekranda klasik test dışında bilgi kartları, kavram eşleştirme, harita atölyesi ve hızlı tekrar modlarına ulaşabilirsiniz.',
           'Bilgi kartları ve kavram eşleştirme tahtası özellikle tarih ve anayasa terimlerini pekiştirir.',
-          '60 Saniyede Doğru / Yanlış ile hız kazanabilir, ÖSYM Çeldirici Avı ile sık düşülen tuzakları görebilirsin.',
-          'KPSS Puan Hesaplama aracıyla farklı sınav türleri için tahmini net ve puanını anında hesaplayabilirsin.',
+          '60 Saniyede Doğru / Yanlış ile hız kazanabilir, ÖSYM Çeldirici Avı ile sık düşülen tuzakları görebilirsiniz.',
+          'KPSS Puan Hesaplama aracıyla farklı sınav türleri için tahmini net ve puanınızı anında hesaplayabilirsiniz.',
         ];
       case StudyTipCategory.exams:
         return const [
           'Gerçek KPSS Genel Kültür oturumunda 60 soru (27 Tarih, 18 Coğrafya, 9 Vatandaşlık, 6 Güncel) için 65 dakika verilir.',
           'Süreli deneme başlatıldığında üstte geri sayım çalışır; bitimde 4 yanlış 1 doğru düşülerek net hesaplanır.',
-          'Tam 65 dakikalık deneme dışında 40 dakikalık kamp ve 15 dakikalık kısa mola denemeleri de çözebilirsin.',
-          'Tamamlanan denemelerin üzerinde son yaptığın net değeri gösterilir.',
+          'Tam 65 dakikalık deneme dışında 40 dakikalık kamp ve 15 dakikalık kısa mola denemeleri de çözebilirsiniz.',
+          'Tamamlanan denemelerin üzerinde son yaptığınız net değeri gösterilir.',
         ];
       case StudyTipCategory.stats:
         return const [
-          'Bu ekranda çözdüğün tüm soruların ders bazlı doğruluk oranlarını ve soru başına ortalama süreni görürsün.',
-          'Başarı oranına göre derslerin Kritik (<%50), Gelişiyor (%50-79) ve Usta (%80+) olarak gruplanır.',
-          'Çözülen Testler Arşivi bölümünden geçmiş oturumlarının doğru, yanlış ve net dökümünü açabilirsin.',
-          'Topladığın çalışma puanlarıyla haftalık lig sıralamasındaki yerini takip edebilirsin.',
+          'Bu ekranda çözdüğünüz tüm soruların ders bazlı doğruluk oranlarını ve soru başına ortalama sürenizi görürsünüz.',
+          'Başarı oranına göre dersleriniz Kritik (<%50), Gelişiyor (%50-79) ve Usta (%80+) olarak gruplanır.',
+          'Çözülen Testler Arşivi bölümünden geçmiş oturumlarınızın doğru, yanlış ve net dökümünü açabilirsiniz.',
+          'Topladığınız çalışma puanlarıyla haftalık lig sıralamasındaki yerinizi takip edebilirsiniz.',
         ];
       case StudyTipCategory.streak:
         return const [
-          'Her gün en az 1 soru çözdüğünde günlük çalışma serin kesintisiz devam eder.',
-          'Profil ekranından günlük soru hedefini (30, 50 veya 100 soru) çalışma tempona göre değiştirebilirsin.',
-          'Ana sayfadaki hatırlatıcılar o gün kalan soru sayını ve bekleyen çalışma görevlerini özetler.',
-          'En çok yanlış yaptığın ders otomatik belirlenir ve ana sayfada 10 soruluk güçlendirme testi önerilir.',
+          'Her gün en az 1 soru çözdüğünüzde günlük çalışma seriniz kesintisiz devam eder.',
+          'Profil ekranından günlük soru hedefinizi (30, 50 veya 100 soru) çalışma temponuza göre değiştirebilirsiniz.',
+          'Ana sayfadaki hatırlatıcılar o gün kalan soru sayınızı ve bekleyen çalışma görevlerini özetler.',
+          'En çok yanlış yaptığınız ders otomatik belirlenir ve ana sayfada 10 soruluk güçlendirme testi önerilir.',
         ];
     }
   }

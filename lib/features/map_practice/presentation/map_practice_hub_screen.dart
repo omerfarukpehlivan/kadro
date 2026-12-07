@@ -61,7 +61,7 @@ class MapPracticeHubScreen extends ConsumerWidget {
     AdaptiveOverlay.showModal<void>(
       context: context,
       title: 'Dilsiz Harita Antrenman Modu',
-      subtitle: 'Nasıl pratik yapmak istersin?',
+      subtitle: 'Nasıl pratik yapmak istersiniz?',
       dialogMaxWidth: 500,
       showMobileHeader: true,
       builder: (ctx) {
@@ -75,7 +75,7 @@ class MapPracticeHubScreen extends ConsumerWidget {
                 _ModeTile(
                   icon: PhosphorIconsRegular.handPointing,
                   title: 'Haritada İle Dokun (Zor)',
-                  subtitle: 'Ekranda ilin adı yazar, sen Türkiye haritasında o ile dokunursun.',
+                  subtitle: 'Ekranda ilin adı yazar, siz Türkiye haritasında o ile dokunursunuz.',
                   color: Theme.of(context).colorScheme.primary,
                   onTap: () {
                     Navigator.of(ctx).pop();
@@ -91,7 +91,7 @@ class MapPracticeHubScreen extends ConsumerWidget {
                 _ModeTile(
                   icon: PhosphorIconsRegular.target,
                   title: 'Parlayan İli Tanı (Çoktan Seçmeli)',
-                  subtitle: 'Haritada rastgele bir il parlar, sen 4 seçenek arasından doğru ili seçersin.',
+                  subtitle: 'Haritada rastgele bir il parlar, siz 4 seçenek arasından doğru ili seçersiniz.',
                   color: Theme.of(context).colorScheme.tertiary,
                   onTap: () {
                     Navigator.of(ctx).pop();
@@ -164,7 +164,7 @@ class MapPracticeHubScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 3),
                           Text(
-                            'Madenler, tarım ürünleri, sınır kapıları ve yer şekillerini harita üzerinden pekiştir.',
+                            'Madenler, tarım ürünleri, sınır kapıları ve yer şekillerini harita üzerinden pekiştirin.',
                             style: Theme.of(context).textTheme.bodySmall
                                 ?.copyWith(color: colorScheme.onSurfaceVariant),
                           ),
@@ -229,7 +229,7 @@ class MapPracticeHubScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Haritada rastgele parlayan illeri tanı veya istenen ili haritada dokunarak bul.',
+                            'Haritada rastgele parlayan illeri tanıyın veya istenen ili haritada dokunarak bulun.',
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.colorScheme.onSurfaceVariant,
                               height: 1.35,

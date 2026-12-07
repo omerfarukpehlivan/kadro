@@ -106,7 +106,7 @@ class _ScratchpadWorkspaceState extends State<ScratchpadWorkspace> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text(
-          'Kalem algılandı: parmak ve avuç dokunuşları artık çizmez. ⋯ menüsünden değiştirebilirsin.',
+          'Kalem algılandı: parmak ve avuç dokunuşları artık çizmez. ⋯ menüsünden değiştirebilirsiniz.',
         ),
         duration: Duration(seconds: 5),
       ),

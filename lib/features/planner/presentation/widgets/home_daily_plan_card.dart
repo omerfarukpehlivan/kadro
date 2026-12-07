@@ -190,7 +190,7 @@ class HomeDailyPlanCard extends ConsumerWidget {
               label: Text(
                 planner.isViewingPastDay
                     ? 'Sıradaki Güne Dön (Gün ${planner.cycleDay + 1}) →'
-                    : 'Günü Tamamladın! Sonraki Güne Geç (Gün ${planner.cycleDay + 1}) →',
+                    : 'Günü Tamamladınız! Sonraki Güne Geç (Gün ${planner.cycleDay + 1}) →',
                 softWrap: true,
                 textAlign: TextAlign.center,
               ),

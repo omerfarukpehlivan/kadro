@@ -33,7 +33,8 @@ class KadroErrorState extends StatelessWidget {
     super.key,
     this.mascotMood = TugrulMood.coach,
     this.title = 'Bağlantı Kurulamadı',
-    this.description = 'İnternet bağlantını kontrol edip tekrar dener misin?',
+    this.description =
+        'İnternet bağlantınızı kontrol edip tekrar dener misiniz?',
     this.retryLabel = 'Tekrar Dene',
     this.onRetry,
     this.secondaryActionLabel,
@@ -45,7 +46,7 @@ class KadroErrorState extends StatelessWidget {
     super.key,
     this.mascotMood = TugrulMood.notFound,
     this.title = 'Bir Sorun Oluştu',
-    this.description = 'İçerik yüklenirken beklenmeyen bir hata meydana geldi. Lütfen tekrar dene.',
+    this.description = 'İçerik yüklenirken beklenmeyen bir hata meydana geldi. Lütfen tekrar deneyin.',
     this.retryLabel = 'Tekrar Dene',
     this.onRetry,
     this.secondaryActionLabel,

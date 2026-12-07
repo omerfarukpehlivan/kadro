@@ -69,7 +69,7 @@ class _LessonTopicsScreenState extends ConsumerState<LessonTopicsScreen> {
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('${lesson.name} konuları cihazına indiriliyor...'),
+        content: Text('${lesson.name} konuları cihazınıza indiriliyor...'),
       ),
     );
 
@@ -189,7 +189,7 @@ class _LessonTopicsScreenState extends ConsumerState<LessonTopicsScreen> {
                     Text(
                       isSplitPane
                           ? 'Soldan ünite seçin, sağ panelde konu testlerine hemen başlayın.'
-                          : 'Üniteleri sırayla aç veya doğrudan test çözmeye başla.',
+                          : 'Üniteleri sırayla açın veya doğrudan test çözmeye başlayın.',
                       style: textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),

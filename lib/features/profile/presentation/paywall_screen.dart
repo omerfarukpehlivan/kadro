@@ -86,7 +86,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Hoş geldin hediyesi şu an tanımlanamadı.'),
+          content: Text('Hoş geldiniz hediyesi şu an tanımlanamadı.'),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -122,7 +122,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'Bugünkü ödüllü reklam hakkına ulaştın veya biraz beklemen gerekiyor.',
+            'Bugünkü ödüllü reklam hakkına ulaştınız veya biraz beklemeniz gerekiyor.',
           ),
           behavior: SnackBarBehavior.floating,
         ),
@@ -177,7 +177,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       ref.read(userPreferencesProvider.notifier).upgradeToPro();
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Sınavist PRO aboneliğin başarıyla doğrulandı.'),
+          content: Text('Sınavist PRO aboneliğiniz başarıyla doğrulandı.'),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -273,7 +273,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Günlük soru limitine takılmadan, tüm deneme arşivine ve akıllı tekrar araçlarına eriş.',
+            'Günlük soru limitine takılmadan, tüm deneme arşivine ve akıllı tekrar araçlarına erişin.',
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: colorScheme.onSurfaceVariant,
@@ -286,7 +286,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     final planSection = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Abonelik Paketini Seç', style: theme.textTheme.titleMedium),
+        Text('Abonelik Paketini Seçin', style: theme.textTheme.titleMedium),
         AppSpacing.gapXs,
         ...SubscriptionPlan.values.map((plan) {
           return Padding(
@@ -320,7 +320,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
               const SizedBox(height: 10),
               const _ProFeatureRow(
                 title: 'Sınırsız Soru Çözümü & Sıfır Reklam',
-                description: 'Günlük 30 soru limitine ve bekleme sürelerine takılmadan kesintisiz çalış.',
+                description: 'Günlük 30 soru limitine ve bekleme sürelerine takılmadan kesintisiz çalışın.',
               ),
               const _ProFeatureRow(
                 title: 'Tüm Deneme Sınavı Arşivi',
@@ -328,15 +328,15 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
               ),
               const _ProFeatureRow(
                 title: 'Çevrimdışı Soru & Deneme İndirme',
-                description: 'İnternet olmayan ortamlarda test ve denemeleri cihazından çöz.',
+                description: 'İnternet olmayan ortamlarda test ve denemeleri cihazınızdan çözün.',
               ),
               const _ProFeatureRow(
                 title: 'Akıllı Yanlış Defteri Test Üretici',
-                description: 'Yaptığın yanlışlardan tek tıkla 10 veya 20 soruluk tekrar testleri üret.',
+                description: 'Yaptığınız yanlışlardan tek tıkla 10 veya 20 soruluk tekrar testleri üretin.',
               ),
               const _ProFeatureRow(
                 title: 'Yazdırılabilir A4 Test, Optik Form & Yanlış Defteri PDF Çıktısı',
-                description: 'Testleri, denemeleri ve yanlışlarını A4 kitapçık + optik formla yazdır veya paylaş.',
+                description: 'Testleri, denemeleri ve yanlışlarınızı A4 kitapçık + optik formla yazdırın veya paylaşın.',
               ),
             ],
           ),
@@ -541,7 +541,7 @@ class _QuotaOfferCard extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Hoş geldin dönemin bitti. Sınavist\'i ücretsiz kullanmaya devam etmek için kota dolunca kısa bir reklam izleyebilir ya da PRO ile reklamsız çalışabilirsin.',
+                    'Hoş geldiniz döneminiz bitti. Sınavist\'i ücretsiz kullanmaya devam etmek için kota dolunca kısa bir reklam izleyebilir ya da PRO ile reklamsız çalışabilirsin.',
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: cs.onSecondaryContainer,
                       fontWeight: FontWeight.w500,
@@ -568,7 +568,7 @@ class _QuotaOfferCard extends StatelessWidget {
             children: [
               if (offer == QuotaOffer.welcomeGift) ...[
                 Text(
-                  'Yeni başladığın için bugünlük hediyemiz: 20 soru daha, reklamsız.',
+                  'Yeni başladığınız için bugünlük hediyemiz: 20 soru daha, reklamsız.',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: cs.onSecondaryContainer,
                     fontWeight: FontWeight.w600,
@@ -583,7 +583,7 @@ class _QuotaOfferCard extends StatelessWidget {
                 ),
               ] else if (offer == QuotaOffer.rewarded) ...[
                 Text(
-                  'Bugünkü 30 ücretsiz sorunu bitirdin. Kısa bir reklamla 20 soru daha çözebilirsin.',
+                  'Bugünkü 30 ücretsiz sorunuzu bitirdiniz. Kısa bir reklamla 20 soru daha çözebilirsiniz.',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: cs.onSurface,
                     fontWeight: FontWeight.w600,
@@ -591,7 +591,7 @@ class _QuotaOfferCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Bugün $rewardedRemaining hakkın kaldı',
+                  'Bugün $rewardedRemaining hakkınız kaldı',
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: cs.onSurfaceVariant,
                     fontWeight: FontWeight.w600,
@@ -616,7 +616,7 @@ class _QuotaOfferCard extends StatelessWidget {
                 if (!isRewardedReady) ...[
                   const SizedBox(height: 6),
                   Text(
-                    'Şu an reklam bulunamadı, birazdan tekrar dene',
+                    'Şu an reklam bulunamadı, birazdan tekrar deneyin',
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: cs.onSurfaceVariant,
@@ -627,11 +627,11 @@ class _QuotaOfferCard extends StatelessWidget {
                 TextButton(
                   key: const ValueKey('paywall_continue_tomorrow_button'),
                   onPressed: isBusy ? null : onContinueTomorrow,
-                  child: const Text('Yarın devam et'),
+                  child: const Text('Yarın devam edin'),
                 ),
               ] else ...[
                 Text(
-                  'Bugünlük ücretsiz hakların bitti. Yarın 30 yeni soru seni bekliyor.',
+                  'Bugünlük ücretsiz haklarınız bitti. Yarın 30 yeni soru sizi bekliyor.',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: cs.onSurface,
                     fontWeight: FontWeight.w600,
@@ -641,7 +641,7 @@ class _QuotaOfferCard extends StatelessWidget {
                 TextButton(
                   key: const ValueKey('paywall_continue_tomorrow_button'),
                   onPressed: isBusy ? null : onContinueTomorrow,
-                  child: const Text('Yarın devam et'),
+                  child: const Text('Yarın devam edin'),
                 ),
               ],
             ],

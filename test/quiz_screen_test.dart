@@ -203,7 +203,7 @@ void main() {
         // QuizResultScreen açılmalı
         expect(find.text('Test Tamamlandı!'), findsOneWidget);
         expect(find.text('Test Sonucu'), findsOneWidget);
-        expect(find.text('Net Puanın'), findsOneWidget);
+        expect(find.text('Net Puanınız'), findsOneWidget);
         // 1 doğru, 1 yanlış => 1 - 0.25 = 0.75 Net
         expect(find.text('0.75'), findsOneWidget);
         expect(find.text('%50 Başarı'), findsOneWidget);
@@ -337,7 +337,7 @@ void main() {
 
         // QuizResultScreen açılmalı: 1 Doğru (A1), 0 Yanlış, 1 Boş
         expect(find.text('Test Tamamlandı!'), findsOneWidget);
-        expect(find.text('Net Puanın'), findsOneWidget);
+        expect(find.text('Net Puanınız'), findsOneWidget);
         // 1 doğru, 0 yanlış => 1.0 Net
         expect(find.text('1.00'), findsOneWidget);
       },

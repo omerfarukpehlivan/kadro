@@ -313,7 +313,7 @@ void main() {
           );
           expect(
             find.text(
-              'Sırada Coğrafya - Dağlar ve Platolar görevi seni bekliyor.',
+              'Sırada Coğrafya - Dağlar ve Platolar görevi sizi bekliyor.',
             ),
             findsOneWidget,
           );
@@ -329,7 +329,7 @@ void main() {
       );
 
       testWidgets(
-        'Günün tüm görevleri bittiğinde tebrik bandı ve Günü Tamamladın! Ana Sayfaya Dön butonu gösterilmeli',
+        'Günün tüm görevleri bittiğinde tebrik bandı ve Günü Tamamladınız! Ana Sayfaya Dön butonu gösterilmeli',
         (WidgetTester tester) async {
           tester.view.physicalSize = const Size(1080, 2400);
           tester.view.devicePixelRatio = 1.0;
@@ -376,12 +376,15 @@ void main() {
           // 2. Dinamik Görev Akış Bandı
           expect(find.text('Harika bir disiplin!'), findsOneWidget);
           expect(
-            find.text('Gün 2 için planlanan tüm görevleri tamamladın!'),
+            find.text('Gün 2 için planlanan tüm görevleri tamamladınız!'),
             findsOneWidget,
           );
 
           // 3. Birincil Buton
-          expect(find.text('Günü Tamamladın! Ana Sayfaya Dön'), findsOneWidget);
+          expect(
+            find.text('Günü Tamamladınız! Ana Sayfaya Dön'),
+            findsOneWidget,
+          );
         },
       );
 
@@ -416,7 +419,7 @@ void main() {
           expect(find.textContaining('Günlük Görev Tamamlandı'), findsNothing);
           expect(find.textContaining('Sıradaki Göreve Geç'), findsNothing);
           expect(
-            find.textContaining('Günü Tamamladın! Ana Sayfaya Dön'),
+            find.textContaining('Günü Tamamladınız! Ana Sayfaya Dön'),
             findsNothing,
           );
 

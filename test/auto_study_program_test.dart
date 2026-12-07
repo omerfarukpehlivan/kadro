@@ -280,7 +280,7 @@ void main() {
 
         // Henüz görevler bitmediği için sonraki güne geçiş alanı görünmemeli
         expect(
-          find.textContaining('Günü Tamamladın! Sonraki Güne Geç'),
+          find.textContaining('Günü Tamamladınız! Sonraki Güne Geç'),
           findsNothing,
         );
         expect(
@@ -296,15 +296,15 @@ void main() {
         }
         await tester.pumpAndSettle();
 
-        // Artık "Günü Tamamladın! Sonraki Güne Geç (Gün 2) →" butonu görünmeli
+        // Artık "Günü Tamamladınız! Sonraki Güne Geç (Gün 2) →" butonu görünmeli
         expect(
-          find.textContaining('Günü Tamamladın! Sonraki Güne Geç'),
+          find.textContaining('Günü Tamamladınız! Sonraki Güne Geç'),
           findsOneWidget,
         );
 
         // Sonraki güne geçiş yapalım
         await tester.tap(
-          find.textContaining('Günü Tamamladın! Sonraki Güne Geç'),
+          find.textContaining('Günü Tamamladınız! Sonraki Güne Geç'),
         );
         await tester.pumpAndSettle();
 

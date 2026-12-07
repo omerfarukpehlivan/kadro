@@ -147,7 +147,7 @@ class _ConceptMatchScreenState extends ConsumerState<ConceptMatchScreen> {
         ScaffoldMessenger.of(context).clearSnackBars();
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Eşleşme yanlış, tekrar dene!'),
+            content: Text('Eşleşme yanlış, tekrar deneyin!'),
             duration: Duration(milliseconds: 600),
           ),
         );
@@ -207,7 +207,7 @@ class _ConceptMatchScreenState extends ConsumerState<ConceptMatchScreen> {
           mascotMood: TugrulMood.practice,
           icon: PhosphorIconsRegular.info,
           title: 'Bu kapsamda kavram eşleştirme seti bulunmuyor',
-          description: 'Diğer çalışma modlarından devam edebilirsin.',
+          description: 'Diğer çalışma modlarından devam edebilirsiniz.',
         ),
       );
     }
@@ -222,7 +222,10 @@ class _ConceptMatchScreenState extends ConsumerState<ConceptMatchScreen> {
     final isFinished = _matchedIds.length == activeSet.pairs.length;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Kavram Eşleştirme'), centerTitle: false),
+      appBar: AppBar(
+        title: const Text('Kavram Eşleştirme'),
+        centerTitle: false,
+      ),
       body: SafeArea(
         child: ResponsiveContentWrapper(
           maxWidth: 920,
@@ -324,7 +327,7 @@ class _ConceptMatchScreenState extends ConsumerState<ConceptMatchScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '$_moves hamlede tüm çiftleri doğru eşleştirdin.',
+                          '$_moves hamlede tüm çiftleri doğru eşleştirdiniz.',
                           textAlign: TextAlign.center,
                           style: textTheme.bodyMedium?.copyWith(
                             color: colorScheme.onSurfaceVariant,

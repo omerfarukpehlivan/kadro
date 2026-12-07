@@ -380,8 +380,8 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
                     ? 'Bugün tekrar edilmesi gereken kart kalmadı'
                     : '$_selectedLesson için henüz kart bulunmuyor',
                 description: _showDueOnly
-                    ? 'Tüm vadesi gelen kartları tamamladın. Dilersen tüm kart destesine dönebilirsin.'
-                    : 'Farklı bir ders seçerek kart çalışmasına devam edebilirsin.',
+                    ? 'Tüm vadesi gelen kartları tamamladınız. Dilerseniz tüm kart destesine dönebilirsiniz.'
+                    : 'Farklı bir ders seçerek kart çalışmasına devam edebilirsiniz.',
                 actionLabel: _showDueOnly ? 'Tüm Kartları Göster' : null,
                 onAction: _showDueOnly
                     ? () => _toggleDueOnly(
@@ -936,8 +936,8 @@ class _FlashcardFace extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 isBack
-                    ? 'Ön yüze dönmek için dokun'
-                    : 'Cevabı görmek için dokun',
+                    ? 'Ön yüze dönmek için dokunun'
+                    : 'Cevabı görmek için dokunun',
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
@@ -1008,7 +1008,7 @@ class _FlashcardsSummaryView extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Tüm bilgi kartlarını tamamladın.',
+                      'Tüm bilgi kartlarını tamamladınız.',
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),

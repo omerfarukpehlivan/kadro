@@ -116,7 +116,7 @@ class _KadroAppBootstrapState extends State<KadroAppBootstrap> {
     PlannerSyncSnapshot? savedSnapshot;
 
     if (hasSupabaseSession) {
-      onProgress(0.55, 'Çalışma profili ve planın yükleniyor...');
+      onProgress(0.55, 'Çalışma profiliniz ve planınız yükleniyor...');
       final prefsFuture = storage.loadUserPreferences();
       final cycleDayFuture = storage.loadPlannerCycleDay();
       final maxDayFuture = storage.loadPlannerMaxUnlockedDay();

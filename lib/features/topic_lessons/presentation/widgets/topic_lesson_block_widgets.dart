@@ -626,7 +626,7 @@ class _TopicLessonCheckQuestionsWidgetState
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Kendini Yokla (${widget.questions.length} Mini Kontrol Sorusu)',
+                'Kendinizi Yoklayın (${widget.questions.length} Mini Kontrol Sorusu)',
                 style: theme.textTheme.titleSmall?.copyWith(
                   color: colorScheme.onSurface,
                   fontWeight: FontWeight.w700,

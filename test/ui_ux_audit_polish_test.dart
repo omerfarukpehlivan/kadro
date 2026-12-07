@@ -280,7 +280,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         expect(find.text('Adım 2 / 3'), findsOneWidget);
-        expect(find.text('Günde Kaç Dakika Ayırabilirsin?'), findsOneWidget);
+        expect(find.text('Günde Kaç Dakika Ayırabilirsiniz?'), findsOneWidget);
         await tester.tap(find.widgetWithText(FilledButton, 'Devam Et'));
         await tester.pumpAndSettle();
         expect(find.text('Adım 3 / 3'), findsOneWidget);

@@ -76,7 +76,7 @@ class AchievementBadge {
       AchievementBadge(
         id: 'streak_monster',
         title: '7 Günlük Seri',
-        description: 'Aralıksız 7 gün soru çözerek haftalık seriyi tamamla.',
+        description: 'Aralıksız 7 gün soru çözerek haftalık seriyi tamamlayın.',
         icon: PhosphorIconsFill.fire,
         isUnlocked: hasWeekStreak,
         progressText: hasWeekStreak ? 'Kazanıldı' : '$streakDays/7 Gün',

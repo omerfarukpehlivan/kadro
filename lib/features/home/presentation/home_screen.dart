@@ -289,10 +289,10 @@ class _HomeHeroStage extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       solved == 0
-                          ? 'Günün ilk testiyle KPSS ritmini yakala.'
+                          ? 'Günün ilk testiyle KPSS ritmini yakalayın.'
                           : isGoalMet
-                          ? '$solved soruyla bugünkü hedefi tamamladın.'
-                          : 'Bugün $solved soru çözdün, hedefe $remaining soru kaldı.',
+                          ? '$solved soruyla bugünkü hedefi tamamladınız.'
+                          : 'Bugün $solved soru çözdünüz, hedefe $remaining soru kaldı.',
                       style: textTheme.bodyMedium?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),
@@ -333,7 +333,7 @@ class _HomeHeroStage extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Bugünkü hedefin',
+                            'Bugünkü hedefiniz',
                             style: textTheme.labelSmall?.copyWith(
                               color: colorScheme.onSurfaceVariant,
                             ),
@@ -420,15 +420,15 @@ class _SmartRemindersCard extends StatelessWidget {
             icon: PhosphorIconsRegular.clipboardText,
             title: 'Çalışma Planı',
             message: pendingCount > 0
-                ? 'Bugün tamamlanmayı bekleyen $pendingCount çalışma görevin var'
+                ? 'Bugün tamamlanmayı bekleyen $pendingCount çalışma göreviniz var'
                 : 'Bugünkü çalışma planı görevlerinin tamamı bitti',
             onTap: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
                     pendingCount > 0
-                        ? 'Bugün tamamlanmayı bekleyen $pendingCount görevin var, yukarıdaki çalışma planından hemen başlayabilirsin.'
-                        : 'Bugünkü çalışma planı görevlerinin tamamını bitirdin!',
+                        ? 'Bugün tamamlanmayı bekleyen $pendingCount göreviniz var, yukarıdaki çalışma planından hemen başlayabilirsiniz.'
+                        : 'Bugünkü çalışma planı görevlerinin tamamını bitirdiniz!',
                   ),
                   duration: const Duration(seconds: 2),
                 ),
@@ -440,8 +440,8 @@ class _SmartRemindersCard extends StatelessWidget {
             icon: PhosphorIconsRegular.flame,
             title: 'Seri & Hedef',
             message: !isGoalMet
-                ? '$streakDays günlük serini korumak için kalan: $remainingQuestions soru'
-                : 'Günlük soru hedefini tamamladın, serin güvende',
+                ? '$streakDays günlük serinizi korumak için kalan: $remainingQuestions soru'
+                : 'Günlük soru hedefinizi tamamladınız, seriniz güvende',
             onTap: () {
               final dynamicLimit = remainingQuestions > 0
                   ? remainingQuestions.clamp(5, 20)
@@ -467,7 +467,8 @@ class _SmartRemindersCard extends StatelessWidget {
           _ReminderItem(
             icon: PhosphorIconsRegular.bookmarks,
             title: 'Hızlı Pratik',
-            message: 'Yanlış defteri ve tekrar modlarıyla eksiklerini kapat',
+            message:
+                'Yanlış defteri ve tekrar modlarıyla eksiklerinizi kapatın',
             onTap: () {
               Navigator.of(
                 context,
@@ -615,7 +616,7 @@ class _LeitnerQueueHomeBanner extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Bugün Tekrar Etmen Gereken ${summary.totalDueCount} Öğe',
+                      'Bugün Tekrar Etmeniz Gereken ${summary.totalDueCount} Öğe',
                       style: theme.textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w700,
                         color: colorScheme.onSurface,
@@ -731,7 +732,7 @@ class _WeakLessonHomeBanner extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '$weakestLesson dersindeki eksiklerini kapatmak için kısa test başlat.',
+                  '$weakestLesson dersindeki eksiklerinizi kapatmak için kısa test başlatın.',
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),

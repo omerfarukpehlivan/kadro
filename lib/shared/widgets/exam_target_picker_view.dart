@@ -258,7 +258,7 @@ class _ExamTargetPickerViewState extends State<ExamTargetPickerView> {
                     subtitle: Padding(
                       padding: const EdgeInsets.only(top: 4),
                       child: Text(
-                        'E-KPSS\'de uygun soru kitapçığını ve ek süreyi sunabilmek için seçtiğin engel grubu (KVKK m.6 kapsamında sağlık verisi) profilinde saklanır ve cihazların arasında eşitlenir. Rıza vermezsen engel grubu sunucuya gönderilmez; verdiğin rızayı Profil > Hukuki & Gizlilik bölümünden dilediğin zaman geri alabilirsin.',
+                        'E-KPSS\'de uygun soru kitapçığını ve ek süreyi sunabilmek için seçtiğiniz engel grubu (KVKK m.6 kapsamında sağlık verisi) profilinizde saklanır ve cihazlarınız arasında eşitlenir. Rıza vermezseniz engel grubu sunucuya gönderilmez; verdiğiniz rızayı Profil > Hukuki & Gizlilik bölümünden dilediğiniz zaman geri alabilirsiniz.',
                         style: textTheme.bodySmall?.copyWith(
                           color: colorScheme.onSurfaceVariant,
                           height: 1.35,

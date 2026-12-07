@@ -78,7 +78,7 @@ class ProfileScreen extends ConsumerWidget {
     final selected = await KadroOptionPickerModal.show<int>(
       context,
       title: 'Günlük Soru Hedefi',
-      subtitle: 'Her gün ulaşmak istediğin soru çözme hedefini seç:',
+      subtitle: 'Her gün ulaşmak istediğiniz soru çözme hedefini seçin:',
       dialogMaxWidth: 440,
       selectedValue: currentGoal,
       options: const [
@@ -118,14 +118,14 @@ class ProfileScreen extends ConsumerWidget {
     final selected = await KadroOptionPickerModal.show<ThemeMode>(
       context,
       title: 'Tema Tercihi',
-      subtitle: 'Göz konforuna uygun görünüm modunu seç:',
+      subtitle: 'Göz konforuna uygun görünüm modunu seçin:',
       dialogMaxWidth: 440,
       selectedValue: currentMode,
       options: const [
         KadroPickerOption(
           value: ThemeMode.system,
           label: 'Sistem',
-          description: 'Cihazının açık / koyu temasını otomatik izler',
+          description: 'Cihazınızın açık / koyu temasını otomatik izler',
           icon: PhosphorIconsRegular.deviceMobile,
           selectedIcon: PhosphorIconsFill.deviceMobile,
         ),
@@ -232,7 +232,8 @@ class ProfileScreen extends ConsumerWidget {
       padding: EdgeInsets.only(bottom: 4),
       child: PageHeader(
         title: 'Profilin',
-        subtitle: 'Hedef sınavın, abonelik durumun ve uygulama ayarların.',
+        subtitle:
+            'Hedef sınavınız, abonelik durumunuz ve uygulama ayarlarınız.',
       ),
     );
 
@@ -387,7 +388,7 @@ class ProfileScreen extends ConsumerWidget {
               size: 20,
             ),
             title: const Text('Bildirdiğim Sorular'),
-            subtitle: const Text('Hatalı diye işaretlediğin sorular'),
+            subtitle: const Text('Hatalı diye işaretlediğiniz sorular'),
             trailing: const PhosphorIcon(
               PhosphorIconsRegular.caretRight,
               size: 16,
@@ -606,7 +607,7 @@ class ProfileScreen extends ConsumerWidget {
     final confirmed = await KadroConfirmDialog.confirm(
       context,
       title: 'E-KPSS Engel Grubu Rızasını Geri Al',
-      message: 'Engel grubu tercihin profilinden ve sunucudan derhal silinecek, sınav hedefin genel KPSS B Grubu\'na dönecektir. İstediğin zaman tekrar E-KPSS seçip açık rıza verebilirsin.',
+      message: 'Engel grubu tercihiniz profilinizden ve sunucudan derhal silinecek, sınav hedefiniz genel KPSS B Grubu\'na dönecektir. İstediğin zaman tekrar E-KPSS seçip açık rıza verebilirsin.',
       confirmLabel: 'Rızayı Geri Al',
       cancelLabel: 'Vazgeç',
       isDestructive: true,
@@ -658,7 +659,7 @@ class _AccountCard extends ConsumerWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Çözdüğün testleri ve doğru/yanlışlarını kaybetmemek için giriş yap.',
+                        'Çözdüğünüz testleri ve doğru/yanlışlarınızı kaybetmemek için giriş yapın.',
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: colorScheme.onSurfaceVariant,
                         ),

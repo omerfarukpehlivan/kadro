@@ -37,7 +37,7 @@ enum StudyProgramPace {
     testsPerDayAverage: 1.0,
     badgeText: '15 Dk / Gün',
     packageSummary: '1 Konu Testi (10 Soru) + 6 Bilgi Kartı / Harita',
-    description: 'Çok kısıtlı günlerde bile serini korur; günde 1 test ve kısa kart tekrarlarıyla ilerler.',
+    description: 'Çok kısıtlı günlerde bile serinizi korur; günde 1 test ve kısa kart tekrarlarıyla ilerler.',
   ),
   dk30(
     label: '30 Dk · Hafif Tempo',
@@ -195,10 +195,10 @@ enum StudyProgramPace {
             'Sınava $remaining gün kaldı; $minsList dk çalışma ile tüm konuları ($totalTests test) yetiştiremezsiniz (~$finishDays gün sürer). En az ${recommended.estimatedMinutesPerDay} dk modunu öneririz.';
       } else if (this == StudyProgramPace.dk90) {
         msg =
-            'Sınava $remaining gün kaldı; tüm müfredat ($totalTests test) yoğun tempoda ~$finishDays gün sürer. 90 Dk Kamp Modu ile zayıf derslere odaklanmanı öneririz.';
+            'Sınava $remaining gün kaldı; tüm müfredat ($totalTests test) yoğun tempoda ~$finishDays gün sürer. 90 Dk Kamp Modu ile zayıf derslere odaklanmanızı öneririz.';
       } else {
         msg =
-            'Sınava $remaining gün kaldı; günde $estimatedMinutesPerDay dk ile konular ~$finishDays günde biter. Yetiştirmek için ${recommended.estimatedMinutesPerDay} dk temposuna geçmeni öneririz.';
+            'Sınava $remaining gün kaldı; günde $estimatedMinutesPerDay dk ile konular ~$finishDays günde biter. Yetiştirmek için ${recommended.estimatedMinutesPerDay} dk temposuna geçmenizi öneririz.';
       }
     } else {
       final safeFinishDays = finishDays <= 0 ? 1 : finishDays;

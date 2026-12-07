@@ -319,8 +319,8 @@ void main() {
         await tester.tap(find.textContaining('Programını'));
         await tester.pumpAndSettle();
 
-        // SnackBar içinde 'İlerlemen korundu!' mesajı çıkmalı
-        expect(find.textContaining('İlerlemen korundu!'), findsOneWidget);
+        // SnackBar içinde 'İlerlemeniz korundu!' mesajı çıkmalı
+        expect(find.textContaining('İlerlemeniz korundu!'), findsOneWidget);
 
         // Planner durumu sıfırlanmamış olmalı (Gün 2 olmalı)
         expect(container.read(studyPlannerProvider).cycleDay > 1, isTrue);

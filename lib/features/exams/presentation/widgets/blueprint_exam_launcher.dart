@@ -42,7 +42,7 @@ Future<void> launchBlueprintExamWithGuard({
       icon: PhosphorIconsRegular.hourglassMedium,
       title: 'Çok Yakında',
       message:
-          '${blueprint.title} hazırlanıyor. Şimdilik branş denemeleri ve konu testleriyle çalışabilirsin.',
+          '${blueprint.title} hazırlanıyor. Şimdilik branş denemeleri ve konu testleriyle çalışabilirsiniz.',
       buttonLabel: 'Tamam',
     );
     return;
@@ -125,8 +125,8 @@ Future<void> launchBlueprintExamWithGuard({
       icon: PhosphorIconsRegular.hourglassMedium,
       title: 'Soru Havuzu Hazırlanıyor',
       message: blueprint.isFixedExam
-          ? '${blueprint.title} şu an yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.'
-          : '${blueprint.title} kapsamındaki bölüm soruları henüz yüklenmedi. Şimdilik konu testleriyle çalışabilirsin.',
+          ? '${blueprint.title} şu an yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.'
+          : '${blueprint.title} kapsamındaki bölüm soruları henüz yüklenmedi. Şimdilik konu testleriyle çalışabilirsiniz.',
       buttonLabel: 'Tamam',
     );
     return;
@@ -139,7 +139,7 @@ Future<void> launchBlueprintExamWithGuard({
       icon: PhosphorIconsRegular.warningCircle,
       title: 'Eksik Bölüm Uyarısı',
       message:
-          'Bu denemedeki bazı bölümler ($missingList) için soru havuzu henüz yüklenmedi. Hazır olan ${generated.questions.length} soru ile devam etmek ister misin?',
+          'Bu denemedeki bazı bölümler ($missingList) için soru havuzu henüz yüklenmedi. Hazır olan ${generated.questions.length} soru ile devam etmek ister misiniz?',
       cancelLabel: 'Vazgeç',
       confirmLabel: 'Mevcut Sorularla Başlat',
     );

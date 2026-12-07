@@ -95,7 +95,7 @@ class _StudyActivityHeatmapCardState extends State<StudyActivityHeatmapCard> {
 
     final selected = _selectedCell;
     final detailText = selected == null
-        ? 'Detay görmek için bir güne dokun'
+        ? 'Detay görmek için bir güne dokunun'
         : (selected.questions > 0
               ? '${selected.label} · ${selected.questions} soru (${selected.sessions} oturum)'
               : '${selected.label} · Çalışma kaydı yok');

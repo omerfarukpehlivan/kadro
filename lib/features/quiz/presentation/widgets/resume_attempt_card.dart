@@ -9,7 +9,7 @@ import 'package:kadro/shared/widgets/kadro_confirm_dialog.dart';
 import 'package:kadro/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-/// "Kaldığın yerden devam et" kartı (`TASK-187`).
+/// "Kaldığınız yerden devam edin" kartı (`TASK-187`).
 ///
 /// Yarım kalan test varsa (bu cihazda veya aynı hesapla başka cihazda/webde
 /// başlanmış) gösterilir; yoksa hiç yer kaplamaz.
@@ -55,7 +55,7 @@ class ResumeAttemptCard extends ConsumerWidget {
                 const SizedBox(width: AppSpacing.xs),
                 Expanded(
                   child: Text(
-                    'Kaldığın yerden devam et',
+                    'Kaldığınız yerden devam edin',
                     style: textTheme.titleSmall?.copyWith(
                       color: colorScheme.onSecondaryContainer,
                       fontWeight: FontWeight.w700,
@@ -110,7 +110,7 @@ class ResumeAttemptCard extends ConsumerWidget {
       context,
       title: 'Yarım test silinsin mi?',
       message:
-          '"${attempt.title}" testindeki cevapların bu cihazdan ve hesabından '
+          '"${attempt.title}" testindeki cevaplarınız bu cihazdan ve hesabınızdan '
           'silinir. Bu işlem geri alınamaz.',
       confirmLabel: 'Sil',
       isDestructive: true,
@@ -137,8 +137,8 @@ Future<void> openActiveAttempt(
     messenger.showSnackBar(
       const SnackBar(
         content: Text(
-          'Bu testin soruları şu an yüklenemedi. İnternet bağlantını kontrol '
-          'edip tekrar dene.',
+          'Bu testin soruları şu an yüklenemedi. İnternet bağlantınızı kontrol '
+          'edip tekrar deneyin.',
         ),
       ),
     );

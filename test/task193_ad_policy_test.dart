@@ -46,7 +46,7 @@ void main() {
 
         expect(
           find.text(
-            'Yeni başladığın için bugünlük hediyemiz: 20 soru daha, reklamsız.',
+            'Yeni başladığınız için bugünlük hediyemiz: 20 soru daha, reklamsız.',
           ),
           findsOneWidget,
         );
@@ -115,11 +115,11 @@ void main() {
         );
         expect(
           find.text(
-            'Bugünkü 30 ücretsiz sorunu bitirdin. Kısa bir reklamla 20 soru daha çözebilirsin.',
+            'Bugünkü 30 ücretsiz sorunuzu bitirdiniz. Kısa bir reklamla 20 soru daha çözebilirsiniz.',
           ),
           findsOneWidget,
         );
-        expect(find.text('Bugün 3 hakkın kaldı'), findsOneWidget);
+        expect(find.text('Bugün 3 hakkınız kaldı'), findsOneWidget);
         expect(find.text('Kısa reklam izle (+20 soru)'), findsOneWidget);
         expect(container.read(adPolicyProvider).warmupNoticeSeen, isTrue);
       },
@@ -184,7 +184,7 @@ void main() {
 
         expect(
           find.text(
-            'Bugünlük ücretsiz hakların bitti. Yarın 30 yeni soru seni bekliyor.',
+            'Bugünlük ücretsiz haklarınız bitti. Yarın 30 yeni soru sizi bekliyor.',
           ),
           findsOneWidget,
         );

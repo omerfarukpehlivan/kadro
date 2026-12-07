@@ -135,7 +135,7 @@ class _MapChallengeScreenState extends ConsumerState<MapChallengeScreen> {
       icon: PhosphorIconsRegular.trophy,
       iconColor: colorScheme.tertiary,
       title: 'Antrenman Tamamlandı!',
-      message: 'Harita üzerinde görsel hafızanı güçlendirdin!',
+      message: 'Harita üzerinde görsel hafızanızı güçlendirdiniz!',
       extraContent: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(

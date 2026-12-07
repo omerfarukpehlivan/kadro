@@ -223,7 +223,7 @@ class _TrueFalseBlitzScreenState extends ConsumerState<TrueFalseBlitzScreen> {
           mascotMood: TugrulMood.practice,
           icon: PhosphorIconsRegular.info,
           title: 'Bu kapsamda hızlı pratik öğesi bulunmuyor',
-          description: 'Farklı bir sınav türü veya ders seçebilirsin.',
+          description: 'Farklı bir sınav türü veya ders seçebilirsiniz.',
         ),
       );
     }

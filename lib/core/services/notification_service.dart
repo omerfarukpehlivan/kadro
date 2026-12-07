@@ -174,7 +174,7 @@ class NotificationService {
       await _notificationsPlugin.periodicallyShow(
         id: 1001,
         title: 'Sınavist',
-        body: 'Bugünkü serini korumak ve günlük hedefini tamamlamak için birkaç soru çözebilirsin.',
+        body: 'Bugünkü serinizi korumak ve günlük hedefinizi tamamlamak için birkaç soru çözebilirsiniz.',
         repeatInterval: RepeatInterval.daily,
         notificationDetails: platformDetails,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
@@ -243,7 +243,7 @@ class NotificationService {
       await _notificationsPlugin.periodicallyShow(
         id: 1002,
         title: 'Haftalık KPSS Deneme Vakti',
-        body: 'Bugün bir KPSS denemesi çözerek netlerini kontrol edebilirsin.',
+        body: 'Bugün bir KPSS denemesi çözerek netlerinizi kontrol edebilirsiniz.',
         repeatInterval: RepeatInterval.weekly,
         notificationDetails: platformDetails,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
@@ -257,9 +257,8 @@ class NotificationService {
   static Future<void> triggerStreakProtectionAlert(int streakDays) async {
     await showNotification(
       id: 1003,
-      title: '$streakDays günlük serini koru',
-      body:
-          'Günü kapatmadan birkaç soru çözerek çalışma serini sürdürebilirsin.',
+      title: '$streakDays günlük serinizi koruyun',
+      body: 'Günü kapatmadan birkaç soru çözerek çalışma serinizi sürdürebilirsiniz.',
     );
   }
 

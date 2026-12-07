@@ -163,7 +163,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Net eğilimin, çalışma istikrarın ve haftalık lig gelişimin.',
+                  'Net eğiliminiz, çalışma istikrarınız ve haftalık lig gelişiminiz.',
                   style: textTheme.bodyMedium?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),
@@ -624,7 +624,7 @@ class _LeaderboardCardState extends State<_LeaderboardCard> {
               if (snapshot.hasError) {
                 return KadroErrorState.network(
                   title: 'Sıralama yüklenemedi',
-                  description: 'Yerel ilerlemen güvende. Bağlantıyı kontrol edip tekrar dene.',
+                  description: 'Yerel ilerlemeniz güvende. Bağlantıyı kontrol edip tekrar deneyin.',
                   onRetry: () {
                     setState(() {
                       _leaderboardFuture = _cloudSync.fetchLeaderboard(
@@ -638,7 +638,7 @@ class _LeaderboardCardState extends State<_LeaderboardCard> {
               final entries = List<LeaderboardEntry>.from(snapshot.data ?? []);
 
               final userEntry = LeaderboardEntry(
-                displayName: 'Sen (Kadro Adayı)',
+                displayName: 'Siz (Kadro Adayı)',
                 totalXp: widget.stats.totalXp,
                 leagueTier: widget.stats.leagueTier,
               );
@@ -1107,7 +1107,7 @@ class _LessonAccuracyChartCard extends StatelessWidget {
           if (summary.totalSolved == 0) ...[
             const SizedBox(height: 4),
             Text(
-              'İlk testini çözdüğünde ders doğruluk sütunları burada görünecek.',
+              'İlk testinizi çözdüğünüzde ders doğruluk sütunları burada görünecek.',
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurfaceVariant,
               ),
@@ -1321,7 +1321,7 @@ class _WeakLessonActionCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '$weakestLesson dersindeki eksiklerini kapat.',
+                  '$weakestLesson dersindeki eksiklerinizi kapatın.',
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),

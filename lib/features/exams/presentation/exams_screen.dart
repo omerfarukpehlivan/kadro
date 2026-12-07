@@ -209,7 +209,7 @@ class ExamsScreen extends ConsumerWidget {
                               ),
                               const SizedBox(height: 6),
                               Text(
-                                '${selection.displayTitle} düzenine uygun süre ve 4 yanlış 1 doğru kuralıyla sınav kondisyonu kazan.',
+                                '${selection.displayTitle} düzenine uygun süre ve 4 yanlış 1 doğru kuralıyla sınav kondisyonu kazanın.',
                                 style: textTheme.bodyMedium?.copyWith(
                                   color: colorScheme.onPrimaryContainer
                                       .withAlpha(210),
@@ -281,7 +281,7 @@ class ExamsScreen extends ConsumerWidget {
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    '${selection.displayTitle} düzenine uygun süre ve 4 yanlış 1 doğru kuralıyla sınav kondisyonu kazan.',
+                                    '${selection.displayTitle} düzenine uygun süre ve 4 yanlış 1 doğru kuralıyla sınav kondisyonu kazanın.',
                                     style: textTheme.bodySmall?.copyWith(
                                       color: colorScheme.onPrimaryContainer
                                           .withAlpha(200),
@@ -709,7 +709,7 @@ class _ScoreCalculatorShortcutCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Son 3 KPSS (2026 · 2025 · 2024) katsayılarıyla netlerini puana çevir',
+                  'Son 3 KPSS (2026 · 2025 · 2024) katsayılarıyla netlerinizi puana çevirin',
                   style: textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),

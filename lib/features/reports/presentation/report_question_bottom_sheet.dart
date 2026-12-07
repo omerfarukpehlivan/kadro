@@ -84,7 +84,7 @@ class _ReportQuestionBottomSheetState extends State<ReportQuestionBottomSheet> {
       SnackBar(
         content: Text(
           success
-              ? 'Bildirimin için teşekkürler. Soru incelemeye alındı.'
+              ? 'Bildiriminiz için teşekkürler. Soru incelemeye alındı.'
               : 'Çok hızlı bildirim gönderiyorsunuz. Lütfen biraz bekleyin.',
         ),
         duration: const Duration(seconds: 3),

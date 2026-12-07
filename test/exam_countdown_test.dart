@@ -126,7 +126,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text('KPSS Sınav Hedefini Seç'), findsOneWidget);
+        expect(find.text('KPSS Sınav Hedefini Seçin'), findsOneWidget);
         expect(find.text('1. Sınav Ailesi'), findsOneWidget);
         expect(find.text('Lisans 2027'), findsOneWidget);
         expect(

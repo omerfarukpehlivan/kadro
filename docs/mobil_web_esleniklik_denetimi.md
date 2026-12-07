@@ -74,7 +74,7 @@
 - **B1:** "Ana Sayfa" — ✅ web menü, başlıklar ve "Ana Sayfaya Dön/Git" düğmeleri güncellendi.
 - **D1/D2/D3:** Web adları ve alt metinleri (Aylık Plan / Yıllık Plan / Sınav Dönemi; rozet "Dönem Paketi") — ✅ mobil + hukuki kaynak metin ("Sınav Dönemi" paketi) güncellendi.
 - **B9:** "Kavram Eşleştirme" + "60 Saniyede Doğru / Yanlış" — ✅ iki platform.
-- **E1 (2026-12-07):** Tek hitap dili **"siz"**. Mobildeki "sen" ifadeleri ve web'deki "sen" kalıntıları çevrilecek.
+- **E1 (2026-12-07):** Tek hitap dili **"siz"**. ✅ Mobil ve web kullanıcıya görünen metinler çevrildi (komut düğmeleri "Giriş Yap", "Git", "Geç", "Dön" gibi kısa eylem etiketleri ve mağaza/marka sloganı "Sınavın uzmanı ol." olduğu gibi bırakıldı; soru/ders içerik verisi, kod yorumları ve log metinleri kapsam dışı).
 
 ## Önerilen sıra
 1. ~~**E1** tek hitap dili kararı~~ → "siz" seçildi; toplu çeviri bekliyor.

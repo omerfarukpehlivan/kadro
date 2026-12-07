@@ -210,7 +210,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('Test Tamamlandı!'), findsOneWidget);
-        expect(find.text('Net Puanın'), findsOneWidget);
+        expect(find.text('Net Puanınız'), findsOneWidget);
         expect(find.text('7.50'), findsOneWidget);
         expect(find.text('Sonucu Paylaş'), findsOneWidget);
         expect(tester.takeException(), isNull);
@@ -309,7 +309,7 @@ void main() {
         );
         expect(homeButton, findsOneWidget);
         expect(homeButton.hitTestable(), findsOneWidget);
-        expect(find.text('Net Puanın'), findsOneWidget);
+        expect(find.text('Net Puanınız'), findsOneWidget);
         expect(find.text('7.50'), findsOneWidget);
         expect(find.text('%80 Başarı'), findsOneWidget);
         expect(tester.takeException(), isNull);
@@ -321,7 +321,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text('Net Puanın'), findsOneWidget);
+        expect(find.text('Net Puanınız'), findsOneWidget);
         await tester.scrollUntilVisible(find.text('Ana Sayfaya Dön'), 100);
         expect(homeButton, findsOneWidget);
         expect(tester.takeException(), isNull);

@@ -309,7 +309,7 @@ void main() {
 
         expect(find.byType(OnboardingScreen), findsOneWidget);
         expect(find.text('Çalışma Hedefi'), findsOneWidget);
-        expect(find.text('Hangi KPSS Sınavına Gireceksin?'), findsOneWidget);
+        expect(find.text('Hangi KPSS Sınavına Gireceksiniz?'), findsOneWidget);
 
         // Adım 1: Sınav türü seç
         await tester.tap(find.byKey(const ValueKey('b_level_dropdown')));
@@ -320,14 +320,14 @@ void main() {
         await tester.pumpAndSettle();
 
         // Adım 2: Günlük çalışma süresi (45 dk) seç
-        expect(find.text('Günde Kaç Dakika Ayırabilirsin?'), findsOneWidget);
+        expect(find.text('Günde Kaç Dakika Ayırabilirsiniz?'), findsOneWidget);
         await tester.tap(find.text('45 Dk · Dengeli Tempo'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Devam Et'));
         await tester.pumpAndSettle();
 
         // Adım 3: Hedef puan 90+ ve odak ders Coğrafya seç
-        expect(find.text('Hedef Puan & Öncelikli Dersin'), findsOneWidget);
+        expect(find.text('Hedef Puan & Öncelikli Dersiniz'), findsOneWidget);
         await tester.tap(find.text('90+ Puan'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Coğrafya · 18 Soru (%15 Ağırlık)'));

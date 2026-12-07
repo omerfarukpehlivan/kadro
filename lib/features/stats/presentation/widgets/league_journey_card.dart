@@ -87,7 +87,7 @@ class LeagueJourneyCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   progress.next == null
-                      ? 'Tüm lig basamaklarını tamamladın!'
+                      ? 'Tüm lig basamaklarını tamamladınız!'
                       : '${progress.next!.name} için ${progress.xpToNext} XP kaldı',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

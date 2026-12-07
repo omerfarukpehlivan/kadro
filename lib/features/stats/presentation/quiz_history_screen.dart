@@ -41,7 +41,7 @@ class _QuizHistoryScreenState extends ConsumerState<QuizHistoryScreen> {
         body: const EmptyStateView(
           icon: PhosphorIconsRegular.archive,
           title: 'Arşiv henüz boş',
-          description: 'Bir konu testi ya da deneme çözdüğünde sonuçların burada birikir.',
+          description: 'Bir konu testi ya da deneme çözdüğünüzde sonuçlarınız burada birikir.',
         ),
       );
     }

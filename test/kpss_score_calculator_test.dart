@@ -162,7 +162,7 @@ void main() {
           equals('0.00'),
         );
         expect(find.text('KPSS Lisans (P3)'), findsOneWidget);
-        expect(find.text("Son 3 KPSS'de Kaç Puan Alırdın?"), findsOneWidget);
+        expect(find.text("Son 3 KPSS'de Kaç Puan Alırdınız?"), findsOneWidget);
         expect(find.text('2026 KPSS'), findsOneWidget);
         expect(find.text('2025 KPSS'), findsOneWidget);
         expect(find.text('2024 KPSS'), findsOneWidget);

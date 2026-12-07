@@ -44,9 +44,9 @@ extension TestDifficultyTierExtension on TestDifficultyTier {
   String get description {
     switch (this) {
       case TestDifficultyTier.warmup:
-        return 'Konuyu yeni bitirdiysen özgüven tazeleyen ısınma soruları.';
+        return 'Konuyu yeni bitirdiyseniz özgüven tazeleyen ısınma soruları.';
       case TestDifficultyTier.standard:
-        return 'Gerçek KPSS kitapçığında karşına çıkacak standart soru kalıpları.';
+        return 'Gerçek KPSS kitapçığında karşınıza çıkacak standart soru kalıpları.';
       case TestDifficultyTier.distinction:
         return 'Adayların %70\'ini eleyen, puanı doğrudan yukarı taşıyan ayırt edici sorular.';
       case TestDifficultyTier.trapMaster:
