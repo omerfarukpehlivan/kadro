@@ -361,7 +361,7 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
           );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Hap Bilgi Kartları')),
+      appBar: AppBar(title: const Text('Bilgi Kartları')),
       body: SafeArea(
         child: Builder(
           builder: (layoutCtx) {

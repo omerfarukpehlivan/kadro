@@ -12,8 +12,8 @@ enum QuizMode {
   exam;
 
   String get label => switch (this) {
-    QuizMode.learning => 'Öğrenme Modu (Anında Çözüm)',
-    QuizMode.exam => 'Sınav Modu (Gizli Çözüm)',
+    QuizMode.learning => 'Öğrenme Modu (Anında Analiz)',
+    QuizMode.exam => 'Sınav Modu (Gerçek Simülasyon)',
   };
 
   String get description => switch (this) {

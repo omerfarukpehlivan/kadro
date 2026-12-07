@@ -77,7 +77,7 @@ class ProfileScreen extends ConsumerWidget {
   ) async {
     final selected = await KadroOptionPickerModal.show<int>(
       context,
-      title: 'Günlük Hedef Belirle',
+      title: 'Günlük Soru Hedefi',
       subtitle: 'Her gün ulaşmak istediğin soru çözme hedefini seç:',
       dialogMaxWidth: 440,
       selectedValue: currentGoal,
@@ -287,7 +287,11 @@ class ProfileScreen extends ConsumerWidget {
               PhosphorIconsRegular.calendar,
               size: 20,
             ),
-            title: const Text('Günlük hedef'),
+            title: const Text(
+              'Günlük Soru Hedefi',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
             subtitle: Text(
               '${stats.dailyGoal} soru',
               style: textTheme.bodyMedium?.copyWith(
@@ -579,7 +583,9 @@ class ProfileScreen extends ConsumerWidget {
     }
     if (!context.mounted) return;
     if (!launched) {
-      await Clipboard.setData(const ClipboardData(text: 'destek@sinavist.com.tr'));
+      await Clipboard.setData(
+        const ClipboardData(text: 'destek@sinavist.com.tr'),
+      );
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(

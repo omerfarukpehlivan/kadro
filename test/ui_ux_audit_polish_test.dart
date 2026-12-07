@@ -273,7 +273,7 @@ void main() {
 
         expect(find.text('Hızlı Başlangıç · Tek Adım'), findsOneWidget);
         expect(find.text('Şimdilik Atla'), findsOneWidget);
-        expect(find.text('Sınav & Müfredat'), findsOneWidget);
+        expect(find.text('Hedef Sınav Seçimi'), findsOneWidget);
         await tester.tap(
           find.byKey(const ValueKey('onboarding_customize_button')),
         );

@@ -148,7 +148,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text('KPSS Puan Hesaplama'), findsOneWidget);
+        expect(find.text('Puan Hesapla'), findsOneWidget);
         expect(
           find.byKey(const ValueKey('score_type_dropdown')),
           findsOneWidget,
@@ -287,7 +287,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        final cardFinder = find.text('KPSS Puan Hesaplama');
+        final cardFinder = find.text('Puan Hesapla');
         await tester.scrollUntilVisible(cardFinder, 250);
         await tester.tap(cardFinder);
         await tester.pumpAndSettle();

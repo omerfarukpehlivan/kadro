@@ -288,7 +288,7 @@ class _KpssScoreCalculatorScreenState
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('KPSS Puan Hesaplama'),
+        title: const Text('Puan Hesapla'),
         actions: [TextButton(onPressed: _reset, child: const Text('Sıfırla'))],
       ),
       body: isSplitPane

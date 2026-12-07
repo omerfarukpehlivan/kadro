@@ -26,7 +26,7 @@ class CandidateHeroCard extends ConsumerWidget {
 
     final displayName = auth.isAuthenticated
         ? auth.displayName
-        : 'Sınavist Misafiri';
+        : 'Misafir Aday';
     final emailText = auth.isAuthenticated
         ? (auth.email ?? 'E-posta belirtilmedi')
         : 'Hesap Bağlanmadı (Yerel Çalışma)';

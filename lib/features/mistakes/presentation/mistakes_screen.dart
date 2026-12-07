@@ -206,7 +206,7 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
 
     if (entries.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Yanlış Defteri')),
+        appBar: AppBar(title: const Text('Yanlış Defteri & Çeldirici Analizi')),
         body: _EmptyMistakesView(
           onGoHome: _goToHome,
           nextTask: isDailyFlow ? nextTask : null,
@@ -269,7 +269,7 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
     final isSplitPane = ResponsiveBreakpoints.usesSplitPane(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Yanlış Defteri')),
+      appBar: AppBar(title: const Text('Yanlış Defteri & Çeldirici Analizi')),
       body: ResponsiveContentWrapper(
         maxWidth: isSplitPane ? 1200 : 720,
         padding: EdgeInsets.zero,

@@ -161,10 +161,11 @@ void main() {
       );
 
       // 1. Günlük hedef satırına dokun ve 50 soru seç
-      await tester.tap(find.text('Günlük hedef'));
+      await tester.tap(find.text('Günlük Soru Hedefi'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Günlük Hedef Belirle'), findsOneWidget);
+      // Satır + açılan pencere başlığı
+      expect(find.text('Günlük Soru Hedefi'), findsNWidgets(2));
       await tester.tap(find.text('50 soru'));
       await tester.pumpAndSettle();
 
@@ -246,8 +247,8 @@ void main() {
           findsOneWidget,
         );
         expect(find.text('Seçili'), findsOneWidget);
-        expect(find.text('Sınav Modu (Gizli Çözüm)'), findsOneWidget);
-        await tester.tap(find.text('Sınav Modu (Gizli Çözüm)'));
+        expect(find.text('Sınav Modu (Gerçek Simülasyon)'), findsOneWidget);
+        await tester.tap(find.text('Sınav Modu (Gerçek Simülasyon)'));
         await tester.pumpAndSettle();
 
         expect(

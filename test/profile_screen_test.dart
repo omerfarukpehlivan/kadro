@@ -198,7 +198,7 @@ void main() {
                 'Ekran $size üzerinde Hedef sınav dikey harf yığınına kırılmamalı',
           );
 
-          final dailyGoalSize = tester.getSize(find.text('Günlük hedef'));
+          final dailyGoalSize = tester.getSize(find.text('Günlük Soru Hedefi'));
           expect(
             dailyGoalSize.height,
             lessThanOrEqualTo(36),

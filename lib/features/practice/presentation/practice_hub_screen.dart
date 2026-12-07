@@ -214,7 +214,7 @@ class PracticeHubScreen extends ConsumerWidget {
       _PracticeToolCard(
         mood: TugrulMood.analyst,
         accentColor: colorScheme.primary,
-        title: 'KPSS Puan Hesaplama',
+        title: 'Puan Hesapla',
         meta: 'P3 · P93 · P94 & Son 3 Yıl',
         description: 'Netlerini gir; P3, P93, P94 puanını ve son 3 KPSS sınavında kaç puan alacağını karşılaştır.',
         onTap: () {

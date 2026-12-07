@@ -230,7 +230,7 @@ class StudyPlannerScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Çalışma Planlayıcın'),
+        title: const Text('Çalışma Planlayıcı'),
         actions: [
           if (planner.completedCount > 0)
             TextButton.icon(

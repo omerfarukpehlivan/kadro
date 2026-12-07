@@ -81,7 +81,7 @@ void main() {
         // Pratik sekmesine git
         testRouter.go('/practice');
         await tester.pumpAndSettle();
-        expect(find.widgetWithText(AppBar, 'Çalışma Türleri'), findsOneWidget);
+        expect(find.widgetWithText(AppBar, 'Pratik'), findsOneWidget);
 
         // Denemeler sekmesine git
         testRouter.go('/exams');

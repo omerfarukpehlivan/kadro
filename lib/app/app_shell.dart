@@ -42,7 +42,7 @@ class _AppShellState extends ConsumerState<AppShell> {
   static const List<String> _titles = [
     'Sınavist',
     'Dersler',
-    'Çalışma Türleri',
+    'Pratik',
     'Denemeler',
     'İstatistik',
     'Profil',

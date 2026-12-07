@@ -964,7 +964,11 @@ class _DesktopSetupSidebar extends StatelessWidget {
         : colorScheme.tertiary;
 
     final steps = [
-      (index: 0, title: 'Sınav & Müfredat', summary: selectedExam.displayTitle),
+      (
+        index: 0,
+        title: 'Hedef Sınav Seçimi',
+        summary: selectedExam.displayTitle,
+      ),
       (
         index: 1,
         title: 'Günlük Çalışma Temposu',

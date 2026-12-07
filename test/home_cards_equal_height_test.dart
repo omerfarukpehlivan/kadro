@@ -68,7 +68,7 @@ void main() {
         matching: find.byType(TactileCard),
       );
       final scoreCalcTool = find.ancestor(
-        of: find.text('KPSS Puan Hesaplama'),
+        of: find.text('Puan Hesapla'),
         matching: find.byType(TactileCard),
       );
 
