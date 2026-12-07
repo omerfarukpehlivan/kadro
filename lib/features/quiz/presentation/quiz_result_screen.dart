@@ -24,8 +24,6 @@ import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
 import 'package:kadro/features/quiz/data/models/question.dart';
 import 'package:kadro/features/quiz/data/models/quiz_result.dart';
 import 'package:kadro/features/quiz/presentation/widgets/victory_story_card.dart';
-import 'package:kadro/features/profile/data/achievement_celebration_store.dart';
-import 'package:kadro/features/profile/data/models/achievement_badge.dart';
 import 'package:kadro/features/profile/presentation/widgets/achievement_celebration_dialog.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:kadro/features/topic_lessons/presentation/topic_lesson_screen.dart';
@@ -76,22 +74,8 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
 
   /// Bu testle yeni açılan rozetler varsa "Tebrikler" penceresini sırayla gösterir.
   /// İlk çalıştırmada mevcut rozetler sessizce işaretlenir (geçmişe dönük pencere yok).
-  Future<void> _maybeCelebrateAchievements() async {
-    if (!mounted) return;
-    try {
-      final container = ProviderScope.containerOf(context, listen: false);
-      final stats = container.read(studyStatsProvider);
-      final scope = container.read(authProvider).userId ?? 'guest';
-      final fresh = await AchievementCelebrationStore.takeNewlyUnlocked(
-        scope: scope,
-        badges: AchievementBadge.calculateBadges(stats),
-      );
-      if (fresh.isEmpty || !mounted) return;
-      await AchievementCelebrationDialog.showSequence(context, fresh);
-    } catch (_) {
-      // ProviderScope bulunmayan izole test ortamlarında sessizce geç.
-    }
-  }
+  Future<void> _maybeCelebrateAchievements() =>
+      AchievementCelebrationDialog.celebrateNew(context);
 
   void _maybeMarkDailyTaskCompleted() {
     if (!mounted) return;

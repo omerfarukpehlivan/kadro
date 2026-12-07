@@ -333,7 +333,7 @@ void main() {
         await tester.tap(find.text('Coğrafya · 18 Soru (%15 Ağırlık)'));
         await tester.pumpAndSettle();
 
-        await tester.tap(find.text('Rotamı Oluştur'));
+        await tester.tap(find.text('Programı Oluştur'));
         await tester.pumpAndSettle();
 
         // Sihirbaz kapanıp ProfileScreen'e dönmeli ve hedefler güncellenmeli

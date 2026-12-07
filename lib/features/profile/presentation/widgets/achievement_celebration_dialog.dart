@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kadro/features/auth/data/auth_notifier.dart';
+import 'package:kadro/features/profile/data/achievement_celebration_store.dart';
 import 'package:kadro/features/profile/data/models/achievement_badge.dart';
+import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:kadro/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -22,6 +26,29 @@ class AchievementCelebrationDialog extends StatelessWidget {
     this.position = 1,
     this.total = 1,
   });
+
+  /// Bir oturum (test, kart, harita, oyun) bitince çağrılır: güncel istatistikten
+  /// yeni açılan rozetleri bulur ve varsa pencereyi sırayla gösterir. İlk
+  /// çalıştırmada mevcut rozetler sessizce işaretlenir.
+  ///
+  /// Not: Çağrı sonucu beklenmez; ekran kapanmışsa (`mounted` yoksa) hiçbir şey
+  /// göstermez.
+  static Future<void> celebrateNew(BuildContext context) async {
+    if (!context.mounted) return;
+    try {
+      final container = ProviderScope.containerOf(context, listen: false);
+      final stats = container.read(studyStatsProvider);
+      final scope = container.read(authProvider).userId ?? 'guest';
+      final fresh = await AchievementCelebrationStore.takeNewlyUnlocked(
+        scope: scope,
+        badges: AchievementBadge.calculateBadges(stats),
+      );
+      if (fresh.isEmpty || !context.mounted) return;
+      await showSequence(context, fresh);
+    } catch (_) {
+      // ProviderScope bulunmayan izole test ortamlarında sessizce geç.
+    }
+  }
 
   /// [badges] listesini sırayla gösterir. Kullanıcı "Rozetlerim" derse kalan
   /// pencereler atlanır ve Profil sekmesine gidilir.

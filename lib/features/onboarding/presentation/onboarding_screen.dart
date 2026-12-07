@@ -427,7 +427,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 label: Text(
                   widget.isMandatory
                       ? 'Programımı Kur ve Başla'
-                      : 'Rotamı Oluştur',
+                      : 'Programı Oluştur',
                 ),
               ),
       ],
@@ -620,7 +620,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                     label: Text(
                                       widget.isMandatory
                                           ? 'Programımı Kur ve Başla'
-                                          : 'Rotamı Oluştur',
+                                          : 'Programı Oluştur',
                                     ),
                                   ),
                           ),

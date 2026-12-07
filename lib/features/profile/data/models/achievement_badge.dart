@@ -27,6 +27,9 @@ class AchievementInput {
   final bool hasEarlyStudy;
   final bool hasAnySession;
 
+  /// Tamamlanan deneme sınavı (oturum türü `mock_exam`) sayısı.
+  final int mockExamCount;
+
   const AchievementInput({
     this.totalSolved = 0,
     this.totalCorrect = 0,
@@ -36,6 +39,7 @@ class AchievementInput {
     this.hasNightStudy = false,
     this.hasEarlyStudy = false,
     this.hasAnySession = false,
+    this.mockExamCount = 0,
   });
 
   /// Çalışma istatistiklerinden rozet girdisini üretir.
@@ -57,6 +61,9 @@ class AchievementInput {
       }),
       hasEarlyStudy: inRange(5, 9),
       hasAnySession: stats.sessionHistory.isNotEmpty,
+      mockExamCount: stats.sessionHistory
+          .where((s) => s.sessionMode == 'mock_exam')
+          .length,
     );
   }
 
@@ -151,6 +158,21 @@ class AchievementBadge {
       );
     }
 
+    AchievementBadge mock(String id, int n, AchievementTier tier) {
+      final done = i.mockExamCount >= n;
+      return AchievementBadge(
+        id: id,
+        title: 'Deneme Sınavı',
+        tier: tier,
+        description: n == 1
+            ? 'İlk deneme sınavınızı tamamlayın.'
+            : '$n deneme sınavı tamamlayın.',
+        icon: PhosphorIconsFill.exam,
+        isUnlocked: done,
+        progressText: progress(done, '${i.mockExamCount}/$n Deneme'),
+      );
+    }
+
     final hasFirst = i.totalSolved >= 1 || i.hasAnySession;
     final hasAcc80 = i.totalSolved >= 10 && acc >= 80;
     final hasAcc90 = i.totalSolved >= 50 && acc >= 90;
@@ -198,6 +220,9 @@ class AchievementBadge {
         isUnlocked: hasAcc90,
         progressText: progress(hasAcc90, '%$acc · ${i.totalSolved}/50 Soru'),
       ),
+      mock('mock_1', 1, AchievementTier.bronze),
+      mock('mock_5', 5, AchievementTier.silver),
+      mock('mock_10', 10, AchievementTier.gold),
       expert(
         'history_conqueror',
         'Tarih',

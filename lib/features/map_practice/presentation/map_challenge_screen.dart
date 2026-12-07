@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kadro/features/profile/presentation/widgets/achievement_celebration_dialog.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kadro/core/utils/responsive_layout.dart';
 import 'package:kadro/features/map_practice/data/models/map_challenge.dart';
@@ -152,7 +153,10 @@ class _MapChallengeScreenState extends ConsumerState<MapChallengeScreen> {
         ),
       ),
       buttonLabel: 'Antrenmanı Bitir',
-    ).then((_) {
+    ).then((_) async {
+      if (!mounted) return;
+      // Yeni rozet varsa önce kutlama, sonra ekrandan çık.
+      await AchievementCelebrationDialog.celebrateNew(context);
       if (mounted) {
         Navigator.of(context).pop();
       }

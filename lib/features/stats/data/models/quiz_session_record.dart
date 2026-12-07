@@ -15,6 +15,10 @@ class QuizSessionRecord {
   final int durationSeconds;
   final DateTime completedAt;
 
+  /// Oturum türü (`topic_quiz` | `mock_exam` | `trap_hunt`); Supabase
+  /// `quiz_sessions.session_mode` ile aynı. Deneme rozetleri bunu sayar.
+  final String sessionMode;
+
   const QuizSessionRecord({
     required this.id,
     required this.title,
@@ -28,6 +32,7 @@ class QuizSessionRecord {
     required this.earnedXp,
     required this.durationSeconds,
     required this.completedAt,
+    this.sessionMode = 'topic_quiz',
   });
 
   /// Supabase `quiz_sessions` tablosundan veya JSON haritasından QuizSessionRecord üretir.
@@ -48,6 +53,9 @@ class QuizSessionRecord {
       netScore: (map['net_score'] as num?)?.toDouble() ?? 0.0,
       earnedXp: (map['earned_xp'] as num?)?.toInt() ?? 0,
       durationSeconds: (map['duration_seconds'] as num?)?.toInt() ?? 0,
+      sessionMode: map['session_mode']?.toString().trim().isNotEmpty == true
+          ? map['session_mode'].toString()
+          : 'topic_quiz',
       completedAt: map['completed_at'] != null
           ? DateTime.tryParse(map['completed_at'].toString()) ?? DateTime.now()
           : DateTime.now(),
@@ -69,6 +77,7 @@ class QuizSessionRecord {
       'earned_xp': earnedXp,
       'duration_seconds': durationSeconds,
       'completed_at': completedAt.toIso8601String(),
+      'session_mode': sessionMode,
     };
   }
 }

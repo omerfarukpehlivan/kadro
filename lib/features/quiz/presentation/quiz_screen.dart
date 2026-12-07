@@ -994,6 +994,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       final scopeKey = widget.blueprint?.scopeKey ?? activeSelection.scopeKey;
       final effectiveDuration = _effectiveExamDuration;
       final sessionRecord = QuizSessionRecord(
+        sessionMode: _sessionMode,
         // Yarım test kaydıyla aynı uuid: bulutta tekrar gönderime dayanıklı
         // ve yerel/bulut geçmişinde aynı test iki kez görünmez (TASK-187).
         id: _attemptId,

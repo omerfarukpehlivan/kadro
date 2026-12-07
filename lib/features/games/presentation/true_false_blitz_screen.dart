@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:kadro/features/profile/presentation/widgets/achievement_celebration_dialog.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kadro/shared/widgets/kadro_badge.dart';
@@ -123,6 +124,9 @@ class _TrueFalseBlitzScreenState extends ConsumerState<TrueFalseBlitzScreen> {
           );
     }
     setState(() => _isFinished = true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) AchievementCelebrationDialog.celebrateNew(context);
+    });
   }
 
   void _restartGame() {

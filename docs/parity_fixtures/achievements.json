@@ -1,5 +1,5 @@
 {
-  "$comment": "Başarım rozetleri (madde 8) için mobil ve web ORTAK katalog ve kilit açma kuralları. Kademeli rozetler (Bronz/Gümüş/Altın/Platin) ayrı kimliklerdir. accuracy: round(doğru*100/çözülen). hasNightStudy: bir oturum 22:00-04:59 arasında tamamlandı; hasEarlyStudy: 05:00-08:59 arasında. Kural: Soru Avcısı 100/500/1000/5000 soru; Seri 3/7/14/30 gün; Yüksek İsabet >=10 soru ve >=%80; Keskin Nişancı >=50 soru ve >=%90; ders uzmanları ders başına >=50 soru; lig rozetleri toplam XP >=200 / >=500; Çeldirici Avcısı >=5 doğru. İlk Adım: >=1 soru veya en az bir oturum.",
+  "$comment": "Başarım rozetleri (madde 8) için mobil ve web ORTAK katalog ve kilit açma kuralları. Kademeli rozetler (Bronz/Gümüş/Altın/Platin) ayrı kimliklerdir. accuracy: round(doğru*100/çözülen). hasNightStudy: bir oturum 22:00-04:59 arasında tamamlandı; hasEarlyStudy: 05:00-08:59 arasında. Kural: Soru Avcısı 100/500/1000/5000 soru; Seri 3/7/14/30 gün; Yüksek İsabet >=10 soru ve >=%80; Keskin Nişancı >=50 soru ve >=%90; ders uzmanları ders başına >=50 soru; lig rozetleri toplam XP >=200 / >=500; Çeldirici Avcısı >=5 doğru. İlk Adım: >=1 soru veya en az bir oturum. Deneme Sınavı: mockExamCount = oturum türü mock_exam olan tamamlanmış oturum sayısı (1/5/10).",
   "catalog": [
     {
       "id": "first_claw",
@@ -54,6 +54,21 @@
     {
       "id": "accuracy_90",
       "title": "Keskin Nişancı",
+      "tier": "gold"
+    },
+    {
+      "id": "mock_1",
+      "title": "Deneme Sınavı",
+      "tier": "bronze"
+    },
+    {
+      "id": "mock_5",
+      "title": "Deneme Sınavı",
+      "tier": "silver"
+    },
+    {
+      "id": "mock_10",
+      "title": "Deneme Sınavı",
       "tier": "gold"
     },
     {
@@ -123,7 +138,8 @@
         "totalXp": 0,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": []
     },
@@ -137,7 +153,8 @@
         "totalXp": 0,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": true
+        "hasAnySession": true,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "first_claw"
@@ -153,7 +170,8 @@
         "totalXp": 0,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "first_claw"
@@ -169,7 +187,8 @@
         "totalXp": 0,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -186,7 +205,8 @@
         "totalXp": 0,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -204,7 +224,8 @@
         "totalXp": 0,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -221,7 +242,8 @@
         "totalXp": 0,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -240,7 +262,8 @@
         "totalXp": 0,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -258,7 +281,8 @@
         "totalXp": 0,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -276,7 +300,8 @@
         "totalXp": 0,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -295,7 +320,8 @@
         "totalXp": 0,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -316,7 +342,8 @@
         "totalXp": 0,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "streak_3"
@@ -332,7 +359,8 @@
         "totalXp": 0,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "streak_3",
@@ -349,7 +377,8 @@
         "totalXp": 0,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "streak_3",
@@ -370,7 +399,8 @@
         "totalXp": 0,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "history_conqueror"
@@ -388,7 +418,8 @@
         "totalXp": 0,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": []
     },
@@ -409,7 +440,8 @@
         "totalXp": 0,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "history_conqueror",
@@ -430,7 +462,8 @@
         "totalXp": 199,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": []
     },
@@ -444,7 +477,8 @@
         "totalXp": 200,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "league_silver"
@@ -460,7 +494,8 @@
         "totalXp": 500,
         "hasNightStudy": false,
         "hasEarlyStudy": false,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "league_silver",
@@ -477,11 +512,87 @@
         "totalXp": 0,
         "hasNightStudy": true,
         "hasEarlyStudy": true,
-        "hasAnySession": false
+        "hasAnySession": false,
+        "mockExamCount": 0
       },
       "expectedUnlocked": [
         "night_owl",
         "early_bird"
+      ]
+    },
+    {
+      "name": "1 deneme: İlk deneme rozeti",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": true,
+        "mockExamCount": 1
+      },
+      "expectedUnlocked": [
+        "first_claw",
+        "mock_1"
+      ]
+    },
+    {
+      "name": "5 deneme",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": true,
+        "mockExamCount": 5
+      },
+      "expectedUnlocked": [
+        "first_claw",
+        "mock_1",
+        "mock_5"
+      ]
+    },
+    {
+      "name": "10 deneme",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": true,
+        "mockExamCount": 10
+      },
+      "expectedUnlocked": [
+        "first_claw",
+        "mock_1",
+        "mock_5",
+        "mock_10"
+      ]
+    },
+    {
+      "name": "4 deneme: Gümüş yok",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": true,
+        "mockExamCount": 4
+      },
+      "expectedUnlocked": [
+        "first_claw",
+        "mock_1"
       ]
     }
   ]

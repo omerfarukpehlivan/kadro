@@ -1139,6 +1139,7 @@ void main() {
           hasNightStudy: i['hasNightStudy'] as bool,
           hasEarlyStudy: i['hasEarlyStudy'] as bool,
           hasAnySession: i['hasAnySession'] as bool,
+          mockExamCount: i['mockExamCount'] as int,
         );
         final unlocked = AchievementBadge.evaluate(input)
             .where((b) => b.isUnlocked)

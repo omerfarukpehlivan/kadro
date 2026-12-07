@@ -648,7 +648,7 @@ class CloudSyncRepository {
   static const String sessionColumns =
       'id, session_title, lesson, exam_scope, total_questions, correct_count, '
       'wrong_count, empty_count, net_score, earned_xp, duration_seconds, '
-      'completed_at';
+      'completed_at, session_mode';
 
   /// `study_tasks` tablosunda gerçekten bulunan kolonlar.
   ///
