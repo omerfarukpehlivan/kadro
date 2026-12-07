@@ -23,6 +23,11 @@ class AppTheme {
   static const Color darkSecondaryColor = Color(0xFF34D399); // Açık Zümrüt
   static const Color darkTertiaryColor = Color(0xFFFBBF24); // Sıcak Altın
 
+  /// Açılış (splash) ekranlarının zemini. Android/iOS sistem açılış ekranıyla
+  /// (`flutter_native_splash`, `#0F172A`) AYNI renktir; böylece sistem açılışından
+  /// maskot ekranına geçişte zemin değişmez.
+  static const Color splashBackground = Color(0xFF0F172A);
+
   // Açık ve Koyu Tema Yüzey Sabitleri
   static const Color lightScaffoldBg = Color(0xFFF4F7FC);
   static const Color lightSurface = Color(0xFFFFFFFF);

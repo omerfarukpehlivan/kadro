@@ -55,6 +55,47 @@ void main() {
     );
 
     testWidgets(
+      'Senkron ekranı: belirsiz çubuk, metinler ve sistem açılışıyla aynı koyu zemin',
+      (WidgetTester tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light,
+            home: const StartupSplashScreen(
+              progress: 0,
+              indeterminate: true,
+              statusText: 'Verileriniz senkronize ediliyor...',
+              detailText:
+                  'Günlük çalışma planınız ve ilerlemeniz hazırlanıyor.',
+              cycleInterval: Duration(milliseconds: 300),
+            ),
+          ),
+        );
+        // İlk maskot, sistem açılış ekranındaki Tuğrul ile aynıdır.
+        expect(
+          tester.widget<TugrulAvatar>(find.byType(TugrulAvatar)).mood,
+          TugrulMood.coach,
+        );
+        await tester.pump(const Duration(milliseconds: 400));
+
+        expect(find.text('Verileriniz senkronize ediliyor...'), findsOneWidget);
+        expect(
+          find.text('Günlük çalışma planınız ve ilerlemeniz hazırlanıyor.'),
+          findsOneWidget,
+        );
+        expect(
+          tester
+              .widget<LinearProgressIndicator>(
+                find.byType(LinearProgressIndicator),
+              )
+              .value,
+          isNull,
+        );
+        final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
+        expect(scaffold.backgroundColor, AppTheme.splashBackground);
+      },
+    );
+
+    testWidgets(
       'StartupSplashScreen açık/koyu temada telefon ve tablette taşmasız çizilir',
       (tester) async {
         for (final size in const [Size(360, 640), Size(1280, 800)]) {

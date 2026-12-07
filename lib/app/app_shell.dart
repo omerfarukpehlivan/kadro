@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kadro/app/widgets/startup_splash_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kadro/app/router.dart';
@@ -14,7 +15,6 @@ import 'package:kadro/features/practice/presentation/practice_hub_screen.dart';
 import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
 import 'package:kadro/features/profile/presentation/profile_screen.dart';
 import 'package:kadro/features/stats/presentation/stats_screen.dart';
-import 'package:kadro/shared/widgets/kadro_skeleton.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Uygulama kabuğu (shell): ilk açılışta zorunlu kurulum, ardından 6 sekmeli telefon & tablet düzeni.
@@ -165,7 +165,10 @@ class _AppShellState extends ConsumerState<AppShell> {
   }
 }
 
-/// Bulut tercihleri ve günlük plan senkronize edilirken gösterilen ara bekleme ekranı.
+/// Bulut tercihleri ve günlük plan senkronize edilirken gösterilen bekleme ekranı.
+///
+/// Açılıştaki dönen maskot ekranının aynısı (aynı koyu zemin); senkron bu ekran
+/// açıkken sürer ve bitince yönlendirme devam eder.
 ///
 /// Web/Angular karşılığı: AppInitializer / Route Resolve Loading View.
 class _CloudHydrationScaffold extends StatelessWidget {
@@ -173,41 +176,11 @@ class _CloudHydrationScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Scaffold(
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
-                child: const KadroSkeletonList(
-                  itemCount: 3,
-                  padding: EdgeInsets.zero,
-                ),
-              ),
-              const SizedBox(height: 20),
-              Text(
-                'Verileriniz senkronize ediliyor...',
-                style: textTheme.titleMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Günlük çalışma planınız ve ilerlemeniz hazırlanıyor.',
-                style: textTheme.bodyMedium?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-        ),
-      ),
+    return const StartupSplashScreen(
+      progress: 0.0,
+      indeterminate: true,
+      statusText: 'Verileriniz senkronize ediliyor...',
+      detailText: 'Günlük çalışma planınız ve ilerlemeniz hazırlanıyor.',
     );
   }
 }
