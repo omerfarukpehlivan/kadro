@@ -19,7 +19,7 @@
 | A9 | Misafir adı | "Sınavist Misafiri" | "Misafir Aday" | 🟡 | İ |
 | A10 | Hukuki satırlar | "Gizlilik Politikası & KVKK", "Kullanım Koşulları & Sözleşme" | "Gizlilik & KVKK", "Kullanım Koşulları" | 🟡 | İ |
 | A11 | Çıkış | "Çıkış Yap" | Kodda "Çıkış" kısa etiketi var; "Çıkış Yap" geçmiyor | 🟡 | doğrula |
-| A12 | E-KPSS kilidi | Kodda **aktif** (B Grubu + E-KPSS). Sen telefonda kilitli gördün | Aktif | 🔴 | doğrula (eski APK olabilir; yeni derlemeyle tekrar bak) |
+| A12 | E-KPSS kilidi | Kodda **aktif**. Telefondaki kilit eski APK'dan kaynaklanıyordu; 2026-12-08 yeni derlemede açık görüldü | Aktif | ✅ | — |
 
 ## B. Ana sayfa, Dersler, Quiz, Denemeler, Menü
 
