@@ -124,7 +124,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // CTA butonu seçilen pakete göre güncellenmeli
-        expect(find.text('Sınavist PRO\'ya Geç (89 ₺ / Ay)'), findsOneWidget);
+        expect(find.text('Sınavist PRO\'ya Geç (40 ₺ / Ay)'), findsOneWidget);
 
         // PRO Satın Alma butonuna tıkla
         final proButtonFinder = find.byKey(

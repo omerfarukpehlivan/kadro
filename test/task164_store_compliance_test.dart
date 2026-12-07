@@ -58,7 +58,7 @@ void main() {
         SubscriptionPlan.monthly,
         isIos: false,
       );
-      expect(android, contains('her ay 89 ₺'));
+      expect(android, contains('her ay 40 ₺'));
       expect(android, contains('otomatik yenilenir'));
       expect(android, contains('24 saat'));
       expect(android, contains('Google Play Store'));
@@ -67,7 +67,7 @@ void main() {
         SubscriptionPlan.yearly,
         isIos: true,
       );
-      expect(ios, contains('her yıl 499 ₺'));
+      expect(ios, contains('her yıl 300 ₺'));
       expect(ios, contains('Apple Kimliği > Abonelikler'));
     });
 
@@ -87,7 +87,7 @@ void main() {
         localizedPrice: r'$14.99',
       );
       expect(iosUsd, contains(r'her yıl $14.99'));
-      expect(iosUsd, isNot(contains('499 ₺')));
+      expect(iosUsd, isNot(contains('300 ₺')));
     });
 
     testWidgets(

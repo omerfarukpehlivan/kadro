@@ -27,15 +27,15 @@ enum SubscriptionPlan {
   monthly(
     id: 'kadro_pro_monthly',
     title: 'Aylık Plan',
-    priceText: '89 ₺ / Ay',
+    priceText: '40 ₺ / Ay',
     subText: 'Dilediğiniz zaman iptal edebilirsiniz',
     badge: null,
   ),
   yearly(
     id: 'kadro_pro_yearly',
     title: 'Yıllık Plan',
-    priceText: '499 ₺ / Yıl',
-    subText: 'Aylık ~41 ₺ (%53 Avantaj)',
+    priceText: '300 ₺ / Yıl',
+    subText: 'Aylık ~25 ₺ (%38 Avantaj)',
     badge: 'En Çok Tercih Edilen',
   ),
   lifetime(
