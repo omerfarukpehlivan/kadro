@@ -13,6 +13,7 @@ import 'package:kadro/features/lessons/data/models/exam_curriculum.dart';
 import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
 import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
 import 'package:kadro/features/stats/data/stats_analytics_calculator.dart';
+import 'package:kadro/features/profile/data/achievement_extras.dart';
 import 'package:kadro/features/profile/data/models/achievement_badge.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:kadro/features/stats/presentation/quiz_history_screen.dart';
@@ -343,19 +344,21 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
   }
 }
 
-class _AchievementsCard extends StatelessWidget {
+class _AchievementsCard extends ConsumerWidget {
   final StudyStatsState stats;
 
   const _AchievementsCard({required this.stats});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
 
     // Profil ile AYNI rozet kataloğu (tek kaynak: AchievementBadge).
-    final badges = AchievementBadge.calculateBadges(stats);
+    final extras =
+        ref.watch(achievementExtrasProvider).value ?? const AchievementExtras();
+    final badges = AchievementBadge.calculateBadges(stats, extras: extras);
     final unlockedCount = badges.where((b) => b.isUnlocked).length;
 
     return TactileCard(

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kadro/features/auth/data/auth_notifier.dart';
 import 'package:kadro/features/profile/data/achievement_celebration_store.dart';
+import 'package:kadro/features/profile/data/achievement_extras.dart';
 import 'package:kadro/features/profile/data/models/achievement_badge.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:kadro/shared/widgets/tactile_card.dart';
@@ -41,7 +42,10 @@ class AchievementCelebrationDialog extends StatelessWidget {
       final scope = container.read(authProvider).userId ?? 'guest';
       final fresh = await AchievementCelebrationStore.takeNewlyUnlocked(
         scope: scope,
-        badges: AchievementBadge.calculateBadges(stats),
+        badges: AchievementBadge.calculateBadges(
+          stats,
+          extras: await loadAchievementExtras(),
+        ),
       );
       if (fresh.isEmpty || !context.mounted) return;
       await showSequence(context, fresh);

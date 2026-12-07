@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kadro/features/profile/data/achievement_extras.dart';
 import 'package:kadro/features/stats/data/league_tiers.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -30,6 +31,12 @@ class AchievementInput {
   /// Tamamlanan deneme sınavı (oturum türü `mock_exam`) sayısı.
   final int mockExamCount;
 
+  /// Sunucuda kaydı olan (en az bir kez çalışılmış) bilgi kartı sayısı.
+  final int flashcardsReviewed;
+
+  /// Doğru çözülerek yanlış defterinden çıkan (`resolved_at` dolu) soru sayısı.
+  final int mistakesResolved;
+
   const AchievementInput({
     this.totalSolved = 0,
     this.totalCorrect = 0,
@@ -40,10 +47,15 @@ class AchievementInput {
     this.hasEarlyStudy = false,
     this.hasAnySession = false,
     this.mockExamCount = 0,
+    this.flashcardsReviewed = 0,
+    this.mistakesResolved = 0,
   });
 
   /// Çalışma istatistiklerinden rozet girdisini üretir.
-  factory AchievementInput.fromStats(StudyStatsState stats) {
+  factory AchievementInput.fromStats(
+    StudyStatsState stats, {
+    AchievementExtras extras = const AchievementExtras(),
+  }) {
     bool inRange(int from, int to) => stats.sessionHistory.any((s) {
       final h = s.completedAt.hour;
       return h >= from && h < to;
@@ -64,6 +76,8 @@ class AchievementInput {
       mockExamCount: stats.sessionHistory
           .where((s) => s.sessionMode == 'mock_exam')
           .length,
+      flashcardsReviewed: extras.flashcardsReviewed,
+      mistakesResolved: extras.mistakesResolved,
     );
   }
 
@@ -99,8 +113,10 @@ class AchievementBadge {
 
   /// Kullanıcının mevcut [StudyStatsState] verilerine göre tüm rozetlerin
   /// kilit ve ilerleme durumlarını hesaplar.
-  static List<AchievementBadge> calculateBadges(StudyStatsState stats) =>
-      evaluate(AchievementInput.fromStats(stats));
+  static List<AchievementBadge> calculateBadges(
+    StudyStatsState stats, {
+    AchievementExtras extras = const AchievementExtras(),
+  }) => evaluate(AchievementInput.fromStats(stats, extras: extras));
 
   /// Saf kural fonksiyonu: ortak sözleşmeye (`achievements.json`) birebir uyar.
   static List<AchievementBadge> evaluate(AchievementInput i) {
@@ -223,6 +239,28 @@ class AchievementBadge {
       mock('mock_1', 1, AchievementTier.bronze),
       mock('mock_5', 5, AchievementTier.silver),
       mock('mock_10', 10, AchievementTier.gold),
+      AchievementBadge(
+        id: 'card_100',
+        title: 'Bilgi Kartı Ustası',
+        description: '100 farklı bilgi kartını çalışın.',
+        icon: PhosphorIconsFill.cards,
+        isUnlocked: i.flashcardsReviewed >= 100,
+        progressText: progress(
+          i.flashcardsReviewed >= 100,
+          '${i.flashcardsReviewed}/100 Kart',
+        ),
+      ),
+      AchievementBadge(
+        id: 'mistake_20',
+        title: 'Yanlış Defteri Temizleyici',
+        description: 'Yanlış defterinden 20 soruyu doğru çözerek temizleyin.',
+        icon: PhosphorIconsFill.notebook,
+        isUnlocked: i.mistakesResolved >= 20,
+        progressText: progress(
+          i.mistakesResolved >= 20,
+          '${i.mistakesResolved}/20 Soru',
+        ),
+      ),
       expert(
         'history_conqueror',
         'Tarih',

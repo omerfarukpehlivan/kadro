@@ -1,5 +1,5 @@
 {
-  "$comment": "Başarım rozetleri (madde 8) için mobil ve web ORTAK katalog ve kilit açma kuralları. Kademeli rozetler (Bronz/Gümüş/Altın/Platin) ayrı kimliklerdir. accuracy: round(doğru*100/çözülen). hasNightStudy: bir oturum 22:00-04:59 arasında tamamlandı; hasEarlyStudy: 05:00-08:59 arasında. Kural: Soru Avcısı 100/500/1000/5000 soru; Seri 3/7/14/30 gün; Yüksek İsabet >=10 soru ve >=%80; Keskin Nişancı >=50 soru ve >=%90; ders uzmanları ders başına >=50 soru; lig rozetleri toplam XP >=200 / >=500; Çeldirici Avcısı >=5 doğru. İlk Adım: >=1 soru veya en az bir oturum. Deneme Sınavı: mockExamCount = oturum türü mock_exam olan tamamlanmış oturum sayısı (1/5/10).",
+  "$comment": "Başarım rozetleri (madde 8) için mobil ve web ORTAK katalog ve kilit açma kuralları. Kademeli rozetler (Bronz/Gümüş/Altın/Platin) ayrı kimliklerdir. accuracy: round(doğru*100/çözülen). hasNightStudy: bir oturum 22:00-04:59 arasında tamamlandı; hasEarlyStudy: 05:00-08:59 arasında. Kural: Soru Avcısı 100/500/1000/5000 soru; Seri 3/7/14/30 gün; Yüksek İsabet >=10 soru ve >=%80; Keskin Nişancı >=50 soru ve >=%90; ders uzmanları ders başına >=50 soru; lig rozetleri toplam XP >=200 / >=500; Çeldirici Avcısı >=5 doğru. İlk Adım: >=1 soru veya en az bir oturum. Deneme Sınavı: mockExamCount = oturum türü mock_exam olan tamamlanmış oturum sayısı (1/5/10). Bilgi Kartı Ustası: flashcardsReviewed (user_flashcard_reviews kayıt sayısı) >=100. Yanlış Defteri Temizleyici: mistakesResolved (user_mistakes resolved_at dolu) >=20.",
   "catalog": [
     {
       "id": "first_claw",
@@ -72,6 +72,16 @@
       "tier": "gold"
     },
     {
+      "id": "card_100",
+      "title": "Bilgi Kartı Ustası",
+      "tier": null
+    },
+    {
+      "id": "mistake_20",
+      "title": "Yanlış Defteri Temizleyici",
+      "tier": null
+    },
+    {
       "id": "history_conqueror",
       "title": "Tarih Uzmanı",
       "tier": null
@@ -139,7 +149,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": []
     },
@@ -154,7 +166,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": true,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "first_claw"
@@ -171,7 +185,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "first_claw"
@@ -188,7 +204,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -206,7 +224,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -225,7 +245,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -243,7 +265,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -263,7 +287,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -282,7 +308,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -301,7 +329,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -321,7 +351,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -343,7 +375,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "streak_3"
@@ -360,7 +394,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "streak_3",
@@ -378,7 +414,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "streak_3",
@@ -400,7 +438,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "history_conqueror"
@@ -419,7 +459,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": []
     },
@@ -441,7 +483,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "history_conqueror",
@@ -463,7 +507,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": []
     },
@@ -478,7 +524,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "league_silver"
@@ -495,7 +543,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "league_silver",
@@ -513,7 +563,9 @@
         "hasNightStudy": true,
         "hasEarlyStudy": true,
         "hasAnySession": false,
-        "mockExamCount": 0
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "night_owl",
@@ -531,7 +583,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": true,
-        "mockExamCount": 1
+        "mockExamCount": 1,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -549,7 +603,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": true,
-        "mockExamCount": 5
+        "mockExamCount": 5,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -568,7 +624,9 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": true,
-        "mockExamCount": 10
+        "mockExamCount": 10,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "first_claw",
@@ -588,11 +646,85 @@
         "hasNightStudy": false,
         "hasEarlyStudy": false,
         "hasAnySession": true,
-        "mockExamCount": 4
+        "mockExamCount": 4,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 0
       },
       "expectedUnlocked": [
         "first_claw",
         "mock_1"
+      ]
+    },
+    {
+      "name": "99 kart: rozet yok",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false,
+        "mockExamCount": 0,
+        "flashcardsReviewed": 99,
+        "mistakesResolved": 0
+      },
+      "expectedUnlocked": []
+    },
+    {
+      "name": "100 kart: Bilgi Kartı Ustası",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false,
+        "mockExamCount": 0,
+        "flashcardsReviewed": 100,
+        "mistakesResolved": 0
+      },
+      "expectedUnlocked": [
+        "card_100"
+      ]
+    },
+    {
+      "name": "19 yanlış temizlendi",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false,
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 19
+      },
+      "expectedUnlocked": []
+    },
+    {
+      "name": "20 yanlış temizlendi",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false,
+        "mockExamCount": 0,
+        "flashcardsReviewed": 0,
+        "mistakesResolved": 20
+      },
+      "expectedUnlocked": [
+        "mistake_20"
       ]
     }
   ]

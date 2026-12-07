@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kadro/features/profile/data/achievement_extras.dart';
 import 'package:kadro/core/theme/app_spacing.dart';
 import 'package:kadro/features/profile/data/models/achievement_badge.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
@@ -10,7 +12,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Memur adayının kazandığı ve hedeflediği KPSS başarı madalyalarını
 /// 3 sütunlu grid düzeninde sergileyen vitrin bileşeni.
-class AchievementShowcase extends StatelessWidget {
+class AchievementShowcase extends ConsumerWidget {
   final StudyStatsState stats;
 
   const AchievementShowcase({super.key, required this.stats});
@@ -71,8 +73,11 @@ class AchievementShowcase extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final badges = AchievementBadge.calculateBadges(stats);
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Kart ve yanlış defteri sayaçları sunucudan gelir; yüklenene kadar 0.
+    final extras =
+        ref.watch(achievementExtrasProvider).value ?? const AchievementExtras();
+    final badges = AchievementBadge.calculateBadges(stats, extras: extras);
     final unlockedCount = badges.where((b) => b.isUnlocked).length;
 
     return Column(
