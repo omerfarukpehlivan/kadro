@@ -19,7 +19,7 @@ void main() {
         // 1. Sıfır istatistikle kilitli rozetler
         const emptyStats = StudyStatsState();
         final emptyBadges = calculateBadges(emptyStats);
-        expect(emptyBadges.length, 6);
+        expect(emptyBadges.length, 22);
         expect(emptyBadges.every((b) => !b.isUnlocked), isTrue);
 
         // 2. Başarı koşulları sağlandığında kilitlerin açılması

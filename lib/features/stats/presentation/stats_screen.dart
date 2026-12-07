@@ -12,8 +12,8 @@ import 'package:kadro/features/lessons/data/curriculum_registry.dart';
 import 'package:kadro/features/lessons/data/models/exam_curriculum.dart';
 import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
 import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
-import 'package:kadro/features/stats/data/league_tiers.dart';
 import 'package:kadro/features/stats/data/stats_analytics_calculator.dart';
+import 'package:kadro/features/profile/data/models/achievement_badge.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:kadro/features/stats/presentation/quiz_history_screen.dart';
 import 'package:kadro/features/stats/presentation/quiz_session_detail_screen.dart';
@@ -354,33 +354,8 @@ class _AchievementsCard extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
 
-    final badges = [
-      _AchievementData(
-        title: 'İlk Adım',
-        description: '1 soru çöz',
-        icon: PhosphorIconsRegular.footprints,
-        isUnlocked: stats.totalSolved >= 1,
-      ),
-      _AchievementData(
-        title: 'Yüksek İsabet',
-        description: '%70+ doğruluk',
-        icon: PhosphorIconsRegular.target,
-        isUnlocked: stats.totalSolved >= 5 && stats.accuracyPercent >= 70,
-      ),
-      _AchievementData(
-        title: 'Deneme Tamamlandı',
-        description: '1 deneme bitir',
-        icon: PhosphorIconsRegular.trophy,
-        isUnlocked: stats.sessionHistory.isNotEmpty,
-      ),
-      _AchievementData(
-        title: LeagueTiers.silver.name,
-        description: '${LeagueTiers.silver.minXp}+ XP topla',
-        icon: PhosphorIconsRegular.shieldCheck,
-        isUnlocked: LeagueTiers.hasReached(stats.totalXp, LeagueTiers.silver),
-      ),
-    ];
-
+    // Profil ile AYNI rozet kataloğu (tek kaynak: AchievementBadge).
+    final badges = AchievementBadge.calculateBadges(stats);
     final unlockedCount = badges.where((b) => b.isUnlocked).length;
 
     return TactileCard(
@@ -412,7 +387,7 @@ class _AchievementsCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(
-                '$unlockedCount / 4 Açık',
+                '$unlockedCount / ${badges.length} Açık',
                 style: textTheme.labelSmall?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
@@ -420,112 +395,43 @@ class _AchievementsCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          Row(
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
             children: [
-              Expanded(child: _BadgeTile(data: badges[0])),
-              const SizedBox(width: 8),
-              Expanded(child: _BadgeTile(data: badges[1])),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(child: _BadgeTile(data: badges[2])),
-              const SizedBox(width: 8),
-              Expanded(child: _BadgeTile(data: badges[3])),
+              for (final badge in badges)
+                Tooltip(
+                  message: badge.isUnlocked
+                      ? '${badge.displayTitle} · Kazanıldı'
+                      : '${badge.displayTitle} · ${badge.progressText}',
+                  child: Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: badge.isUnlocked
+                          ? colorScheme.primaryContainer.withAlpha(110)
+                          : colorScheme.surfaceContainerLow,
+                      border: Border.all(
+                        color: badge.isUnlocked
+                            ? colorScheme.primary.withAlpha(140)
+                            : colorScheme.outlineVariant,
+                      ),
+                    ),
+                    child: Center(
+                      child: PhosphorIcon(
+                        badge.icon,
+                        size: 20,
+                        color: badge.isUnlocked
+                            ? colorScheme.primary
+                            : colorScheme.outline,
+                      ),
+                    ),
+                  ),
+                ),
             ],
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _AchievementData {
-  final String title;
-  final String description;
-  final IconData icon;
-  final bool isUnlocked;
-
-  const _AchievementData({
-    required this.title,
-    required this.description,
-    required this.icon,
-    required this.isUnlocked,
-  });
-}
-
-class _BadgeTile extends StatelessWidget {
-  final _AchievementData data;
-
-  const _BadgeTile({required this.data});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    final bgColor = data.isUnlocked
-        ? colorScheme.primaryContainer.withAlpha(110)
-        : colorScheme.surfaceContainerLow;
-    final iconColor = data.isUnlocked
-        ? colorScheme.primary
-        : colorScheme.outline;
-    final titleColor = data.isUnlocked
-        ? colorScheme.onSurface
-        : colorScheme.onSurfaceVariant;
-
-    return Tooltip(
-      message: '${data.title}: ${data.description}',
-      child: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: bgColor,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            width: 1.5,
-            color: data.isUnlocked
-                ? colorScheme.primary.withAlpha(130)
-                : colorScheme.outlineVariant,
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                PhosphorIcon(data.icon, color: iconColor, size: 18),
-                PhosphorIcon(
-                  data.isUnlocked
-                      ? PhosphorIconsFill.checkCircle
-                      : PhosphorIconsRegular.lock,
-                  size: 13,
-                  color: data.isUnlocked
-                      ? colorScheme.secondary
-                      : colorScheme.outline,
-                ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            Text(
-              data.title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.labelMedium?.copyWith(color: titleColor),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              data.description,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }

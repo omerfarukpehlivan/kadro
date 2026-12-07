@@ -1,0 +1,488 @@
+{
+  "$comment": "Başarım rozetleri (madde 8) için mobil ve web ORTAK katalog ve kilit açma kuralları. Kademeli rozetler (Bronz/Gümüş/Altın/Platin) ayrı kimliklerdir. accuracy: round(doğru*100/çözülen). hasNightStudy: bir oturum 22:00-04:59 arasında tamamlandı; hasEarlyStudy: 05:00-08:59 arasında. Kural: Soru Avcısı 100/500/1000/5000 soru; Seri 3/7/14/30 gün; Yüksek İsabet >=10 soru ve >=%80; Keskin Nişancı >=50 soru ve >=%90; ders uzmanları ders başına >=50 soru; lig rozetleri toplam XP >=200 / >=500; Çeldirici Avcısı >=5 doğru. İlk Adım: >=1 soru veya en az bir oturum.",
+  "catalog": [
+    {
+      "id": "first_claw",
+      "title": "İlk Adım",
+      "tier": null
+    },
+    {
+      "id": "volume_100",
+      "title": "Soru Avcısı",
+      "tier": "bronze"
+    },
+    {
+      "id": "volume_500",
+      "title": "Soru Avcısı",
+      "tier": "silver"
+    },
+    {
+      "id": "volume_1000",
+      "title": "Soru Avcısı",
+      "tier": "gold"
+    },
+    {
+      "id": "volume_5000",
+      "title": "Soru Avcısı",
+      "tier": "platinum"
+    },
+    {
+      "id": "streak_3",
+      "title": "Seri",
+      "tier": "bronze"
+    },
+    {
+      "id": "streak_monster",
+      "title": "Seri",
+      "tier": "silver"
+    },
+    {
+      "id": "streak_14",
+      "title": "Seri",
+      "tier": "gold"
+    },
+    {
+      "id": "streak_30",
+      "title": "Seri",
+      "tier": "platinum"
+    },
+    {
+      "id": "accuracy_jump",
+      "title": "Yüksek İsabet",
+      "tier": "bronze"
+    },
+    {
+      "id": "accuracy_90",
+      "title": "Keskin Nişancı",
+      "tier": "gold"
+    },
+    {
+      "id": "history_conqueror",
+      "title": "Tarih Uzmanı",
+      "tier": null
+    },
+    {
+      "id": "geography_expert",
+      "title": "Coğrafya Uzmanı",
+      "tier": null
+    },
+    {
+      "id": "civics_expert",
+      "title": "Vatandaşlık Uzmanı",
+      "tier": null
+    },
+    {
+      "id": "turkish_expert",
+      "title": "Türkçe Uzmanı",
+      "tier": null
+    },
+    {
+      "id": "math_expert",
+      "title": "Matematik Uzmanı",
+      "tier": null
+    },
+    {
+      "id": "current_expert",
+      "title": "Güncel Bilgiler Uzmanı",
+      "tier": null
+    },
+    {
+      "id": "league_silver",
+      "title": "Gümüş Kadro",
+      "tier": null
+    },
+    {
+      "id": "league_gold",
+      "title": "Altın Kadro",
+      "tier": null
+    },
+    {
+      "id": "night_owl",
+      "title": "Gece Çalışması",
+      "tier": null
+    },
+    {
+      "id": "early_bird",
+      "title": "Erken Kalkan",
+      "tier": null
+    },
+    {
+      "id": "trap_defuser",
+      "title": "Çeldirici Avcısı",
+      "tier": null
+    }
+  ],
+  "cases": [
+    {
+      "name": "Hiç veri yok",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": []
+    },
+    {
+      "name": "Yalnızca bir oturum kaydı (soru sayacı 0)",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": true
+      },
+      "expectedUnlocked": [
+        "first_claw"
+      ]
+    },
+    {
+      "name": "İlk soru",
+      "input": {
+        "totalSolved": 1,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": [
+        "first_claw"
+      ]
+    },
+    {
+      "name": "5 doğru: Çeldirici Avcısı",
+      "input": {
+        "totalSolved": 8,
+        "totalCorrect": 5,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": [
+        "first_claw",
+        "trap_defuser"
+      ]
+    },
+    {
+      "name": "10 soru %80: Yüksek İsabet",
+      "input": {
+        "totalSolved": 10,
+        "totalCorrect": 8,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": [
+        "first_claw",
+        "accuracy_jump",
+        "trap_defuser"
+      ]
+    },
+    {
+      "name": "10 soru %70: isabet yok",
+      "input": {
+        "totalSolved": 10,
+        "totalCorrect": 7,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": [
+        "first_claw",
+        "trap_defuser"
+      ]
+    },
+    {
+      "name": "50 soru %90: Keskin Nişancı ve Yüksek İsabet",
+      "input": {
+        "totalSolved": 50,
+        "totalCorrect": 45,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": [
+        "first_claw",
+        "accuracy_jump",
+        "accuracy_90",
+        "trap_defuser"
+      ]
+    },
+    {
+      "name": "49 soru %100: Keskin Nişancı yok",
+      "input": {
+        "totalSolved": 49,
+        "totalCorrect": 49,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": [
+        "first_claw",
+        "accuracy_jump",
+        "trap_defuser"
+      ]
+    },
+    {
+      "name": "100 soru: Bronz",
+      "input": {
+        "totalSolved": 100,
+        "totalCorrect": 50,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": [
+        "first_claw",
+        "volume_100",
+        "trap_defuser"
+      ]
+    },
+    {
+      "name": "500 soru",
+      "input": {
+        "totalSolved": 500,
+        "totalCorrect": 200,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": [
+        "first_claw",
+        "volume_100",
+        "volume_500",
+        "trap_defuser"
+      ]
+    },
+    {
+      "name": "5000 soru: Platin ve alt kademeler",
+      "input": {
+        "totalSolved": 5000,
+        "totalCorrect": 3000,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": [
+        "first_claw",
+        "volume_100",
+        "volume_500",
+        "volume_1000",
+        "volume_5000",
+        "trap_defuser"
+      ]
+    },
+    {
+      "name": "Seri 3",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 3,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": [
+        "streak_3"
+      ]
+    },
+    {
+      "name": "Seri 7",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 7,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": [
+        "streak_3",
+        "streak_monster"
+      ]
+    },
+    {
+      "name": "Seri 30",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 30,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": [
+        "streak_3",
+        "streak_monster",
+        "streak_14",
+        "streak_30"
+      ]
+    },
+    {
+      "name": "Tarih 50 soru",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {
+          "Tarih": 50
+        },
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": [
+        "history_conqueror"
+      ]
+    },
+    {
+      "name": "Tarih 49 soru",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {
+          "Tarih": 49
+        },
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": []
+    },
+    {
+      "name": "Tüm dersler 50",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {
+          "Tarih": 50,
+          "Coğrafya": 60,
+          "Vatandaşlık": 50,
+          "Türkçe": 70,
+          "Matematik & Geometri": 50,
+          "Güncel Bilgiler": 50
+        },
+        "totalXp": 0,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": [
+        "history_conqueror",
+        "geography_expert",
+        "civics_expert",
+        "turkish_expert",
+        "math_expert",
+        "current_expert"
+      ]
+    },
+    {
+      "name": "199 XP: lig rozeti yok",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 199,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": []
+    },
+    {
+      "name": "200 XP: Gümüş Kadro",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 200,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": [
+        "league_silver"
+      ]
+    },
+    {
+      "name": "500 XP: Altın Kadro",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 500,
+        "hasNightStudy": false,
+        "hasEarlyStudy": false,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": [
+        "league_silver",
+        "league_gold"
+      ]
+    },
+    {
+      "name": "Gece ve sabah çalışması",
+      "input": {
+        "totalSolved": 0,
+        "totalCorrect": 0,
+        "streakDays": 0,
+        "lessonSolved": {},
+        "totalXp": 0,
+        "hasNightStudy": true,
+        "hasEarlyStudy": true,
+        "hasAnySession": false
+      },
+      "expectedUnlocked": [
+        "night_owl",
+        "early_bird"
+      ]
+    }
+  ]
+}

@@ -48,7 +48,7 @@
 | C4 | Planlayıcı adı | "Çalışma Planlayıcın" | "Çalışma Planlayıcı" | 🟡 | İ |
 | C5 | Plan görevi elle kapatma | Elle işaretlenebilir (`toggleTask`) | Elle işaretlenebilir (`toggleStudyTaskAction`) | 🔴 | İ (madde 12: gerçek işe bağlanacak) |
 | C6 | Bildirdiğim sorular | Liste, durum yok | Liste + sekmeler (Bekleyenler / İncelendi / Tümü) + "İncelendi İşaretle" düğmesi | 🟠 | K (kullanıcı kendi raporunu "incelendi" yapabilmeli mi?) |
-| C7 | Rozetler | "Başarı Madalyaları (x/y)" bölümü | **Web'de görünmüyor** (ilgili ekran bulunamadı) | 🔴 | K (madde 8 ile birlikte) |
+| C7 | Rozetler | "Başarı Madalyaları (x/y)" bölümü | ~~Web'de görünmüyor~~ **DÜZELTME:** Web'de Profil'de "Başarı Rozetleri" var; denetimde yanlış okunmuştu | ✅ | Madde 8 ile iki platformda 22 rozetli ortak kataloğa geçildi (`docs/parity_fixtures/achievements.json`) |
 
 ## D. PRO / Paywall
 

@@ -205,10 +205,9 @@ void main() {
 
         // TASK-38: KPSS Başarım Rozetleri ve Haftalık Kadro Ligi
         expect(find.text('KPSS Başarım Rozetleri'), findsOneWidget);
-        expect(find.text('İlk Adım'), findsOneWidget);
-        expect(find.text('Yüksek İsabet'), findsOneWidget);
-        expect(find.text('Deneme Tamamlandı'), findsOneWidget);
-        expect(find.text('Gümüş Kadro'), findsWidgets);
+        // Birleşik katalog: açık sayacı ve rozetler (ikon + ipucu) görünür.
+        expect(find.text('0 / 22 Açık'), findsOneWidget);
+        expect(find.byTooltip('İlk Adım · 0/1 Soru'), findsOneWidget);
         expect(find.text('Haftalık Kadro Ligi'), findsOneWidget);
       },
     );

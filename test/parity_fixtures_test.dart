@@ -22,6 +22,7 @@ import 'package:kadro/features/quiz/data/models/scratchpad_document.dart';
 import 'package:kadro/features/quiz/data/models/scratchpad_prefs.dart';
 import 'package:kadro/features/quiz/data/scratchpad_rules.dart';
 import 'package:kadro/features/score_calculator/data/kpss_score_calculator.dart';
+import 'package:kadro/features/profile/data/models/achievement_badge.dart';
 import 'package:kadro/features/stats/data/league_tiers.dart';
 import 'package:kadro/features/stats/data/study_stats_notifier.dart';
 import 'package:kadro/features/stats/data/xp_calculator.dart';
@@ -1105,6 +1106,45 @@ void main() {
         expect(decision.rewardedRemaining, expected['rewardedRemaining']);
         expect(decision.interstitialShow, expected['interstitialShow']);
         expect(decision.interstitialReason, expected['interstitialReason']);
+      });
+    }
+  });
+
+  group('Eşleniklik: Başarım rozetleri (achievements.json)', () {
+    final fx = _loadFixture('achievements.json');
+    final catalog = (fx['catalog'] as List).cast<Map<String, dynamic>>();
+    final cases = (fx['cases'] as List).cast<Map<String, dynamic>>();
+
+    test('katalog kimlikleri, sırası ve kademeleri ortak sözleşmeyle aynı', () {
+      final badges = AchievementBadge.evaluate(const AchievementInput());
+      expect(badges.map((b) => b.id).toList(), [
+        for (final c in catalog) c['id'] as String,
+      ]);
+      expect(badges.map((b) => b.tier?.name).toList(), [
+        for (final c in catalog) c['tier'] as String?,
+      ]);
+    });
+
+    for (final c in cases) {
+      test(c['name'] as String, () {
+        final i = c['input'] as Map<String, dynamic>;
+        final input = AchievementInput(
+          totalSolved: i['totalSolved'] as int,
+          totalCorrect: i['totalCorrect'] as int,
+          streakDays: i['streakDays'] as int,
+          lessonSolved: (i['lessonSolved'] as Map<String, dynamic>).map(
+            (k, v) => MapEntry(k, v as int),
+          ),
+          totalXp: i['totalXp'] as int,
+          hasNightStudy: i['hasNightStudy'] as bool,
+          hasEarlyStudy: i['hasEarlyStudy'] as bool,
+          hasAnySession: i['hasAnySession'] as bool,
+        );
+        final unlocked = AchievementBadge.evaluate(input)
+            .where((b) => b.isUnlocked)
+            .map((b) => b.id)
+            .toList();
+        expect(unlocked, (c['expectedUnlocked'] as List).cast<String>());
       });
     }
   });

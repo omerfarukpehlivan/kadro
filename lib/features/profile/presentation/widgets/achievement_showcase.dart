@@ -9,7 +9,7 @@ import 'package:kadro/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Memur adayının kazandığı ve hedeflediği KPSS başarı madalyalarını
-/// 3x2 grid düzeninde sergileyen vitrin bileşeni.
+/// 3 sütunlu grid düzeninde sergileyen vitrin bileşeni.
 class AchievementShowcase extends StatelessWidget {
   final StudyStatsState stats;
 
@@ -37,7 +37,11 @@ class AchievementShowcase extends StatelessWidget {
                   : colorScheme.outline,
             ),
             AppSpacing.gapSm,
-            Text(badge.title, style: theme.textTheme.headlineSmall),
+            Text(
+              badge.displayTitle,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.headlineSmall,
+            ),
             const SizedBox(height: 6),
             Text(
               badge.description,
@@ -146,7 +150,7 @@ class _BadgeTile extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            badge.title,
+            badge.displayTitle,
             style: theme.textTheme.labelMedium?.copyWith(
               color: badge.isUnlocked
                   ? colorScheme.onSurface
