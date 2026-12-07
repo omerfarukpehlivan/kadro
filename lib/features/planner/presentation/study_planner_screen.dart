@@ -220,7 +220,8 @@ class StudyPlannerScreen extends ConsumerWidget {
                           examScope: task.examScope,
                         ) !=
                         null,
-                onToggle: () => notifier.toggleTask(task.id),
+                // Görev elle kapatılamaz: daire hazır görevlerde görevi başlatır,
+                // tamamlanma yalnızca ilgili oturum bitince otomatik olur.
                 onStart: () => StudyTaskLauncher.launch(context, ref, task),
                 onRemove: () => notifier.removeTask(task.id),
               ),
@@ -534,14 +535,12 @@ class _UpcomingTasksStrip extends StatelessWidget {
 
 class _PlannerTaskTile extends StatelessWidget {
   final StudyTask task;
-  final VoidCallback onToggle;
   final VoidCallback onStart;
   final VoidCallback onRemove;
   final bool isPreviouslySolved;
 
   const _PlannerTaskTile({
     required this.task,
-    required this.onToggle,
     required this.onStart,
     required this.onRemove,
     this.isPreviouslySolved = false,
@@ -564,7 +563,10 @@ class _PlannerTaskTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           InkWell(
-            onTap: onToggle,
+            // Elle kapatma yok: hazır görevde başlatır, özel görevde pasif.
+            onTap: task.actionType != StudyTaskActionType.custom
+                ? onStart
+                : null,
             borderRadius: BorderRadius.circular(8),
             child: Padding(
               padding: const EdgeInsets.all(4),

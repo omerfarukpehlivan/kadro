@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kadro/features/planner/data/models/study_task.dart';
 import 'package:kadro/features/planner/data/study_planner_notifier.dart';
+import 'package:kadro/features/planner/presentation/study_planner_screen.dart';
 import 'package:kadro/features/planner/presentation/widgets/home_daily_plan_card.dart';
 import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
 import 'package:kadro/main.dart';
@@ -161,15 +162,15 @@ void main() {
           findsOneWidget,
         );
 
-        // 2. İlk görevin onay kutusuna dokun ve tamamlandığını (üzeri çizili) doğrula
-        final firstCheckCircle = find.byIcon(PhosphorIconsRegular.circle).first;
-        await tester.scrollUntilVisible(
-          firstCheckCircle,
-          100,
-          scrollable: find.byType(Scrollable).first,
+        // 2. Görev elle kapatılamaz: tamamlanma yalnızca ilgili oturum
+        // bitince (markTaskCompleted) olur. Oturum bitişini taklit ediyoruz.
+        final container = ProviderScope.containerOf(
+          tester.element(find.byType(HomeDailyPlanCard)),
         );
-        await tester.pumpAndSettle();
-        await tester.tap(firstCheckCircle, warnIfMissed: false);
+        final firstTask = container.read(studyPlannerProvider).tasks.first;
+        container
+            .read(studyPlannerProvider.notifier)
+            .markTaskCompleted(firstTask.id);
         await tester.pumpAndSettle();
 
         expect(
@@ -181,6 +182,41 @@ void main() {
         );
         expect(find.text('1/3'), findsOneWidget);
         expect(find.text('1/3 görev'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'Madde 12: özel görevin dairesine dokunmak görevi tamamlamaz (elle kapatma yok)',
+      (WidgetTester tester) async {
+        SharedPreferences.setMockInitialValues({});
+        final container = ProviderContainer();
+        addTearDown(container.dispose);
+        container
+            .read(studyPlannerProvider.notifier)
+            .addTask(title: 'Kendi görevim', lessonTag: 'Genel');
+
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: const MaterialApp(home: StudyPlannerScreen()),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final circle = find.byIcon(PhosphorIconsRegular.circle).first;
+        await tester.scrollUntilVisible(
+          circle,
+          100,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.tap(circle, warnIfMissed: false);
+        await tester.pumpAndSettle();
+
+        final task = container
+            .read(studyPlannerProvider)
+            .tasks
+            .firstWhere((t) => t.title == 'Kendi görevim');
+        expect(task.isCompleted, isFalse);
       },
     );
 

@@ -159,7 +159,6 @@ class HomeDailyPlanCard extends ConsumerWidget {
                 padding: const EdgeInsets.only(bottom: 8),
                 child: _DailyPlanTaskItem(
                   task: task,
-                  onToggle: () => notifier.toggleTask(task.id),
                   onLaunch: () => StudyTaskLauncher.launch(context, ref, task),
                 ),
               );
@@ -264,14 +263,9 @@ class HomeDailyPlanCard extends ConsumerWidget {
 /// `<app-daily-plan-task-item>` bileşenidir.
 class _DailyPlanTaskItem extends StatelessWidget {
   final StudyTask task;
-  final VoidCallback onToggle;
   final VoidCallback onLaunch;
 
-  const _DailyPlanTaskItem({
-    required this.task,
-    required this.onToggle,
-    required this.onLaunch,
-  });
+  const _DailyPlanTaskItem({required this.task, required this.onLaunch});
 
   @override
   Widget build(BuildContext context) {
@@ -292,7 +286,10 @@ class _DailyPlanTaskItem extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           InkWell(
-            onTap: onToggle,
+            // Elle kapatma yok: hazır görevde başlatır, özel görevde pasif.
+            onTap: task.actionType != StudyTaskActionType.custom
+                ? onLaunch
+                : null,
             borderRadius: const BorderRadius.horizontal(
               left: Radius.circular(10),
             ),

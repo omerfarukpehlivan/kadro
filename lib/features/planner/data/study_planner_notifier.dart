@@ -464,6 +464,10 @@ class StudyPlannerNotifier extends Notifier<StudyPlannerState> {
   }
 
   /// Görevin tamamlandı/tamamlanmadı durumunu değiştirir.
+  ///
+  /// DİKKAT: Arayüz bunu çağırmaz; kullanıcı görevi elle kapatamaz (madde 12).
+  /// Tamamlanma yalnızca ilgili oturum bitince [markTaskCompleted],
+  /// [markMatchingTestCompleted] veya [syncCompletedFromStats] ile olur.
   void toggleTask(String id) {
     StudyTask? updatedTask;
 
