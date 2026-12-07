@@ -78,7 +78,7 @@
 
 ## Madde 6 karar turu (2026-12-07)
 - **C2:** Web'e "Ders Ustalık Isı Haritası" kartı eklendi; Usta ≥%80 / Gelişiyor ≥%50 / Kritik; ders çubuk rengi %75 yerine %80 (ortak fixture `lesson_mastery.json`). ✅
-- **A6:** Soru yazı boyutu iki platformda Kompakt / Standart / Büyük; Büyük = Yüksek Okunabilirlik. Mobilde anahtar yerine seçici. ✅ (Not: web ayarı hesapta, mobil ayar cihazda saklanıyor; hesaplar arası eşitleme yok.)
+- **A6:** Soru yazı boyutu iki platformda Kompakt / Standart / Büyük; Büyük = Yüksek Okunabilirlik. Mobilde anahtar yerine seçici. ✅ Soru yazı boyutu ve varsayılan çözüm modu hesapta (`user_metadata`) saklanır; mobil ve web aynı anahtarları (`quiz_font_size`, `default_quiz_mode`) okur/yazar. Tema cihaz/tarayıcı bazlı kalır (bilerek).
 - **C6:** Web'den "İncelendi İşaretle" düğmesi kaldırıldı (kullanıcı kendi raporunu kapatamaz; veritabanı kuralı zaten izin vermiyordu); durum iki platformda salt okunur rozet. ✅
 - **D4:** PRO faydaları ortak 5 madde + mobilde ek "Çevrimdışı indirme". ✅
 

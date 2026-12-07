@@ -1270,6 +1270,8 @@ class CloudSyncRepository {
     bool? hasCompletedOnboarding,
     int? dailyFreeQuestionLimit,
     String? dailyQuotaDate,
+    String? defaultQuizMode,
+    String? quizFontSize,
   }) async {
     final client = SupabaseConfig.clientOrNull;
     final user = client?.auth.currentUser;
@@ -1304,6 +1306,12 @@ class CloudSyncRepository {
     if (dailyQuotaDate != null) {
       prefMap['daily_quota_date'] = dailyQuotaDate;
     }
+    // Web ile ortak tercihler (yalnızca user_metadata; profiles kolonu yok).
+    if (defaultQuizMode != null) prefMap['default_quiz_mode'] = defaultQuizMode;
+    if (quizFontSize != null) {
+      prefMap['quiz_font_size'] = quizFontSize;
+      prefMap['high_readability_mode'] = quizFontSize == 'large';
+    }
 
     if (prefMap.isEmpty) return;
 
@@ -1318,6 +1326,9 @@ class CloudSyncRepository {
     final profilePayload = Map<String, dynamic>.from(prefMap)
       ..remove('has_completed_onboarding')
       ..remove('daily_quota_date')
+      ..remove('default_quiz_mode')
+      ..remove('quiz_font_size')
+      ..remove('high_readability_mode')
       ..remove('ekpss_health_data_consent')
       ..remove('ekpss_health_data_consent_at');
     if (dailyQuotaDate != null) {

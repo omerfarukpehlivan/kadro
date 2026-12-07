@@ -351,6 +351,11 @@ class UserPreferencesNotifier extends Notifier<UserPreferencesState> {
   void setQuizMode(QuizMode mode) {
     state = state.copyWith(defaultQuizMode: mode);
     unawaited(_storage.saveUserPreferences(state));
+    if (_accountKey != null) {
+      unawaited(_storage.saveAccountUserPreferences(_accountKey!, state));
+    }
+    // Web ile ortak: hesap tercihi (user_metadata.default_quiz_mode).
+    unawaited(_cloudSync.syncUserPreferences(defaultQuizMode: mode.name));
   }
 
   /// Kullanıcının çok boyutlu sınav seçimini ([ExamSelection]) ve uyumlu hedef anahtarını günceller.
@@ -436,6 +441,8 @@ class UserPreferencesNotifier extends Notifier<UserPreferencesState> {
     if (_accountKey != null) {
       unawaited(_storage.saveAccountUserPreferences(_accountKey!, state));
     }
+    // Web ile ortak: hesap tercihi (user_metadata.quiz_font_size).
+    unawaited(_cloudSync.syncUserPreferences(quizFontSize: size.name));
   }
 
   /// Kullanıcının hazırlandığı KPSS hedef sınavını günceller (Geriye dönük uyumluluk sarmalayıcısı).
@@ -660,6 +667,10 @@ class UserPreferencesNotifier extends Notifier<UserPreferencesState> {
       final hasCompletedOnboard =
           cloudPrefs['has_completed_onboarding'] as bool?;
       final dailyGoal = (cloudPrefs['daily_goal_questions'] as num?)?.toInt();
+      // Web ile ortak hesap tercihleri (yoksa yerel değer korunur).
+      final cloudQuizMode = cloudPrefs['default_quiz_mode'] as String?;
+      final cloudFontName = cloudPrefs['quiz_font_size'] as String?;
+      final cloudHighReadability = cloudPrefs['high_readability_mode'] as bool?;
       final cloudPlanner = cloudPrefs['planner_state'];
       final hasNonEmptyCloudPlanner =
           cloudPlanner is Map && cloudPlanner.isNotEmpty;
@@ -690,6 +701,18 @@ class UserPreferencesNotifier extends Notifier<UserPreferencesState> {
         focusLesson: focus ?? state.focusLesson,
         hasCompletedOnboarding: effectiveOnboarding,
         targetDailyStudyGoal: dailyGoal ?? state.targetDailyStudyGoal,
+        defaultQuizMode: cloudQuizMode == null
+            ? state.defaultQuizMode
+            : QuizMode.values.firstWhere(
+                (m) => m.name == cloudQuizMode,
+                orElse: () => state.defaultQuizMode,
+              ),
+        quizFontSize: (cloudFontName == null && cloudHighReadability == null)
+            ? state.quizFontSize
+            : QuizFontSize.fromName(
+                cloudFontName,
+                legacyHighReadability: cloudHighReadability ?? false,
+              ),
       );
 
       unawaited(_storage.saveUserPreferences(state));
