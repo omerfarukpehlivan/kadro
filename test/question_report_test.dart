@@ -179,7 +179,10 @@ void main() {
           );
           await tester.pumpAndSettle();
 
-          expect(find.text('Henüz bildirilmiş soru yok'), findsOneWidget);
+          expect(
+            find.text('Henüz raporladığınız soru bulunmamaktadır.'),
+            findsOneWidget,
+          );
 
           // 2. Rapor ekle ve yeniden yükle
           await repo.submitReport(
@@ -202,13 +205,10 @@ void main() {
           );
           await tester.pumpAndSettle();
 
-          expect(find.text('Soru Denetim Masası'), findsOneWidget);
+          expect(find.text('Bildirdiğin Sorular'), findsOneWidget);
           expect(find.text('Coğrafya · Türkiye Dağları'), findsOneWidget);
           expect(find.text('Cevap anahtarı hatalı'), findsOneWidget);
-          expect(
-            find.text('Kullanıcı Notu: "Şıklar karışmış."'),
-            findsOneWidget,
-          );
+          expect(find.text('Notun: "Şıklar karışmış."'), findsOneWidget);
         },
       );
     },

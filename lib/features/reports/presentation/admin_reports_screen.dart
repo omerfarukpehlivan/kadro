@@ -49,7 +49,7 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Hatalı Soru Raporları'),
+        title: const Text('Bildirdiğim Sorular'),
         actions: [
           IconButton(
             icon: const PhosphorIcon(
@@ -70,8 +70,8 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
 
           if (snapshot.hasError) {
             return KadroErrorState.network(
-              title: 'Raporlar yüklenemedi',
-              description: 'Bağlantı veya sunucu yanıtı alınamadı. Tekrar deneyebilirsin.',
+              title: 'Bildirdiğin sorular yüklenemedi',
+              description: 'Bağlantını kontrol edip tekrar deneyebilirsin.',
               onRetry: _loadReports,
             );
           }
@@ -82,8 +82,8 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
             return const EmptyStateView(
               mascotMood: TugrulMood.detective,
               icon: PhosphorIconsRegular.shieldCheck,
-              title: 'Henüz bildirilmiş soru yok',
-              description: 'Kullanıcılar test esnasında bayrak butonuna basarak soru bildirdiğinde burada listelenir.',
+              title: 'Henüz raporladığınız soru bulunmamaktadır.',
+              description: 'Testte hatalı bir soru görürsen bayrak simgesine dokunarak bildirebilirsin.',
             );
           }
 
@@ -155,7 +155,7 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                         report.userNote!.isNotEmpty) ...[
                       const SizedBox(height: 8),
                       Text(
-                        'Kullanıcı Notu: "${report.userNote}"',
+                        'Notun: "${report.userNote}"',
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontStyle: FontStyle.italic,
                           color: colorScheme.onSurfaceVariant,
@@ -164,7 +164,7 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                     ],
                     const SizedBox(height: 10),
                     Text(
-                      'Soru Metni:',
+                      'Soru:',
                       style: theme.textTheme.labelSmall?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),
@@ -186,9 +186,8 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
             padding: const EdgeInsets.only(bottom: 16),
             child: PageHeader(
               icon: PhosphorIconsRegular.warningCircle,
-              title: 'Soru Denetim Masası',
-              subtitle:
-                  'Toplam ${reports.length} adet incelenmeyi bekleyen bildirim bulunuyor.',
+              title: 'Bildirdiğin Sorular',
+              subtitle: '${reports.length} soruyu hatalı diye bildirdin.',
             ),
           );
 

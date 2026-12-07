@@ -374,7 +374,7 @@ class ProfileScreen extends ConsumerWidget {
         ],
       ),
       AppSpacing.gapSm,
-      const SectionTitle('İçerik Yönetimi'),
+      const SectionTitle('Soru Bildirimleri'),
       KadroSettingsCard(
         children: [
           ListTile(
@@ -382,8 +382,8 @@ class ProfileScreen extends ConsumerWidget {
               PhosphorIconsRegular.warningCircle,
               size: 20,
             ),
-            title: const Text('Hatalı Soru Raporları'),
-            subtitle: const Text('İçerik editörü inceleme paneli'),
+            title: const Text('Bildirdiğim Sorular'),
+            subtitle: const Text('Hatalı diye işaretlediğin sorular'),
             trailing: const PhosphorIcon(
               PhosphorIconsRegular.caretRight,
               size: 16,
