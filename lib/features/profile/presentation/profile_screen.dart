@@ -13,6 +13,7 @@ import 'package:kadro/features/profile/presentation/widgets/achievement_showcase
 import 'package:kadro/features/profile/presentation/widgets/candidate_hero_card.dart';
 import 'package:kadro/features/profile/presentation/widgets/profile_metrics_card.dart';
 import 'package:kadro/features/profile/presentation/widgets/profile_privacy_tiles.dart';
+import 'package:kadro/features/quiz/data/models/quiz_font_size.dart';
 import 'package:kadro/features/quiz/data/models/quiz_mode.dart';
 import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
 import 'package:kadro/features/reports/presentation/admin_reports_screen.dart';
@@ -210,6 +211,34 @@ class ProfileScreen extends ConsumerWidget {
     }
   }
 
+  Future<void> _showQuizFontSizeDialog(
+    BuildContext context,
+    WidgetRef ref,
+    QuizFontSize current,
+  ) async {
+    final selected = await KadroOptionPickerModal.show<QuizFontSize>(
+      context,
+      title: 'Soru Yazı Boyutu',
+      subtitle: 'Soru ve şık metinlerinin boyutunu seçin:',
+      dialogMaxWidth: 480,
+      selectedValue: current,
+      options: [
+        for (final size in QuizFontSize.values)
+          KadroPickerOption<QuizFontSize>(
+            key: ValueKey('quiz_font_size_option_${size.name}'),
+            value: size,
+            label: size.label,
+            description: size.description,
+            icon: PhosphorIconsRegular.textAa,
+            selectedIcon: PhosphorIconsFill.textAa,
+          ),
+      ],
+    );
+    if (selected != null) {
+      ref.read(userPreferencesProvider.notifier).setQuizFontSize(selected);
+    }
+  }
+
   String _quizModeLabel(QuizMode? mode) {
     final effective = mode ?? QuizMode.learning;
     switch (effective) {
@@ -328,17 +357,23 @@ class ProfileScreen extends ConsumerWidget {
             ),
             onTap: () => _showThemeDialog(context, ref, prefs.themeMode),
           ),
-          SwitchListTile(
-            key: const ValueKey('profile_high_readability_switch'),
-            secondary: const PhosphorIcon(PhosphorIconsRegular.eye, size: 20),
-            title: const Text('Yüksek Okunabilirlik (E-KPSS Modu)'),
-            subtitle: const Text(
-              'Soru ve şık metinlerini büyütür, kontrast çerçevesini güçlendirir.',
+          ListTile(
+            key: const ValueKey('profile_quiz_font_size_tile'),
+            leading: const PhosphorIcon(PhosphorIconsRegular.eye, size: 20),
+            title: const Text('Soru Yazı Boyutu'),
+            subtitle: Text(
+              prefs.quizFontSize.label,
+              style: textTheme.bodyMedium?.copyWith(
+                color: colorScheme.primary,
+                fontWeight: FontWeight.w600,
+              ),
             ),
-            value: prefs.highReadabilityMode,
-            onChanged: (value) => ref
-                .read(userPreferencesProvider.notifier)
-                .setHighReadabilityMode(value),
+            trailing: const PhosphorIcon(
+              PhosphorIconsRegular.caretRight,
+              size: 16,
+            ),
+            onTap: () =>
+                _showQuizFontSizeDialog(context, ref, prefs.quizFontSize),
           ),
           ListTile(
             leading: const PhosphorIcon(PhosphorIconsRegular.sliders, size: 20),

@@ -111,6 +111,15 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                             label: '${report.lesson} · ${report.topic}',
                             tone: KadroBadgeTone.error,
                           ),
+                          // Durumu editör değiştirir; kullanıcı salt okunur görür.
+                          KadroBadge(
+                            label: report.status == 'resolved'
+                                ? 'İncelendi'
+                                : 'Beklemede',
+                            tone: report.status == 'resolved'
+                                ? KadroBadgeTone.secondary
+                                : KadroBadgeTone.neutral,
+                          ),
                           Text(
                             report.testTitle,
                             style: theme.textTheme.bodySmall?.copyWith(

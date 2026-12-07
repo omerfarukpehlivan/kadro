@@ -358,7 +358,7 @@ void main() {
         await tester.pumpAndSettle();
 
         final toggleFinder = find.byKey(
-          const ValueKey('profile_high_readability_switch'),
+          const ValueKey('profile_quiz_font_size_tile'),
         );
         await tester.scrollUntilVisible(
           toggleFinder,
@@ -368,6 +368,11 @@ void main() {
         await tester.ensureVisible(toggleFinder);
         await tester.pumpAndSettle();
         await tester.tap(toggleFinder);
+        await tester.pumpAndSettle();
+        // Seçici açılır: "Büyük (Yüksek Okunabilirlik)" seçeneğini seç.
+        await tester.tap(
+          find.byKey(const ValueKey('quiz_font_size_option_large')),
+        );
         await tester.pumpAndSettle();
 
         showQuiz.value = true;

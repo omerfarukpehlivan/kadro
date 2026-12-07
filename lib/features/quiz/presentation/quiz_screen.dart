@@ -22,6 +22,7 @@ import 'package:kadro/core/utils/uuid_v4.dart';
 import 'package:kadro/features/quiz/data/active_attempt_repository.dart';
 import 'package:kadro/features/quiz/data/models/active_attempt.dart';
 import 'package:kadro/features/quiz/data/models/question.dart';
+import 'package:kadro/features/quiz/data/models/quiz_font_size.dart';
 import 'package:kadro/features/quiz/data/models/quiz_mode.dart';
 import 'package:kadro/features/quiz/data/models/quiz_result.dart';
 import 'package:kadro/features/quiz/data/question_repository.dart';
@@ -1149,16 +1150,17 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
 
     const labels = ['A', 'B', 'C', 'D', 'E'];
     final question = _currentQuestion;
-    final highReadabilityMode = ref.watch(
-      userPreferencesProvider.select((s) => s.highReadabilityMode),
+    final quizFontSize = ref.watch(
+      userPreferencesProvider.select((s) => s.quizFontSize),
     );
+    final highReadabilityMode = quizFontSize == QuizFontSize.large;
     final baseMediaQuery = MediaQuery.of(context);
     final baseScale = baseMediaQuery.textScaler.scale(10) / 10.0;
-    final readableMediaQuery = highReadabilityMode
-        ? baseMediaQuery.copyWith(
-            textScaler: TextScaler.linear(baseScale * 1.2),
-          )
-        : baseMediaQuery;
+    final readableMediaQuery = quizFontSize == QuizFontSize.standard
+        ? baseMediaQuery
+        : baseMediaQuery.copyWith(
+            textScaler: TextScaler.linear(baseScale * quizFontSize.scale),
+          );
 
     // Alt butonun fonksiyonu, ikonu ve metnini duruma ve çalışma moduna göre belirliyoruz
     final isAtHistory = _currentIndex < _maxReachedIndex;

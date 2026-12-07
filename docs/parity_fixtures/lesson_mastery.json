@@ -1,0 +1,70 @@
+{
+  "$comment": "Ders ustalık etiketi (madde 6/C2). accuracy = floor(doğru*100/çözülen+0.5); Usta >=80, Gelişiyor >=50, aksi Kritik; çözülen 0 ise Başlanmadı. Mobil ve web aynı sonucu üretir.",
+  "cases": [
+    {
+      "solved": 0,
+      "correct": 0,
+      "expected": "Başlanmadı"
+    },
+    {
+      "solved": 1,
+      "correct": 0,
+      "expected": "Kritik (%0)"
+    },
+    {
+      "solved": 4,
+      "correct": 2,
+      "expected": "Gelişiyor (%50)"
+    },
+    {
+      "solved": 5,
+      "correct": 4,
+      "expected": "Usta (%80)"
+    },
+    {
+      "solved": 10,
+      "correct": 8,
+      "expected": "Usta (%80)"
+    },
+    {
+      "solved": 10,
+      "correct": 7,
+      "expected": "Gelişiyor (%70)"
+    },
+    {
+      "solved": 10,
+      "correct": 5,
+      "expected": "Gelişiyor (%50)"
+    },
+    {
+      "solved": 10,
+      "correct": 4,
+      "expected": "Kritik (%40)"
+    },
+    {
+      "solved": 3,
+      "correct": 1,
+      "expected": "Kritik (%33)"
+    },
+    {
+      "solved": 200,
+      "correct": 159,
+      "expected": "Usta (%80)"
+    },
+    {
+      "solved": 200,
+      "correct": 160,
+      "expected": "Usta (%80)"
+    },
+    {
+      "solved": 4,
+      "correct": 4,
+      "expected": "Usta (%100)"
+    },
+    {
+      "solved": 4,
+      "correct": 1,
+      "expected": "Kritik (%25)"
+    }
+  ]
+}

@@ -1148,4 +1148,25 @@ void main() {
       });
     }
   });
+
+  group('Eşleniklik: Ders ustalık etiketi (lesson_mastery.json)', () {
+    final fx = _loadFixture('lesson_mastery.json');
+    for (final c in (fx['cases'] as List).cast<Map<String, dynamic>>()) {
+      final solved = c['solved'] as int;
+      final correct = c['correct'] as int;
+      test('$solved soru / $correct doğru → ${c['expected']}', () {
+        final summary = ScopedStatsSummary(
+          examScope: null,
+          totalSolved: solved,
+          totalCorrect: correct,
+          totalWrong: solved - correct,
+          wrongByLesson: const {},
+          solvedByLesson: {'Tarih': solved},
+          correctByLesson: {'Tarih': correct},
+          sessions: const [],
+        );
+        expect(summary.lessonMasteryLabel('Tarih'), c['expected']);
+      });
+    }
+  });
 }

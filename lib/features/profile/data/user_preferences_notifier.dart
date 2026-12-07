@@ -7,6 +7,7 @@ import 'package:kadro/core/services/local_storage_service.dart';
 import 'package:kadro/features/exams/data/models/exam_selection.dart';
 import 'package:kadro/features/planner/data/models/study_program_pace.dart';
 import 'package:kadro/core/utils/exam_calendar_utils.dart';
+import 'package:kadro/features/quiz/data/models/quiz_font_size.dart';
 import 'package:kadro/features/quiz/data/models/quiz_mode.dart';
 import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
 
@@ -28,7 +29,10 @@ class UserPreferencesState {
   final String studyProgramPaceKey;
   final bool hasActiveStudyProgram;
   final String? dailyQuotaDate;
-  final bool highReadabilityMode;
+  final QuizFontSize quizFontSize;
+
+  /// Yüksek okunabilirlik = "Büyük" yazı boyutu (web ile aynı kural).
+  bool get highReadabilityMode => quizFontSize == QuizFontSize.large;
 
   /// KVKK m.6: E-KPSS engel grubu (sağlık verisi) işleme açık rızası (`TASK-208`).
   final bool ekpssHealthDataConsent;
@@ -49,7 +53,7 @@ class UserPreferencesState {
     this.studyProgramPaceKey = 'dk60',
     this.hasActiveStudyProgram = false,
     this.dailyQuotaDate,
-    this.highReadabilityMode = false,
+    this.quizFontSize = QuizFontSize.standard,
     this.ekpssHealthDataConsent = false,
     this.ekpssHealthDataConsentAt,
   });
@@ -94,7 +98,7 @@ class UserPreferencesState {
     String? studyProgramPaceKey,
     bool? hasActiveStudyProgram,
     String? dailyQuotaDate,
-    bool? highReadabilityMode,
+    QuizFontSize? quizFontSize,
     bool? ekpssHealthDataConsent,
     String? ekpssHealthDataConsentAt,
     bool clearEkpssHealthDataConsentAt = false,
@@ -118,7 +122,7 @@ class UserPreferencesState {
       hasActiveStudyProgram:
           hasActiveStudyProgram ?? this.hasActiveStudyProgram,
       dailyQuotaDate: dailyQuotaDate ?? this.dailyQuotaDate,
-      highReadabilityMode: highReadabilityMode ?? this.highReadabilityMode,
+      quizFontSize: quizFontSize ?? this.quizFontSize,
       ekpssHealthDataConsent:
           ekpssHealthDataConsent ?? this.ekpssHealthDataConsent,
       ekpssHealthDataConsentAt: clearEkpssHealthDataConsentAt
@@ -144,6 +148,7 @@ class UserPreferencesState {
       'studyProgramPaceKey': studyProgramPaceKey,
       'hasActiveStudyProgram': hasActiveStudyProgram,
       'dailyQuotaDate': dailyQuotaDate,
+      'quizFontSize': quizFontSize.name,
       'highReadabilityMode': highReadabilityMode,
       'ekpssHealthDataConsent': ekpssHealthDataConsent,
       'ekpssHealthDataConsentAt': ekpssHealthDataConsentAt,
@@ -188,7 +193,10 @@ class UserPreferencesState {
       studyProgramPaceKey: (json['studyProgramPaceKey'] as String?) ?? 'orta',
       hasActiveStudyProgram: (json['hasActiveStudyProgram'] as bool?) ?? false,
       dailyQuotaDate: json['dailyQuotaDate'] as String?,
-      highReadabilityMode: (json['highReadabilityMode'] as bool?) ?? false,
+      quizFontSize: QuizFontSize.fromName(
+        json['quizFontSize'] as String?,
+        legacyHighReadability: (json['highReadabilityMode'] as bool?) ?? false,
+      ),
       ekpssHealthDataConsent:
           (json['ekpssHealthDataConsent'] as bool?) ?? false,
       ekpssHealthDataConsentAt: json['ekpssHealthDataConsentAt'] as String?,
@@ -418,8 +426,12 @@ class UserPreferencesNotifier extends Notifier<UserPreferencesState> {
   }
 
   /// E-KPSS / görme kolaylığı için yüksek okunabilirlik (1.2x ölçek + net kenarlık) modunu açıp kapatır.
-  void setHighReadabilityMode(bool enabled) {
-    state = state.copyWith(highReadabilityMode: enabled);
+  void setHighReadabilityMode(bool enabled) =>
+      setQuizFontSize(enabled ? QuizFontSize.large : QuizFontSize.standard);
+
+  /// Soru yazı boyutunu (Kompakt / Standart / Büyük) kaydeder.
+  void setQuizFontSize(QuizFontSize size) {
+    state = state.copyWith(quizFontSize: size);
     unawaited(_storage.saveUserPreferences(state));
     if (_accountKey != null) {
       unawaited(_storage.saveAccountUserPreferences(_accountKey!, state));

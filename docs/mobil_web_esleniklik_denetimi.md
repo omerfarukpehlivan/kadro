@@ -76,6 +76,12 @@
 - **B9:** "Kavram Eşleştirme" + "60 Saniyede Doğru / Yanlış" — ✅ iki platform.
 - **E1 (2026-12-07):** Tek hitap dili **"siz"**. ✅ Mobil ve web kullanıcıya görünen metinler çevrildi (komut düğmeleri "Giriş Yap", "Git", "Geç", "Dön" gibi kısa eylem etiketleri ve mağaza/marka sloganı "Sınavın uzmanı ol." olduğu gibi bırakıldı; soru/ders içerik verisi, kod yorumları ve log metinleri kapsam dışı).
 
+## Madde 6 karar turu (2026-12-07)
+- **C2:** Web'e "Ders Ustalık Isı Haritası" kartı eklendi; Usta ≥%80 / Gelişiyor ≥%50 / Kritik; ders çubuk rengi %75 yerine %80 (ortak fixture `lesson_mastery.json`). ✅
+- **A6:** Soru yazı boyutu iki platformda Kompakt / Standart / Büyük; Büyük = Yüksek Okunabilirlik. Mobilde anahtar yerine seçici. ✅ (Not: web ayarı hesapta, mobil ayar cihazda saklanıyor; hesaplar arası eşitleme yok.)
+- **C6:** Web'den "İncelendi İşaretle" düğmesi kaldırıldı (kullanıcı kendi raporunu kapatamaz; veritabanı kuralı zaten izin vermiyordu); durum iki platformda salt okunur rozet. ✅
+- **D4:** PRO faydaları ortak 5 madde + mobilde ek "Çevrimdışı indirme". ✅
+
 ## Önerilen sıra
 1. ~~**E1** tek hitap dili kararı~~ → "siz" seçildi; toplu çeviri bekliyor.
 2. **A1, B1, D1, D2** kullanıcı platform değiştirince en çok fark edilen adlar.

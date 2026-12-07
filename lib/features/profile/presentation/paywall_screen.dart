@@ -319,16 +319,12 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
               ),
               const SizedBox(height: 10),
               const _ProFeatureRow(
-                title: 'Sınırsız Soru Çözümü & Sıfır Reklam',
-                description: 'Günlük 30 soru limitine ve bekleme sürelerine takılmadan kesintisiz çalışın.',
+                title: 'Sınırsız Soru Çözümü & Reklamsız',
+                description: 'Günlük 30 soru limitine ve bekleme sürelerine takılmadan kesintisiz, reklamsız çalışın.',
               ),
               const _ProFeatureRow(
                 title: 'Tüm Deneme Sınavı Arşivi',
-                description: 'KPSS B Grubu (Lisans, Ön Lisans, Ortaöğretim) ve E-KPSS deneme simülasyonları.',
-              ),
-              const _ProFeatureRow(
-                title: 'Çevrimdışı Soru & Deneme İndirme',
-                description: 'İnternet olmayan ortamlarda test ve denemeleri cihazınızdan çözün.',
+                description: 'KPSS B Grubu (Lisans, Ön Lisans, Ortaöğretim) ve E-KPSS deneme simülasyonlarına eksiksiz erişim.',
               ),
               const _ProFeatureRow(
                 title: 'Akıllı Yanlış Defteri Test Üretici',
@@ -337,6 +333,15 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
               const _ProFeatureRow(
                 title: 'Yazdırılabilir A4 Test, Optik Form & Yanlış Defteri PDF Çıktısı',
                 description: 'Testleri, denemeleri ve yanlışlarınızı A4 kitapçık + optik formla yazdırın veya paylaşın.',
+              ),
+              const _ProFeatureRow(
+                title: 'Tüm Cihazlarda Tek Üyelik',
+                description: 'Hesabınızdaki PRO erişimi hem mobil uygulamada hem web\'de geçerlidir.',
+              ),
+              // Platforma özgü ek madde (web'de yok).
+              const _ProFeatureRow(
+                title: 'Çevrimdışı Soru & Deneme İndirme',
+                description: 'İnternet olmayan ortamlarda test ve denemeleri cihazınızdan çözün.',
               ),
             ],
           ),
