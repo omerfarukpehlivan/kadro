@@ -244,7 +244,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-200** | **E-KPSS Deneme, Puan ve Süre Uyumu** | Deneme, süre ve ek süreler 2026 kılavuzuyla uyuşur | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-201** | **E-KPSS Erişilebilirlik Kontrolü** | Görme engelli aday uygulamayı ekran okuyucuyla kullanabilir | 🔄 **Devam Ediyor** (kod hazır; cihazda ekran okuyucu denemesi bekliyor) | ❌ | ❌ |
 | **TASK-202** | **E-KPSS İçerik Kontrolü** | Yayına girecek sorular örneklemle okunur, hatalılar düzeltilir | ✅ **Tamamlandı** | ✅ | ✅ |
-| **TASK-203** | **E-KPSS Kilidinin Açılması (İlk Yayın)** | E-KPSS ilk yayında seçilebilir olur | 🔄 **Devam Ediyor** (kod hazır; deneme bitirme / puan akışı elle denenecek) | ❌ | ❌ |
+| **TASK-203** | **E-KPSS Kilidinin Açılması (İlk Yayın)** | E-KPSS ilk yayında seçilebilir olur | 🟡 **Kısmi (Web bekliyor)** (mobil uçtan uca denendi 2026-12-08; web denemesi misafir rızası bekliyor) | ❌ | ✅ |
 | **TASK-204** | **E-KPSS İşitme-1 ve Zihinsel İçeriğini Güçlendirme** | Bu iki kitapçık için Tarih, Güncel ve sınav düzeyi içerik artırılır | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-205** | **Tarih, Coğrafya ve Vatandaşlık Doğru Şık Dağılımı** | B Grubu'nda doğru şık harfi yığılması giderilir | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-206** | **Tarih Soruları Okuması & Kaynak Atfı Temizliği** | Paylaşılan İnkılap sorularının kalanı okunur; olgu hataları ve kişi eseri atıfları düzeltilir | ✅ **Tamamlandı** | ✅ | ✅ |
@@ -8146,7 +8146,7 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 ### 📦 TASK-203: E-KPSS Kilidinin Açılması (İlk Yayın)
 
-- **Durum:** 🔄 Devam Ediyor · 🌐 Web ❌ · 📱 Mobil ❌
+- **Durum:** 🟡 Kısmi (Web bekliyor) · 🌐 Web ❌ · 📱 Mobil ✅
 - **Amaç:** E-KPSS ilk yayında seçilebilir olur.
 - **Bağımlılık:** TASK-196–200, 202 (`TASK-201` cihaz denemesi mağaza yayınının koşuludur)
 
@@ -8170,6 +8170,10 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 #### ✅ Kabul Kriterleri
 - [x] 📱 Mobil uçtan uca denendi (2026-12-08, iPhone 18 Pro simülatörü): E-KPSS · Lisans · İşitme-2 seçimi (+20 dk), 60 soru / 80 dk deneme, bitirme, net (1D 1Y → 0,75) ve ders karnesi, puan hesaplayıcı (39 net → 79, "yaklaşık puan" notu)
+- [x] Kısa denemede ek süre soru sayısıyla orantılı; branş rozeti toplam süreyi gösterir (📱 `45fb358` · 🌐 `f15b60b`; simülatörde Güncel 9 dk, Türkçe 22 dk)
+- [x] "Kaldığınız yerden devam edin" yalnız aktif sınav ailesindeki yarım testi gösterir (📱 `45fb358` · 🌐 `f15b60b`)
+- [x] Sınav modunda boş soru varken bitirme onayı (📱 `45fb358`; 🌐 önceden vardı)
+- [x] Hedef seçici takvim notundaki emoji kaldırıldı (📱 `45fb358`)
 - [ ] 🌐 Web uçtan uca deneme (misafirde E-KPSS kaydı açık rıza ister; rızayı kullanıcı verecek)
 - [ ] E-KPSS seçilip ders, test, deneme ve puan akışı iki platformda uçtan uca denenmiştir (2026-12-06: seçim, dersler, konu testi iki platformda; deneme açılışı mobilde 60 soru / 100 dk, webde deneme listesi denendi. Deneme bitirme ve puan hesaplayıcı elle denenmedi)
 
