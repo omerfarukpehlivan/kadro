@@ -8151,7 +8151,7 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 - **Bağımlılık:** TASK-196–200, 202 (`TASK-201` cihaz denemesi mağaza yayınının koşuludur)
 
 #### 🔗 Ortak Sözleşme
-- Genel kitapçığı kullanan gruplar açılır: Bedensel ve Diğer, İşitme-2, Görme (okuyucu ile), Az Gören, Yaygın Gelişimsel / Öğrenme Güçlüğü / Dil ve Konuşma. İşitme-1, Zihinsel ve Zihinsel (okuyucu ile) `TASK-204` bitene kadar "Çok yakında" kalır.
+- Genel kitapçığı kullanan gruplar açılır: Bedensel ve Diğer, İşitme-2, Görme (okuyucu ile), Az Gören, Yaygın Gelişimsel / Öğrenme Güçlüğü / Dil ve Konuşma. İşitme-1, Zihinsel ve Zihinsel (okuyucu ile) `TASK-204` bitene kadar "Çok yakında" kalır. *(2026-12-08: `TASK-204` tamamlandı; tüm gruplar açık, `ekpss_exam.json` `open: true`.)*
 - Eksik grup eklenir: kitapçığı okuyucuyla alan genel engelli (kılavuz 3.1, 1-c: 40 dk, Genel kitapçık). Gelişimsel grubun etiketine dil ve konuşma bozukluğu eklenir.
 - B Grubu'nda çözülen testlerin E-KPSS'de "çözüldü" görünmesi incelenir ve ayrılır.
 - `GEMINI.md`, mağaza ve vitrin metinleri güncellenir.
@@ -8169,6 +8169,8 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 - `isExamFamilyActive`, seçici, SEO / vitrin metinleri.
 
 #### ✅ Kabul Kriterleri
+- [x] 📱 Mobil uçtan uca denendi (2026-12-08, iPhone 18 Pro simülatörü): E-KPSS · Lisans · İşitme-2 seçimi (+20 dk), 60 soru / 80 dk deneme, bitirme, net (1D 1Y → 0,75) ve ders karnesi, puan hesaplayıcı (39 net → 79, "yaklaşık puan" notu)
+- [ ] 🌐 Web uçtan uca deneme (misafirde E-KPSS kaydı açık rıza ister; rızayı kullanıcı verecek)
 - [ ] E-KPSS seçilip ders, test, deneme ve puan akışı iki platformda uçtan uca denenmiştir (2026-12-06: seçim, dersler, konu testi iki platformda; deneme açılışı mobilde 60 soru / 100 dk, webde deneme listesi denendi. Deneme bitirme ve puan hesaplayıcı elle denenmedi)
 
 #### 📝 Uygulama Notu (2026-12-06)
@@ -8176,6 +8178,13 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 - Düzeltilenler: B Grubu ilerlemesinin E-KPSS'de görünmesi; mobil ana sayfa geri sayımı ve planlayıcı bandında E-KPSS yerine KPSS yazması; web misafirinde sunucunun hep KPSS Lisans seçmesi (`sinavist_guest_exam` çerezi, çerez politikasına eklendi); webde E-KPSS döneminin tek yıl kalması.
 - **Mağaza yayını için yeni koşul (hukukçu bakmalı):** engel grubu KVKK'da özel nitelikli (sağlık) veridir; gizlilik metni bunu anmıyor ve açık rıza adımı yok. Girişli kullanıcıda profilde, web misafirinde çerezde tutulur.
 - Açık: planlayıcının "yetişir mi" hesabı hâlâ eski KPSS tarih anahtarını kullanır; web E-KPSS deneme listesinde "Ortak KPSS Genel Kültür Provası" da görünür; mağaza metni hazırlanmadı.
+
+#### 📝 Uygulama Notu (2026-12-08) — mobil denemede bulunanlar (iki platformda düzeltildi)
+- **Ek süre orantılı:** kılavuz ek süresi 60 soruluk tam sınav içindir; branş denemesinde `round(ek süre × soru / 60)` (en az 1 dk). Önceden 6 soruluk Güncel'e +20 dk ekleniyor, rozette 7 dk yazıyordu. Ortak kural: `docs/parity_fixtures/ekpss_exam.json` → `branchExtraMinutes`.
+- **Devam kartı aileye göre:** "Kaldığınız yerden devam edin" yalnız aktif sınav ailesinde başlanmış yarım testi gösterir (E-KPSS'deyken B Grubu testi görünmüyordu ama açılınca E-KPSS istatistiğine yazılacaktı). Ortak kural: `active_attempt.json` → `familyCases`.
+- **Bitirme onayı:** mobilde sınav modunda boş soru varken "Testi bitirmek istiyor musunuz?" sorulur (web'de zaten vardı; metin aynı).
+- Hedef seçicideki takvim notundan "ℹ️" emojisi kaldırıldı.
+- Web lint'inde `src/components/layout/app-shell.tsx:66` hatası bu işten önce de vardı; dokunulmadı.
 
 ### 📦 TASK-204: E-KPSS İşitme-1 ve Zihinsel İçeriğini Güçlendirme
 

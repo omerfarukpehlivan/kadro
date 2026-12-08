@@ -159,7 +159,7 @@ enum KpssExamTarget {
 
   /// ÖSYM tahmini takvim açıklaması (Kullanıcıya gösterilen yasal ve sakin bilgilendirme).
   static const String osymDisclaimer =
-      'ℹ️ ÖSYM geçmiş sınav takvimi baz alınarak tahmini hesaplanmıştır. Resmi takvim açıklandığında otomatik güncellenir.';
+      'ÖSYM geçmiş sınav takvimi baz alınarak tahmini hesaplanmıştır. Resmi takvim açıklandığında otomatik güncellenir.';
 
   /// Enum anahtarından (name) KpssExamTarget örneği türetir.
   static KpssExamTarget fromKey(String? key) {

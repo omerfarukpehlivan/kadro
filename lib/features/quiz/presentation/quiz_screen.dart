@@ -1,3 +1,4 @@
+import 'package:kadro/shared/widgets/kadro_confirm_dialog.dart';
 import 'package:kadro/shared/widgets/empty_state_view.dart';
 import 'package:kadro/shared/widgets/kadro_badge.dart';
 import 'package:kadro/features/reports/presentation/report_question_bottom_sheet.dart';
@@ -817,7 +818,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             },
             onFinishQuiz: () {
               Navigator.pop(ctx);
-              _finishQuiz();
+              _requestFinishQuiz();
             },
           ),
         );
@@ -863,6 +864,32 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       _showMistakeNotice = false;
     });
     _persistProgress();
+  }
+
+  /// Sınav modunda boş soru varsa bitirmeden önce onay ister (`TASK-203`).
+  ///
+  /// Süre dolunca [_finishQuiz] doğrudan çağrılır; onay yalnız kullanıcının
+  /// kendisi bitirdiğinde sorulur; metin web "Testi Bitir Onay Diyaloğu" ile aynıdır.
+  /// Angular karşılığı: `canDeactivate` benzeri bir "emin misiniz?" kapısı.
+  Future<void> _requestFinishQuiz() async {
+    if (_isFinishing) return;
+    final answered = _userAnswers.values
+        .where((answer) => answer != null)
+        .length;
+    final blank = _questions.length - answered;
+    if (_isExamMode && blank > 0) {
+      final confirmed = await KadroConfirmDialog.confirm(
+        context,
+        title: 'Testi bitirmek istiyor musunuz?',
+        message:
+            'Şu ana kadar $answered / ${_questions.length} soru yanıtladınız ($blank soru boş bırakıldı). Boş sorular net hesabına katılmaz.',
+        confirmLabel: 'Evet, Testi Bitir',
+        cancelLabel: 'Çözmeye Devam Et',
+        icon: PhosphorIconsBold.warningCircle,
+      );
+      if (!confirmed || !mounted) return;
+    }
+    _finishQuiz();
   }
 
   void _finishQuiz() {
@@ -1179,7 +1206,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
         buttonIcon = PhosphorIconsBold.arrowRight;
         buttonLabel = 'Sonraki Soru';
       } else {
-        buttonAction = _finishQuiz;
+        buttonAction = _requestFinishQuiz;
         buttonIcon = PhosphorIconsFill.trophy;
         buttonLabel = 'Testi Bitir ve Sonucu Gör';
       }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kadro/core/theme/app_spacing.dart';
+import 'package:kadro/features/lessons/data/curriculum_registry.dart';
 import 'package:kadro/features/quiz/data/active_attempt_repository.dart';
 import 'package:kadro/features/quiz/data/models/active_attempt.dart';
 import 'package:kadro/features/quiz/data/models/quiz_mode.dart';
@@ -24,7 +25,11 @@ class ResumeAttemptCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final attempt = ref.watch(activeAttemptProvider).value;
-    if (attempt == null) return const SizedBox.shrink();
+    final family = readOrWatchExamSelection(ref).family;
+    // Başka sınav ailesinde başlanmış yarım test burada gösterilmez (`TASK-203`).
+    if (attempt == null || !attempt.belongsToFamily(family.key)) {
+      return const SizedBox.shrink();
+    }
 
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;

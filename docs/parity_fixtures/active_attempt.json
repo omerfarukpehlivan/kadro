@@ -97,5 +97,19 @@
       },
       "expected": { "valid": false }
     }
+  ],
+  "familyCases_$comment": "TASK-203 — 'Kaldığınız yerden devam edin' kartı yalnız exam_scope'u aktif sınav ailesine ait yarım testte gösterilir. Aile, exam_scope önekinden çözülür: ekpss_ → ekpss, dhbt_ → dhbt, meb_ags → meb_ags, a_grubu_ → a_grubu, diğerleri (lisans_gygk, onlisans_gk, b_grubu_*) → b_grubu.",
+  "familyCases": [
+    {"scope": "lisans_gygk", "family": "b_grubu"},
+    {"scope": "ortaogretim_gk", "family": "b_grubu"},
+    {"scope": "b_grubu_gygk", "family": "b_grubu"},
+    {"scope": "ekpss_lisans", "family": "ekpss"},
+    {"scope": "ekpss_ortaogretim", "family": "ekpss"},
+    {"scope": "dhbt_onlisans", "family": "dhbt"},
+    {"scope": "meb_ags", "family": "meb_ags"},
+    {"scope": "meb_ags_oabt_turkce", "family": "meb_ags"},
+    {"scope": "a_grubu_p48", "family": "a_grubu"},
+    {"scope": "a_grubu_custom", "family": "a_grubu"},
+    {"scope": "", "family": "b_grubu"}
   ]
 }

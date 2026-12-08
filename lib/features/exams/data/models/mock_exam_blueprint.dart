@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:kadro/features/exams/data/models/exam_selection.dart';
 import 'package:kadro/features/lessons/data/models/exam_curriculum.dart';
@@ -161,6 +163,22 @@ class MockExamBlueprint {
   /// Sınav paletinde bölüm hızlı geçiş sekmelerinin gösterilip gösterilmeyeceği.
   bool get isMultiSection => sections.length > 1;
 
+  /// E-KPSS tam sınavının soru sayısı; kılavuzdaki ek süreler bu uzunluk içindir.
+  static const int ekpssFullExamQuestionCount = 60;
+
+  /// Kılavuzdaki ek süreyi deneme uzunluğuna oranlar (`TASK-203`).
+  ///
+  /// Örn. 20 dk ek süre 60 soruluk sınav içindir; 6 soruluk branş denemesine
+  /// 2 dk düşer. En az 1 dk verilir. Web `proportionalExtraMinutes` ile eşleniktir
+  /// (`docs/parity_fixtures/ekpss_exam.json` `branchExtraMinutes`).
+  static int proportionalExtraMinutes(int fullExtraMinutes, int questionCount) {
+    if (fullExtraMinutes <= 0) return 0;
+    if (questionCount >= ekpssFullExamQuestionCount) return fullExtraMinutes;
+    final scaled =
+        (fullExtraMinutes * questionCount / ekpssFullExamQuestionCount).round();
+    return math.max(1, scaled);
+  }
+
   /// Seçilen sınav profiline (özellikle E-KPSS engel grubuna) göre ek süreyi hesaplar.
   int extraMinutesFor(
     ExamSelection selection, {
@@ -172,9 +190,13 @@ class MockExamBlueprint {
     if (customExtraMinutes != null && customExtraMinutes >= 0) {
       return customExtraMinutes;
     }
-    // E-KPSS ek süresi yalnız kılavuzdaki gruba göredir (`TASK-200`).
+    // E-KPSS ek süresi kılavuzdaki gruba göredir (`TASK-200`); kısa denemede
+    // soru sayısıyla orantılı verilir (`TASK-203`).
     if (selection.family == KpssExamFamily.ekpss) {
-      return selection.disabilityGroup.standardExtraMinutes;
+      return proportionalExtraMinutes(
+        selection.disabilityGroup.standardExtraMinutes,
+        totalQuestionCount,
+      );
     }
     if (supportsExtraTime) {
       final standard = selection.disabilityGroup.standardExtraMinutes;

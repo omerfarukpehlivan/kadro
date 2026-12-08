@@ -335,6 +335,18 @@ void main() {
         await tester.tap(finishBtn);
         await tester.pumpAndSettle();
 
+        // Boş soru olduğu için bitirme onayı sorulur (TASK-203); önce vazgeç.
+        expect(find.text('Testi bitirmek istiyor musunuz?'), findsOneWidget);
+        expect(find.textContaining('1 soru boş bırakıldı'), findsOneWidget);
+        await tester.tap(find.text('Çözmeye Devam Et'));
+        await tester.pumpAndSettle();
+        expect(find.text('Soru 2 / 2'), findsOneWidget);
+
+        await tester.tap(finishBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Evet, Testi Bitir'));
+        await tester.pumpAndSettle();
+
         // QuizResultScreen açılmalı: 1 Doğru (A1), 0 Yanlış, 1 Boş
         expect(find.text('Test Tamamlandı!'), findsOneWidget);
         expect(find.text('Net Puanınız'), findsOneWidget);

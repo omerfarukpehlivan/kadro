@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kadro/core/services/ad_policy.dart';
 import 'package:kadro/core/utils/leitner_scheduler.dart';
+import 'package:kadro/features/exams/data/branch_mock_exam_generator.dart';
 import 'package:kadro/features/exams/data/mock_difficulty_cap.dart';
 import 'package:kadro/features/mistakes/data/mistake_sync_rules.dart';
 import 'package:kadro/features/stats/data/guest_import_payload.dart';
@@ -47,6 +48,24 @@ void main() {
   group('Eşleniklik: Yarım test kaydı (active_attempt.json)', () {
     final fixture = _loadFixture('active_attempt.json');
     final cases = (fixture['cases'] as List).cast<Map<String, dynamic>>();
+
+    test(
+      'Yarım testin sınav ailesi exam_scope önekinden çözülür (TASK-203)',
+      () {
+        for (final c
+            in (fixture['familyCases'] as List).cast<Map<String, dynamic>>()) {
+          expect(
+            ActiveAttempt.examFamilyKeyForScope(c['scope'] as String),
+            c['family'],
+            reason: '$c',
+          );
+        }
+        expect(
+          KpssExamFamily.values.map((f) => f.key).toSet(),
+          (fixture['familyCases'] as List).map((c) => c['family']).toSet(),
+        );
+      },
+    );
 
     for (final c in cases) {
       test(c['name'] as String, () {
@@ -368,6 +387,36 @@ void main() {
           expect(exam.extraMinutesFor(selection, applyExtraTime: false), 0);
         });
       }
+
+      test('Kısa denemede ek süre soru sayısıyla orantılı (TASK-203)', () {
+        for (final c
+            in (fixture['branchExtraMinutes'] as List)
+                .cast<Map<String, dynamic>>()) {
+          expect(
+            MockExamBlueprint.proportionalExtraMinutes(
+              c['fullExtraMinutes'] as int,
+              c['questions'] as int,
+            ),
+            c['extraMinutes'],
+            reason: '$c',
+          );
+        }
+        const selection = ExamSelection.ekpss(
+          disabilityGroup: DisabilityGroup.isitme2,
+          includeExtraTime: true,
+        );
+        final guncel = CurriculumRegistry.resolve(selection).activeLessons
+            .firstWhere((l) => l.id == 'guncel');
+        final branch = BranchMockExamGenerator.buildBlueprint(
+          lesson: guncel,
+          selection: selection,
+        );
+        expect(branch.extraMinutesFor(selection), 2);
+        expect(
+          branch.badgeLabel,
+          endsWith('${branch.standardDurationMinutes + 2} dk'),
+        );
+      });
 
       test('Deneme bölümleri resmî ders dağılımıyla aynı', () {
         final exam = ExamBlueprintRegistry.primaryFullExamFor(

@@ -6,6 +6,25 @@
 ///
 /// Web/Angular karşılığı: sunucuya kaydedilen bir "form taslağı" (draft) DTO'su.
 class ActiveAttempt {
+  /// `exam_scope` değerinin ait olduğu sınav ailesinin anahtarı (`TASK-203`).
+  ///
+  /// "Kaldığınız yerden devam edin" kartı yalnız aktif aileye ait yarım testi
+  /// gösterir; böylece E-KPSS'deyken açılan bir B Grubu testi E-KPSS
+  /// istatistiğine yazılmaz. Web `examFamilyForScope` ile eşleniktir
+  /// (`docs/parity_fixtures/active_attempt.json` → `familyCases`).
+  static String examFamilyKeyForScope(String scope) {
+    final s = scope.trim().toLowerCase();
+    if (s.startsWith('ekpss')) return 'ekpss';
+    if (s.startsWith('dhbt')) return 'dhbt';
+    if (s.startsWith('meb_ags')) return 'meb_ags';
+    if (s.startsWith('a_grubu')) return 'a_grubu';
+    return 'b_grubu';
+  }
+
+  /// Bu yarım test verilen sınav ailesine (`KpssExamFamily.key`) mi ait?
+  bool belongsToFamily(String familyKey) =>
+      examFamilyKeyForScope(examScope) == familyKey;
+
   /// Deneme kimliği; test bitince aynı id `quiz_sessions.id` olarak kullanılır.
   final String attemptId;
   final String examScope;

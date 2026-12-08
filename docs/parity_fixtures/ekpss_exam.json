@@ -1,5 +1,5 @@
 {
-  "$comment": "Mobil (kadro) ve Web (kadro-web) için E-KPSS engel grupları, ek süreler ve resmî deneme dağılımı (TASK-200/203, 2026 kılavuzu bölüm 1.2 ve 3.1). open: grup ilk yayında seçilebilir mi (kapalı grup E-KPSS içinde genel gruba normalize edilir). booklet: questions.disability_variant karşılığı. Ek süre yalnız includeExtraTime açıkken eklenir.",
+  "$comment": "Mobil (kadro) ve Web (kadro-web) için E-KPSS engel grupları, ek süreler ve resmî deneme dağılımı (TASK-200/203, 2026 kılavuzu bölüm 1.2 ve 3.1). open: grup ilk yayında seçilebilir mi (kapalı grup E-KPSS içinde genel gruba normalize edilir). booklet: questions.disability_variant karşılığı. Ek süre yalnız includeExtraTime açıkken eklenir. branchExtraMinutes (TASK-203): kılavuz ek süresi 60 soruluk tam sınav içindir; daha kısa denemede round(fullExtra × soru / 60), en az 1 dk.",
   "durationMinutes": 60,
   "groups": [
     {
@@ -114,6 +114,73 @@
     {
       "lesson": "Güncel Bilgiler",
       "questions": 6
+    }
+  ],
+  "branchExtraMinutes": [
+    {
+      "fullExtraMinutes": 20,
+      "questions": 6,
+      "extraMinutes": 2
+    },
+    {
+      "fullExtraMinutes": 20,
+      "questions": 15,
+      "extraMinutes": 5
+    },
+    {
+      "fullExtraMinutes": 20,
+      "questions": 13,
+      "extraMinutes": 4
+    },
+    {
+      "fullExtraMinutes": 20,
+      "questions": 5,
+      "extraMinutes": 2
+    },
+    {
+      "fullExtraMinutes": 30,
+      "questions": 15,
+      "extraMinutes": 8
+    },
+    {
+      "fullExtraMinutes": 30,
+      "questions": 5,
+      "extraMinutes": 3
+    },
+    {
+      "fullExtraMinutes": 30,
+      "questions": 6,
+      "extraMinutes": 3
+    },
+    {
+      "fullExtraMinutes": 40,
+      "questions": 6,
+      "extraMinutes": 4
+    },
+    {
+      "fullExtraMinutes": 40,
+      "questions": 13,
+      "extraMinutes": 9
+    },
+    {
+      "fullExtraMinutes": 40,
+      "questions": 15,
+      "extraMinutes": 10
+    },
+    {
+      "fullExtraMinutes": 0,
+      "questions": 15,
+      "extraMinutes": 0
+    },
+    {
+      "fullExtraMinutes": 20,
+      "questions": 60,
+      "extraMinutes": 20
+    },
+    {
+      "fullExtraMinutes": 40,
+      "questions": 60,
+      "extraMinutes": 40
     }
   ]
 }

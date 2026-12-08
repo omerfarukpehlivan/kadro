@@ -33,6 +33,13 @@ class BranchMockExamGenerator {
   }) {
     final safeNumber = math.max(1, branchMockNumber);
     final durationMinutes = computeDurationMinutes(lesson.questionCount);
+    final extraMinutes =
+        selection.family == KpssExamFamily.ekpss && selection.includeExtraTime
+        ? MockExamBlueprint.proportionalExtraMinutes(
+            selection.disabilityGroup.standardExtraMinutes,
+            lesson.questionCount,
+          )
+        : 0;
     final topicCount = lesson.topics.length;
     final subBranch = _resolveSectionSubBranch(
       lesson: lesson,
@@ -45,7 +52,8 @@ class BranchMockExamGenerator {
       subtitle: topicCount > 0
           ? '${lesson.questionCount} soruluk ÖSYM formatında ${lesson.name} provası · $topicCount konu dağılımlı'
           : '${lesson.questionCount} soruluk ÖSYM formatında ${lesson.name} provası',
-      badgeLabel: 'Branş #$safeNumber · $durationMinutes dk',
+      // Rozet, kartın alt satırıyla aynı toplam süreyi gösterir (`TASK-203`).
+      badgeLabel: 'Branş #$safeNumber · ${durationMinutes + extraMinutes} dk',
       primaryButtonLabel: '${lesson.name} Branş Denemesi Başlat',
       family: selection.family,
       scopeKey: selection.scopeKey,
