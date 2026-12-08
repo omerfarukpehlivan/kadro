@@ -244,7 +244,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-200** | **E-KPSS Deneme, Puan ve Süre Uyumu** | Deneme, süre ve ek süreler 2026 kılavuzuyla uyuşur | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-201** | **E-KPSS Erişilebilirlik Kontrolü** | Görme engelli aday uygulamayı ekran okuyucuyla kullanabilir | 🔄 **Devam Ediyor** (kod hazır; cihazda ekran okuyucu denemesi bekliyor) | ❌ | ❌ |
 | **TASK-202** | **E-KPSS İçerik Kontrolü** | Yayına girecek sorular örneklemle okunur, hatalılar düzeltilir | ✅ **Tamamlandı** | ✅ | ✅ |
-| **TASK-203** | **E-KPSS Kilidinin Açılması (İlk Yayın)** | E-KPSS ilk yayında seçilebilir olur | 🟡 **Kısmi (Web bekliyor)** (mobil uçtan uca denendi 2026-12-08; web denemesi misafir rızası bekliyor) | ❌ | ✅ |
+| **TASK-203** | **E-KPSS Kilidinin Açılması (İlk Yayın)** | E-KPSS ilk yayında seçilebilir olur | ✅ **Tamamlandı** (iki platformda uçtan uca denendi, 2026-12-08) | ✅ | ✅ |
 | **TASK-204** | **E-KPSS İşitme-1 ve Zihinsel İçeriğini Güçlendirme** | Bu iki kitapçık için Tarih, Güncel ve sınav düzeyi içerik artırılır | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-205** | **Tarih, Coğrafya ve Vatandaşlık Doğru Şık Dağılımı** | B Grubu'nda doğru şık harfi yığılması giderilir | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-206** | **Tarih Soruları Okuması & Kaynak Atfı Temizliği** | Paylaşılan İnkılap sorularının kalanı okunur; olgu hataları ve kişi eseri atıfları düzeltilir | ✅ **Tamamlandı** | ✅ | ✅ |
@@ -8146,7 +8146,7 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 ### 📦 TASK-203: E-KPSS Kilidinin Açılması (İlk Yayın)
 
-- **Durum:** 🟡 Kısmi (Web bekliyor) · 🌐 Web ❌ · 📱 Mobil ✅
+- **Durum:** ✅ Tamamlandı · 🌐 Web ✅ · 📱 Mobil ✅
 - **Amaç:** E-KPSS ilk yayında seçilebilir olur.
 - **Bağımlılık:** TASK-196–200, 202 (`TASK-201` cihaz denemesi mağaza yayınının koşuludur)
 
@@ -8174,8 +8174,8 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 - [x] "Kaldığınız yerden devam edin" yalnız aktif sınav ailesindeki yarım testi gösterir (📱 `45fb358` · 🌐 `f15b60b`)
 - [x] Sınav modunda boş soru varken bitirme onayı (📱 `45fb358`; 🌐 önceden vardı)
 - [x] Hedef seçici takvim notundaki emoji kaldırıldı (📱 `45fb358`)
-- [ ] 🌐 Web uçtan uca deneme (misafirde E-KPSS kaydı açık rıza ister; rızayı kullanıcı verecek)
-- [ ] E-KPSS seçilip ders, test, deneme ve puan akışı iki platformda uçtan uca denenmiştir (2026-12-06: seçim, dersler, konu testi iki platformda; deneme açılışı mobilde 60 soru / 100 dk, webde deneme listesi denendi. Deneme bitirme ve puan hesaplayıcı elle denenmedi)
+- [x] 🌐 Web uçtan uca denendi (2026-12-08, yerel sunucu, misafir): E-KPSS · Lisans · İşitme-2 + açık rıza ile kayıt, deneme listesi 60 soru / 80 dk ve branşlar (Güncel 9, Türkçe 22, Tarih 18 dk; mobil ile aynı), deneme, boş soru onayı, karne (1D 1Y 58B → 0,75; ders dağılımı E-KPSS), puan hesaplayıcı E-KPSS sekmesi (35,5 net → 75,5, "yaklaşık puan" notu)
+- [x] E-KPSS seçilip ders, test, deneme ve puan akışı iki platformda uçtan uca denenmiştir (2026-12-06: seçim, dersler, konu testi iki platformda; deneme açılışı mobilde 60 soru / 100 dk, webde deneme listesi denendi. Deneme bitirme ve puan hesaplayıcı elle denenmedi)
 
 #### 📝 Uygulama Notu (2026-12-06)
 - Kilit iki istemcide açıldı; `genel_okuyuculu` grubu eklendi; kapalı gruplar E-KPSS içinde `genel` gruba döner (`docs/parity_fixtures/ekpss_exam.json` `open`). `EKPSS_PREVIEW` bayrağı kaldırıldı.
@@ -8189,6 +8189,7 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 - **Bitirme onayı:** mobilde sınav modunda boş soru varken "Testi bitirmek istiyor musunuz?" sorulur (web'de zaten vardı; metin aynı).
 - Hedef seçicideki takvim notundan "ℹ️" emojisi kaldırıldı.
 - Web lint'inde `src/components/layout/app-shell.tsx:66` hatası bu işten önce de vardı; dokunulmadı.
+- Küçük not (açık bırakıldı): web karnesindeki "Puan robotuna geç" bağlantısı herkese açık `/puan-hesapla` sayfasını Lisans sekmesiyle açıyor; E-KPSS adayı sekmeyi kendisi seçmeli.
 
 ### 📦 TASK-204: E-KPSS İşitme-1 ve Zihinsel İçeriğini Güçlendirme
 
