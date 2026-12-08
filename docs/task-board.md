@@ -6776,6 +6776,8 @@ ADIM 3: `sinavist.app` alan adında iki sayfanın 200 döndüğünü doğrula; `
 ```
 
 #### 👤 Kullanıcının (Ömer) Elle Yapacakları — Play Console
+- [x] Play Console'da uygulama oluşturuldu (2026-12-08): `Sınavist: KPSS & E-KPSS`, `com.sinavist.app`, tr-TR, Uygulama, Ücretsiz; Geliştirici Program Politikaları, Play Uygulama İmzalama şartları ve ABD ihracat beyanı kabul edildi. Hesap kişisel → üretimden önce 12 test kullanıcısı × 14 gün kapalı test zorunlu.
+- [x] Yasal URL'ler yayında ve 200 dönüyor: `sinavist.com.tr/gizlilik`, `/hesap-silme`, `/kullanim-kosullari`, `/app-ads.txt` (alan adı kararı `sinavist.com.tr`)
 - [ ] Veri Güvenliği formu: AdMob (reklam kimliği, cihaz bilgisi), Sentry (çökme kayıtları), Supabase (e-posta, ad, test sonuçları), RevenueCat (satın alma geçmişi) — toplama/paylaşım/şifreleme/silme talebi alanları eksiksiz.
 - [ ] Reklam kimliği beyanı: "Evet, reklam için kullanılıyor".
 - [ ] Gizlilik politikası ve hesap silme URL'lerini Console'a gir.
