@@ -182,7 +182,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-138** | **[Atölyeler & Oyunlar Uyumu] Harita Atölyesi, 60 Saniyede Pençe, Kavram Eşleştirme & Hap Bilgi Kartlarının Çoklu Sınav Kapsamına Uyarlanması** | `MapPracticeHubScreen`, `TrueFalseBlitzScreen`, `ConceptMatchScreen` ve `FlashcardsScreen` modüllerinin aktif `ExamSelection` kapsamına göre filtrelenmesi; henüz özel havuzu olmayan sınav türlerinde çökmeden `"Ortak Genel Kültür / Alan Yakında"` köprüsüyle güvenli boş durum yönetimi | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-139** | **[ERTELENDİ · İleri Faz — Veri Altyapısı] Çoklu Sınav İçerik Doğrulama & Seed Pipeline (`validate_sql.py` + `distractor_trap` & `exam_scopes` Linter)** | Diğer sınav aileleri (`E-KPSS / DHBT / MEB-AGS / A Grubu`) açıldığında toplu soru üretimi için `tools/validate_sql.py` / parser betiklerinin çoklu sınav allowlist kurallarıyla güncellenmesi | ⏸️ **Ertelendi (Çok Yakında / İleri Faz)** | ❌ | ❌ |
 | **TASK-140** | **[DEĞİŞTİRİLDİ] Ortak GY-GK (Türkçe, Matematik & Geometri + Ön Lisans/Ortaöğretim Seviye Varyantları) Soru & Kart Havuzu** | KPSS B Grubu için `TASK-165`, `TASK-167`, `TASK-173`, `TASK-174`, `TASK-175`, `TASK-177` ve `TASK-178` ile büyük ölçüde tamamlandı; kalan havuz rötuşları `TASK-180`'e taşındı | ⏭️ **Değiştirildi** (`TASK-165..178` & `TASK-180`) | ➖ | ➖ |
-| **TASK-141** | **[Devam Ediyor — Faz B] E-KPSS Özgün Soru, `İşitme-1` / `Zihinsel` Sadeleştirilmiş Varyantlar & Engelli Hakları Havuzu Üretimi** | `TASK-179` kapsamında seçime kapalı/"Çok yakında" tutulan E-KPSS için ileri faz soru ve sadeleştirilmiş metin varyantları üretimi | 🔄 **Devam Ediyor** (içerik üretildi; yayın işleri bekliyor, E-KPSS kilitli) | ❌ | ❌ |
+| **TASK-141** | **[Devam Ediyor — Faz B] E-KPSS Özgün Soru, `İşitme-1` / `Zihinsel` Sadeleştirilmiş Varyantlar & Engelli Hakları Havuzu Üretimi** | `TASK-179` kapsamında seçime kapalı/"Çok yakında" tutulan E-KPSS için ileri faz soru ve sadeleştirilmiş metin varyantları üretimi | 🔄 **Devam Ediyor** (sorular yayında; kalan: uzman kontrolü ve E-KPSS konu anlatımı / etkileşimli içerik; kilit `TASK-203`) | ❌ | ❌ |
 | **TASK-142** | **[ERTELENDİ · İleri Faz — Faz C] KPSS DHBT (DHBT-1 Ortak + DHBT-2 3 Öğrenim Düzeyi) Soru, Bilgi Kartı & Eşleştirme Havuzu Üretimi** | `TASK-179` kapsamında seçime kapalı/"Çok yakında" tutulan KPSS DHBT için ileri faz özgün soru ve kart üretimi | ⏸️ **Ertelendi (Çok Yakında / İleri Faz)** | ❌ | ❌ |
 | **TASK-143** | **[ERTELENDİ · İleri Faz — Faz D] MEB-AGS (Eğitim Bilimleri + TYMM + Mevzuat) & Öncelikli ÖABT Branşları Özgün Soru Havuzu Üretimi** | `TASK-179` kapsamında seçime kapalı/"Çok yakında" tutulan MEB-AGS & ÖABT için ileri faz özgün soru üretimi | ⏸️ **Ertelendi (Çok Yakında / İleri Faz)** | ❌ | ❌ |
 | **TASK-144** | **[ERTELENDİ · İleri Faz — Faz E] KPSS A Grubu (Önce Çekirdek `P48`: Hukuk, İktisat, Maliye, Muhasebe; Sonra 5 Alan) Özgün Soru Havuzu Üretimi** | `TASK-179` kapsamında seçime kapalı/"Çok yakında" tutulan KPSS A Grubu için ileri faz özgün soru üretimi | ⏸️ **Ertelendi (Çok Yakında / İleri Faz)** | ❌ | ❌ |
@@ -4575,7 +4575,7 @@ ADIM 4: Test ve Doğrulama
 
 ### 📦 TASK-73: `ui-ux-pro-max` Mobil Tipografi (`Base 16px`: `28-24-20-18-16-15-14-12-11 px`) ve 3 Kademeli Padding Hiyerarşisi Revizyonu
 
-- **Durum:** 🔄 **Devam Ediyor**
+- **Durum:** ✅ **Tamamlandı** (`b77e3f8`; 2026-12-08 kodla doğrulandı)
 - **Problem Analizi:**
   - `TASK-71` ve `TASK-72` sonrasında `titleSmall: 13.5px`, `titleMedium: 15px`, `bodyMedium: 13.5px`, `bodySmall: 12px` değerleri gerçek bir telefon ekranında kartların ve ikonların yanında aşırı küçük (mikro yazı gibi) kalmış; başlıklar ile gövde metinleri arasındaki görsel kontrast kaybolmuştur.
 - **`ui-ux-pro-max` & iOS HIG / Material 3 Gerçek Mobil Ölçeği (`design-system/kadro/MASTER.md` Bölüm 7):**
@@ -4652,7 +4652,7 @@ ADIM 3: Testlerin Güncellenmesi ve Doğrulama
 
 ### 📦 TASK-74: Dikey Hizalama & Kenar Kılavuz Çizgisi Standardizasyonu (`AppTopBar`, `Body`, `SectionTitle`, `AppNavigationBar` ve `AppBarTheme` Sol/Sağ Flush Alignment)
 
-- **Durum:** 🔄 **Devam Ediyor**
+- **Durum:** ✅ **Tamamlandı** (`01178d3`; 2026-12-08 kodla doğrulandı)
 - **Problem Analizi:**
   - `lib/app/theme.dart` içindeki `appBarTheme` üzerinde `titleSpacing: 4` tanımlandığı için, geri butonu (`leading`) olmayan `AppTopBar` (ve `QuizResultScreen` `AppBar`) başlığı soldan sadece **`4px`** içeriden başlamakta; oysa altındaki sayfa gövdesi (`AppSpacing.pagePadding(context)`) soldan **`16px`** (kompakt: `12px`, tablet: `24px`) içeriden başlamaktadır. Bu durum üst barın sol kenarının gövdedeki kartlara göre `12px` sola kayık (hizasız) durmasına yol açmaktadır.
   - Aynı şekilde `AppTopBar`'ın sağındaki `PRO` rozetinin sağ marjini `12px` (`isCompact ? 8 : 12`), `AppNavigationBar`'ın yatay padding'i `14px` (`isCompact ? 6 : 14`) ve `SectionTitle`'ın yatay padding'i `2px` olduğu için sol ve sağ dikey hiza çizgileri birbirini tutmamaktadır.
@@ -4686,7 +4686,7 @@ ADIM 4: Test ve Doğrulama
 
 ### 📦 TASK-75: Çözülen Test / Konu / Deneme Kartlarında Tamamlanma Durumu (`✅ Çözüldü` Rozeti, Son Net Özeti & `Tekrar Çöz` Aksiyonu) + Konu Kartı İndir İkonlarının ve Test Kartı Gereksiz Açıklamalarının Temizlenmesi
 
-- **Durum:** 🔄 **Devam Ediyor**
+- **Durum:** ✅ **Tamamlandı** (`cc400be`; 2026-12-08 kodla doğrulandı)
 - **Kapsam:**
   1. **Proje Genelinde Çözülen Test / Konu / Deneme Kartı Görsel Farkındalığı (`StudyStatsState` Yardımcıları + UI):**
      - `StudyStatsState` (`lib/features/stats/data/study_stats_notifier.dart`) içine yardımcı sorgu metotları eklenir:
@@ -5965,7 +5965,7 @@ ADIM 1: `tools/` içindeki soru doğrulama ve ayrıştırma betiklerini güncell
 
 ### 📦 TASK-141 [Devam Ediyor]: E-KPSS Özgün Soru, Sadeleştirilmiş (`İşitme-1` / `Zihinsel`) Metin Varyantları & Engelli Hakları Havuzu
 
-- **Durum:** 🔄 **Devam Ediyor** · E-KPSS seçimi `TASK-179` gereği kilitli
+- **Durum:** 🔄 **Devam Ediyor** · 400 E-KPSS sorusu ve paylaşılan B soruları canlıda aktif (2026-12-08 doğrulandı); E-KPSS seçimi `TASK-203` ile açılıyor
 - **Kapsam:**
   - Ortaöğretim (`EKPSSP1`), Ön Lisans (`EKPSSP2`), Lisans (`EKPSSP3`) için özgün 30 GY + 30 GK soruları (özellikle **Türk Kültür ve Medeniyetleri** ve **Engelli Hakları Mevzuatı**).
   - `İşitme-1` ve `Zihinsel` adayları için sadeleştirilmiş/yalın cümle yapılı `source_variant = 'simplified'` soru varyantları ve hap bilgi kartları.
@@ -5989,11 +5989,12 @@ ADIM 1: `tools/` içindeki soru doğrulama ve ayrıştırma betiklerini güncell
 - [x] 📱🌐 `standard` / `simplified` eşleniklik örnekleri (§4 #5)
 - [x] 📱🌐 Seçim süzmeyen havuz yollarının kapatılması (§4 #7)
 - [x] 📱🌐 Sorusu olmayan konuların boş test göstermemesi
-- [ ] Soruların uzman içerik kontrolü
-- [ ] Güncel sorularının paylaşımı (doğru şık yığılması düzeltildikten sonra)
-- [ ] Engelli Hakları içeriği (sınavda çıktığı teyit edilirse)
-- [ ] E-KPSS konu anlatımı, deneme ve etkileşimli içerik
-- [ ] Soruların yayına alınması (`is_active = true`) ve aile kilidinin açılması
+- [ ] Soruların uzman içerik kontrolü (ajan okumaları yapıldı: `TASK-202`, `206`, `207`, `209`, `204`; insan uzman okuması yapılmadı)
+- [x] Güncel sorularının paylaşımı (`28` + `26`; canlıda 236 standart, 140 İşitme-1 / Zihinsel — 2026-12-08)
+- [x] ~~Engelli Hakları içeriği~~ Gerekmez: 2026 kılavuzu ders tablosunda yok (bölüm 3.1)
+- [ ] E-KPSS konu anlatımı ve etkileşimli içerik (canlıda E-KPSS etiketli konu bölümü ve etkileşimli soru yok — 2026-12-08)
+- [x] Soruların yayına alınması (`27`, `34`; 400 soru aktif — 2026-12-08)
+- [ ] Aile kilidinin açılması → `TASK-203`
 
 > Açık maddeler `TASK-196`–`TASK-204` olarak ayrıldı (E-KPSS İlk Yayın Paketi).
 
