@@ -6778,9 +6778,10 @@ ADIM 3: `sinavist.app` alan adında iki sayfanın 200 döndüğünü doğrula; `
 #### 👤 Kullanıcının (Ömer) Elle Yapacakları — Play Console
 - [x] Play Console'da uygulama oluşturuldu (2026-12-08): `Sınavist: KPSS & E-KPSS`, `com.sinavist.app`, tr-TR, Uygulama, Ücretsiz; Geliştirici Program Politikaları, Play Uygulama İmzalama şartları ve ABD ihracat beyanı kabul edildi. Hesap kişisel → üretimden önce 12 test kullanıcısı × 14 gün kapalı test zorunlu.
 - [x] Yasal URL'ler yayında ve 200 dönüyor: `sinavist.com.tr/gizlilik`, `/hesap-silme`, `/kullanim-kosullari`, `/app-ads.txt` (alan adı kararı `sinavist.com.tr`)
+- [x] Play Console beyanları (2026-12-08): gizlilik politikası URL'si, resmi kurum (Hayır), finans özelliği yok, sağlık özelliği yok, reklam içeriyor (Evet), reklam kimliği (Evet: reklam, analiz, sahtekarlık önleme), kategori Eğitim, iletişim `destek@sinavist.com.tr` · `https://sinavist.com.tr`
 - [ ] Veri Güvenliği formu: AdMob (reklam kimliği, cihaz bilgisi), Sentry (çökme kayıtları), Supabase (e-posta, ad, test sonuçları), RevenueCat (satın alma geçmişi) — toplama/paylaşım/şifreleme/silme talebi alanları eksiksiz.
-- [ ] Reklam kimliği beyanı: "Evet, reklam için kullanılıyor".
-- [ ] Gizlilik politikası ve hesap silme URL'lerini Console'a gir.
+- [x] Reklam kimliği beyanı: "Evet, reklam için kullanılıyor" (2026-12-08).
+- [ ] Gizlilik politikası ve hesap silme URL'lerini Console'a gir. *(gizlilik ✅ 2026-12-08; hesap silme URL'si Veri güvenliği formunda girilecek)*
 - [ ] Kapalı test: 12 test kullanıcısı, 14 gün kesintisiz.
 - [ ] İçerik derecelendirme anketi ve hedef kitle (çocuklara yönelik değil) beyanı.
 - [ ] İnceleme için çalışan bir demo hesap (2FA'sız) ve canlı Supabase arka ucu.
